@@ -10,8 +10,14 @@
             <applicant-form
                 :action="'{{ $applicant->resource_url }}'"
                 :data="{{ $applicant->toJson() }}"
-                :diseaseList='[]'
-                :disabilityList='[]'
+                :diseaselist='[ ]'
+                :disabilitylist='[ ]'
+                :contactlist='[ ]'
+                :diseaseselect="{{$diseaseSelect->toJson()}}"
+                :educationlevels="{{$educationLevels->toJson()}}"
+
+                :disabilitiesselect="{{$disabilities->toJson()}}"
+                :contactmethodsselect="{{$contactMethods->toJson()}}"
                 v-cloak
                 inline-template>
 

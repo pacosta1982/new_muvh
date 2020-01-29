@@ -32,7 +32,7 @@ class UpdateApplicant extends FormRequest
             'gender' => ['nullable', 'string'],
             'state_id' => ['nullable', 'string'],
             'city_id' => ['nullable', 'string'],
-            'education_level' => ['nullable', 'string'],
+            'education_level' => ['required'],
             'government_id' => ['nullable', 'string'],
             'marital_status' => ['nullable', 'string'],
             'pregnant' => ['nullable', 'boolean'],
@@ -43,7 +43,7 @@ class UpdateApplicant extends FormRequest
             'property_id' => ['nullable', 'string'],
             'occupation' => ['nullable', 'string'],
             'monthly_income' => ['nullable', 'numeric'],
-            
+
         ];
     }
 
@@ -60,5 +60,13 @@ class UpdateApplicant extends FormRequest
         //Add your code for manipulation with request data here
 
         return $sanitized;
+    }
+
+    public function getEducationLevelId()
+    {
+        if ($this->has('education_level')) {
+            return $this->get('education_level')['id'];
+        }
+        return null;
     }
 }

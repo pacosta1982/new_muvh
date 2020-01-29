@@ -1,7 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="39f7638d-b272-4fb6-b745-3681d356b899" name="Default Changelist" comment="" />
+    <list default="true" id="39f7638d-b272-4fb6-b745-3681d356b899" name="Default Changelist" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ApplicantsController.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ApplicantsController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant/StoreApplicant.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant/StoreApplicant.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant/UpdateApplicant.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant/UpdateApplicant.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/config/auth.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/config/auth.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/public/css/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/css/admin.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/public/css/app.css" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/css/app.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/public/js/admin.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/js/admin.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/public/js/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/js/app.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/public/mix-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/mix-manifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/js/admin/applicant/Form.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/js/admin/applicant/Form.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements-disabilities.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements-disabilities.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements-diseases.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements-diseases.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/create.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/create.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/edit.blade.php" afterDir="false" />
+    </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -13,6 +31,9 @@
     <execution>
       <executable />
     </execution>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="PhpWorkspaceProjectConfiguration">
     <include_path>
@@ -142,7 +163,9 @@
     </include_path>
   </component>
   <component name="ProjectId" id="1WCetrRlckzcwDidB855ZYJtN4h" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="PropertiesComponent">
+    <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="last_opened_file_path" value="$PROJECT_DIR$/ama/resources/views/admin/applicant/components" />
     <property name="nodejs_package_manager_path" value="npm" />
@@ -202,11 +225,28 @@
       <workItem from="1579868222377" duration="548000" />
       <workItem from="1579871149817" duration="1363000" />
       <workItem from="1579873470541" duration="1319000" />
-      <workItem from="1579875354466" duration="17000" />
+      <workItem from="1579875354466" duration="1002000" />
+      <workItem from="1579877296747" duration="688000" />
+      <workItem from="1580127028654" duration="297000" />
+      <workItem from="1580127377773" duration="5299000" />
+      <workItem from="1580213689181" duration="4860000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="1" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="COLUMN_ORDER" />
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>

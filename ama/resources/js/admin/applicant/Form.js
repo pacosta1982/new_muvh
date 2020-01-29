@@ -2,7 +2,7 @@ import AppForm from '../app-components/Form/AppForm';
 
 Vue.component('applicant-form', {
     mixins: [AppForm],
-    props: ['diseaselist', 'disabilitylist', 'contactlist'],
+    props: ['diseaselist', 'disabilitylist', 'contactlist', 'educationlevels', 'diseaseselect', 'disabilitiesselect', 'contactmethodsselect'],
     data: function() {
         return {
             form: {
@@ -40,23 +40,25 @@ Vue.component('applicant-form', {
     },
     mounted: function () {
 
-        console.log('dsad');
+        if(typeof this.diseaselist !== 'undefined') {
+            this.diseases = this.diseaselist;
+        }
+        if(typeof this.disabilitylist !== 'undefined') {
+            this.disabilities = this.disabilitylist;
+        }
+        if(typeof this.contactlist !== 'undefined') {
+            this.contacts = this.contactlist;
+        }
 
-        this.diseases = this.diseaselist;
-        this.disabilities = this.disabilitylist;
-        this.contacts = this.contactlist;
-
-        //alert(this.diseaselist.length);
-
-        /*if( this.diseases.length == 0 ){
+        if( this.diseases.length === 0 ){
             this.diseases = [{ id:''}];
         }
-        if( this.disabilities.length == 0 ){
+        if( this.disabilities == 0 ){
             this.disabilities = [{ id:''}];
         }
-        if( this.contacts.length == 0 ){
+        if( this.contacts == 0 ){
             this.contacts = [{ id:''}];
-        }*/
+        }
 
     }
 

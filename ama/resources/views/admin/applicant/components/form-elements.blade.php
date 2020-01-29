@@ -65,12 +65,29 @@
 </div>
 
 <div class="row">
-    <div class="form-group col-sm-6">
+    <div class="form-group col-sm-4">
         <label for="education_level">{{ trans('admin.applicant.columns.education_level') }}</label>
-        <input type="text" v-model="form.education_level" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('education_level'), 'form-control-success': fields.education_level && fields.education_level.valid}" id="education_level" name="education_level" placeholder="{{ trans('admin.applicant.columns.education_level') }}">
+
+        <multiselect
+            v-model="form.education_level"
+            :options="educationlevels"
+            :multiple="false"
+            track-by="id"
+            label="name"
+            :taggable="true"
+            tag-placeholder=""
+            placeholder="{{ trans('admin.applicant.actions.search')  }}">
+        </multiselect>
+
+        <!--<input type="text" v-model="form.education_level" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('education_level'), 'form-control-success': fields.education_level && fields.education_level.valid}" id="education_level" name="education_level" placeholder="{{ trans('admin.applicant.columns.education_level') }}">-->
         <div v-if="errors.has('education_level')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('education_level') }}</div>
     </div>
-    <div class="form-group col-sm-6">
+    <div class="form-group col-sm-4">
+        <label for="occupation">{{ trans('admin.applicant.columns.occupation') }}</label>
+        <input type="text" v-model="form.occupation" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('occupation'), 'form-control-success': fields.occupation && fields.occupation.valid}" id="occupation" name="occupation" placeholder="{{ trans('admin.applicant.columns.occupation') }}">
+        <div v-if="errors.has('occupation')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('occupation') }}</div>
+    </div>
+    <div class="form-group col-sm-4">
         <label for="monthly_income">{{ trans('admin.applicant.columns.monthly_income') }}</label>
         <input type="text" v-model="form.monthly_income" v-validate="'decimal'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('monthly_income'), 'form-control-success': fields.monthly_income && fields.monthly_income.valid}" id="monthly_income" name="monthly_income" placeholder="{{ trans('admin.applicant.columns.monthly_income') }}">
         <div v-if="errors.has('monthly_income')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('monthly_income') }}</div>

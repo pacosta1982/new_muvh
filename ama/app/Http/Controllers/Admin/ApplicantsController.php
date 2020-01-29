@@ -9,6 +9,10 @@ use App\Http\Requests\Admin\Applicant\IndexApplicant;
 use App\Http\Requests\Admin\Applicant\StoreApplicant;
 use App\Http\Requests\Admin\Applicant\UpdateApplicant;
 use App\Models\Applicant;
+use App\Models\ContactMethod;
+use App\Models\Disability;
+use App\Models\Disease;
+use App\Models\EducationLevel;
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -65,7 +69,11 @@ class ApplicantsController extends Controller
     {
         $this->authorize('admin.applicant.create');
 
-        return view('admin.applicant.create');
+        $educationSelect = EducationLevel::all();
+        $diseaseSelect = Disease::all();;
+        $disabilitySelect = Disability::all();
+        $contactMethodSelect = ContactMethod::all();
+        return view('admin.applicant.create', compact('educationSelect', 'diseaseSelect', 'disabilitySelect', 'contactMethodSelect'));
     }
 
     /**
@@ -79,8 +87,12 @@ class ApplicantsController extends Controller
         // Sanitize input
         $sanitized = $request->getSanitized();
 
+        $sanitized['education_level'] = $request->getEducationLevelId();
+
         // Store the Applicant
         $applicant = Applicant::create($sanitized);
+
+
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
@@ -114,9 +126,17 @@ class ApplicantsController extends Controller
     {
         $this->authorize('admin.applicant.edit', $applicant);
 
+        $educationSelect = EducationLevel::all();
+        $diseaseSelect = Disease::all();;
+        $disabilitySelect = Disability::all();
+        $contactMethodSelect = ContactMethod::all();
 
         return view('admin.applicant.edit', [
             'applicant' => $applicant,
+            'educationLevels' => $educationSelect,
+            'diseases' => $diseaseSelect,
+            'disabilities' => $disabilitySelect,
+            'contactMethods' => $contactMethodSelect
         ]);
     }
 
@@ -131,6 +151,8 @@ class ApplicantsController extends Controller
     {
         // Sanitize input
         $sanitized = $request->getSanitized();
+
+        $sanitized['education_level'] = $request->getEducationLevelId();
 
         // Update changed values Applicant
         $applicant->update($sanitized);

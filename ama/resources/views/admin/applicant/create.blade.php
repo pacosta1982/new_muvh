@@ -8,9 +8,10 @@
 
         <applicant-form
             :action="'{{ url('admin/applicants') }}'"
-            :diseaselist='[ {"id":"1"} ]'
-            :disabilitylist='[ ]'
-            :contactlist='[ ]'
+            :educationlevels="{{$educationSelect->toJson()}}"
+            :diseaseselect="{{$diseaseSelect->toJson()}}"
+            :disabilitiesselect="{{$disabilitySelect->toJson()}}"
+            :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
             v-cloak
             inline-template>
 
