@@ -15,6 +15,7 @@ use App\Models\Disease;
 use App\Models\EducationLevel;
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
+use http\Env\Request;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Contracts\View\Factory;
@@ -82,8 +83,12 @@ class ApplicantsController extends Controller
      * @param StoreApplicant $request
      * @return array|RedirectResponse|Redirector
      */
-    public function store(StoreApplicant $request)
+    public function store(\Illuminate\Http\Request $request)
     {
+
+        dd($request->all());
+        exit;
+
         // Sanitize input
         $sanitized = $request->getSanitized();
 

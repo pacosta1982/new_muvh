@@ -2,23 +2,16 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="39f7638d-b272-4fb6-b745-3681d356b899" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ApplicantsController.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ApplicantsController.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant/StoreApplicant.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant/StoreApplicant.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant/UpdateApplicant.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant/UpdateApplicant.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ama/config/auth.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/config/auth.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ama/public/css/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/css/admin.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ama/public/css/app.css" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/css/app.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/public/js/admin.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/js/admin.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ama/public/js/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/js/app.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/public/mix-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/mix-manifest.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/resources/js/admin/applicant/Form.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/js/admin/applicant/Form.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements-contact-methods.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements-contact-methods.blade.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements-disabilities.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements-disabilities.blade.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements-diseases.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements-diseases.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-elements.blade.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/create.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/create.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/edit.blade.php" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -171,15 +164,15 @@
     <property name="nodejs_package_manager_path" value="npm" />
   </component>
   <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/ama/app/Models" />
+    </key>
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/ama/resources/views/admin/applicant/components" />
       <recent name="$PROJECT_DIR$/ama" />
       <recent name="$PROJECT_DIR$/ama/resources/sass" />
       <recent name="$PROJECT_DIR$/ama/resources/views/admin/layout" />
       <recent name="$PROJECT_DIR$/ama/resources/views/vendor" />
-    </key>
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/ama/app/Models" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -229,7 +222,9 @@
       <workItem from="1579877296747" duration="688000" />
       <workItem from="1580127028654" duration="297000" />
       <workItem from="1580127377773" duration="5299000" />
-      <workItem from="1580213689181" duration="4860000" />
+      <workItem from="1580213689181" duration="8182000" />
+      <workItem from="1580301491162" duration="8054000" />
+      <workItem from="1580385146591" duration="3648000" />
     </task>
     <servers />
   </component>

@@ -31,7 +31,8 @@ Vue.component('applicant-form', {
                 },
                 contact: {
                     id: '',
-                }
+                    description: '',
+                },
             },
             diseases: [],
             disabilities: [],
@@ -62,14 +63,11 @@ Vue.component('applicant-form', {
 
     }
 
-
-
-
-
     ,
     methods: {
         addNewDisease: function () {
-            this.diseases.push(Vue.util.extend({}, this.form.disease))
+            this.diseases.push(Vue.util.extend({}, this.form.disease));
+            console.log(this.diseases);
         },
         deleteDisease: function (index) {
             Vue.delete(this.diseases, index);

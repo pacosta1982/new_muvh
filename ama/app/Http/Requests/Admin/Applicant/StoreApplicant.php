@@ -35,7 +35,7 @@ class StoreApplicant extends FormRequest
             'education_level' => ['required'],
             'government_id' => ['nullable', 'string'],
             'marital_status' => ['nullable', 'string'],
-            'pregnant' => ['nullable', 'boole0an'],
+            'pregnant' => ['nullable', 'boolean'],
             'pregnancy_due_date' => ['nullable', 'string'],
             'parent_applicant' => ['nullable', 'string'],
             'applicant_relationship' => ['nullable', 'string'],

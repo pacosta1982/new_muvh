@@ -10,7 +10,8 @@
                     <div class="input-group">
 
                         <multiselect
-                            v-model="disability.id"
+                            name="form.disabilities[][id]"
+                            v-model="form.disability.id"
                             :options="disabilitiesselect"
                             :multiple="false"
                             track-by="id"

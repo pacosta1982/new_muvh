@@ -27,7 +27,7 @@
                                 @include('admin.applicant.components.form-elements')
                             </div>
                         </div>
-                    </div>
+                    </div>0
                 </div>
 
                 <div class="row">
