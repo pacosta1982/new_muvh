@@ -1,3 +1,4 @@
+@php($roles = Auth::user()->getRoleNames())
 <div class="sidebar">
     <nav class="sidebar-nav">
         <ul class="nav">
@@ -7,19 +8,22 @@
 
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
 
+            @if($roles->contains('ama'))
             <li class="nav-title">{{ trans('brackets/admin-ui::admin.sidebar.settings') }}</li>
-
             <li class="nav-item nav-dropdown">
                 <a class="nav-link nav-dropdown-toggle" href="#">
                     <i class="nav-icon fa fa-cogs"></i> {{ trans('admin.sidebar.settings.general') }}
                 </a>
                 <ul class="nav-dropdown-items">
 
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/construction-entities') }}"><i class="nav-icon fa fa-truck"></i> {{ trans('admin.construction-entity.title') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/financial-entities') }}"><i class="nav-icon fa fa-money"></i> {{ trans('admin.financial-entity.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/states') }}"><i class="nav-icon fa fa-globe"></i> {{ trans('admin.state.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/cities') }}"><i class="nav-icon fa fa-building"></i> {{ trans('admin.city.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/contact-methods') }}"><i class="nav-icon fa fa-compress"></i> {{ trans('admin.contact-method.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/disabilities') }}"><i class="nav-icon fa fa-wheelchair"></i> {{ trans('admin.disability.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/diseases') }}"><i class="nav-icon fa fa-medkit"></i> {{ trans('admin.disease.title') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/document-types') }}"><i class="nav-icon icon-flag"></i> {{ trans('admin.document-type.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/education-levels') }}"><i class="nav-icon fa fa-book"></i> {{ trans('admin.education-level.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicant-relationships') }}"><i class="nav-icon fa fa-retweet"></i> {{ trans('admin.applicant-relationship.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/statuses') }}"><i class="nav-icon fa fa-sitemap"></i> {{ trans('admin.status.title') }}</a></li>
@@ -29,12 +33,12 @@
 
                 </ul>
             </li>
+            @endif
 
-
-
+            @if($roles->contains('ama'))
             <li class="nav-title">{{ trans('brackets/admin-ui::admin.sidebar.access') }}</li>
-
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/admin-users') }}"><i class="nav-icon icon-user"></i> {{ __('Manage access') }}</a></li>
+            @endif
 
             {{-- Do not delete me :) I'm also used for auto-generation menu items --}}
             {{--<li class="nav-item"><a class="nav-link" href="{{ url('admin/configuration') }}"><i class="nav-icon icon-settings"></i> {{ __('Configuration') }}</a></li>--}}

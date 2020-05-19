@@ -4,14 +4,14 @@
     </div>
     <div class="card-block">
 
-        <div v-for="(disability, index) in disabilities">
+        <div v-for="(disability, index) in form.disabilities">
             <div class="row">
                 <div class="form-group col-sm-12">
                     <div class="input-group">
 
                         <multiselect
-                            name="form.disabilities[][id]"
-                            v-model="form.disability.id"
+                            name="disabilities[][id]"
+                            v-model="disability.id"
                             :options="disabilitiesselect"
                             :multiple="false"
                             track-by="id"

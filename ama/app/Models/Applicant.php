@@ -36,6 +36,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Applicant extends Model
 {
+
     /**
      * The "type" of the auto-incrementing ID.
      *
@@ -46,7 +47,7 @@ class Applicant extends Model
     /**
      * @var array
      */
-    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income'];
+    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -61,7 +62,7 @@ class Applicant extends Model
      */
     public function city()
     {
-        return $this->belongsTo('App\Models\City');
+        return $this->belongsTo(City::class, 'city_id', 'id');
     }
 
     /**
@@ -75,7 +76,7 @@ class Applicant extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function applicantRelationship()
+    public function relationship()
     {
         return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship');
     }
@@ -85,7 +86,7 @@ class Applicant extends Model
      */
     public function applicant()
     {
-        return $this->belongsTo('App\Models\Applicant', 'parent_applicant');
+        return $this->belongsTo('App\Models\Applicant', 'parent_applicant','id');
     }
 
     /**
@@ -130,10 +131,12 @@ class Applicant extends Model
 
     protected $appends = ['resource_url'];
 
+    protected $with = ['relationship'];
+
     /* ************************ ACCESSOR ************************* */
 
     public function getResourceUrlAttribute() {
-        return url('/admin/view-perfiles-empresas/'.$this->getKey());
+        return url('/admin/applicants/'.$this->getKey());
     }
 
 }

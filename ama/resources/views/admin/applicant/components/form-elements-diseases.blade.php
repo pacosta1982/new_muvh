@@ -3,13 +3,13 @@
         <i class="fa fa-check"></i>{{ trans('admin.disease.title') }}
     </div>
     <div class="card-block">
-        <div v-for="(disease, index) in diseases">
+        <div v-for="(disease, index) in form.diseases">
             <div class="row">
                 <div class="form-group col-sm-12">
-                    <div class="input-group">
+                    <div class="input-group" style="display: flex">
 
                         <multiselect
-                            name="form.diseases[][id]"
+                            name="diseases[][id]"
                             v-model="disease.id"
                             :options="diseaseselect"
                             :multiple="false"

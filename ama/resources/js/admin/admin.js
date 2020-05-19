@@ -11,11 +11,14 @@ import VueCookie from 'vue-cookie';
 import { Admin } from 'craftable';
 import VModal from 'vue-js-modal'
 import Vue from 'vue';
+import {Tabs, Tab} from 'vue-tabs-component';
 
 import './app-components/bootstrap';
 import './index';
 
 import 'craftable/dist/ui';
+
+import 'vue-tabs-component/docs/resources/tabs-component.css';
 
 Vue.component('multiselect', Multiselect);
 Vue.use(VeeValidate, {strict: true});
@@ -24,6 +27,9 @@ Vue.use(VModal, { dialog: true, dynamic: true, injectModalsContainer: true });
 Vue.use(VueQuillEditor);
 Vue.use(Notifications);
 Vue.use(VueCookie);
+
+Vue.component('tabs', Tabs);
+Vue.component('tab', Tab);
 
 new Vue({
     mixins: [Admin],

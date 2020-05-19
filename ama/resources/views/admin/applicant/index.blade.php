@@ -14,7 +14,11 @@
                 <div class="card">
                     <div class="card-header">
                         <i class="fa fa-align-justify"></i> {{ trans('admin.applicant.actions.index') }}
-                        <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant.actions.create') }}</a>
+                        @php($roles = Auth::user()->getRoleNames())
+                        @if($roles->contains('coop') || $roles->contains('ama'))
+                            <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant.actions.create') }}</a>
+                            <a style="margin: 0px 20px 0px 20px" class="btn btn-primary btn-sm pull-right m-b-0" href="{{ url('admin/applicants/export') }}" role="button"><i class="fa fa-download"></i>&nbsp; {{ trans('admin.applicant.actions.export') }}</a>
+                        @endif
                     </div>
                     <div class="card-body" v-cloak>
                         <div class="card-block">
@@ -30,7 +34,7 @@
                                     </div>
                                     <div class="col-sm-auto form-group ">
                                         <select class="form-control" v-model="pagination.state.per_page">
-                                            
+
                                             <option value="10">10</option>
                                             <option value="25">25</option>
                                             <option value="100">100</option>
@@ -48,26 +52,13 @@
                                                 #
                                             </label>
                                         </th>
-
                                         <th is='sortable' :column="'id'">{{ trans('admin.applicant.columns.id') }}</th>
                                         <th is='sortable' :column="'names'">{{ trans('admin.applicant.columns.names') }}</th>
                                         <th is='sortable' :column="'last_names'">{{ trans('admin.applicant.columns.last_names') }}</th>
-                                        <th is='sortable' :column="'birthdate'">{{ trans('admin.applicant.columns.birthdate') }}</th>
-                                        <th is='sortable' :column="'gender'">{{ trans('admin.applicant.columns.gender') }}</th>
-                                        <th is='sortable' :column="'state_id'">{{ trans('admin.applicant.columns.state_id') }}</th>
-                                        <th is='sortable' :column="'city_id'">{{ trans('admin.applicant.columns.city_id') }}</th>
-                                        <th is='sortable' :column="'education_level'">{{ trans('admin.applicant.columns.education_level') }}</th>
-                                        <th is='sortable' :column="'government_id'">{{ trans('admin.applicant.columns.government_id') }}</th>
-                                        <th is='sortable' :column="'marital_status'">{{ trans('admin.applicant.columns.marital_status') }}</th>
-                                        <th is='sortable' :column="'pregnant'">{{ trans('admin.applicant.columns.pregnant') }}</th>
-                                        <th is='sortable' :column="'pregnancy_due_date'">{{ trans('admin.applicant.columns.pregnancy_due_date') }}</th>
-                                        <th is='sortable' :column="'parent_applicant'">{{ trans('admin.applicant.columns.parent_applicant') }}</th>
-                                        <th is='sortable' :column="'applicant_relationship'">{{ trans('admin.applicant.columns.applicant_relationship') }}</th>
-                                        <th is='sortable' :column="'cadaster'">{{ trans('admin.applicant.columns.cadaster') }}</th>
-                                        <th is='sortable' :column="'property_id'">{{ trans('admin.applicant.columns.property_id') }}</th>
-                                        <th is='sortable' :column="'occupation'">{{ trans('admin.applicant.columns.occupation') }}</th>
-                                        <th is='sortable' :column="'monthly_income'">{{ trans('admin.applicant.columns.monthly_income') }}</th>
-
+                                        <th is='sortable' :column="'government_id'" style="text-align: right">{{ trans('admin.applicant.columns.government_id') }}</th>
+                                        <th is='sortable' :column="'city_name'">{{ trans('admin.applicant.columns.city_id') }}</th>
+                                        <th is='sortable' :column="'total_beneficiaries'">{{ trans('admin.applicant.columns.beneficiaries') }}</th>
+                                        <th is='sortable' :column="'total_monthly_income'" style="text-align: right">{{ trans('admin.applicant.columns.sum') }}</th>
                                         <th></th>
                                     </tr>
                                     <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
@@ -89,33 +80,20 @@
                                             <label class="form-check-label" :for="'enabled' + item.id">
                                             </label>
                                         </td>
-
-                                    <td>@{{ item.id }}</td>
+                                        <td>@{{ item.id }}</td>
                                         <td>@{{ item.names }}</td>
                                         <td>@{{ item.last_names }}</td>
-                                        <td>@{{ item.birthdate | datetime }}</td>
-                                        <td>@{{ item.gender }}</td>
-                                        <td>@{{ item.state_id }}</td>
-                                        <td>@{{ item.city_id }}</td>
-                                        <td>@{{ item.education_level }}</td>
-                                        <td>@{{ item.government_id }}</td>
-                                        <td>@{{ item.marital_status }}</td>
-                                        <td>@{{ item.pregnant }}</td>
-                                        <td>@{{ item.pregnancy_due_date }}</td>
-                                        <td>@{{ item.parent_applicant }}</td>
-                                        <td>@{{ item.applicant_relationship }}</td>
-                                        <td>@{{ item.cadaster }}</td>
-                                        <td>@{{ item.property_id }}</td>
-                                        <td>@{{ item.occupation }}</td>
-                                        <td>@{{ item.monthly_income }}</td>
-                                        
+                                        <td style="text-align: right">@{{ item.government_id | numberFormat }}</td>
+                                        <td>@{{ item.city_name }}</td>
+                                        <td style="text-align: center">@{{ item.total_beneficiaries }}</td>
+                                        <td style="text-align: right">@{{ item.total_monthly_income | numberFormat }}</td>
                                         <td>
                                             <div class="row no-gutters">
                                                 <div class="col-auto">
-                                                    <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                    <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i>&nbsp;Editar</a>
                                                 </div>
                                                 <form class="col" @submit.prevent="deleteItem(item.resource_url)">
-                                                    <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
+                                                    <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i>&nbsp;Borrar</button>
                                                 </form>
                                             </div>
                                         </td>

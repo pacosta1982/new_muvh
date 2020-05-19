@@ -1,3 +1,4 @@
+import './custom-filters';
 import './admin-user';
 import './profile-edit-profile';
 import './profile-edit-password';
@@ -12,3 +13,7 @@ import './questionnaire-type';
 import './applicant-relationship';
 import './applicant';
 import './questionnaire-template';
+import './document-type';
+import './applicant-document';
+import './construction-entity';
+import './financial-entity';

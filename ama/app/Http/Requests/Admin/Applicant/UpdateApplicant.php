@@ -69,4 +69,12 @@ class UpdateApplicant extends FormRequest
         }
         return null;
     }
+
+    public function getCityId()
+    {
+        if ($this->has('city_id')) {
+            return $this->get('city_id')['id'];
+        }
+        return null;
+    }
 }

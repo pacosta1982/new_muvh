@@ -25,7 +25,7 @@ class IndexApplicant extends FormRequest
     public function rules(): array
     {
         return [
-            'orderBy' => 'in:id,names,last_names,birthdate,gender,state_id,city_id,education_level,government_id,marital_status,pregnant,pregnancy_due_date,parent_applicant,applicant_relationship,cadaster,property_id,occupation,monthly_income|nullable',
+            'orderBy' => 'in:id,names,last_names,government_id,city_name,total_beneficiaries,total_monthly_income|nullable',
             'orderDirection' => 'in:asc,desc|nullable',
             'search' => 'string|nullable',
             'page' => 'integer|nullable',

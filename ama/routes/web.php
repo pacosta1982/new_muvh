@@ -185,15 +185,28 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
     Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
         Route::prefix('applicants')->name('applicants/')->group(static function() {
             Route::get('/',                                             'ApplicantsController@index')->name('index');
+            Route::get('/beneficiary/{id}',                             'ApplicantsController@indexBeneficiary')->name('index-beneficiary');
+            Route::get('/documents/{id}/{type}',                        'ApplicantsController@indexDocuments')->name('index-documents');
+            Route::get('/documents/create/{id}/{type}',                 'ApplicantsController@documentCreate')->name('document-create');
+            Route::post('/documents/{id}/{type}/edit',                  'ApplicantsController@documentUpdate')->name('document-update');
+            Route::post('/documents/create/{id}/{type}',                'ApplicantsController@storeApplicantDocument')->name('document-store');
             Route::get('/create',                                       'ApplicantsController@create')->name('create');
+            Route::get('/export',                                       'ApplicantsController@export')->name('export');
             Route::post('/',                                            'ApplicantsController@store')->name('store');
+            Route::get('/create-beneficiary/{id}',                      'ApplicantsController@createBeneficiary')->name('create-beneficiary');
+            Route::post('/create-beneficiary/{id}',                     'ApplicantsController@storeBeneficiary')->name('store-beneficiary');
             Route::get('/{applicant}/edit',                             'ApplicantsController@edit')->name('edit');
+            Route::get('/{applicant}/edit-beneficiary/{id}',            'ApplicantsController@editBeneficiary')->name('edit-beneficiary');
             Route::post('/bulk-destroy',                                'ApplicantsController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{applicant}',                                 'ApplicantsController@update')->name('update');
             Route::delete('/{applicant}',                               'ApplicantsController@destroy')->name('destroy');
+            Route::get('/{id}/identificaciones',                        'ApplicantsController@getIdentificaciones')->name('identificaciones');
+            Route::get('/{id}/hadbenefit',                              'ApplicantsController@hadBenefit')->name('hadbenefit');
         });
     });
 });
+
+Route::post('admin/applicants-questionnaire',                               'Admin\ApplicantsController@questionnaire');
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
@@ -206,6 +219,68 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'QuestionnaireTemplatesController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{questionnaireTemplate}',                     'QuestionnaireTemplatesController@update')->name('update');
             Route::delete('/{questionnaireTemplate}',                   'QuestionnaireTemplatesController@destroy')->name('destroy');
+        });
+    });
+});
+
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('document-types')->name('document-types/')->group(static function() {
+            Route::get('/',                                             'DocumentTypesController@index')->name('index');
+            Route::get('/create',                                       'DocumentTypesController@create')->name('create');
+            Route::post('/',                                            'DocumentTypesController@store')->name('store');
+            Route::get('/{documentType}/edit',                          'DocumentTypesController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'DocumentTypesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{documentType}',                              'DocumentTypesController@update')->name('update');
+            Route::delete('/{documentType}',                            'DocumentTypesController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('applicant-documents')->name('applicant-documents/')->group(static function() {
+            Route::get('/',                                             'ApplicantDocumentsController@index')->name('index');
+            Route::get('/create',                                       'ApplicantDocumentsController@create')->name('create');
+            Route::post('/',                                            'ApplicantDocumentsController@store')->name('store');
+            Route::get('/{applicantDocument}/edit',                     'ApplicantDocumentsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'ApplicantDocumentsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{applicantDocument}',                         'ApplicantDocumentsController@update')->name('update');
+            Route::delete('/{applicantDocument}',                       'ApplicantDocumentsController@destroy')->name('destroy');
+        });
+    });
+});
+
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('construction-entities')->name('construction-entities/')->group(static function() {
+            Route::get('/',                                             'ConstructionEntitiesController@index')->name('index');
+            Route::get('/create',                                       'ConstructionEntitiesController@create')->name('create');
+            Route::post('/',                                            'ConstructionEntitiesController@store')->name('store');
+            Route::get('/{constructionEntity}/edit',                    'ConstructionEntitiesController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'ConstructionEntitiesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{constructionEntity}',                        'ConstructionEntitiesController@update')->name('update');
+            Route::delete('/{constructionEntity}',                      'ConstructionEntitiesController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('financial-entities')->name('financial-entities/')->group(static function() {
+            Route::get('/',                                             'FinancialEntitiesController@index')->name('index');
+            Route::get('/create',                                       'FinancialEntitiesController@create')->name('create');
+            Route::post('/',                                            'FinancialEntitiesController@store')->name('store');
+            Route::get('/{financialEntity}/edit',                       'FinancialEntitiesController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'FinancialEntitiesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{financialEntity}',                           'FinancialEntitiesController@update')->name('update');
+            Route::delete('/{financialEntity}',                         'FinancialEntitiesController@destroy')->name('destroy');
         });
     });
 });

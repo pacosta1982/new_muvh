@@ -29,6 +29,8 @@
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/fideloper/proxy" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/filp/whoops" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/fzaninotto/faker" />
+      <excludeFolder url="file://$MODULE_DIR$/ama/vendor/guzzlehttp/guzzle" />
+      <excludeFolder url="file://$MODULE_DIR$/ama/vendor/guzzlehttp/promises" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/guzzlehttp/psr7" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/hamcrest/hamcrest-php" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/intervention/image" />
@@ -41,7 +43,6 @@
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/laravel/tinker" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/laravel/ui" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/league/commonmark" />
-      <excludeFolder url="file://$MODULE_DIR$/ama/vendor/league/commonmark-ext-table" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/league/flysystem" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/league/glide" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/maatwebsite/excel" />
@@ -56,6 +57,7 @@
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/nikic/php-parser" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/nunomaduro/collision" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/opis/closure" />
+      <excludeFolder url="file://$MODULE_DIR$/ama/vendor/org_heigl/ghostscript" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/paragonie/random_compat" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/phar-io/manifest" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/phar-io/version" />

@@ -27,23 +27,6 @@ class StoreApplicant extends FormRequest
     {
         return [
             'names' => ['nullable', 'string'],
-            'last_names' => ['nullable', 'string'],
-            'birthdate' => ['nullable', 'date'],
-            'gender' => ['nullable', 'string'],
-            'state_id' => ['nullable', 'string'],
-            'city_id' => ['nullable', 'string'],
-            'education_level' => ['required'],
-            'government_id' => ['nullable', 'string'],
-            'marital_status' => ['nullable', 'string'],
-            'pregnant' => ['nullable', 'boolean'],
-            'pregnancy_due_date' => ['nullable', 'string'],
-            'parent_applicant' => ['nullable', 'string'],
-            'applicant_relationship' => ['nullable', 'string'],
-            'cadaster' => ['nullable', 'string'],
-            'property_id' => ['nullable', 'string'],
-            'occupation' => ['nullable', 'string'],
-            'monthly_income' => ['nullable', 'numeric'],
-
         ];
     }
 
@@ -65,6 +48,14 @@ class StoreApplicant extends FormRequest
     {
         if ($this->has('education_level')) {
             return $this->get('education_level')['id'];
+        }
+        return null;
+    }
+
+    public function getCityId()
+    {
+        if ($this->has('city_id')) {
+            return $this->get('city_id')['id'];
         }
         return null;
     }

@@ -15,13 +15,15 @@ use Illuminate\Database\Eloquent\Model;
  * @property integer $order
  * @property string $created_at
  * @property string $updated_at
+ * @property boolean $comment
+ * @property stromg $comment_placeholder
  * @property QuestionnaireTemplate $questionnaireTemplate
  */
 class QuestionnaireTemplateQuestion extends Model
 {
     /**
      * The "type" of the auto-incrementing ID.
-     * 
+     *
      * @var string
      */
     protected $keyType = 'integer';
@@ -29,7 +31,7 @@ class QuestionnaireTemplateQuestion extends Model
     /**
      * @var array
      */
-    protected $fillable = ['questionnaire_template_id', 'question', 'question_type', 'values', 'extended_value', 'extended_placeholder', 'order', 'created_at', 'updated_at'];
+    protected $fillable = ['questionnaire_template_id', 'question', 'question_type', 'values', 'extended_value', 'extended_placeholder', 'order', 'created_at', 'updated_at', 'comment', 'comment_placeholder'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo

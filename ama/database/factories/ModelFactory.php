@@ -14,7 +14,7 @@ $factory->define(Brackets\AdminAuth\Models\AdminUser::class, function (Faker\Gen
         'deleted_at' => null,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
-        
+
     ];
 });/** @var  \Illuminate\Database\Eloquent\Factory $factory */
 $factory->define(App\Models\City::class, static function (Faker\Generator $faker) {
@@ -23,8 +23,8 @@ $factory->define(App\Models\City::class, static function (Faker\Generator $faker
         'state_id' => $faker->sentence,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
-        
-        
+
+
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
@@ -33,8 +33,8 @@ $factory->define(App\Models\ContactMethod::class, static function (Faker\Generat
         'name' => $faker->firstName,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
-        
-        
+
+
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
@@ -43,8 +43,8 @@ $factory->define(App\Models\Disability::class, static function (Faker\Generator 
         'name' => $faker->firstName,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
-        
-        
+
+
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
@@ -53,8 +53,8 @@ $factory->define(App\Models\Disease::class, static function (Faker\Generator $fa
         'name' => $faker->firstName,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
-        
-        
+
+
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
@@ -63,8 +63,8 @@ $factory->define(App\Models\EducationLevel::class, static function (Faker\Genera
         'name' => $faker->firstName,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
-        
-        
+
+
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
@@ -73,8 +73,8 @@ $factory->define(App\Models\State::class, static function (Faker\Generator $fake
         'name' => $faker->firstName,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
-        
-        
+
+
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
@@ -83,8 +83,8 @@ $factory->define(App\Models\Status::class, static function (Faker\Generator $fak
         'name' => $faker->firstName,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
-        
-        
+
+
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
@@ -93,8 +93,8 @@ $factory->define(App\Models\QuestionnaireType::class, static function (Faker\Gen
         'name' => $faker->firstName,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
-        
-        
+
+
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
@@ -103,8 +103,8 @@ $factory->define(App\Models\ApplicantRelationship::class, static function (Faker
         'name' => $faker->firstName,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
-        
-        
+
+
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
@@ -127,8 +127,8 @@ $factory->define(App\Models\Applicant::class, static function (Faker\Generator $
         'property_id' => $faker->sentence,
         'occupation' => $faker->sentence,
         'monthly_income' => $faker->randomNumber(5),
-        
-        
+
+
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
@@ -137,6 +137,49 @@ $factory->define(App\Models\QuestionnaireTemplate::class, static function (Faker
         'name' => $faker->firstName,
         'enabled' => $faker->boolean(),
         'questionnaire_type_id' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+
+
+    ];
+});
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\DocumentType::class, static function (Faker\Generator $faker) {
+    return [
+        'name' => $faker->firstName,
+        'enabled' => $faker->boolean(),
+        'type' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\ApplicantDocument::class, static function (Faker\Generator $faker) {
+    return [
+        'applicant_id' => $faker->sentence,
+        'document_id' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\ConstructionEntity::class, static function (Faker\Generator $faker) {
+    return [
+        'name' => $faker->firstName,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\FinancialEntity::class, static function (Faker\Generator $faker) {
+    return [
+        'name' => $faker->firstName,
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
         

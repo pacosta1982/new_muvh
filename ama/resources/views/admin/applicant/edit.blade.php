@@ -4,48 +4,591 @@
 
 @section('body')
 
+    @php($roles = Auth::user()->getRoleNames())
+
     <div class="container-xl">
-        <div class="card">
+        <tabs>
+            <tab name="Postulante">
+                <applicant-form
+                    :action="'{{ url('admin/applicants') }}'"
+                    :data = "{{ $applicant->toJson() }}"
+                    :educationlevels="{{$educationSelect->toJson()}}"
+                    :cityselect="{{$citySelect->toJson()}}"
+                    :diseaseselect="{{$diseaseSelect->toJson()}}"
+                    :disabilitiesselect="{{$disabilitySelect->toJson()}}"
+                    :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+                    :showrelationships = false
+                    v-cloak
+                    inline-template>
 
-            <applicant-form
-                :action="'{{ $applicant->resource_url }}'"
-                :data="{{ $applicant->toJson() }}"
-                :diseaselist='[ ]'
-                :disabilitylist='[ ]'
-                :contactlist='[ ]'
-                :diseaseselect="{{$diseaseSelect->toJson()}}"
-                :educationlevels="{{$educationLevels->toJson()}}"
+                    <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
 
-                :disabilitiesselect="{{$disabilities->toJson()}}"
-                :contactmethodsselect="{{$contactMethods->toJson()}}"
-                v-cloak
-                inline-template>
+                        <div class="row">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fa fa-plus"></i> {{ trans('admin.applicant.actions.edit') }}
+                                    </div>
+                                    <div class="card-body">
+                                        @include('admin.applicant.components.form-elements')
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-                <form class="form-horizontal form-edit" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                @include('admin.applicant.components.form-elements-diseases')
+                            </div>
+                            <div class="col-sm-6">
+                                @include('admin.applicant.components.form-elements-disabilities')
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                @include('admin.applicant.components.form-elements-contact-methods')
+                            </div>
+                        </div>
 
+                        <div class="card">
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                    <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                    {{ trans('brackets/admin-ui::admin.btn.save') }}
+                                </button>
+                            </div>
+                        </div>
+                        <br>
 
-                    <div class="card-header">
-                        <i class="fa fa-pencil"></i> {{ trans('admin.applicant.actions.edit', ['name' => $applicant->id]) }}
+                    </form>
+
+                </applicant-form>
+            </tab>
+            @if($roles->contains('coop') || $roles->contains('ama'))
+            <tab name="Benficiarios">
+                <applicant-listing
+                    :data="{{ $beneficiaries->toJson() }}"
+                    :url="'{{ url('admin/applicants/beneficiary/'.$applicant->id ) }}'"
+                    inline-template>
+
+                    <div class="row">
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fa fa-align-justify"></i> {{ trans('admin.beneficiary.actions.index') }}
+                                    @php($roles = Auth::user()->getRoleNames())
+                                    @if($roles->contains('coop') || $roles->contains('ama'))
+                                        <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/create-beneficiary/'.$applicant->id ) }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.beneficiary.actions.create') }}</a>
+                                    @endif
+                                </div>
+                                <div class="card-body" v-cloak>
+                                    <div class="card-block">
+                                        <form @submit.prevent="">
+                                            <div class="row justify-content-md-between">
+                                                <div class="col col-lg-7 col-xl-5 form-group">
+                                                    <div class="input-group">
+                                                        <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" />
+                                                        <span class="input-group-append">
+                                                <button type="button" class="btn btn-primary" @click="filter('search', search)"><i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
+                                            </span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-auto form-group ">
+                                                    <select class="form-control" v-model="pagination.state.per_page">
+
+                                                        <option value="10">10</option>
+                                                        <option value="25">25</option>
+                                                        <option value="100">100</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </form>
+
+                                        <table class="table table-hover table-listing">
+                                            <thead>
+                                            <tr>
+                                                <th is='sortable' :column="'id'">{{ trans('admin.applicant.columns.id') }}</th>
+                                                <th is='sortable' :column="'names'">{{ trans('admin.applicant.columns.names') }}</th>
+                                                <th is='sortable' :column="'last_names'">{{ trans('admin.applicant.columns.last_names') }}</th>
+                                                <th is='sortable' :column="'government_id'">{{ trans('admin.applicant.columns.government_id') }}</th>
+                                                <th style="text-align: left" is='sortable' :column="'applicant_relationships.name'">{{ trans('admin.applicant.columns.applicant_relationship') }}</th>
+                                                <th style="text-align: right" is='sortable' :column="'monthly_income'">{{ trans('admin.applicant.columns.monthly_income') }}</th>
+                                                <th></th>
+                                            </tr>
+                                            <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
+                                                <td class="bg-bulk-info d-table-cell text-center" colspan="20">
+                                            <span class="align-middle font-weight-light text-dark">{{ trans('brackets/admin-ui::admin.listing.selected_items') }} @{{ clickedBulkItemsCount }}.  <a href="#" class="text-primary" @click="onBulkItemsClickedAll('/admin/applicants')" v-if="(clickedBulkItemsCount < pagination.state.total)"> <i class="fa" :class="bulkCheckingAllLoader ? 'fa-spinner' : ''"></i> {{ trans('brackets/admin-ui::admin.listing.check_all_items') }} @{{ pagination.state.total }}</a> <span class="text-primary">|</span> <a
+                                                    href="#" class="text-primary" @click="onBulkItemsClickedAllUncheck()">{{ trans('brackets/admin-ui::admin.listing.uncheck_all_items') }}</a>  </span>
+
+                                                    <span class="pull-right pr-2">
+                                                <button class="btn btn-sm btn-danger pr-3 pl-3" @click="bulkDelete('/admin/applicants/bulk-destroy')">{{ trans('brackets/admin-ui::admin.btn.delete') }}</button>
+                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
+                                                <td>@{{ item.id }}</td>
+                                                <td>@{{ item.names }}</td>
+                                                <td>@{{ item.last_names }}</td>
+                                                <td>@{{ item.government_id }}</td>
+                                                <td style="text-align: left">@{{ item.relationship.name }}</td>
+                                                <td style="text-align: right">@{{ item.monthly_income | numberFormat }}</td>
+                                                <td>
+                                                    <div class="row no-gutters">
+                                                        <div class="col-auto">
+                                                            <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit-beneficiary/{{ $applicant->id }}'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                        </div>
+                                                        <form class="col" @submit.prevent="deleteItem(item.resource_url)">
+                                                            <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+
+                                        <div class="row" v-if="pagination.state.total > 0">
+                                            <div class="col-sm">
+                                                <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
+                                            </div>
+                                            <div class="col-sm-auto">
+                                                <pagination></pagination>
+                                            </div>
+                                        </div>
+
+                                        <div class="no-items-found" v-if="!collection.length > 0">
+                                            <i class="icon-magnifier"></i>
+                                            <h3>{{ trans('brackets/admin-ui::admin.index.no_items') }}</h3>
+                                            <p>{{ trans('brackets/admin-ui::admin.index.try_changing_items') }}</p>
+                                            <a class="btn btn-primary btn-spinner" href="{{ url('admin/applicants/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.beneficiary.actions.create') }}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                </applicant-listing>
+            </tab>
+            @endif
+            @if($roles->contains('coop') || $roles->contains('ama'))
+            <tab name="Cuestionario">
+                <applicant-question-form
+                    :action="'{{ url('admin/applicants-questionnaire') }}'"
+                    :questions="{{$questions->toJson()}}"
+                    :answers="{{ $answers }}"
+                    v-cloak
+                    inline-template>
 
-                    <div class="card-body">
-                        @include('admin.applicant.components.form-elements')
+                    <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+
+                        <div class="row">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fa fa-plus"></i> {{ trans('admin.applicant.actions.questions') }}
+                                    </div>
+                                    <div class="card-body">
+                                        @include('admin.applicant.components.form-questions')
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                    <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                    {{ trans('brackets/admin-ui::admin.btn.save') }}
+                                </button>
+                            </div>
+                        </div>
+                        <br>
+
+                    </form>
+
+                </applicant-question-form>
+            </tab>
+            @endif
+            @if($roles->contains('coop') || $roles->contains('ama'))
+            <tab name="Doc Sociales">
+                <applicant-document-listing
+                    :data="{{ $socialDocuments->toJson() }}"
+                    :url="'{{ url('admin/applicants/documents/'.$applicant->id.'/'.'S') }}'"
+                    inline-template>
+                    <div class="row">
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fa fa-align-justify"></i> {{ trans('admin.applicant-document.actions.index') }}
+                                    <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/documents/create/'.$applicant->id.'/'.'S') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
+                                </div>
+                                <div class="card-body" v-cloak>
+                                    <div class="card-block">
+                                        <form @submit.prevent="">
+                                            <div class="row justify-content-md-between">
+                                                <div class="col col-lg-7 col-xl-5 form-group">
+                                                    <div class="input-group">
+                                                        <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" />
+                                                        <span class="input-group-append">
+                                                <button type="button" class="btn btn-primary" @click="filter('search', search)"><i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
+                                            </span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-auto form-group ">
+                                                    <select class="form-control" v-model="pagination.state.per_page">
+
+                                                        <option value="10">10</option>
+                                                        <option value="25">25</option>
+                                                        <option value="100">100</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <table class="table table-hover table-listing">
+                                            <thead>
+                                            <tr>
+                                                <th is='sortable' :column="'applicant_documents.id'">{{ trans('admin.applicant-document.columns.id') }}</th>
+                                                <th is='sortable' :column="'document_types.name'">{{ trans('admin.document-type.columns.name') }}</th>
+                                                <th></th>
+                                            </tr>
+                                            <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
+                                                <td class="bg-bulk-info d-table-cell text-center" colspan="5">
+                                            <span class="align-middle font-weight-light text-dark">{{ trans('brackets/admin-ui::admin.listing.selected_items') }} @{{ clickedBulkItemsCount }}.  <a href="#" class="text-primary" @click="onBulkItemsClickedAll('/admin/applicant-documents')" v-if="(clickedBulkItemsCount < pagination.state.total)"> <i class="fa" :class="bulkCheckingAllLoader ? 'fa-spinner' : ''"></i> {{ trans('brackets/admin-ui::admin.listing.check_all_items') }} @{{ pagination.state.total }}</a> <span class="text-primary">|</span> <a
+                                                    href="#" class="text-primary" @click="onBulkItemsClickedAllUncheck()">{{ trans('brackets/admin-ui::admin.listing.uncheck_all_items') }}</a>  </span>
+                                                    <span class="pull-right pr-2">
+                                                <button class="btn btn-sm btn-danger pr-3 pl-3" @click="bulkDelete('/admin/applicant-documents/bulk-destroy')">{{ trans('brackets/admin-ui::admin.btn.delete') }}</button>
+                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
+
+                                                <td>@{{ item.id }}</td>
+                                                <td>@{{ item.name }}</td>
+
+                                                <td>
+                                                    <div class="row no-gutters">
+                                                        <div class="col-auto">
+                                                            <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                        </div>
+                                                        <form class="col" @submit.prevent="deleteItem(item.resource_url)">
+                                                            <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+
+                                        <div class="row" v-if="pagination.state.total > 0">
+                                            <div class="col-sm">
+                                                <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
+                                            </div>
+                                            <div class="col-sm-auto">
+                                                <pagination></pagination>
+                                            </div>
+                                        </div>
+
+                                        <div class="no-items-found" v-if="!collection.length > 0">
+                                            <i class="icon-magnifier"></i>
+                                            <h3>{{ trans('brackets/admin-ui::admin.index.no_items') }}</h3>
+                                            <p>{{ trans('brackets/admin-ui::admin.index.try_changing_items') }}</p>
+                                            <a class="btn btn-primary btn-spinner" href="{{ url('admin/applicant-documents/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                </applicant-document-listing>
+            </tab>
+            @endif
+            @if($roles->contains('coop') || $roles->contains('ama'))
+            <tab name="Doc Financieros">
+                <applicant-document-listing
+                    :data="{{ $finDocuments->toJson() }}"
+                    :url="'{{ url('admin/applicants/documents/'.$applicant->id.'/'.'F') }}'"
+                    inline-template>
 
+                    <div class="row">
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fa fa-align-justify"></i> {{ trans('admin.applicant-document.actions.index') }}
+                                    <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/documents/create/'.$applicant->id.'/'.'F') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
+                                </div>
+                                <div class="card-body" v-cloak>
+                                    <div class="card-block">
+                                        <form @submit.prevent="">
+                                            <div class="row justify-content-md-between">
+                                                <div class="col col-lg-7 col-xl-5 form-group">
+                                                    <div class="input-group">
+                                                        <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" />
+                                                        <span class="input-group-append">
+                                                <button type="button" class="btn btn-primary" @click="filter('search', search)"><i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
+                                            </span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-auto form-group ">
+                                                    <select class="form-control" v-model="pagination.state.per_page">
 
-                    <div class="card-footer">
-                        <button type="submit" class="btn btn-primary" :disabled="submiting">
-                            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-                            {{ trans('brackets/admin-ui::admin.btn.save') }}
-                        </button>
+                                                        <option value="10">10</option>
+                                                        <option value="25">25</option>
+                                                        <option value="100">100</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </form>
+
+                                        <table class="table table-hover table-listing">
+                                            <thead>
+                                            <tr>
+
+                                                <th is='sortable' :column="'applicant_documents.id'">{{ trans('admin.applicant-document.columns.id') }}</th>
+                                                <th is='sortable' :column="'document_types.name'">{{ trans('admin.document-type.columns.name') }}</th>
+
+                                                <th></th>
+                                            </tr>
+                                            <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
+                                                <td class="bg-bulk-info d-table-cell text-center" colspan="5">
+                                            <span class="align-middle font-weight-light text-dark">{{ trans('brackets/admin-ui::admin.listing.selected_items') }} @{{ clickedBulkItemsCount }}.  <a href="#" class="text-primary" @click="onBulkItemsClickedAll('/admin/applicant-documents')" v-if="(clickedBulkItemsCount < pagination.state.total)"> <i class="fa" :class="bulkCheckingAllLoader ? 'fa-spinner' : ''"></i> {{ trans('brackets/admin-ui::admin.listing.check_all_items') }} @{{ pagination.state.total }}</a> <span class="text-primary">|</span> <a
+                                                    href="#" class="text-primary" @click="onBulkItemsClickedAllUncheck()">{{ trans('brackets/admin-ui::admin.listing.uncheck_all_items') }}</a>  </span>
+
+                                                    <span class="pull-right pr-2">
+                                                <button class="btn btn-sm btn-danger pr-3 pl-3" @click="bulkDelete('/admin/applicant-documents/bulk-destroy')">{{ trans('brackets/admin-ui::admin.btn.delete') }}</button>
+                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
+
+                                                <td>@{{ item.id }}</td>
+                                                <td>@{{ item.name }}</td>
+
+                                                <td>
+                                                    <div class="row no-gutters">
+                                                        <div class="col-auto">
+                                                            <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                        </div>
+                                                        <form class="col" @submit.prevent="deleteItem(item.resource_url)">
+                                                            <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+
+                                        <div class="row" v-if="pagination.state.total > 0">
+                                            <div class="col-sm">
+                                                <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
+                                            </div>
+                                            <div class="col-sm-auto">
+                                                <pagination></pagination>
+                                            </div>
+                                        </div>
+
+                                        <div class="no-items-found" v-if="!collection.length > 0">
+                                            <i class="icon-magnifier"></i>
+                                            <h3>{{ trans('brackets/admin-ui::admin.index.no_items') }}</h3>
+                                            <p>{{ trans('brackets/admin-ui::admin.index.try_changing_items') }}</p>
+                                            <a class="btn btn-primary btn-spinner" href="{{ url('admin/applicant-documents/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                </applicant-document-listing>
+            </tab>
+            @endif
+            @if($roles->contains('atc') || $roles->contains('ama'))
+            <tab name="Doc Técnicos">
+                <applicant-document-listing
+                    :data="{{ $techDocuments->toJson() }}"
+                    :url="'{{ url('admin/applicants/documents/'.$applicant->id.'/'.'T') }}'"
+                    inline-template>
 
-                </form>
+                    <div class="row">
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="fa fa-align-justify"></i> {{ trans('admin.applicant-document.actions.index') }}
+                                    <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/documents/create/'.$applicant->id.'/'.'T') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
+                                </div>
+                                <div class="card-body" v-cloak>
+                                    <div class="card-block">
+                                        <form @submit.prevent="">
+                                            <div class="row justify-content-md-between">
+                                                <div class="col col-lg-7 col-xl-5 form-group">
+                                                    <div class="input-group">
+                                                        <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" />
+                                                        <span class="input-group-append">
+                                                <button type="button" class="btn btn-primary" @click="filter('search', search)"><i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
+                                            </span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-auto form-group ">
+                                                    <select class="form-control" v-model="pagination.state.per_page">
 
-        </applicant-form>
+                                                        <option value="10">10</option>
+                                                        <option value="25">25</option>
+                                                        <option value="100">100</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </form>
 
-        </div>
+                                        <table class="table table-hover table-listing">
+                                            <thead>
+                                            <tr>
 
-</div>
+                                                <th is='sortable' :column="'applicant_documents.id'">{{ trans('admin.applicant-document.columns.id') }}</th>
+                                                <th is='sortable' :column="'document_types.name'">{{ trans('admin.document-type.columns.name') }}</th>
+
+                                                <th></th>
+                                            </tr>
+                                            <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
+                                                <td class="bg-bulk-info d-table-cell text-center" colspan="5">
+                                            <span class="align-middle font-weight-light text-dark">{{ trans('brackets/admin-ui::admin.listing.selected_items') }} @{{ clickedBulkItemsCount }}.  <a href="#" class="text-primary" @click="onBulkItemsClickedAll('/admin/applicant-documents')" v-if="(clickedBulkItemsCount < pagination.state.total)"> <i class="fa" :class="bulkCheckingAllLoader ? 'fa-spinner' : ''"></i> {{ trans('brackets/admin-ui::admin.listing.check_all_items') }} @{{ pagination.state.total }}</a> <span class="text-primary">|</span> <a
+                                                    href="#" class="text-primary" @click="onBulkItemsClickedAllUncheck()">{{ trans('brackets/admin-ui::admin.listing.uncheck_all_items') }}</a>  </span>
+
+                                                    <span class="pull-right pr-2">
+                                                <button class="btn btn-sm btn-danger pr-3 pl-3" @click="bulkDelete('/admin/applicant-documents/bulk-destroy')">{{ trans('brackets/admin-ui::admin.btn.delete') }}</button>
+                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
+
+                                                <td>@{{ item.id }}</td>
+                                                <td>@{{ item.name }}</td>
+
+                                                <td>
+                                                    <div class="row no-gutters">
+                                                        <div class="col-auto">
+                                                            <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                        </div>
+                                                        <form class="col" @submit.prevent="deleteItem(item.resource_url)">
+                                                            <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+
+                                        <div class="row" v-if="pagination.state.total > 0">
+                                            <div class="col-sm">
+                                                <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
+                                            </div>
+                                            <div class="col-sm-auto">
+                                                <pagination></pagination>
+                                            </div>
+                                        </div>
+
+                                        <div class="no-items-found" v-if="!collection.length > 0">
+                                            <i class="icon-magnifier"></i>
+                                            <h3>{{ trans('brackets/admin-ui::admin.index.no_items') }}</h3>
+                                            <p>{{ trans('brackets/admin-ui::admin.index.try_changing_items') }}</p>
+                                            <a class="btn btn-primary btn-spinner" href="{{ url('admin/applicant-documents/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </applicant-document-listing>
+            </tab>
+            @endif
+            @if($roles->contains('ama'))
+            <tab name="Calificación Final">
+                    <applicant-question-form
+                        :action="'{{ url('admin/applicants-questionnaire') }}'"
+                        :questions="{{$questions2->toJson()}}"
+                        :answers="{{ $answers2 }}"
+                        v-cloak
+                        inline-template>
+
+                        <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+
+                            <div class="row">
+                                <div class="col">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <i class="fa fa-plus"></i> {{ trans('admin.applicant.actions.questions') }}
+                                        </div>
+                                        <div class="card-body">
+                                            @include('admin.applicant.components.form-questions')
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-footer">
+                                    <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                        <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                        {{ trans('brackets/admin-ui::admin.btn.save') }}
+                                    </button>
+                                </div>
+                            </div>
+                            <br>
+
+                        </form>
+
+                    </applicant-question-form>
+            </tab>
+            @endif
+            <tab name="Confirmar">
+                <applicant-form
+                    :action="'{{ url('admin/applicants') }}'"
+                    :data = "{{ $applicant->toJson() }}"
+                    :educationlevels="{{$educationSelect->toJson()}}"
+                    :cityselect="{{$citySelect->toJson()}}"
+                    :diseaseselect="{{$diseaseSelect->toJson()}}"
+                    :disabilitiesselect="{{$disabilitySelect->toJson()}}"
+                    :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+                    :showrelationships = false
+                    v-cloak
+                    inline-template>
+
+                    <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+
+                        <div class="row">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fa fa-plus"></i> Asignar ATC
+                                    </div>
+                                    <div class="card-body">
+                                        @include('admin.applicant.components.form-atc')
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                    <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                    {{ trans('brackets/admin-ui::admin.btn.save') }}
+                                </button>
+                            </div>
+                        </div>
+                        <br>
+
+                    </form>
+
+                </applicant-form>
+            </tab>
+        </tabs>
+    </div>
 
 @endsection

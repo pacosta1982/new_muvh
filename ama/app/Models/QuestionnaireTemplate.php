@@ -50,7 +50,7 @@ class QuestionnaireTemplate extends Model
      */
     public function questionnaireTemplateQuestions()
     {
-        return $this->hasMany('App\Models\QuestionnaireTemplateQuestion');
+        return $this->hasMany('App\Models\QuestionnaireTemplateQuestion')->orderBy('order');
     }
 
     protected $appends = ['resource_url'];

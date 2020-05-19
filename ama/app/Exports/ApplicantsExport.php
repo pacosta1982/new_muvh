@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Exports;
+
+use App\Models\Applicant;
+use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Concerns\WithMapping;
+
+class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
+{
+    /**
+     * @return \Illuminate\Support\Collection
+     */
+    public function collection()
+    {
+
+        return Applicant::selectRaw('applicants.id as id,
+                    applicants.names as names,
+                    applicants.last_names as last_names,applicants.
+                    government_id as government_id,
+                    cities.name as city_name,
+                    coalesce((select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ),0)::numeric as total_beneficiaries,
+                    coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ) + coalesce(applicants.monthly_income,0),0) as total_monthly_income
+                    ')
+            ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
+            ->whereNull('applicants.parent_applicant')->get();
+    }
+
+    public function headings(): array
+    {
+        return [
+            'ID',
+            'Nombres',
+            'Apellidos',
+            'Documento',
+            'Ciudad',
+            'Beneficiarios',
+            'Ingreso Familiar',
+        ];
+    }
+
+    /**
+     * @param Applicant $applicant
+     * @return array
+     *
+     */
+    public function map($applicant): array
+    {
+        return [
+            $applicant->id,
+            $applicant->names,
+            $applicant->last_names,
+            $applicant->government_id,
+            $applicant->city_name,
+            $applicant->total_beneficiaries,
+            $applicant->total_monthly_income,
+        ];
+    }
+}

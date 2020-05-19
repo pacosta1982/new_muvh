@@ -4,13 +4,13 @@
     </div>
     <div class="card-block">
 
-        <div v-for="(contact, index) in contacts">
+        <div v-for="(contact, index) in form.contacts">
             <div class="row">
                 <div class="form-group col-sm-4">
 
                     <multiselect
-
-                        v-model="form.contact.id"
+                        name="contacts[][id]"
+                        v-model="contact.id"
                         :options="contactmethodsselect"
                         :multiple="false"
                         track-by="id"
@@ -24,7 +24,7 @@
                     <div v-if="errors.has('contact_method_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('contact_method_id') }}</div>
                 </div>
                 <div class="form-group col-sm-8">
-                    <div class="input-group">
+                    <div class="input-group" id="test-input">
                         <input type="text" v-model="contact.description" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('description'), 'form-control-success': fields.description && fields.description.valid}" id="description" name="contacts[][description]" placeholder="{{ trans('admin.applicant.columns.contact-description') }}">
                         <span class="input-group-append">
                             <button class="btn btn-danger" type="button" @click="deleteContact(index)" ><i class="fa fa-minus"></i>&nbsp;{{ trans('brackets/admin-ui::admin.btn.delete') }}</button>

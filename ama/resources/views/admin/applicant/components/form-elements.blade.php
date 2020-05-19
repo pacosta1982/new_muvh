@@ -1,10 +1,36 @@
+<template v-if="showrelationships === true">
+    <div class="row" >
+        <div class="form-group col-sm-3">
+            <label for="applicant_relationship">{{ trans('admin.applicant.columns.applicant_relationship') }}</label>
+
+            <multiselect
+                v-model="form.relationship"
+                :options="relationshipselect"
+                :multiple="false"
+                track-by="id"
+                label="name"
+                :taggable="true"
+                tag-placeholder=""
+                placeholder="{{ trans('admin.applicant.actions.search')  }}">
+            </multiselect>
+
+            <div v-if="errors.has('applicant_relationship')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('applicant_relationship') }}</div>
+        </div>
+    </div>
+</template>
+
 <div class="row">
-    <div class="form-group col-sm-6">
+    <div class="form-group col-sm-2">
+        <label for="government_id" >{{ trans('admin.applicant.columns.government_id') }}</label>
+        <input @change="findData" type="text" v-model="form.government_id" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="{{ trans('admin.applicant.columns.government_id') }}">
+        <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
+    </div>
+    <div class="form-group col-sm-5">
         <label for="names">{{ trans('admin.applicant.columns.names') }}</label>
         <input type="text" v-model="form.names" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('names'), 'form-control-success': fields.names && fields.names.valid}" id="names" name="names" placeholder="{{ trans('admin.applicant.columns.names') }}">
         <div v-if="errors.has('names')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('names') }}</div>
     </div>
-    <div class="form-group col-sm-6">
+    <div class="form-group col-sm-5">
         <label for="last_names" >{{ trans('admin.applicant.columns.last_names') }}</label>
         <input type="text" v-model="form.last_names" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('last_names'), 'form-control-success': fields.last_names && fields.last_names.valid}" id="last_names" name="last_names" placeholder="{{ trans('admin.applicant.columns.last_names') }}">
         <div v-if="errors.has('last_names')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('last_names') }}</div>
@@ -12,10 +38,39 @@
 </div>
 
 <div class="row">
+    <div class="form-group col-sm-4">
+        <label for="address" >{{ trans('admin.applicant.columns.address') }}</label>
+        <input type="text" v-model="form.address" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('address'), 'form-control-success': fields.address && fields.address.valid}" id="address" name="address" placeholder="{{ trans('admin.applicant.columns.address') }}">
+        <div v-if="errors.has('address')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('address') }}</div>
+    </div>
+    <div class="form-group col-sm-4">
+        <label for="neighborhood" >{{ trans('admin.applicant.columns.neighborhood') }}</label>
+        <input type="text" v-model="form.neighborhood" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('neighborhood'), 'form-control-success': fields.neighborhood && fields.neighborhood.valid}" id="neighborhood" name="neighborhood" placeholder="{{ trans('admin.applicant.columns.neighborhood') }}">
+        <div v-if="errors.has('neighborhood')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('neighborhood') }}</div>
+    </div>
+    <div class="form-group col-sm-4">
+        <label for="city_id">{{ trans('admin.applicant.columns.city_id') }}</label>
+
+        <multiselect
+            v-model="form.city_id"
+            :options="cityselect"
+            :multiple="false"
+            track-by="id"
+            label="name"
+            :taggable="true"
+            tag-placeholder=""
+            placeholder="{{ trans('admin.applicant.actions.search')  }}">
+        </multiselect>
+
+        <div v-if="errors.has('city_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('city_id') }}</div>
+    </div>
+</div>
+
+<div class="row">
     <div class="form-group col-sm-3">
-        <label for="government_id" >{{ trans('admin.applicant.columns.government_id') }}</label>
-        <input type="text" v-model="form.government_id" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="{{ trans('admin.applicant.columns.government_id') }}">
-        <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
+        <label for="nationality" >{{ trans('admin.applicant.columns.nationality') }}</label>
+        <input type="text" v-model="form.nationality" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('nationality'), 'form-control-success': fields.nationality && fields.nationality.valid}" id="nationality" name="nationality" placeholder="{{ trans('admin.applicant.columns.nationality') }}">
+        <div v-if="errors.has('nationality')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('nationality') }}</div>
     </div>
     <div class="form-group col-sm-3">
         <label for="marital_status" >{{ trans('admin.applicant.columns.marital_status') }}</label>
@@ -31,7 +86,7 @@
         <label for="birthdate">{{ trans('admin.applicant.columns.birthdate') }}</label>
         <div class="input-group input-group--custom">
             <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
-            <datetime v-model="form.birthdate" :config="datetimePickerConfig" v-validate="'date_format:yyyy-MM-dd HH:mm:ss'" class="flatpickr" :class="{'form-control-danger': errors.has('birthdate'), 'form-control-success': fields.birthdate && fields.birthdate.valid}" id="birthdate" name="birthdate" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
+            <datetime readonly v-model="form.birthdate" :config="datePickerConfig" v-validate="'date_format:dd-MM-yyyy'" class="flatpickr" :class="{'form-control-danger': errors.has('birthdate'), 'form-control-success': fields.birthdate && fields.birthdate.valid}" id="birthdate" name="birthdate" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
         </div>
         <div v-if="errors.has('birthdate')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('birthdate') }}</div>
     </div>
@@ -50,19 +105,22 @@
     </div>
 </div>
 
-<div class="row" style="display: none">
-    <div class="form-group col-sm-6">
-        <label for="parent_applicant">{{ trans('admin.applicant.columns.parent_applicant') }}</label>
-        <input type="hidden" v-model="form.parent_applicant" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('parent_applicant'), 'form-control-success': fields.parent_applicant && fields.parent_applicant.valid}" id="parent_applicant" name="parent_applicant" placeholder="{{ trans('admin.applicant.columns.parent_applicant') }}">
-        <input type="text" v-model="form.parent_applicant_text" class="form-control" :class="{'form-control-danger': errors.has('parent_applicant'), 'form-control-success': fields.parent_applicant && fields.parent_applicant.valid}" id="parent_applicant_text" name="parent_applicant_text" placeholder="{{ trans('admin.applicant.columns.parent_applicant') }}">
-        <div v-if="errors.has('parent_applicant')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('parent_applicant') }}</div>
+<template v-if="form.gender === 'F'">
+<div class="row">
+    <div class="form-group col-sm-2">
+        <label for="pregnant">{{ trans('admin.applicant.columns.pregnant') }}</label>
+        <select class="form-control" v-model="form.pregnant">
+            <option v-for="option in pregnantOption" :value="pregnantOption.value">@{{ option.text }}</option>
+        </select>
+        <div v-if="errors.has('pregnant')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('pregnant') }}</div>
     </div>
-    <div class="form-group col-sm-6">
-        <label for="applicant_relationship">{{ trans('admin.applicant.columns.applicant_relationship') }}</label>
-        <input type="text" v-model="form.applicant_relationship" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('applicant_relationship'), 'form-control-success': fields.applicant_relationship && fields.applicant_relationship.valid}" id="applicant_relationship" name="applicant_relationship" placeholder="{{ trans('admin.applicant.columns.applicant_relationship') }}">
-        <div v-if="errors.has('applicant_relationship')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('applicant_relationship') }}</div>
+    <div class="form-group col-sm-4">
+        <label for="pregnancy_due_date">{{ trans('admin.applicant.columns.pregnancy_due_date') }}</label>
+        <input type="text" v-model="form.pregnancy_due_date" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('pregnancy_due_date'), 'form-control-success': fields.pregnancy_due_date && fields.pregnancy_due_date.valid}" id="pregnancy_due_date" name="pregnancy_due_date" placeholder="{{ trans('admin.applicant.columns.pregnancy_due_date') }}">
+        <div v-if="errors.has('pregnancy_due_date')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('pregnancy_due_date') }}</div>
     </div>
 </div>
+</template>
 
 <div class="row">
     <div class="form-group col-sm-4">
@@ -79,7 +137,6 @@
             placeholder="{{ trans('admin.applicant.actions.search')  }}">
         </multiselect>
 
-        <!--<input type="text" v-model="form.education_level" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('education_level'), 'form-control-success': fields.education_level && fields.education_level.valid}" id="education_level" name="education_level" placeholder="{{ trans('admin.applicant.columns.education_level') }}">-->
         <div v-if="errors.has('education_level')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('education_level') }}</div>
     </div>
     <div class="form-group col-sm-4">
