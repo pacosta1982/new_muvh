@@ -2,7 +2,7 @@ import AppForm from '../app-components/Form/AppForm';
 
 Vue.component('applicant-form', {
     mixins: [AppForm],
-    props: ['relationshipselect','diseaselist', 'disabilitylist', 'contactlist', 'cityselect', 'showrelationships', 'educationlevels', 'diseaseselect', 'disabilitiesselect', 'contactmethodsselect'],
+    props: ['atcselect','relationshipselect','diseaselist', 'disabilitylist', 'contactlist', 'cityselect', 'showrelationships', 'educationlevels', 'diseaseselect', 'disabilitiesselect', 'contactmethodsselect'],
     data: function() {
         return {
             form: {
@@ -45,6 +45,7 @@ Vue.component('applicant-form', {
                 diseases: [],
                 disabilities: [],
                 contacts: [],
+                atc: '',
             },
 
             pregnantOption: [
@@ -148,6 +149,7 @@ Vue.component('applicant-question-form', {
                 },
                 questions:  [] ,
                 booleans: [
+                    { text: '--', value: '--' },
                     { text: 'Si', value: '1' },
                     { text: 'No', value: '0' },
                 ],
@@ -159,9 +161,14 @@ Vue.component('applicant-question-form', {
         const questions = this.questions[0].questionnaire_template_questions;
 
         questions.forEach(function (question){
-            var answerValue = this.verifyAnswer(question.id,question.questionnaire_template_id);
 
-            //console.log(question.values ? (question.values.split(',')) : [])
+            var answerValue = this.verifyAnswer(question.id,question.questionnaire_template_id,question.question_type);
+            var commentValue = this.verifyComment(question.id,question.questionnaire_template_id);
+
+            var values = [];
+            if(question.values){
+                values = JSON.parse(JSON.stringify(('--,'+question.values).split(',').map(s => s.trim())));
+            }
 
             this.form.questions.push({
                     id: question.id,
@@ -171,13 +178,34 @@ Vue.component('applicant-question-form', {
                     applicant: this.applicant,
                     value : answerValue,
                     comment : question.comment,
-                    values : question.values ? JSON.parse(question.values) : []
+                    comment_text : commentValue,
+                    comment_placeholder : question.comment_placeholder,
+                    extended_placeholder : question.extended_placeholder,
+                    values : values,
             });
 
         }.bind(this));
     },
     methods: {
-        verifyAnswer: function (questionid,templateid) {
+        verifyAnswer: function (questionid,templateid,type) {
+
+            var newArray = this.answers.filter(function (answer) {
+                return answer.question_id === questionid &&
+                    answer.applicant_questionnaire_id === templateid;
+            });
+
+            if(newArray.length>0 && (newArray[0].answer).length){
+                return newArray[0].answer;
+            }
+
+            if(type!=='T'){
+                return "--";
+            }else{
+                return null;
+            }
+
+        },
+        verifyComment: function (questionid,templateid) {
 
             var newArray = this.answers.filter(function (answer) {
                 return answer.question_id === questionid &&
@@ -185,10 +213,10 @@ Vue.component('applicant-question-form', {
             });
 
             if(newArray.length>0){
-                return newArray[0].answer;
+                return newArray[0].extended_value;
             }
 
-            return 0;
+            return '';
         }
     }
 

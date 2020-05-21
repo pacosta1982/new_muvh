@@ -11,8 +11,8 @@
         <label for="education_level">ATC</label>
 
         <multiselect
-            v-model="form.education_level"
-            :options="educationlevels"
+            v-model="form.atc"
+            :options="atcselect"
             :multiple="false"
             track-by="id"
             label="name"

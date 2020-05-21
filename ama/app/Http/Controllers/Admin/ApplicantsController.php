@@ -460,6 +460,7 @@ class ApplicantsController extends Controller
         $diseaseSelect = Disease::all();
         $disabilitySelect = Disability::all();
         $contactMethodSelect = ContactMethod::all();
+        $atcSelect = ConstructionEntity::all();
 
         $questionnaireID = 1;
         $questions = QuestionnaireTemplate::where('id',$questionnaireID)->with('questionnaireTemplateQuestions')->get();
@@ -557,6 +558,7 @@ class ApplicantsController extends Controller
             'finDocuments' => $finDocuments,
             'techDocuments' => $techDocuments,
             'beneficiaries' => $beneficiaries,
+            'atcSelect' => $atcSelect
         ]);
     }
 

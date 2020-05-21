@@ -17,4 +17,3 @@ export default function numberFormat(amount, currency='gs', showCurrency = false
 
 }
 
-

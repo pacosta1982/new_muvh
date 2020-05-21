@@ -133,15 +133,15 @@
                                                 <td>@{{ item.names }}</td>
                                                 <td>@{{ item.last_names }}</td>
                                                 <td>@{{ item.government_id }}</td>
-                                                <td style="text-align: left">@{{ item.relationship.name }}</td>
+                                                <td style="text-align: left">@{{ item.relationship ? item.relationship.name : '' }}</td>
                                                 <td style="text-align: right">@{{ item.monthly_income | numberFormat }}</td>
                                                 <td>
                                                     <div class="row no-gutters">
                                                         <div class="col-auto">
-                                                            <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit-beneficiary/{{ $applicant->id }}'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                            <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit-beneficiary/{{ $applicant->id }}'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i>&nbsp;Editar</a>
                                                         </div>
                                                         <form class="col" @submit.prevent="deleteItem(item.resource_url)">
-                                                            <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
+                                                            <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i>&nbsp;Borrar</button>
                                                         </form>
                                                     </div>
                                                 </td>
@@ -523,7 +523,7 @@
                                 <div class="col">
                                     <div class="card">
                                         <div class="card-header">
-                                            <i class="fa fa-plus"></i> {{ trans('admin.applicant.actions.questions') }}
+                                            <i class="fa fa-plus"></i> {{ trans('admin.applicant.actions.final') }}
                                         </div>
                                         <div class="card-body">
                                             @include('admin.applicant.components.form-questions')
@@ -547,7 +547,8 @@
             </tab>
             @endif
             <tab name="Confirmar">
-                <applicant-form
+                @if($roles->contains('ama'))
+                    <applicant-form
                     :action="'{{ url('admin/applicants') }}'"
                     :data = "{{ $applicant->toJson() }}"
                     :educationlevels="{{$educationSelect->toJson()}}"
@@ -555,6 +556,7 @@
                     :diseaseselect="{{$diseaseSelect->toJson()}}"
                     :disabilitiesselect="{{$disabilitySelect->toJson()}}"
                     :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+                    :atcselect="{{$atcSelect->toJson()}}"
                     :showrelationships = false
                     v-cloak
                     inline-template>
@@ -587,6 +589,91 @@
                     </form>
 
                 </applicant-form>
+                @endif
+                @if($roles->contains('atc'))
+                    <applicant-form
+                            :action="'{{ url('admin/applicants') }}'"
+                            :data = "{{ $applicant->toJson() }}"
+                            :educationlevels="{{$educationSelect->toJson()}}"
+                            :cityselect="{{$citySelect->toJson()}}"
+                            :diseaseselect="{{$diseaseSelect->toJson()}}"
+                            :disabilitiesselect="{{$disabilitySelect->toJson()}}"
+                            :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+                            :showrelationships = false
+                            v-cloak
+                            inline-template>
+
+                            <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <i class="fa fa-plus"></i> Finalizar
+                                            </div>
+                                            <div class="card-body">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-footer">
+                                        <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                            {{ trans('admin.applicant.actions.finalizar') }}
+                                        </button>
+                                    </div>
+                                </div>
+                                <br>
+
+                            </form>
+
+                        </applicant-form>
+                @endif
+                @if($roles->contains('coop'))
+                    <applicant-form
+                        :action="'{{ url('admin/applicants') }}'"
+                        :data = "{{ $applicant->toJson() }}"
+                        :educationlevels="{{$educationSelect->toJson()}}"
+                        :cityselect="{{$citySelect->toJson()}}"
+                        :diseaseselect="{{$diseaseSelect->toJson()}}"
+                        :disabilitiesselect="{{$disabilitySelect->toJson()}}"
+                        :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+                        :showrelationships = false
+                        v-cloak
+                        inline-template>
+
+                        <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+
+                            <div class="row">
+                                <div class="col">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <i class="fa fa-plus"></i> Finalizar
+                                        </div>
+                                        <div class="card-body">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-footer">
+                                    <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                        <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                        {{ trans('admin.applicant.actions.finalizar') }}
+                                    </button>
+                                </div>
+                            </div>
+                            <br>
+
+                        </form>
+
+                    </applicant-form>
+                @endif
             </tab>
         </tabs>
     </div>
