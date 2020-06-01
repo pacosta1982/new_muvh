@@ -138,10 +138,10 @@
                                                 <td>
                                                     <div class="row no-gutters">
                                                         <div class="col-auto">
-                                                            <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit-beneficiary/{{ $applicant->id }}'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i>&nbsp;Editar</a>
+                                                            <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit-beneficiary/{{ $applicant->id }}'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                         </div>
                                                         <form class="col" @submit.prevent="deleteItem(item.resource_url)">
-                                                            <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i>&nbsp;Borrar</button>
+                                                            <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
                                                         </form>
                                                     </div>
                                                 </td>
@@ -250,6 +250,7 @@
                                             <tr>
                                                 <th is='sortable' :column="'applicant_documents.id'">{{ trans('admin.applicant-document.columns.id') }}</th>
                                                 <th is='sortable' :column="'document_types.name'">{{ trans('admin.document-type.columns.name') }}</th>
+                                                <th is='sortable' :column="'received_at'">{{ trans('admin.applicant-document.columns.received_at') }}</th>
                                                 <th></th>
                                             </tr>
                                             <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
@@ -268,9 +269,15 @@
 
                                                 <td>@{{ item.id }}</td>
                                                 <td>@{{ item.name }}</td>
+                                                <td>@{{ new Date(item.received_at) | dateFormat('DD-MM-YYYY')  }}</td>
 
                                                 <td>
                                                     <div class="row no-gutters">
+                                                        <template v-if="item.document_url.length>0">
+                                                        <div class="col-auto">
+                                                            <a class="btn btn-sm btn-info" target="_blank" :href="item.document_url" title="{{ trans('brackets/admin-ui::admin.btn.document-view') }}" role="button"><i class="fa fa-eye"></i></a>
+                                                        </div>
+                                                        </template>
                                                         <div class="col-auto">
                                                             <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                         </div>
@@ -349,6 +356,7 @@
 
                                                 <th is='sortable' :column="'applicant_documents.id'">{{ trans('admin.applicant-document.columns.id') }}</th>
                                                 <th is='sortable' :column="'document_types.name'">{{ trans('admin.document-type.columns.name') }}</th>
+                                                <th is='sortable' :column="'received_at'">{{ trans('admin.applicant-document.columns.received_at') }}</th>
 
                                                 <th></th>
                                             </tr>
@@ -369,9 +377,15 @@
 
                                                 <td>@{{ item.id }}</td>
                                                 <td>@{{ item.name }}</td>
+                                                <td>@{{ new Date(item.received_at) | dateFormat('DD-MM-YYYY')  }}</td>
 
                                                 <td>
                                                     <div class="row no-gutters">
+                                                        <template v-if="item.document_url.length>0">
+                                                            <div class="col-auto">
+                                                                <a class="btn btn-sm btn-info" target="_blank" :href="item.document_url" title="{{ trans('brackets/admin-ui::admin.btn.document-view') }}" role="button"><i class="fa fa-eye"></i></a>
+                                                            </div>
+                                                        </template>
                                                         <div class="col-auto">
                                                             <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                         </div>
@@ -450,6 +464,7 @@
 
                                                 <th is='sortable' :column="'applicant_documents.id'">{{ trans('admin.applicant-document.columns.id') }}</th>
                                                 <th is='sortable' :column="'document_types.name'">{{ trans('admin.document-type.columns.name') }}</th>
+                                                <th is='sortable' :column="'received_at'">{{ trans('admin.applicant-document.columns.received_at') }}</th>
 
                                                 <th></th>
                                             </tr>
@@ -470,9 +485,15 @@
 
                                                 <td>@{{ item.id }}</td>
                                                 <td>@{{ item.name }}</td>
+                                                <td>@{{ new Date(item.received_at) | dateFormat('DD-MM-YYYY')  }}</td>
 
                                                 <td>
                                                     <div class="row no-gutters">
+                                                        <template v-if="item.document_url.length>0">
+                                                            <div class="col-auto">
+                                                                <a class="btn btn-sm btn-info" target="_blank" :href="item.document_url" title="{{ trans('brackets/admin-ui::admin.btn.document-view') }}" role="button"><i class="fa fa-eye"></i></a>
+                                                            </div>
+                                                        </template>
                                                         <div class="col-auto">
                                                             <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                         </div>

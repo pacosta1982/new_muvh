@@ -4,6 +4,8 @@
 
 @section('body')
 
+    @php($roles = Auth::user()->getRoleNames())
+
     <applicant-listing
         :data="{{ $data->toJson() }}"
         :url="'{{ url('admin/applicants') }}'"
@@ -57,8 +59,13 @@
                                         <th is='sortable' :column="'last_names'">{{ trans('admin.applicant.columns.last_names') }}</th>
                                         <th is='sortable' :column="'government_id'" style="text-align: right">{{ trans('admin.applicant.columns.government_id') }}</th>
                                         <th is='sortable' :column="'city_name'">{{ trans('admin.applicant.columns.city_id') }}</th>
-                                        <th is='sortable' :column="'total_beneficiaries'">{{ trans('admin.applicant.columns.beneficiaries') }}</th>
+                                        <th is='sortable' :column="'total_beneficiaries'">{{ trans('admin.applicant.columns.beneficiaries_short') }}</th>
                                         <th is='sortable' :column="'total_monthly_income'" style="text-align: right">{{ trans('admin.applicant.columns.sum') }}</th>
+                                        @if($roles->contains('ama'))
+                                            <th is='sortable' :column="'fentityname'">{{ trans('admin.applicant.columns.financial_entity') }}</th>
+                                            <th is='sortable' :column="'centityname'">{{ trans('admin.applicant.columns.construction_entity') }}</th>
+                                        @endif
+
                                         <th></th>
                                     </tr>
                                     <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
@@ -87,13 +94,17 @@
                                         <td>@{{ item.city_name }}</td>
                                         <td style="text-align: center">@{{ item.total_beneficiaries }}</td>
                                         <td style="text-align: right">@{{ item.total_monthly_income | numberFormat }}</td>
+                                        @if($roles->contains('ama'))
+                                            <td v-tooltip="item.financial.name">@{{ item.financial ? item.financial.name : '' | limitCharecters(10) }}</td>
+                                            <td v-tooltip="item.construction.name">@{{ item.construction.name ? item.construction.name : '' | limitCharecters(10) }}</td>
+                                        @endif
                                         <td>
                                             <div class="row no-gutters">
                                                 <div class="col-auto">
-                                                    <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i>&nbsp;Editar</a>
+                                                    <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                 </div>
                                                 <form class="col" @submit.prevent="deleteItem(item.resource_url)">
-                                                    <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i>&nbsp;Borrar</button>
+                                                    <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
                                                 </form>
                                             </div>
                                         </td>

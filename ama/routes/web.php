@@ -290,3 +290,13 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         });
     });
 });
+
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('reports')->name('reports/')->group(static function() {
+            Route::get('/applicants-by-resolution',                     'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
+            Route::get('/applicants-by-resolution/{resolution}',        'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
+            Route::get('/applicants-by-resolution/export/{resolution}', 'ReportsController@applicantsByResolutionExport')->name('applicants-by-resolution');
+        });
+    });
+});

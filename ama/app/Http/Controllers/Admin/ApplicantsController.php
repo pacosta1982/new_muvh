@@ -58,22 +58,28 @@ class ApplicantsController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income'],
+            ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
 
             // set columns to searchIn
-            ['id', 'names', 'last_names', 'government_id', 'cities.name'],
+            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name' ],
             function ($query) {
                 $query
                     ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
                     (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
                     coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
                     inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
-                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ) + coalesce(applicants.monthly_income,0),0) as total_monthly_income
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname
                     ')
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
-                    ->whereNull('applicants.parent_applicant');
+                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
+                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereNull('applicants.parent_applicant')
+                    ->with('financial','construction');
             }
         );
+
+        //dd($data);
 
         if ($request->ajax()) {
             if ($request->has('bulk')) {
@@ -130,7 +136,7 @@ class ApplicantsController extends Controller
 
         $data = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
             $request,
-            ['applicant_documents.id', 'document_types.name'],
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
             ['applicant_documents.id', 'document_types.name'],
             function ($query) use ($applicantID,$documentType){
                 $query
@@ -489,7 +495,7 @@ class ApplicantsController extends Controller
 
         $socialDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
             $request,
-            ['applicant_documents.id', 'document_types.name'],
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
             ['applicant_documents.id', 'document_types.name'],
             function ($query) use ($applicantID,$documentType){
                 $query
@@ -503,7 +509,7 @@ class ApplicantsController extends Controller
 
         $finDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
             $request,
-            ['applicant_documents.id', 'document_types.name'],
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
             ['applicant_documents.id', 'document_types.name'],
             function ($query) use ($applicantID,$documentType){
                 $query
@@ -517,7 +523,7 @@ class ApplicantsController extends Controller
 
         $techDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
             $request,
-            ['applicant_documents.id', 'document_types.name'],
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
             ['applicant_documents.id', 'document_types.name'],
             function ($query) use ($applicantID,$documentType){
                 $query
@@ -541,7 +547,6 @@ class ApplicantsController extends Controller
                     ->where('parent_applicant','=',$applicantID);
             }
         );
-
 
         return view('admin.applicant.edit', [
             'applicant' => $applicant,

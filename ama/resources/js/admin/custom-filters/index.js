@@ -1,10 +1,10 @@
 import numberFormat from './numberFormat';
-import removeNullProps from './removeNullProps';
+import limitCharecters from './limitCharecters';
 
 Vue.use(numberFormat,{
     mixins: Vue.filter('numberFormat', numberFormat)
 });
 
-Vue.use(removeNullProps,{
-    mixins: Vue.filter('removeNullProps', removeNullProps)
+Vue.use(limitCharecters,{
+    mixins: Vue.filter('limitCharecters', limitCharecters)
 });

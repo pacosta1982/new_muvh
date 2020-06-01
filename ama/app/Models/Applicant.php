@@ -47,7 +47,11 @@ class Applicant extends Model
     /**
      * @var array
      */
-    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood'];
+    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number'];
+
+
+    protected $appends = ['resource_url'];
+    protected $with = ['relationship', 'financial', 'construction'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -62,7 +66,9 @@ class Applicant extends Model
      */
     public function city()
     {
-        return $this->belongsTo(City::class, 'city_id', 'id');
+        return $this->belongsTo(City::class, 'city_id', 'id')->withDefault([
+            'name' => '',
+        ]);;
     }
 
     /**
@@ -71,14 +77,6 @@ class Applicant extends Model
     public function educationLevel()
     {
         return $this->belongsTo('App\Models\EducationLevel', 'education_level');
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function relationship()
-    {
-        return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship');
     }
 
     /**
@@ -129,9 +127,27 @@ class Applicant extends Model
         return $this->hasMany('App\Models\ApplicantStatus');
     }
 
-    protected $appends = ['resource_url'];
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function relationship()
+    {
+        return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship');
+    }
 
-    protected $with = ['relationship'];
+    public function financial()
+    {
+        return $this->belongsTo('App\Models\FinancialEntity', 'financial_entity')->withDefault([
+            'name' => '',
+        ]);
+    }
+
+    public function construction()
+    {
+        return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity')->withDefault([
+            'name' => '',
+        ]);
+    }
 
     /* ************************ ACCESSOR ************************* */
 

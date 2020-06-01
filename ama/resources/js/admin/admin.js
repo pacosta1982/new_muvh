@@ -12,6 +12,7 @@ import { Admin } from 'craftable';
 import VModal from 'vue-js-modal'
 import Vue from 'vue';
 import {Tabs, Tab} from 'vue-tabs-component';
+import VueFilterDateFormat from 'vue-filter-date-format';
 
 import './app-components/bootstrap';
 import './index';
@@ -27,6 +28,7 @@ Vue.use(VModal, { dialog: true, dynamic: true, injectModalsContainer: true });
 Vue.use(VueQuillEditor);
 Vue.use(Notifications);
 Vue.use(VueCookie);
+Vue.use(VueFilterDateFormat);
 
 Vue.component('tabs', Tabs);
 Vue.component('tab', Tab);

@@ -8,9 +8,7 @@ class ConstructionEntity extends Model
 {
     protected $fillable = [
         'name',
-
     ];
-
 
     protected $dates = [
         'created_at',

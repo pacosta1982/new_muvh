@@ -25,7 +25,7 @@ class IndexApplicantDocument extends FormRequest
     public function rules(): array
     {
         return [
-            'orderBy' => 'in:id,applicant_documents.id,document_types.name|nullable',
+            'orderBy' => 'in:id,applicant_documents.id,document_types.name,received_at|nullable',
             'orderDirection' => 'in:asc,desc|nullable',
             'search' => 'string|nullable',
             'page' => 'integer|nullable',

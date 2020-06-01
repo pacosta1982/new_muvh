@@ -2,10 +2,27 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="39f7638d-b272-4fb6-b745-3681d356b899" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/ama/resources/js/admin/custom-filters/removeNullProps.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ama/resources/views/admin/admin-home.blade.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ama/app/Exports/ApplicantsByResolution.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ReportsController.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Report/IndexReport.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ama/app/Models/AdminUser.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ama/resources/js/admin/custom-filters/limitCharecters.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ama/resources/js/admin/report/Listing.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ama/resources/js/admin/report/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ama/resources/views/admin/report/index.blade.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ApplicantDocumentsController.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ApplicantDocumentsController.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ApplicantsController.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ApplicantsController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ProfileController.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Controllers/Admin/ProfileController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant/IndexApplicant.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant/IndexApplicant.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/ApplicantDocument/IndexApplicantDocument.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/ApplicantDocument/IndexApplicantDocument.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/ApplicantDocument/StoreApplicantDocument.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/ApplicantDocument/StoreApplicantDocument.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/ApplicantDocument/UpdateApplicantDocument.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Http/Requests/Admin/ApplicantDocument/UpdateApplicantDocument.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Models/Applicant.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Models/Applicant.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Models/ApplicantDocument.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Models/ApplicantDocument.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Models/ConstructionEntity.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Models/ConstructionEntity.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/app/Models/FinancialEntity.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/app/Models/FinancialEntity.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/config/auth.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/config/auth.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/ama/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/ama/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/public/css/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/css/admin.css" afterDir="false" />
@@ -13,14 +30,22 @@
       <change beforePath="$PROJECT_DIR$/ama/public/js/admin.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/js/admin.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/public/js/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/js/app.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/public/mix-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/ama/public/mix-manifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/js/admin/admin.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/js/admin/admin.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/js/admin/applicant-document/Form.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/js/admin/applicant-document/Form.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/resources/js/admin/applicant/Form.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/js/admin/applicant/Form.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ama/resources/js/admin/custom-filters/filters.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/js/admin/custom-filters/numberFormat.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/resources/js/admin/custom-filters/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/js/admin/custom-filters/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-atc.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-atc.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/js/admin/custom-filters/removeNullProps.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/js/admin/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/js/admin/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant-document/components/form-elements.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant-document/components/form-elements.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant-document/index.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant-document/index.blade.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-questions.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/components/form-questions.blade.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/edit.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/applicant/index.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/applicant/index.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/layout/sidebar.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/layout/sidebar.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ama/resources/views/admin/profile/edit-profile.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/resources/views/admin/profile/edit-profile.blade.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/routes/web.php" beforeDir="false" afterPath="$PROJECT_DIR$/ama/routes/web.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ama/webpack.mix.js" beforeDir="false" afterPath="$PROJECT_DIR$/ama/webpack.mix.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/batabase/ama2.0.backup" beforeDir="false" afterPath="$PROJECT_DIR$/batabase/ama2.0.backup" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -180,19 +205,21 @@
   <component name="PropertiesComponent">
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/ama/resources/js/admin/custom-filters" />
+    <property name="full.screen.before.presentation.mode" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/ama/resources/js/admin/report" />
     <property name="nodejs_package_manager_path" value="npm" />
+    <property name="settings.editor.selected.configurable" value="preferences.editor" />
   </component>
   <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/ama/app/Models" />
-    </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/ama/resources/js/admin/report" />
+      <recent name="$PROJECT_DIR$/ama/resources/views/admin/report" />
       <recent name="$PROJECT_DIR$/ama/resources/js/admin/custom-filters" />
       <recent name="$PROJECT_DIR$/ama/resources/views/admin/applicant/components" />
       <recent name="$PROJECT_DIR$/ama/app/Models" />
-      <recent name="$PROJECT_DIR$/ama/resources/views/admin/applicant" />
-      <recent name="$PROJECT_DIR$/ama/app/Http/Requests/Admin/Applicant" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/ama/app/Models" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -262,7 +289,8 @@
       <workItem from="1589260838319" duration="27887000" />
       <workItem from="1589631010277" duration="5000000" />
       <workItem from="1589677148456" duration="24340000" />
-      <workItem from="1590035716303" duration="15184000" />
+      <workItem from="1590035716303" duration="15429000" />
+      <workItem from="1590487555825" duration="65220000" />
     </task>
     <servers />
   </component>
