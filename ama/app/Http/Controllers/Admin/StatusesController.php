@@ -37,7 +37,7 @@ class StatusesController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'name'],
+            ['id', 'name', 'applicant'],
 
             // set columns to searchIn
             ['id', 'name']

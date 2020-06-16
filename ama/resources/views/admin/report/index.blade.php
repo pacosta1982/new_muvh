@@ -3,6 +3,7 @@
 @section('title', trans('admin.applicant.actions.index'))
 
 @section('body')
+
     <applicant-listing
         :data="{{ $data->toJson() }}"
         :url="'{{ url('admin/reports/applicants-by-resolution') }}'"

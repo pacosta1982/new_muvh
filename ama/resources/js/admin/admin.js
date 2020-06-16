@@ -6,6 +6,7 @@ import VueQuillEditor from 'vue-quill-editor';
 import Notifications from 'vue-notification';
 import Multiselect from 'vue-multiselect';
 import VeeValidate from 'vee-validate';
+import es from 'vee-validate/dist/locale/es';
 import 'flatpickr/dist/flatpickr.css';
 import VueCookie from 'vue-cookie';
 import { Admin } from 'craftable';
@@ -22,7 +23,9 @@ import 'craftable/dist/ui';
 import 'vue-tabs-component/docs/resources/tabs-component.css';
 
 Vue.component('multiselect', Multiselect);
-Vue.use(VeeValidate, {strict: true});
+
+Vue.use(VeeValidate, {strict: true, locale: es});
+
 Vue.component('datetime', flatPickr);
 Vue.use(VModal, { dialog: true, dynamic: true, injectModalsContainer: true });
 Vue.use(VueQuillEditor);

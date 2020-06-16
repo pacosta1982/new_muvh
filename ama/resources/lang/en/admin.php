@@ -22,10 +22,10 @@ return [
             'activated' => 'Activated',
             'forbidden' => 'Forbidden',
             'language' => 'Language',
-                
+
             //Belongs to many relations
             'roles' => 'Roles',
-                
+
         ],
     ],
 
@@ -43,7 +43,7 @@ return [
             'name' => 'Name',
             'enabled' => 'Enabled',
             'type' => 'Type',
-            
+
         ],
     ],
 
@@ -60,7 +60,7 @@ return [
             'id' => 'ID',
             'applicant_id' => 'Applicant',
             'document_id' => 'Document',
-            
+
         ],
     ],
 
@@ -76,7 +76,7 @@ return [
         'columns' => [
             'id' => 'ID',
             'name' => 'Name',
-            
+
         ],
     ],
 
@@ -92,6 +92,75 @@ return [
         'columns' => [
             'id' => 'ID',
             'name' => 'Name',
+
+        ],
+    ],
+
+    'dialogs' => [
+        'duplicateDialog' => [
+            'title' => 'Atención!',
+            'text' => 'Do you really want to duplicate this item?',
+            'yes' => 'Yes, duplicate.',
+            'no' => 'No, cancel.',
+            'success_title' => 'Success!',
+            'success' => 'Item successfully duplicated.',
+            'error_title' => 'Error!',
+            'error' => 'An error has occured.',
+        ],
+        'deleteDialog' => [
+            'title' => 'Atención!',
+            'text' => 'Realmente quieres eliminar este elemento?',
+            'yes' => 'Si, borrar.',
+            'no' => 'No, cancelar.',
+            'success_title' => 'Éxito!',
+            'success' => 'Elemento eliminado con éxito.',
+            'error_title' => 'Error!',
+            'error' => 'Se ha producido un error.',
+        ],
+        'publishNowDialog' => [
+            'title' => 'Warning!',
+            'text' => 'Do you really want to publish this item now?',
+            'yes' => 'Yes, publish now.',
+            'no' => 'No, cancel.',
+            'success_title' => 'Success!',
+            'success' => 'Item successfully published.',
+            'error_title' => 'Error!',
+            'error' => 'An error has occured.',
+        ],
+        'unpublishNowDialog' => [
+            'title' => 'Warning!',
+            'text' => 'Do you really want to unpublish this item now?',
+            'yes' => 'Yes, unpublish now.',
+            'no' => 'No, cancel.',
+            'success_title' => 'Success!',
+            'success' => 'Item successfully published.',
+            'error_title' => 'Error!',
+            'error' => 'An error has occured.',
+        ],
+        'publishLaterDialog' => [
+            'text' => 'Please choose the date when the item should be published:',
+            'yes' => 'Save',
+            'no' => 'Cancel',
+            'success_title' => 'Success!',
+            'success' => 'Item was successfully saved.',
+            'error_title' => 'Error!',
+            'error' => 'An error has occured.',
+        ],
+    ],
+
+    'status' => [
+        'title' => 'Statuses',
+
+        'actions' => [
+            'index' => 'Statuses',
+            'create' => 'New Status',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'name' => 'Name',
+            'applicant' => 'Applicant',
             
         ],
     ],

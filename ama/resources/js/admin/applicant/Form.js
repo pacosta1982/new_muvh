@@ -51,7 +51,12 @@ Vue.component('applicant-form', {
             pregnantOption: [
                 { text: 'Si', value: '1' },
                 { text: 'No', value: '0' },
-            ]
+            ],
+
+            datePickerConfig: {
+                dateFormat: 'Y-m-d',
+                altFormat: 'd-m-Y',
+            },
 
         }
     },
@@ -109,14 +114,14 @@ Vue.component('applicant-form', {
         },
         findData: function () {
 
-            axios.get('http://192.168.101.40/admin/applicants/'+this.form.government_id+'/hadbenefit').then(
+            axios.get(this.action+'/'+this.form.government_id+'/hadbenefit').then(
                 (response) => {
                     if(parseInt(response.data.message.cod)===1){
                         this.showModal();
                     }
                 });
 
-            axios.get('http://192.168.101.40/admin/applicants/'+this.form.government_id+'/identificaciones').then(
+            axios.get(this.action+'/'+this.form.government_id+'/identificaciones').then(
                 (response) => {
                     var data = response.data.message;
                     this.form.names = data.nombres;

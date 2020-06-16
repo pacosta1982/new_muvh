@@ -6,4 +6,15 @@
     </div>
 </div>
 
+<div class="form-check row" :class="{'has-danger': errors.has('applicant'), 'has-success': fields.applicant && fields.applicant.valid }">
+    <div class="ml-md-auto" :class="isFormLocalized ? 'col-md-8' : 'col-md-10'">
+        <input class="form-check-input" id="applicant" type="checkbox" v-model="form.applicant" v-validate="''" data-vv-name="applicant"  name="applicant_fake_element">
+        <label class="form-check-label" for="applicant">
+            {{ trans('admin.status.columns.applicant') }}
+        </label>
+        <input type="hidden" name="applicant" :value="form.applicant">
+        <div v-if="errors.has('applicant')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('applicant') }}</div>
+    </div>
+</div>
+
 

@@ -4,26 +4,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/**
- * @property integer $id
- * @property string $name
- * @property string $created_at
- * @property string $updated_at
- * @property ApplicantStatus[] $applicantStatuses
- */
 class Status extends Model
 {
-    /**
-     * The "type" of the auto-incrementing ID.
-     *
-     * @var string
-     */
-    protected $keyType = 'integer';
+    protected $fillable = [
+        'name',
+        'applicant',
+    ];
 
-    /**
-     * @var array
-     */
-    protected $fillable = ['name', 'created_at', 'updated_at'];
+    protected $dates = [
+        'created_at',
+        'updated_at',
+    ];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
@@ -37,7 +28,8 @@ class Status extends Model
 
     /* ************************ ACCESSOR ************************* */
 
-    public function getResourceUrlAttribute() {
+    public function getResourceUrlAttribute()
+    {
         return url('/admin/statuses/'.$this->getKey());
     }
 }

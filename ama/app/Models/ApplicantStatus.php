@@ -8,13 +8,10 @@ use Illuminate\Database\Eloquent\Model;
  * @property integer $id
  * @property integer $applicant_id
  * @property integer $status_id
- * @property string $file_number
- * @property string $financial_entity_id
- * @property string $atc_id
- * @property string $entity_id
  * @property int $user_id
  * @property string $created_at
  * @property string $updated_at
+ * @property string description
  * @property Applicant $applicant
  * @property Status $status
  */
@@ -22,7 +19,7 @@ class ApplicantStatus extends Model
 {
     /**
      * The "type" of the auto-incrementing ID.
-     * 
+     *
      * @var string
      */
     protected $keyType = 'integer';
@@ -30,7 +27,9 @@ class ApplicantStatus extends Model
     /**
      * @var array
      */
-    protected $fillable = ['applicant_id', 'status_id', 'file_number', 'financial_entity_id', 'atc_id', 'entity_id', 'user_id', 'created_at', 'updated_at'];
+    protected $fillable = ['applicant_id', 'status_id', 'user_id', 'created_at', 'updated_at', 'description'];
+
+    protected $with = ['status','user'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -47,4 +46,10 @@ class ApplicantStatus extends Model
     {
         return $this->belongsTo('App\Models\Status');
     }
+
+    public function user()
+    {
+        return $this->belongsTo('App\Models\AdminUser', 'user_id', 'id');
+    }
+
 }

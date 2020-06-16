@@ -6,6 +6,7 @@ Vue.component('status-form', {
         return {
             form: {
                 name:  '' ,
+                applicant:  false ,
                 
             }
         }

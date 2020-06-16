@@ -27,6 +27,7 @@ class UpdateStatus extends FormRequest
     {
         return [
             'name' => ['nullable', 'string'],
+            'applicant' => ['nullable', 'boolean'],
             
         ];
     }

@@ -82,9 +82,9 @@
                     "identityStart": 0,
                     "identityIncrement": 0,
                     "identityMinimum": 0,
-                    "hasNoIdentityMinValue": 0,
+                    "hasNoIdentityMinValue": false,
                     "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": "",
+                    "hasNoIdentityMaxValue": false,
                     "isIdentityCycle": false
                   },
                   {
@@ -750,7 +750,7 @@
                     "identityMinimum": 0,
                     "hasNoIdentityMinValue": false,
                     "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": 0,
+                    "hasNoIdentityMaxValue": false,
                     "isIdentityCycle": false
                   },
                   {
@@ -958,9 +958,9 @@
                     "identityStart": 0,
                     "identityIncrement": 0,
                     "identityMinimum": 0,
-                    "hasNoIdentityMinValue": [],
+                    "hasNoIdentityMinValue": false,
                     "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": 0,
+                    "hasNoIdentityMaxValue": false,
                     "isIdentityCycle": false
                   },
                   {
@@ -988,7 +988,7 @@
                     "identityStart": 0,
                     "identityIncrement": 0,
                     "identityMinimum": 0,
-                    "hasNoIdentityMinValue": [],
+                    "hasNoIdentityMinValue": false,
                     "identityMaximum": 0,
                     "hasNoIdentityMaxValue": false,
                     "isIdentityCycle": false
@@ -1018,39 +1018,9 @@
                     "identityStart": 0,
                     "identityIncrement": 0,
                     "identityMinimum": 0,
-                    "hasNoIdentityMinValue": [],
+                    "hasNoIdentityMinValue": false,
                     "identityMaximum": 0,
                     "hasNoIdentityMaxValue": false,
-                    "isIdentityCycle": false
-                  },
-                  {
-                    "objectType": "TableField_PGSQL",
-                    "name": "phone",
-                    "type": "varchar",
-                    "length": 20,
-                    "decimals": 0,
-                    "dimensions": 0,
-                    "collation": "default",
-                    "isNullable": true,
-                    "defaultType": "None",
-                    "defaultValue": "",
-                    "comment": "",
-                    "oldName": "phone",
-                    "typeOID": 1,
-                    "fieldObjectType": "",
-                    "objectTypeSchema": "",
-                    "isDomainType": false,
-                    "collationSchema": "pg_catalog",
-                    "ordinalPosition": 15,
-                    "foreignOptions": [],
-                    "isIdentity": false,
-                    "identityGeneration": "None",
-                    "identityStart": 0,
-                    "identityIncrement": 0,
-                    "identityMinimum": 0,
-                    "hasNoIdentityMinValue": 0,
-                    "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": null,
                     "isIdentityCycle": false
                   }
                 ],
@@ -1259,8 +1229,8 @@
                   {
                     "objectType": "TableField_PGSQL",
                     "name": "answer",
-                    "type": "varchar",
-                    "length": 255,
+                    "type": "char",
+                    "length": 1,
                     "decimals": 0,
                     "dimensions": 0,
                     "collation": "default",
@@ -1403,37 +1373,7 @@
                     "identityMinimum": 0,
                     "hasNoIdentityMinValue": false,
                     "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
-                    "isIdentityCycle": false
-                  },
-                  {
-                    "objectType": "TableField_PGSQL",
-                    "name": "received_at",
-                    "type": "timestamp",
-                    "length": 6,
-                    "decimals": 0,
-                    "dimensions": 0,
-                    "collation": "",
-                    "isNullable": true,
-                    "defaultType": "None",
-                    "defaultValue": "",
-                    "comment": "",
-                    "oldName": "received_at",
-                    "typeOID": 1,
-                    "fieldObjectType": "",
-                    "objectTypeSchema": "",
-                    "isDomainType": false,
-                    "collationSchema": "",
-                    "ordinalPosition": 8,
-                    "foreignOptions": [],
-                    "isIdentity": false,
-                    "identityGeneration": "None",
-                    "identityStart": 0,
-                    "identityIncrement": 0,
-                    "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
-                    "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": "",
+                    "hasNoIdentityMaxValue": null,
                     "isIdentityCycle": false
                   }
                 ],
@@ -1593,7 +1533,7 @@
                     "identityStart": 0,
                     "identityIncrement": 0,
                     "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
+                    "hasNoIdentityMinValue": true,
                     "identityMaximum": 0,
                     "hasNoIdentityMaxValue": false,
                     "isIdentityCycle": false
@@ -2415,36 +2355,6 @@
                     "hasNoIdentityMinValue": false,
                     "identityMaximum": 0,
                     "hasNoIdentityMaxValue": false,
-                    "isIdentityCycle": false
-                  },
-                  {
-                    "objectType": "TableField_PGSQL",
-                    "name": "received_at",
-                    "type": "timestamp",
-                    "length": 6,
-                    "decimals": 0,
-                    "dimensions": 0,
-                    "collation": "",
-                    "isNullable": true,
-                    "defaultType": "None",
-                    "defaultValue": "",
-                    "comment": "",
-                    "oldName": "received_at",
-                    "typeOID": 1,
-                    "fieldObjectType": "",
-                    "objectTypeSchema": "",
-                    "isDomainType": false,
-                    "collationSchema": "",
-                    "ordinalPosition": 6,
-                    "foreignOptions": [],
-                    "isIdentity": false,
-                    "identityGeneration": "None",
-                    "identityStart": 0,
-                    "identityIncrement": 0,
-                    "identityMinimum": 0,
-                    "hasNoIdentityMinValue": 0,
-                    "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": {},
                     "isIdentityCycle": false
                   }
                 ],
@@ -3302,7 +3212,7 @@
                 "fillFactor": -1,
                 "oldName": "applicants",
                 "oid": 26839,
-                "rows": 3,
+                "rows": 6,
                 "isInheritTables": false,
                 "cluster": "",
                 "ACL": "",
@@ -4005,126 +3915,6 @@
                     "identityMaximum": 0,
                     "hasNoIdentityMaxValue": false,
                     "isIdentityCycle": false
-                  },
-                  {
-                    "objectType": "TableField_PGSQL",
-                    "name": "construction_entity",
-                    "type": "int4",
-                    "length": 32,
-                    "decimals": 0,
-                    "dimensions": 0,
-                    "collation": "",
-                    "isNullable": true,
-                    "defaultType": "None",
-                    "defaultValue": "",
-                    "comment": "",
-                    "oldName": "construction_entity",
-                    "typeOID": 1,
-                    "fieldObjectType": "",
-                    "objectTypeSchema": "",
-                    "isDomainType": false,
-                    "collationSchema": "",
-                    "ordinalPosition": 24,
-                    "foreignOptions": [],
-                    "isIdentity": false,
-                    "identityGeneration": "None",
-                    "identityStart": 0,
-                    "identityIncrement": 0,
-                    "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
-                    "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
-                    "isIdentityCycle": false
-                  },
-                  {
-                    "objectType": "TableField_PGSQL",
-                    "name": "financial_entity",
-                    "type": "int4",
-                    "length": 32,
-                    "decimals": 0,
-                    "dimensions": 0,
-                    "collation": "",
-                    "isNullable": true,
-                    "defaultType": "None",
-                    "defaultValue": "",
-                    "comment": "",
-                    "oldName": "financial_entity",
-                    "typeOID": 1,
-                    "fieldObjectType": "",
-                    "objectTypeSchema": "",
-                    "isDomainType": false,
-                    "collationSchema": "",
-                    "ordinalPosition": 25,
-                    "foreignOptions": [],
-                    "isIdentity": false,
-                    "identityGeneration": "None",
-                    "identityStart": 0,
-                    "identityIncrement": 0,
-                    "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
-                    "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
-                    "isIdentityCycle": false
-                  },
-                  {
-                    "objectType": "TableField_PGSQL",
-                    "name": "resolution_number",
-                    "type": "varchar",
-                    "length": 20,
-                    "decimals": 0,
-                    "dimensions": 0,
-                    "collation": "default",
-                    "isNullable": true,
-                    "defaultType": "None",
-                    "defaultValue": "",
-                    "comment": "",
-                    "oldName": "resolution_number",
-                    "typeOID": 1,
-                    "fieldObjectType": "",
-                    "objectTypeSchema": "",
-                    "isDomainType": false,
-                    "collationSchema": "pg_catalog",
-                    "ordinalPosition": 26,
-                    "foreignOptions": [],
-                    "isIdentity": false,
-                    "identityGeneration": "None",
-                    "identityStart": 0,
-                    "identityIncrement": 0,
-                    "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
-                    "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
-                    "isIdentityCycle": false
-                  },
-                  {
-                    "objectType": "TableField_PGSQL",
-                    "name": "file_number",
-                    "type": "varchar",
-                    "length": 20,
-                    "decimals": 0,
-                    "dimensions": 0,
-                    "collation": "default",
-                    "isNullable": true,
-                    "defaultType": "None",
-                    "defaultValue": "",
-                    "comment": "",
-                    "oldName": "file_number",
-                    "typeOID": 1,
-                    "fieldObjectType": "",
-                    "objectTypeSchema": "",
-                    "isDomainType": false,
-                    "collationSchema": "pg_catalog",
-                    "ordinalPosition": 27,
-                    "foreignOptions": [],
-                    "isIdentity": false,
-                    "identityGeneration": "None",
-                    "identityStart": 0,
-                    "identityIncrement": 0,
-                    "identityMinimum": 0,
-                    "hasNoIdentityMinValue": [],
-                    "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
-                    "isIdentityCycle": false
                   }
                 ],
                 "indexes": [],
@@ -4143,27 +3933,6 @@
                   "oldName": "_copy_4"
                 },
                 "foreignKeys": [
-                  {
-                    "objectType": "ForeignKey_PGSQL",
-                    "name": "fk_admin_users_financial_entity",
-                    "fields": [
-                      "financial_entity"
-                    ],
-                    "referenceSchema": "public",
-                    "referenceTable": "financial_entities",
-                    "referenceFields": [
-                      "id"
-                    ],
-                    "onDelete": "NO ACTION",
-                    "onUpdate": "NO ACTION",
-                    "comment": "",
-                    "isMatchFull": false,
-                    "isDeferrable": false,
-                    "isDeferred": false,
-                    "sourceCardinality": "ZeroOrManyRelationship",
-                    "targetCardinality": "ZeroOrOneRelationship",
-                    "oldName": "fk_admin_users_financial_entity"
-                  },
                   {
                     "objectType": "ForeignKey_PGSQL",
                     "name": "fk_applicants_applicant_relationships_1",
@@ -4226,27 +3995,6 @@
                     "sourceCardinality": "ZeroOrManyRelationship",
                     "targetCardinality": "ZeroOrOneRelationship",
                     "oldName": "fk_applicants_cities_1"
-                  },
-                  {
-                    "objectType": "ForeignKey_PGSQL",
-                    "name": "fk_applicants_construction_entity",
-                    "fields": [
-                      "construction_entity"
-                    ],
-                    "referenceSchema": "public",
-                    "referenceTable": "construction_entities",
-                    "referenceFields": [
-                      "id"
-                    ],
-                    "onDelete": "NO ACTION",
-                    "onUpdate": "NO ACTION",
-                    "comment": "",
-                    "isMatchFull": false,
-                    "isDeferrable": false,
-                    "isDeferred": false,
-                    "sourceCardinality": "ZeroOrManyRelationship",
-                    "targetCardinality": "ZeroOrOneRelationship",
-                    "oldName": "fk_applicants_construction_entity"
                   },
                   {
                     "objectType": "ForeignKey_PGSQL",
@@ -7480,7 +7228,7 @@
                 "fillFactor": -1,
                 "oldName": "questionnaire_template_questions",
                 "oid": 26930,
-                "rows": 12,
+                "rows": 10,
                 "isInheritTables": false,
                 "cluster": "",
                 "ACL": "",
@@ -7843,36 +7591,6 @@
                     "isDomainType": false,
                     "collationSchema": "pg_catalog",
                     "ordinalPosition": 12,
-                    "foreignOptions": [],
-                    "isIdentity": false,
-                    "identityGeneration": "None",
-                    "identityStart": 0,
-                    "identityIncrement": 0,
-                    "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
-                    "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
-                    "isIdentityCycle": false
-                  },
-                  {
-                    "objectType": "TableField_PGSQL",
-                    "name": "received_at",
-                    "type": "bool",
-                    "length": 0,
-                    "decimals": 0,
-                    "dimensions": 0,
-                    "collation": "",
-                    "isNullable": true,
-                    "defaultType": "Others",
-                    "defaultValue": "false",
-                    "comment": "",
-                    "oldName": "received_at",
-                    "typeOID": 1,
-                    "fieldObjectType": "",
-                    "objectTypeSchema": "",
-                    "isDomainType": false,
-                    "collationSchema": "",
-                    "ordinalPosition": 13,
                     "foreignOptions": [],
                     "isIdentity": false,
                     "identityGeneration": "None",
@@ -8757,7 +8475,7 @@
                     "identityStart": 0,
                     "identityIncrement": 0,
                     "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
+                    "hasNoIdentityMinValue": 0,
                     "identityMaximum": 0,
                     "hasNoIdentityMaxValue": false,
                     "isIdentityCycle": false
@@ -8787,9 +8505,9 @@
                     "identityStart": 0,
                     "identityIncrement": 0,
                     "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
+                    "hasNoIdentityMinValue": [],
                     "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
+                    "hasNoIdentityMaxValue": "",
                     "isIdentityCycle": false
                   },
                   {
@@ -8819,7 +8537,7 @@
                     "identityMinimum": 0,
                     "hasNoIdentityMinValue": false,
                     "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
+                    "hasNoIdentityMaxValue": 0,
                     "isIdentityCycle": false
                   },
                   {
@@ -8847,9 +8565,9 @@
                     "identityStart": 0,
                     "identityIncrement": 0,
                     "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
+                    "hasNoIdentityMinValue": true,
                     "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
+                    "hasNoIdentityMaxValue": null,
                     "isIdentityCycle": false
                   }
                 ],
@@ -8927,9 +8645,9 @@
                     "identityStart": 0,
                     "identityIncrement": 0,
                     "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
+                    "hasNoIdentityMinValue": 0,
                     "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
+                    "hasNoIdentityMaxValue": 0,
                     "isIdentityCycle": false
                   },
                   {
@@ -8989,7 +8707,7 @@
                     "identityMinimum": 0,
                     "hasNoIdentityMinValue": false,
                     "identityMaximum": 0,
-                    "hasNoIdentityMaxValue": false,
+                    "hasNoIdentityMaxValue": "",
                     "isIdentityCycle": false
                   },
                   {
@@ -9017,7 +8735,7 @@
                     "identityStart": 0,
                     "identityIncrement": 0,
                     "identityMinimum": 0,
-                    "hasNoIdentityMinValue": false,
+                    "hasNoIdentityMinValue": 0,
                     "identityMaximum": 0,
                     "hasNoIdentityMaxValue": false,
                     "isIdentityCycle": false
@@ -9058,7 +8776,7 @@
                 "fillFactor": -1,
                 "oldName": "translations",
                 "oid": 26972,
-                "rows": 273,
+                "rows": 260,
                 "isInheritTables": false,
                 "cluster": "",
                 "ACL": "",
@@ -10059,8 +9777,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "activations",
-          "x": 550,
-          "y": 2790,
+          "x": 2060,
+          "y": 2060,
           "width": 177,
           "height": 135,
           "isBold": false,
@@ -10075,8 +9793,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "admin_activations",
-          "x": 800,
-          "y": 2790,
+          "x": 2240,
+          "y": 30,
           "width": 177,
           "height": 135,
           "isBold": false,
@@ -10091,8 +9809,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "admin_password_resets",
-          "x": 2180,
-          "y": 2790,
+          "x": 1170,
+          "y": 2490,
           "width": 177,
           "height": 114,
           "isBold": false,
@@ -10107,10 +9825,10 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "admin_users",
-          "x": 1490,
-          "y": 1070,
+          "x": 520,
+          "y": 2050,
           "width": 209,
-          "height": 366,
+          "height": 345,
           "isBold": false,
           "titleColor": {
             "r": 55,
@@ -10123,10 +9841,10 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "applicant_answers",
-          "x": 30,
-          "y": 690,
+          "x": 870,
+          "y": 970,
           "width": 212,
-          "height": 219,
+          "height": 198,
           "isBold": false,
           "titleColor": {
             "r": 55,
@@ -10139,8 +9857,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "applicant_contact_methods",
-          "x": 1250,
-          "y": 1020,
+          "x": 260,
+          "y": 850,
           "width": 195,
           "height": 177,
           "isBold": false,
@@ -10155,8 +9873,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "applicant_disabilities",
-          "x": 1020,
-          "y": 1220,
+          "x": 270,
+          "y": 650,
           "width": 181,
           "height": 156,
           "isBold": false,
@@ -10171,8 +9889,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "applicant_diseases",
-          "x": 1050,
-          "y": 480,
+          "x": 1470,
+          "y": 1080,
           "width": 181,
           "height": 156,
           "isBold": false,
@@ -10187,10 +9905,10 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "applicant_documents",
-          "x": 800,
-          "y": 260,
-          "width": 183,
-          "height": 177,
+          "x": 1770,
+          "y": 710,
+          "width": 181,
+          "height": 156,
           "isBold": false,
           "titleColor": {
             "r": 55,
@@ -10203,8 +9921,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "applicant_questionnaires",
-          "x": 290,
-          "y": 740,
+          "x": 1140,
+          "y": 980,
           "width": 213,
           "height": 114,
           "isBold": false,
@@ -10219,8 +9937,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "applicant_relationships",
-          "x": 920,
-          "y": 2270,
+          "x": 1170,
+          "y": 420,
           "width": 181,
           "height": 156,
           "isBold": false,
@@ -10235,8 +9953,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "applicant_statuses",
-          "x": 660,
-          "y": 2270,
+          "x": 1460,
+          "y": 210,
           "width": 207,
           "height": 261,
           "isBold": false,
@@ -10251,10 +9969,10 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "applicants",
-          "x": 780,
-          "y": 490,
+          "x": 1450,
+          "y": 520,
           "width": 215,
-          "height": 618,
+          "height": 534,
           "isBold": false,
           "titleColor": {
             "r": 55,
@@ -10267,8 +9985,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "cities",
-          "x": 880,
-          "y": 2000,
+          "x": 830,
+          "y": 390,
           "width": 181,
           "height": 156,
           "isBold": false,
@@ -10283,8 +10001,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "construction_entities",
-          "x": 1750,
-          "y": 1190,
+          "x": 770,
+          "y": 2150,
           "width": 181,
           "height": 135,
           "isBold": false,
@@ -10299,103 +10017,7 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "contact_methods",
-          "x": 1250,
-          "y": 1240,
-          "width": 181,
-          "height": 135,
-          "isBold": false,
-          "titleColor": {
-            "r": 55,
-            "g": 131,
-            "b": 192,
-            "a": 1
-          }
-        },
-        {
-          "type": "table",
-          "schemaName": "public",
-          "tableName": "disabilities",
-          "x": 1020,
-          "y": 1430,
-          "width": 181,
-          "height": 135,
-          "isBold": false,
-          "titleColor": {
-            "r": 55,
-            "g": 131,
-            "b": 192,
-            "a": 1
-          }
-        },
-        {
-          "type": "table",
-          "schemaName": "public",
-          "tableName": "diseases",
-          "x": 1280,
-          "y": 490,
-          "width": 181,
-          "height": 135,
-          "isBold": false,
-          "titleColor": {
-            "r": 55,
-            "g": 131,
-            "b": 192,
-            "a": 1
-          }
-        },
-        {
-          "type": "table",
-          "schemaName": "public",
-          "tableName": "document_types",
-          "x": 800,
-          "y": 30,
-          "width": 181,
-          "height": 177,
-          "isBold": false,
-          "titleColor": {
-            "r": 55,
-            "g": 131,
-            "b": 192,
-            "a": 1
-          }
-        },
-        {
-          "type": "table",
-          "schemaName": "public",
-          "tableName": "education_levels",
-          "x": 990,
-          "y": 1680,
-          "width": 181,
-          "height": 135,
-          "isBold": false,
-          "titleColor": {
-            "r": 55,
-            "g": 131,
-            "b": 192,
-            "a": 1
-          }
-        },
-        {
-          "type": "table",
-          "schemaName": "public",
-          "tableName": "failed_jobs",
           "x": 30,
-          "y": 2790,
-          "width": 166,
-          "height": 177,
-          "isBold": false,
-          "titleColor": {
-            "r": 55,
-            "g": 131,
-            "b": 192,
-            "a": 1
-          }
-        },
-        {
-          "type": "table",
-          "schemaName": "public",
-          "tableName": "financial_entities",
-          "x": 1510,
           "y": 880,
           "width": 181,
           "height": 135,
@@ -10410,9 +10032,105 @@
         {
           "type": "table",
           "schemaName": "public",
+          "tableName": "disabilities",
+          "x": 50,
+          "y": 670,
+          "width": 181,
+          "height": 135,
+          "isBold": false,
+          "titleColor": {
+            "r": 55,
+            "g": 131,
+            "b": 192,
+            "a": 1
+          }
+        },
+        {
+          "type": "table",
+          "schemaName": "public",
+          "tableName": "diseases",
+          "x": 1470,
+          "y": 1290,
+          "width": 181,
+          "height": 135,
+          "isBold": false,
+          "titleColor": {
+            "r": 55,
+            "g": 131,
+            "b": 192,
+            "a": 1
+          }
+        },
+        {
+          "type": "table",
+          "schemaName": "public",
+          "tableName": "document_types",
+          "x": 1990,
+          "y": 690,
+          "width": 181,
+          "height": 177,
+          "isBold": false,
+          "titleColor": {
+            "r": 55,
+            "g": 131,
+            "b": 192,
+            "a": 1
+          }
+        },
+        {
+          "type": "table",
+          "schemaName": "public",
+          "tableName": "education_levels",
+          "x": 550,
+          "y": 670,
+          "width": 181,
+          "height": 135,
+          "isBold": false,
+          "titleColor": {
+            "r": 55,
+            "g": 131,
+            "b": 192,
+            "a": 1
+          }
+        },
+        {
+          "type": "table",
+          "schemaName": "public",
+          "tableName": "failed_jobs",
+          "x": 1540,
+          "y": 2060,
+          "width": 166,
+          "height": 177,
+          "isBold": false,
+          "titleColor": {
+            "r": 55,
+            "g": 131,
+            "b": 192,
+            "a": 1
+          }
+        },
+        {
+          "type": "table",
+          "schemaName": "public",
+          "tableName": "financial_entities",
+          "x": 300,
+          "y": 2150,
+          "width": 181,
+          "height": 135,
+          "isBold": false,
+          "titleColor": {
+            "r": 55,
+            "g": 131,
+            "b": 192,
+            "a": 1
+          }
+        },
+        {
+          "type": "table",
+          "schemaName": "public",
           "tableName": "media",
-          "x": 2000,
-          "y": 30,
+          "x": 30,
+          "y": 2060,
           "width": 205,
           "height": 366,
           "isBold": false,
@@ -10427,8 +10145,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "migrations",
-          "x": 2430,
-          "y": 2790,
+          "x": 1420,
+          "y": 2490,
           "width": 169,
           "height": 114,
           "isBold": false,
@@ -10443,8 +10161,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "model_has_permissions",
-          "x": 1040,
-          "y": 2800,
+          "x": 30,
+          "y": 2500,
           "width": 181,
           "height": 114,
           "isBold": false,
@@ -10459,8 +10177,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "model_has_roles",
-          "x": 1940,
-          "y": 2800,
+          "x": 920,
+          "y": 2500,
           "width": 181,
           "height": 114,
           "isBold": false,
@@ -10475,8 +10193,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "password_resets",
-          "x": 2670,
-          "y": 2790,
+          "x": 1650,
+          "y": 2490,
           "width": 177,
           "height": 114,
           "isBold": false,
@@ -10491,8 +10209,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "permissions",
-          "x": 1270,
-          "y": 2780,
+          "x": 250,
+          "y": 2480,
           "width": 186,
           "height": 156,
           "isBold": false,
@@ -10507,10 +10225,10 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "questionnaire_template_questions",
-          "x": 280,
-          "y": 1130,
+          "x": 1110,
+          "y": 1680,
           "width": 238,
-          "height": 324,
+          "height": 303,
           "isBold": false,
           "titleColor": {
             "r": 55,
@@ -10523,8 +10241,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "questionnaire_templates",
-          "x": 310,
-          "y": 910,
+          "x": 1150,
+          "y": 1450,
           "width": 187,
           "height": 177,
           "isBold": false,
@@ -10539,8 +10257,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "questionnaire_types",
-          "x": 550,
-          "y": 920,
+          "x": 1380,
+          "y": 1470,
           "width": 181,
           "height": 135,
           "isBold": false,
@@ -10555,8 +10273,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "role_has_permissions",
-          "x": 1500,
-          "y": 2810,
+          "x": 480,
+          "y": 2510,
           "width": 161,
           "height": 93,
           "isBold": false,
@@ -10571,8 +10289,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "roles",
-          "x": 1700,
-          "y": 2780,
+          "x": 690,
+          "y": 2480,
           "width": 186,
           "height": 156,
           "isBold": false,
@@ -10587,8 +10305,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "states",
-          "x": 1110,
-          "y": 2010,
+          "x": 830,
+          "y": 590,
           "width": 181,
           "height": 135,
           "isBold": false,
@@ -10603,8 +10321,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "statuses",
-          "x": 670,
-          "y": 2580,
+          "x": 1470,
+          "y": 30,
           "width": 181,
           "height": 135,
           "isBold": false,
@@ -10619,8 +10337,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "translations",
-          "x": 2280,
-          "y": 30,
+          "x": 1010,
+          "y": 2060,
           "width": 181,
           "height": 240,
           "isBold": false,
@@ -10635,8 +10353,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "users",
-          "x": 2530,
-          "y": 30,
+          "x": 1260,
+          "y": 2060,
           "width": 211,
           "height": 240,
           "isBold": false,
@@ -10651,8 +10369,8 @@
           "type": "table",
           "schemaName": "public",
           "tableName": "wysiwyg_media",
-          "x": 270,
-          "y": 2790,
+          "x": 1780,
+          "y": 2060,
           "width": 215,
           "height": 177,
           "isBold": false,
@@ -10674,17 +10392,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 257,
-              "y": 800
+              "x": 1097,
+              "y": 1060
             },
             {
-              "x": 275,
-              "y": 800
+              "x": 1125,
+              "y": 1060
             }
           ],
           "label": {
-            "x": 253,
-            "y": 802,
+            "x": 1093,
+            "y": 1062,
             "width": 308,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -10708,21 +10426,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1340,
-              "y": 1005
+              "x": 470,
+              "y": 930
             },
             {
-              "x": 1340,
-              "y": 960
-            },
-            {
-              "x": 1010,
-              "y": 960
+              "x": 1435,
+              "y": 930
             }
           ],
           "label": {
-            "x": 1348,
-            "y": 1015,
+            "x": 466,
+            "y": 932,
             "width": 280,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -10746,25 +10460,25 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1080,
-              "y": 1205
+              "x": 466,
+              "y": 750
             },
             {
-              "x": 1080,
-              "y": 1160
+              "x": 500,
+              "y": 750
             },
             {
-              "x": 980,
-              "y": 1160
+              "x": 500,
+              "y": 860
             },
             {
-              "x": 980,
-              "y": 1123
+              "x": 1435,
+              "y": 860
             }
           ],
           "label": {
-            "x": 1088,
-            "y": 1215,
+            "x": 462,
+            "y": 752,
             "width": 239,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -10788,17 +10502,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1035,
-              "y": 560
+              "x": 1550,
+              "y": 1065
             },
             {
-              "x": 1010,
-              "y": 560
+              "x": 1550,
+              "y": 1069
             }
           ],
           "label": {
-            "x": 1051,
-            "y": 562,
+            "x": 1558,
+            "y": 1075,
             "width": 230,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -10822,17 +10536,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 890,
-              "y": 452
+              "x": 1755,
+              "y": 780
             },
             {
-              "x": 890,
-              "y": 475
+              "x": 1680,
+              "y": 780
             }
           ],
           "label": {
-            "x": 898,
-            "y": 442,
+            "x": 1771,
+            "y": 782,
             "width": 243,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -10856,17 +10570,25 @@
           "visible": true,
           "vertices": [
             {
-              "x": 518,
-              "y": 800
+              "x": 1368,
+              "y": 1050
             },
             {
-              "x": 765,
-              "y": 800
+              "x": 1400,
+              "y": 1050
+            },
+            {
+              "x": 1400,
+              "y": 1010
+            },
+            {
+              "x": 1435,
+              "y": 1010
             }
           ],
           "label": {
-            "x": 514,
-            "y": 802,
+            "x": 1364,
+            "y": 1052,
             "width": 256,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -10890,17 +10612,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 800,
-              "y": 2255
+              "x": 1550,
+              "y": 486
             },
             {
-              "x": 800,
-              "y": 1123
+              "x": 1550,
+              "y": 505
             }
           ],
           "label": {
-            "x": 808,
-            "y": 2265,
+            "x": 1558,
+            "y": 476,
             "width": 226,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -10924,25 +10646,25 @@
           "visible": true,
           "vertices": [
             {
-              "x": 820,
-              "y": 1123
+              "x": 1435,
+              "y": 560
             },
             {
-              "x": 820,
-              "y": 2210
+              "x": 1400,
+              "y": 560
             },
             {
-              "x": 990,
-              "y": 2210
+              "x": 1400,
+              "y": 500
             },
             {
-              "x": 990,
-              "y": 2255
+              "x": 1366,
+              "y": 500
             }
           ],
           "label": {
-            "x": 828,
-            "y": 1113,
+            "x": 1451,
+            "y": 562,
             "width": 253,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -10966,29 +10688,29 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1010,
-              "y": 1080
+              "x": 1680,
+              "y": 1030
             },
             {
-              "x": 1030,
-              "y": 1080
+              "x": 1700,
+              "y": 1030
             },
             {
-              "x": 1030,
-              "y": 1140
+              "x": 1700,
+              "y": 1090
             },
             {
-              "x": 970,
-              "y": 1140
+              "x": 1640,
+              "y": 1090
             },
             {
-              "x": 970,
-              "y": 1123
+              "x": 1640,
+              "y": 1069
             }
           ],
           "label": {
-            "x": 1000,
-            "y": 1041,
+            "x": 1670,
+            "y": 991,
             "width": 174,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11012,25 +10734,25 @@
           "visible": true,
           "vertices": [
             {
-              "x": 910,
-              "y": 1123
+              "x": 1435,
+              "y": 630
             },
             {
-              "x": 910,
-              "y": 1940
+              "x": 1120,
+              "y": 630
             },
             {
-              "x": 950,
-              "y": 1940
+              "x": 1120,
+              "y": 470
             },
             {
-              "x": 950,
-              "y": 1985
+              "x": 1026,
+              "y": 470
             }
           ],
           "label": {
-            "x": 918,
-            "y": 1118,
+            "x": 1451,
+            "y": 637,
             "width": 143,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11054,56 +10776,18 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1714,
-              "y": 1250
+              "x": 744,
+              "y": 2220
             },
             {
-              "x": 1735,
-              "y": 1250
+              "x": 755,
+              "y": 2220
             }
           ],
           "label": {
-            "x": 1710,
-            "y": 1252,
+            "x": 740,
+            "y": 2222,
             "width": 229,
-            "height": 31,
-            "fontName": "Arial Unicode MS",
-            "fontSize": 14,
-            "fontColor": {
-              "r": 204,
-              "g": 204,
-              "b": 204,
-              "a": 1
-            },
-            "isFontBold": false,
-            "isFontItalic": false,
-            "isVisible": false
-          }
-        },
-        {
-          "name": "fk_applicants_construction_entity",
-          "sourceTableName": "applicants",
-          "sourceSchemaName": "public",
-          "lineWidth": 1,
-          "visible": true,
-          "vertices": [
-            {
-              "x": 1010,
-              "y": 700
-            },
-            {
-              "x": 1840,
-              "y": 700
-            },
-            {
-              "x": 1840,
-              "y": 1175
-            }
-          ],
-          "label": {
-            "x": 1006,
-            "y": 707,
-            "width": 212,
             "height": 31,
             "fontName": "Arial Unicode MS",
             "fontSize": 14,
@@ -11126,17 +10810,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1340,
-              "y": 1212
+              "x": 245,
+              "y": 950
             },
             {
-              "x": 1340,
-              "y": 1225
+              "x": 226,
+              "y": 950
             }
           ],
           "label": {
-            "x": 1348,
-            "y": 1202,
+            "x": 261,
+            "y": 952,
             "width": 323,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11160,17 +10844,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1110,
-              "y": 1391
+              "x": 255,
+              "y": 730
             },
             {
-              "x": 1110,
-              "y": 1415
+              "x": 246,
+              "y": 730
             }
           ],
           "label": {
-            "x": 1118,
-            "y": 1381,
+            "x": 271,
+            "y": 732,
             "width": 240,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11194,17 +10878,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1246,
-              "y": 560
+              "x": 1550,
+              "y": 1251
             },
             {
-              "x": 1265,
-              "y": 560
+              "x": 1550,
+              "y": 1275
             }
           ],
           "label": {
-            "x": 1242,
-            "y": 562,
+            "x": 1558,
+            "y": 1241,
             "width": 222,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11228,17 +10912,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 890,
-              "y": 245
+              "x": 1966,
+              "y": 780
             },
             {
-              "x": 890,
-              "y": 222
+              "x": 1975,
+              "y": 780
             }
           ],
           "label": {
-            "x": 898,
-            "y": 255,
+            "x": 1962,
+            "y": 782,
             "width": 282,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11262,25 +10946,25 @@
           "visible": true,
           "vertices": [
             {
-              "x": 960,
-              "y": 1123
+              "x": 1435,
+              "y": 780
             },
             {
-              "x": 960,
-              "y": 1620
+              "x": 780,
+              "y": 780
             },
             {
-              "x": 1060,
-              "y": 1620
+              "x": 780,
+              "y": 730
             },
             {
-              "x": 1060,
-              "y": 1665
+              "x": 746,
+              "y": 730
             }
           ],
           "label": {
-            "x": 968,
-            "y": 1118,
+            "x": 1451,
+            "y": 787,
             "width": 215,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11304,55 +10988,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1600,
-              "y": 1055
+              "x": 505,
+              "y": 2220
             },
             {
-              "x": 1600,
-              "y": 1030
+              "x": 496,
+              "y": 2220
             }
           ],
           "label": {
-            "x": 1608,
-            "y": 1065,
-            "width": 205,
-            "height": 31,
-            "fontName": "Arial Unicode MS",
-            "fontSize": 14,
-            "fontColor": {
-              "r": 204,
-              "g": 204,
-              "b": 204,
-              "a": 1
-            },
-            "isFontBold": false,
-            "isFontItalic": false,
-            "isVisible": false
-          }
-        },
-        {
-          "name": "fk_admin_users_financial_entity",
-          "sourceTableName": "applicants",
-          "sourceSchemaName": "public",
-          "lineWidth": 1,
-          "visible": true,
-          "vertices": [
-            {
-              "x": 1010,
-              "y": 830
-            },
-            {
-              "x": 1600,
-              "y": 830
-            },
-            {
-              "x": 1600,
-              "y": 865
-            }
-          ],
-          "label": {
-            "x": 1006,
-            "y": 837,
+            "x": 521,
+            "y": 2222,
             "width": 205,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11376,17 +11022,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1236,
-              "y": 2850
+              "x": 226,
+              "y": 2560
             },
             {
-              "x": 1255,
-              "y": 2850
+              "x": 235,
+              "y": 2560
             }
           ],
           "label": {
-            "x": 1232,
-            "y": 2852,
+            "x": 222,
+            "y": 2562,
             "width": 300,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11410,17 +11056,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 400,
-              "y": 869
+              "x": 1230,
+              "y": 1109
             },
             {
-              "x": 400,
-              "y": 895
+              "x": 1230,
+              "y": 1435
             }
           ],
           "label": {
-            "x": 408,
-            "y": 859,
+            "x": 1238,
+            "y": 1099,
             "width": 345,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11444,17 +11090,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 400,
-              "y": 1115
+              "x": 1230,
+              "y": 1665
             },
             {
-              "x": 400,
-              "y": 1102
+              "x": 1230,
+              "y": 1642
             }
           ],
           "label": {
-            "x": 408,
-            "y": 1125,
+            "x": 1238,
+            "y": 1675,
             "width": 412,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11478,17 +11124,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 512,
-              "y": 990
+              "x": 1352,
+              "y": 1550
             },
             {
-              "x": 535,
-              "y": 990
+              "x": 1365,
+              "y": 1550
             }
           ],
           "label": {
-            "x": 508,
-            "y": 992,
+            "x": 1348,
+            "y": 1552,
             "width": 324,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11512,17 +11158,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1485,
-              "y": 2850
+              "x": 465,
+              "y": 2560
             },
             {
-              "x": 1471,
-              "y": 2850
+              "x": 451,
+              "y": 2560
             }
           ],
           "label": {
-            "x": 1501,
-            "y": 2852,
+            "x": 481,
+            "y": 2562,
             "width": 285,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11546,17 +11192,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1925,
-              "y": 2850
+              "x": 905,
+              "y": 2560
             },
             {
-              "x": 1901,
-              "y": 2850
+              "x": 891,
+              "y": 2560
             }
           ],
           "label": {
-            "x": 1941,
-            "y": 2852,
+            "x": 921,
+            "y": 2562,
             "width": 212,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11580,17 +11226,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1676,
-              "y": 2850
+              "x": 656,
+              "y": 2560
             },
             {
-              "x": 1685,
-              "y": 2850
+              "x": 675,
+              "y": 2560
             }
           ],
           "label": {
-            "x": 1672,
-            "y": 2852,
+            "x": 652,
+            "y": 2562,
             "width": 241,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11614,25 +11260,25 @@
           "visible": true,
           "vertices": [
             {
-              "x": 930,
-              "y": 1123
+              "x": 1435,
+              "y": 710
             },
             {
-              "x": 930,
-              "y": 1870
+              "x": 1060,
+              "y": 710
             },
             {
-              "x": 1180,
-              "y": 1870
+              "x": 1060,
+              "y": 650
             },
             {
-              "x": 1180,
-              "y": 1995
+              "x": 1026,
+              "y": 650
             }
           ],
           "label": {
-            "x": 938,
-            "y": 1118,
+            "x": 1451,
+            "y": 717,
             "width": 149,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11656,17 +11302,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 1076,
-              "y": 2070
+              "x": 930,
+              "y": 561
             },
             {
-              "x": 1095,
-              "y": 2070
+              "x": 930,
+              "y": 575
             }
           ],
           "label": {
-            "x": 1072,
-            "y": 2072,
+            "x": 938,
+            "y": 551,
             "width": 117,
             "height": 31,
             "fontName": "Arial Unicode MS",
@@ -11690,17 +11336,17 @@
           "visible": true,
           "vertices": [
             {
-              "x": 760,
-              "y": 2546
+              "x": 1550,
+              "y": 195
             },
             {
-              "x": 760,
-              "y": 2565
+              "x": 1550,
+              "y": 180
             }
           ],
           "label": {
-            "x": 768,
-            "y": 2536,
+            "x": 1558,
+            "y": 205,
             "width": 215,
             "height": 31,
             "fontName": "Arial Unicode MS",

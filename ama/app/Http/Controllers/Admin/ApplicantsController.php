@@ -17,6 +17,7 @@ use App\Models\Applicant;
 use App\Models\ApplicantDocument;
 use App\Models\ApplicantQuestionnaire;
 use App\Models\ApplicantRelationship;
+use App\Models\ApplicantStatus;
 use App\Models\City;
 use App\Models\ConstructionEntity;
 use App\Models\ContactMethod;
@@ -52,7 +53,10 @@ class ApplicantsController extends Controller
     public function index(IndexApplicant $request)
     {
 
-        // create and AdminListing instance for a specific model and
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+        $roles = Auth::user()->getRoleNames();
+
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             // pass the request with params
             $request,
@@ -62,7 +66,8 @@ class ApplicantsController extends Controller
 
             // set columns to searchIn
             ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name' ],
-            function ($query) {
+            function ($query) use ($financialEntity, $constructionEntity, $roles){
+
                 $query
                     ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
                     (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
@@ -76,10 +81,23 @@ class ApplicantsController extends Controller
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
                     ->whereNull('applicants.parent_applicant')
                     ->with('financial','construction');
+
+                    if(isset($constructionEntity)){
+                        $query
+                            ->where('applicants.construction_entity','=', $constructionEntity)
+                            ->where('applicants.construction_entity_eval',0);
+                    }
+
+                    if(isset($financialEntity)){
+                        $query
+                            ->where('applicants.financial_entity','=', $financialEntity)
+                            ->where('applicants.financial_entity_eval',0);
+                    }
+
+
+
             }
         );
-
-        //dd($data);
 
         if ($request->ajax()) {
             if ($request->has('bulk')) {
@@ -350,8 +368,17 @@ class ApplicantsController extends Controller
             "cadaster" => $data["cadaster"],
             "property_id" => $data["property_id"],
             "occupation" => $data["occupation"],
-            "occupation" => $data["occupation"],
+            "financial_entity" => Auth::user()->financial_entity,
         ]);
+
+        if($applicant)
+        {
+            ApplicantStatus::create([
+                'applicant_id' => $applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => 1
+            ]);
+        }
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
