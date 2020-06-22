@@ -8,8 +8,13 @@ Vue.component('applicant-document-form', {
             form: {
                 applicant_id:  '' ,
                 document:  '' ,
+                required: '',
             },
-            mediaCollections: ['supporting-documents'],
+            datePickerConfig: {
+                dateFormat: 'Y-m-d',
+                altFormat: 'd-m-Y',
+            },
+            mediaCollections: ['supporting-documents']
         }
     },
     mounted: function () {

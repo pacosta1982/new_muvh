@@ -302,4 +302,3 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 });
 
 Route::get('/application-tracking', 'TrackingController@index')->name('tracking');
-

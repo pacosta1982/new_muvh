@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Exports\ApplicantsByResolution;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\Report\IndexTracking;
+use App\Http\Requests\Admin\Report\IndexReport;
 use App\Models\Applicant;
 use Brackets\AdminListing\Facades\AdminListing;
 use Maatwebsite\Excel\Facades\Excel;
@@ -17,7 +17,7 @@ class ReportsController extends Controller
         return Excel::download(new ApplicantsByResolution($resolution_number), 'applicants.xlsx');
     }
 
-    public function applicantsByResolution(IndexTracking $request)
+    public function applicantsByResolution(IndexReport $request)
     {
 
         $data = $request->all();
@@ -59,6 +59,5 @@ class ReportsController extends Controller
         return view('admin.report.index', ['data' => $data, 'resolution' => $resolution]);
 
     }
-
 
 }

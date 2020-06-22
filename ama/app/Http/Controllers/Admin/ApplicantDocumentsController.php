@@ -39,7 +39,7 @@ class ApplicantDocumentsController extends Controller
         // create and AdminListing instance for a specific model and
         $data = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
         $request,
-        ['applicant_documents.id', 'document_types.name'],
+        ['applicant_documents.id', 'document_types.name', 'received_at'],
         ['applicant_documents.id', 'document_types.name'],
         function ($query) use ($applicantID,$documentType){
             $query

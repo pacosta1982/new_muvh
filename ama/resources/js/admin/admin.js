@@ -13,6 +13,7 @@ import { Admin } from 'craftable';
 import VModal from 'vue-js-modal'
 import Vue from 'vue';
 import {Tabs, Tab} from 'vue-tabs-component';
+import VueFilterDateFormat from 'vue-filter-date-format';
 
 import './app-components/bootstrap';
 import './index';
@@ -20,6 +21,9 @@ import './index';
 import 'craftable/dist/ui';
 
 import 'vue-tabs-component/docs/resources/tabs-component.css';
+
+import Loading from 'vue-loading-overlay';
+import 'vue-loading-overlay/dist/vue-loading.css';
 
 Vue.component('multiselect', Multiselect);
 
@@ -30,6 +34,18 @@ Vue.use(VModal, { dialog: true, dynamic: true, injectModalsContainer: true });
 Vue.use(VueQuillEditor);
 Vue.use(Notifications);
 Vue.use(VueCookie);
+Vue.use(VueFilterDateFormat);
+
+Vue.use(Loading, {
+    isFullPage : true,
+    backgroundColor: '#000',
+    opacity: 0.7,
+    zIndex: 9999999,
+    loader: 'dots',
+    color : '#fff',
+    width : 70,
+    height : 70,
+})
 
 Vue.component('tabs', Tabs);
 Vue.component('tab', Tab);

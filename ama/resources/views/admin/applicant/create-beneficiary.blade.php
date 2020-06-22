@@ -16,6 +16,7 @@
             :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
             :relationshipselect="{{$relationshipSelect->toJson()}}"
             :showrelationships = true
+            :finddataurl = "'{{ url('admin/applicants') }}'"
             v-cloak
             inline-template>
 

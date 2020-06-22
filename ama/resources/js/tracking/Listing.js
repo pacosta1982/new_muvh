@@ -49,19 +49,17 @@ Vue.component('tracking-form', {
                 nationality: '',
                 government_id:  '' ,
                 marital_status:  '' ,
-                datePickerConfig: {
-                    dateFormat: 'd-m-Y',
-                    altInput: false,
-                    noCalendar: true,
-                    altFormat: 'd.m.Y',
-                    locale: null,
-                },
             },
             datePickerConfig: {
-                dateFormat: 'Y-m-d',
-                altFormat: 'd-m-Y',
+
+                altFormat: 'd.m.Y',
+                altInput: false,
+                noCalendar: true,
             },
 
         }
     },
+    mounted: function () {
+        this.form.birthdate = moment(this.form.birthdate.split(' ')[0], 'YYYY-MM-DD').format('DD/MM/YYYY')
+    }
 });
