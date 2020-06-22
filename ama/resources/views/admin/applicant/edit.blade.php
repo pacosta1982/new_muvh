@@ -12,11 +12,14 @@
                 <applicant-form
                     :action="'{{ url('admin/applicants') }}'"
                     :data = "{{ $applicant->toJson() }}"
+
                     :educationlevels="{{$educationSelect->toJson()}}"
                     :cityselect="{{$citySelect->toJson()}}"
+
                     :diseaseselect="{{$diseaseSelect->toJson()}}"
                     :disabilitiesselect="{{$disabilitySelect->toJson()}}"
                     :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+
                     :showrelationships = false
                     :finddataurl = "'{{ url('admin/applicants') }}'"
                     v-cloak

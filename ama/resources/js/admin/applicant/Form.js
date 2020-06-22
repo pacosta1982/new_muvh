@@ -122,25 +122,33 @@ Vue.component('applicant-form', {
 
             axios.get(this.finddataurl+'/'+this.form.government_id+'/hadbenefit').then(
                 (response) => {
-                    if(parseInt(response.data.message.cod)===1){
+                    if(response.data.error===false){
+                        if(parseInt(response.data.message.cod)===1){
+                            loader.hide();
+                            this.showModal();
+                        }
+                    }else{
+                        this.$notify({ type: 'error', title: 'Error buscando beneficios', text: response.data.message});
                         loader.hide();
-                        this.showModal();
                     }
                 });
 
             axios.get(this.finddataurl+'/'+this.form.government_id+'/identificaciones').then(
                 (response) => {
                     loader.hide();
-                    var data = response.data.message;
-                    this.form.names = data.nombres;
-                    this.form.last_names = data.apellido;
-                    this.form.gender = data.sexo;
-                    this.form.marital_status = data.estadoCivil;
-                    this.form.nationality = data.nacionalidadBean;
-                    var date = new Date(data.fechNacim);
-                    this.form.birthdate = date.toISOString().split('T')[0];
+                    if(response.data.error===false){
+                        var data = response.data.message;
+                        this.form.names = data.nombres;
+                        this.form.last_names = data.apellido;
+                        this.form.gender = data.sexo;
+                        this.form.marital_status = data.estadoCivil;
+                        this.form.nationality = data.nacionalidadBean;
+                        var date = new Date(data.fechNacim);
+                        this.form.birthdate = date.toISOString().split('T')[0];
+                    }else{
+                        this.$notify({ type: 'error', title: 'Error buscando datos', text: response.data.message});
+                    }
                 })
-
         },
         onCancel: function() {
             console.log('User cancelled the loader.')

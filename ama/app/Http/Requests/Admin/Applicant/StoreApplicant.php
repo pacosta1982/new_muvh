@@ -26,8 +26,27 @@ class StoreApplicant extends FormRequest
     public function rules(): array
     {
         return [
-            'names' => ['nullable', 'string'],
+            'names' => ['required', 'string'],
+            'last_names' => ['required', 'string'],
+            'birthdate'  => ['required', 'date'],
+            'gender' => ['required', 'string'],
+            'city_id' => ['required', 'string'],
+            'education_level' => ['required', 'string'],
+            'government_id' => ['required', 'string'],
+            'marital_status' => ['required', 'string'],
+            'pregnant' => ['required', 'string'],
+            'pregnancy_due_date' => ['required', 'string'],
+            'parent_applicant' => ['required', 'string'],
+            'applicant_relationship' => ['required', 'string'],
+            'cadaster ' => ['required', 'string'],
+            'property_id' => ['required', 'string'],
+            'occupation ' => ['required', 'string'],
+            'monthly_income' => ['required', 'string'],
+            'nationality' => ['required', 'string'],
+            'address' => ['required', 'string'],
+            'neighborhood' => ['required', 'string']
         ];
+
     }
 
     /**

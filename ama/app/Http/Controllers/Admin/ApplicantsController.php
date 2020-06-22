@@ -190,6 +190,7 @@ class ApplicantsController extends Controller
 
         $educationSelect = EducationLevel::all();
         $citySelect = City::all();
+
         $diseaseSelect = Disease::all();
         $disabilitySelect = Disability::all();
         $contactMethodSelect = ContactMethod::all();
@@ -307,6 +308,8 @@ class ApplicantsController extends Controller
 
         // Sanitize input
         $sanitized = $request->getSanitized();
+        (dd($request->all()));
+        exit;
 
         /*
   "disease" => array:1 [
@@ -667,47 +670,56 @@ class ApplicantsController extends Controller
 
         $client = new Client();
 
-        $url = "http://10.1.79.7:8080/mbohape-core/sii/security";
-        $res = $client->request('POST', $url, [
-            'http_errors' => true,
-            'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
-            'json' => [
-                'username' => 'senavitatconsultas',
-                'password' => 'S3n4vitat'
-            ],
-        ]);
-
-        if($res->getStatusCode()==200){
-            $json=json_decode($res->getBody(),true);
-            $token=$json['token'];
-
-            $url = 'http://10.1.79.7:8080/frontend-identificaciones/api/persona/obtenerPersonaPorCedula/'.$id;
-            $res = $client->request('GET', $url, [
+        try {
+            $url = "http://10.1.79.7:8080/mbohape-core/sii/security";
+            $res = $client->request('POST', $url, [
+                'connect_timeout' => 10,
                 'http_errors' => true,
-                'headers' => [
-                    'Content-Type' => 'application/json',
-                    'Accept' => 'application/json',
-                    'Authorization' => 'Bearer ' . $token,
+                'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
+                'json' => [
+                    'username' => 'senavitatconsultas',
+                    'password' => 'S3n4vitat'
                 ],
             ]);
 
-            if($res->getStatusCode()==200) {
-                $json=json_decode($res->getBody(),true);
-                return response()->json([
-                    'error' => false,
-                    'message' => $json['obtenerPersonaPorNroCedulaResponse']['return']
+            if ($res->getStatusCode() == 200) {
+                $json = json_decode($res->getBody(), true);
+                $token = $json['token'];
+
+                $url = 'http://10.1.79.7:8080/frontend-identificaciones/api/persona/obtenerPersonaPorCedula/' . $id;
+                $res = $client->request('GET', $url, [
+                    'connect_timeout' => 10,
+                    'http_errors' => true,
+                    'headers' => [
+                        'Content-Type' => 'application/json',
+                        'Accept' => 'application/json',
+                        'Authorization' => 'Bearer ' . $token,
+                    ],
                 ]);
-            }else{
+
+                if ($res->getStatusCode() == 200) {
+                    $json = json_decode($res->getBody(), true);
+                    return response()->json([
+                        'error' => false,
+                        'message' => $json['obtenerPersonaPorNroCedulaResponse']['return']
+                    ]);
+                } else {
+                    return response()->json([
+                        'error' => true,
+                        'message' => 'Error de comunicación en Consulta'
+                    ]);
+                }
+
+            } else {
                 return response()->json([
                     'error' => true,
-                    'message' => 'Error de Consulta'
+                    'message' => 'Error de Autenticación'
                 ]);
             }
-
-        }else{
+        }catch (\Exception $exception){
             return response()->json([
                 'error' => true,
-                'message' => 'Error de Autenticación'
+                'message' => 'Error de comunicación'
             ]);
         }
 
@@ -718,25 +730,32 @@ class ApplicantsController extends Controller
 
         $client = new Client();
 
-        $url = "http://192.168.98.192:8000/api/getexpe/".$id;
-        $res = $client->request('GET', $url, [
-            'http_errors' => true,
-            'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
-        ]);
-
-        if($res->getStatusCode()==200){
-            $json=json_decode($res->getBody(),true);
-            return response()->json([
-                'error' => false,
-                'message' => $json
+        try{
+            $url = "http://192.168.98.192:8000/api/getexpe/".$id;
+            $res = $client->request('GET', $url, [
+                'connect_timeout' => 10,
+                'http_errors' => true,
+                'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
             ]);
-        }else{
+
+            if($res->getStatusCode()==200){
+                $json=json_decode($res->getBody(),true);
+                return response()->json([
+                    'error' => false,
+                    'message' => $json
+                ]);
+            }else{
+                return response()->json([
+                    'error' => true,
+                    'message' => 'Error de Consulta'
+                ]);
+            }
+        }catch (\Exception $exception){
             return response()->json([
                 'error' => true,
-                'message' => 'Error de Consulta'
+                'message' => 'Error de comunicación'
             ]);
         }
-
     }
 
 }
