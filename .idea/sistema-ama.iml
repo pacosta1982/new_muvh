@@ -119,6 +119,7 @@
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/symfony/polyfill-mbstring" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/symfony/polyfill-php72" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/symfony/polyfill-php73" />
+      <excludeFolder url="file://$MODULE_DIR$/ama/vendor/symfony/polyfill-php80" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/symfony/process" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/symfony/routing" />
       <excludeFolder url="file://$MODULE_DIR$/ama/vendor/symfony/service-contracts" />
