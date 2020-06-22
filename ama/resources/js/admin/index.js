@@ -19,4 +19,3 @@ import './construction-entity';
 import './financial-entity';
 import './report';
 import '../tracking';
-

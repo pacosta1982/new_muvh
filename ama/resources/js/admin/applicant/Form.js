@@ -150,8 +150,7 @@ Vue.component('applicant-question-form', {
                     value : '',
                     comment : false,
                     comment_value : '',
-                    values : [],
-                    received_at : false,
+                    values : []
                 },
                 questions:  [] ,
                 booleans: [
@@ -159,10 +158,6 @@ Vue.component('applicant-question-form', {
                     { text: 'Si', value: '1' },
                     { text: 'No', value: '0' },
                 ],
-            },
-            datePickerConfig: {
-                dateFormat: 'Y-m-d',
-                altFormat: 'd-m-Y',
             },
         }
     },
@@ -174,7 +169,6 @@ Vue.component('applicant-question-form', {
 
             var answerValue = this.verifyAnswer(question.id,question.questionnaire_template_id,question.question_type);
             var commentValue = this.verifyComment(question.id,question.questionnaire_template_id);
-            var dateValue = this.verifyDate(question.id,question.questionnaire_template_id);
 
             var values = [];
             if(question.values){
@@ -193,8 +187,6 @@ Vue.component('applicant-question-form', {
                     comment_placeholder : question.comment_placeholder,
                     extended_placeholder : question.extended_placeholder,
                     values : values,
-                    received_at : question.received_at,
-                    received_at_value : dateValue,
             });
 
         }.bind(this));
@@ -230,21 +222,7 @@ Vue.component('applicant-question-form', {
             }
 
             return '';
-        },
-        verifyDate: function (questionid,templateid) {
-
-            var newArray = this.answers.filter(function (answer) {
-                return answer.question_id === questionid &&
-                    answer.applicant_questionnaire_id === templateid;
-            });
-
-            if(newArray.length>0){
-                return newArray[0].received_at;
-            }
-
-            return '';
         }
-
     }
 
 });

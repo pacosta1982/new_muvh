@@ -16,13 +16,6 @@
         <div v-if="errors.has('document_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('document_id') }}</div>
     </div>
 </div>
-<div class="form-group row align-items-center" :class="{'has-danger': errors.has('received_at'), 'has-success': fields.received_at && fields.received_at.valid }">
-    <label for="received_at" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.applicant-document.columns.received_at') }}</label>
-    <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-            <datetime v-model="form.received_at" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('received_at'), 'form-control-success': fields.received_at && fields.received_at.valid}" id="received_at" name="received_at" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
-        <div v-if="errors.has('received_at')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('received_at') }}</div>
-    </div>
-</div>
 <div class="row">
     <div class="form-group col-md-1">
     </div>

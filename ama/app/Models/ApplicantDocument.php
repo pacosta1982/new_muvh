@@ -72,7 +72,7 @@ class ApplicantDocument extends Model implements HasMedia
     /**
      * @var array
      */
-    protected $fillable = ['applicant_id', 'document_id', 'created_at', 'updated_at', 'received_at'];
+    protected $fillable = ['applicant_id', 'document_id', 'created_at', 'updated_at'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -92,7 +92,7 @@ class ApplicantDocument extends Model implements HasMedia
         return $this->belongsTo('App\Models\DocumentType', 'document_id');
     }
 
-    protected $appends = ['resource_url', 'document_url'];
+    protected $appends = ['resource_url'];
 
     /* ************************ ACCESSOR ************************* */
 
@@ -100,14 +100,4 @@ class ApplicantDocument extends Model implements HasMedia
     {
         return url('/admin/applicant-documents/'.$this->getKey());
     }
-
-    public function getDocumentUrlAttribute()
-    {
-        $mediaItems = $this->getMedia('supporting-documents');
-        $publicUrl = isset($mediaItems[0]) ? url($mediaItems[0]->getUrl()): '';
-        return $publicUrl;
-    }
-
-
-
 }

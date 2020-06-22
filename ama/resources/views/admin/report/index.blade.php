@@ -97,4 +97,6 @@
         </div>
     </applicant-listing>
 
+
 @endsection
+

@@ -28,7 +28,6 @@ class UpdateApplicantDocument extends FormRequest
         return [
             'applicant_id' => ['required'],
             'document' => ['required'],
-            'received_at' => ['required']
 
         ];
     }

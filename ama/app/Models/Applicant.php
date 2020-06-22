@@ -47,6 +47,7 @@ class Applicant extends Model
     /**
      * @var array
      */
+
     protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 'financial_entity_eval', 'construction_entity_eval'];
 
     protected $appends = ['resource_url','full_name'];
@@ -69,9 +70,7 @@ class Applicant extends Model
      */
     public function city()
     {
-        return $this->belongsTo(City::class, 'city_id', 'id')->withDefault([
-            'name' => '',
-        ]);;
+        return $this->belongsTo(City::class, 'city_id', 'id');
     }
 
     /**
@@ -80,6 +79,14 @@ class Applicant extends Model
     public function educationLevel()
     {
         return $this->belongsTo('App\Models\EducationLevel', 'education_level');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function relationship()
+    {
+        return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship');
     }
 
     /**
@@ -128,28 +135,6 @@ class Applicant extends Model
     public function applicantStatuses()
     {
         return $this->hasMany('App\Models\ApplicantStatus');
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function relationship()
-    {
-        return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship');
-    }
-
-    public function financial()
-    {
-        return $this->belongsTo('App\Models\FinancialEntity', 'financial_entity')->withDefault([
-            'name' => '',
-        ]);
-    }
-
-    public function construction()
-    {
-        return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity')->withDefault([
-            'name' => '',
-        ]);
     }
 
     /* ************************ ACCESSOR ************************* */

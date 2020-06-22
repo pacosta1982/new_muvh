@@ -9,19 +9,6 @@
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
 
             @if($roles->contains('ama'))
-
-            <li class="nav-title">{{ trans('admin.sidebar.reports') }}</li>
-            <li class="nav-item nav-dropdown">
-                <a class="nav-link nav-dropdown-toggle" href="#">
-                    <i class="nav-icon fa fa-file-text"></i> {{ trans('admin.sidebar.general') }}
-                </a>
-                <ul class="nav-dropdown-items">
-
-                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-by-resolution') }}">{{ trans('admin.reports.actions.applicants-by-resolution') }}</a></li>
-
-                </ul>
-            </li>
-
             <li class="nav-title">{{ trans('brackets/admin-ui::admin.sidebar.settings') }}</li>
             <li class="nav-item nav-dropdown">
                 <a class="nav-link nav-dropdown-toggle" href="#">
