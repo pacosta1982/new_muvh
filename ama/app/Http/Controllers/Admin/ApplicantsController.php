@@ -14,6 +14,9 @@ use App\Http\Requests\Admin\ApplicantDocument\IndexApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\StoreApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\UpdateApplicantDocument;
 use App\Models\Applicant;
+use App\Models\ApplicantContactMethod;
+use App\Models\ApplicantDisability;
+use App\Models\ApplicantDisease;
 use App\Models\ApplicantDocument;
 use App\Models\ApplicantQuestionnaire;
 use App\Models\ApplicantRelationship;
@@ -311,11 +314,35 @@ class ApplicantsController extends Controller
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
 
+
+        $diseases = $sanitized['diseasecomponents'];
+        $disabilities = $sanitized['disabilitycomponents'];
+        $contactmethods = $sanitized['contactcomponents'];
+
         // Store the Applicant
         $applicant = Applicant::create($sanitized);
 
         if($applicant)
         {
+
+            foreach($diseases as $disease){
+                if(!is_null($disease['id'])){
+                    ApplicantDisease::create(['applicant_id' => $applicant->id, 'disease_id' => $disease['id']['id']]);
+                }
+            }
+
+            foreach($disabilities as $disability){
+                if(!is_null($disability['id'])){
+                    ApplicantDisability::create(['applicant_id' => $applicant->id, 'disability_id' => $disability['id']['id']]);
+                }
+            }
+
+            foreach($contactmethods as $contactmethod){
+                if(!is_null($contactmethod['id'])){
+                    ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
+                }
+            }
+
             ApplicantStatus::create([
                 'applicant_id' => $applicant->id,
                 'user_id' => Auth::user()->id,
