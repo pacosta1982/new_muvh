@@ -9,7 +9,7 @@
                     <div class="input-group" style="display: flex">
 
                         <multiselect
-                            name="diseasecomponents[][id]"
+                            name="diseases[][id]"
                             v-model="disease.id"
                             :options="diseases"
                             :multiple="false"

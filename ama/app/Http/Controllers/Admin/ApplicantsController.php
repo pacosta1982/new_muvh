@@ -315,6 +315,9 @@ class ApplicantsController extends Controller
         $sanitized['education_level'] = $request->getEducationLevelId();
 
 
+        dd($sanitized);
+
+
         $diseases = $sanitized['diseasecomponents'];
         $disabilities = $sanitized['disabilitycomponents'];
         $contactmethods = $sanitized['contactcomponents'];
@@ -464,6 +467,27 @@ class ApplicantsController extends Controller
         $disabilities = Disability::all();
         $contactmethods= ContactMethod::all();
 
+        $aux = [];
+        foreach ($applicant->applicantDiseases as $key => $disease){
+            $aux[$key]['id'] = $disease->disease->toArray();
+            $aux[$key]['description'] = '';
+        }
+        $saveddiseases = $aux;
+
+        $aux = [];
+        foreach ($applicant->applicantDisabilities as $key => $disability){
+            $aux[$key]['id'] = $disability->disability->toArray();
+            $aux[$key]['description'] = '';
+        }
+        $saveddisabilities = $aux;
+
+        $aux = [];
+        foreach ($applicant->applicantContactMethods as $key => $method){
+            $aux[$key]['id'] = $method->contactMethod->toArray();
+            $aux[$key]['description'] = $method->toArray()['description'];
+        }
+        $savedcontactmethods = $aux;
+
         $questionnaireID = 1;
         $questions = QuestionnaireTemplate::where('id',$questionnaireID)->with('questionnaireTemplateQuestions')->get();
 
@@ -474,7 +498,6 @@ class ApplicantsController extends Controller
                 $answers = $applicantQ[0]->applicantAnswers;
             }
         }
-
 
         $questionnaireID = 2;
         $questions2 = QuestionnaireTemplate::where('id',$questionnaireID)->with('questionnaireTemplateQuestions')->get();
@@ -551,6 +574,9 @@ class ApplicantsController extends Controller
             'disabilities' => $disabilities,
             'contactmethods' => $contactmethods,
             'cities' => $cities,
+            'saveddiseases' => json_encode($saveddiseases),
+            'saveddisabilities' => json_encode($saveddisabilities),
+            'savedcontactmethods' => json_encode($savedcontactmethods),
             'questions' => $questions,
             'answers' => $answers,
             'questions2' => $questions2,

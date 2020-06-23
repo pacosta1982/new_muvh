@@ -114139,10 +114139,12 @@ Vue.component('applicant-form', {
         contactmethod: '',
         applicantrelationship: '',
         diseasecomponent: {
-          id: ''
+          id: '',
+          description: ''
         },
         disabilitycomponent: {
-          id: ''
+          id: '',
+          description: ''
         },
         contactcomponent: {
           id: '',

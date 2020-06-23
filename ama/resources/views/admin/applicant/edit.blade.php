@@ -20,6 +20,10 @@
                     :disabilities="{{$disabilities->toJson()}}"
                     :contactmethods="{{$contactmethods->toJson()}}"
 
+                    :saveddiseases="{{ $saveddiseases }}"
+                    :saveddisabilities="{{ $saveddisabilities }}"
+                    :savedcontactmethods="{{ $savedcontactmethods }}"
+
                     :showrelationships = false
                     :finddataurl = "'{{ url('admin/applicants') }}'"
                     v-cloak

@@ -34,9 +34,11 @@ Vue.component('applicant-form', {
 
                 diseasecomponent: {
                     id: '',
+                    description: '',
                 },
                 disabilitycomponent: {
                     id: '',
+                    description: '',
                 },
                 contactcomponent: {
                     id: '',
