@@ -314,10 +314,6 @@ class ApplicantsController extends Controller
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
 
-
-        dd($sanitized);
-
-
         $diseases = $sanitized['diseasecomponents'];
         $disabilities = $sanitized['disabilitycomponents'];
         $contactmethods = $sanitized['contactcomponents'];
@@ -327,6 +323,8 @@ class ApplicantsController extends Controller
 
         if($applicant)
         {
+            try{
+
 
             foreach($diseases as $disease){
                 if(!is_null($disease['id'])){
@@ -341,9 +339,11 @@ class ApplicantsController extends Controller
             }
 
             foreach($contactmethods as $contactmethod){
-                if(!is_null($contactmethod['id'])){
+                if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
                     ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                 }
+            }}catch (\Exception $exception){
+                dd($exception->getMessage());
             }
 
             ApplicantStatus::create([
@@ -365,69 +365,6 @@ class ApplicantsController extends Controller
 
         // Sanitize input
         $sanitized = $request->getSanitized();
-
-        /*
-  "disease" => array:1 [
-    "id" => null
-  ]
-  "disability" => array:1 [
-    "id" => null
-  ]
-  "contact" => array:2 [
-    "id" => null
-    "description" => null
-  ]
-  "datePickerConfig" => array:5 [
-    "dateFormat" => "d-m-Y"
-    "altInput" => false
-    "noCalendar" => true
-    "altFormat" => "d.m.Y"
-    "locale" => null
-  ]
-  "diseases" => array:1 [
-    0 => array:1 [
-      "id" => null
-    ]
-  ]
-  "disabilities" => array:1 [
-    0 => array:1 [
-      "id" => null
-    ]
-  ]
-  "contacts" => array:1 [
-    0 => array:1 [
-      "id" => null
-    ]
-  ]
-  "address" => "Tte Molinas"
-  "wysiwygMedia" => []
-]*/
-
-        $data = $request->all();
-
-
-        // Store the Applicant
-        //$applicant = Applicant::create($sanitized);
-
-        $applicant = Applicant::create([
-            "names" => $data["names"],
-            "last_names" => $data["last_names"],
-            //"birthdate" => $data["birthdate"],
-            "gender" => $data["gender"],
-            "city_id" => isset($data["city_id"]["id"])?$data["city_id"]["id"]:null,
-            "nationality" => $data["nationality"],
-            "education_level" => isset($data["education_level"]["id"])?$data["education_level"]["id"]:null,
-            "government_id" => $data["government_id"],
-            "marital_status" => "M",
-            "pregnant" => $data["pregnant"],
-            "pregnancy_due_date" => $data["pregnancy_due_date"],
-            "parent_applicant" => $id,
-            "applicant_relationship" => $data["applicant_relationship"],
-            "cadaster" => $data["cadaster"],
-            "property_id" => $data["property_id"],
-            "occupation" => $data["occupation"],
-            "occupation" => $data["occupation"],
-        ]);
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants/'.$id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
@@ -470,14 +407,12 @@ class ApplicantsController extends Controller
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease){
             $aux[$key]['id'] = $disease->disease->toArray();
-            $aux[$key]['description'] = '';
         }
         $saveddiseases = $aux;
 
         $aux = [];
         foreach ($applicant->applicantDisabilities as $key => $disability){
             $aux[$key]['id'] = $disability->disability->toArray();
-            $aux[$key]['description'] = '';
         }
         $saveddisabilities = $aux;
 
@@ -588,6 +523,14 @@ class ApplicantsController extends Controller
         ]);
     }
 
+
+    private function getIDs($data){
+        $diseases = collect($data)->map(function ($item, $key) {
+            return $item['id'];
+        });
+        return $diseases->pluck('id');
+    }
+
     /**
      * Update the specified resource in storage.
      *
@@ -597,13 +540,42 @@ class ApplicantsController extends Controller
      */
     public function update(UpdateApplicant $request, Applicant $applicant)
     {
-        // Sanitize input
+
         $sanitized = $request->getSanitized();
 
+        dd($sanitized);
+
+        $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
 
+        $diseases = $sanitized['diseasecomponents'];
+        $disabilities = $sanitized['disabilitycomponents'];
+        $contactmethods = $sanitized['contactcomponents'];
+
+        ApplicantDisease::where('applicant_id', $applicant->id)->delete();
+        ApplicantDisability::where('applicant_id', $applicant->id)->delete();
+        ApplicantContactMethod::where('applicant_id', $applicant->id)->delete();
+
         // Update changed values Applicant
-        $applicant->update($sanitized);
+        if($applicant->update($sanitized)){
+            foreach($diseases as $disease){
+                if(!is_null($disease['id'])){
+                    ApplicantDisease::create(['applicant_id' => $applicant->id, 'disease_id' => $disease['id']['id']]);
+                }
+            }
+
+            foreach($disabilities as $disability){
+                if(!is_null($disability['id'])){
+                    ApplicantDisability::create(['applicant_id' => $applicant->id, 'disability_id' => $disability['id']['id']]);
+                }
+            }
+
+            foreach($contactmethods as $contactmethod){
+                if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
+                    ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
+                }
+            }
+        }
 
         if ($request->ajax()) {
             return [

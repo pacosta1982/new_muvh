@@ -10,7 +10,10 @@
         <tabs>
             <tab name="Postulante">
                 <applicant-form
-                    :action="'{{ url('admin/applicants') }}'"
+
+                    key = "componentKey"
+
+                    :action="'{{ $applicant->resource_url }}'"
                     :data = "{{ $applicant->toJson() }}"
 
                     :cities="{{$cities->toJson()}}"
@@ -26,6 +29,7 @@
 
                     :showrelationships = false
                     :finddataurl = "'{{ url('admin/applicants') }}'"
+
                     v-cloak
                     inline-template>
 
@@ -575,6 +579,7 @@
                     </applicant-question-form>
             </tab>
             @endif
+            <!--
             <tab name="Confirmar">
                 @if($roles->contains('ama'))
                     <applicant-form
@@ -709,6 +714,7 @@
                     </applicant-form>
                 @endif
             </tab>
+            -->
         </tabs>
     </div>
 

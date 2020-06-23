@@ -114139,16 +114139,13 @@ Vue.component('applicant-form', {
         contactmethod: '',
         applicantrelationship: '',
         diseasecomponent: {
-          id: '',
-          description: ''
+          id: ''
         },
         disabilitycomponent: {
-          id: '',
-          description: ''
+          id: ''
         },
         contactcomponent: {
-          id: '',
-          description: ''
+          id: ''
         },
         datePickerConfig: {
           dateFormat: 'd-m-Y',
@@ -114171,11 +114168,14 @@ Vue.component('applicant-form', {
       datePickerConfig: {
         dateFormat: 'Y-m-d',
         altFormat: 'd-m-Y'
-      }
+      },
+      componentKey: 0
     };
   },
-  mounted: function mounted() {
+  created: function created() {
+    //console.error(this.saveddiseases);
     if (typeof this.saveddiseases !== 'undefined') {
+      //console.error('trajo valores');
       this.form.diseasecomponents = this.saveddiseases;
     }
 
@@ -114206,11 +114206,22 @@ Vue.component('applicant-form', {
     }
   },
   methods: {
+    forceRerender: function forceRerender() {
+      console.error('force');
+      this.componentKey += 1;
+    },
     addNewDisease: function addNewDisease() {
-      this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
+      //console.error('agregar');
+      //this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
+      this.form.diseasecomponents.push(Vue.util.extend({}, {
+        id: ''
+      })); //console.error(this.form.diseasecomponents);
+
+      this.forceRerender();
     },
     deleteDisease: function deleteDisease(index) {
       Vue["delete"](this.form.diseasecomponents, index);
+      this.forceRerender();
     },
     addNewDisability: function addNewDisability() {
       this.form.disabilitycomponents.push(Vue.util.extend({}, this.form.disabilitycomponent));

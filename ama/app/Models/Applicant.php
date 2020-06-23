@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 /**
  * @property integer $id
@@ -49,11 +50,16 @@ class Applicant extends Model
      */
     protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 'financial_entity_eval', 'construction_entity_eval'];
 
-    protected $appends = ['resource_url','full_name'];
+    protected $appends = ['resource_url','full_name', 'birthdate'];
     protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel'];
 
     public function getFullNameAttribute(){
         return "{$this->names} {$this->last_names}";
+    }
+
+    public function getBirthdateAttribute()
+    {
+        return isset($this->attributes['birthdate']) ? (new Carbon($this->attributes['birthdate']))->format('Y-m-d') : null;
     }
 
     /**

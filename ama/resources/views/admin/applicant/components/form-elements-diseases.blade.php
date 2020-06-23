@@ -1,12 +1,14 @@
 <div class="card">
     <div class="card-header">
-        <i class="fa fa-check"></i>{{ trans('admin.disease.title') }}
+        <i class="fa fa-check"></i>   {{ trans('admin.disease.title') }}
     </div>
     <div class="card-block">
         <div v-for="(disease, index) in form.diseasecomponents">
             <div class="row">
                 <div class="form-group col-sm-12">
                     <div class="input-group" style="display: flex">
+
+                        <input type="text" :value="form.diseasecomponents.length">
 
                         <multiselect
                             name="diseases[][id]"

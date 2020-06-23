@@ -26,23 +26,32 @@ class UpdateApplicant extends FormRequest
     public function rules(): array
     {
         return [
-            'names' => ['nullable', 'string'],
-            'last_names' => ['nullable', 'string'],
-            'birthdate' => ['nullable', 'date'],
-            'gender' => ['nullable', 'string'],
-            'state_id' => ['nullable', 'string'],
-            'city_id' => ['nullable', 'string'],
-            'education_level' => ['required'],
-            'government_id' => ['nullable', 'string'],
-            'marital_status' => ['nullable', 'string'],
-            'pregnant' => ['nullable', 'boolean'],
-            'pregnancy_due_date' => ['nullable', 'string'],
-            'parent_applicant' => ['nullable', 'string'],
-            'applicant_relationship' => ['nullable', 'string'],
-            'cadaster' => ['nullable', 'string'],
-            'property_id' => ['nullable', 'string'],
-            'occupation' => ['nullable', 'string'],
-            'monthly_income' => ['nullable', 'numeric'],
+
+            'names' => ['required', 'string'],
+            'last_names' => ['required', 'string'],
+            'birthdate'  => ['required', 'date'],
+            'gender' => ['required', 'string'],
+            'nationality' => ['required', 'string'],
+            'government_id' => ['required', 'string'],
+            'marital_status' => ['required', 'string'],
+            'pregnant' => ['required', 'bool'],
+            'pregnancy_due_date' => ['nullable', 'int'],
+            'parent_applicant' => ['nullable', 'int'],
+            'property_id' => ['required', 'string'],
+            'monthly_income' => ['required', 'numeric'],
+            'address' => ['required', 'string'],
+            'neighborhood' => ['required', 'string'],
+
+            'city' => ['required'],
+            'educationlevel' => ['required'],
+            'applicantrelationship' => ['sometimes'],
+
+            'cadaster' => ['required', 'string'],
+            'occupation' => ['required', 'string'],
+
+            'diseasecomponents' => ['sometimes', 'array'],
+            'disabilitycomponents' => ['sometimes', 'array'],
+            'contactcomponents' => ['sometimes', 'array'],
 
         ];
     }
@@ -64,16 +73,16 @@ class UpdateApplicant extends FormRequest
 
     public function getEducationLevelId()
     {
-        if ($this->has('education_level')) {
-            return $this->get('education_level')['id'];
+        if ($this->has('educationlevel')) {
+            return $this->get('educationlevel')['id'];
         }
         return null;
     }
 
     public function getCityId()
     {
-        if ($this->has('city_id')) {
-            return $this->get('city_id')['id'];
+        if ($this->has('city')) {
+            return $this->get('city')['id'];
         }
         return null;
     }

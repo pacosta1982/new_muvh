@@ -34,15 +34,12 @@ Vue.component('applicant-form', {
 
                 diseasecomponent: {
                     id: '',
-                    description: '',
                 },
                 disabilitycomponent: {
                     id: '',
-                    description: '',
                 },
                 contactcomponent: {
                     id: '',
-                    description: '',
                 },
 
                 datePickerConfig: {
@@ -66,20 +63,27 @@ Vue.component('applicant-form', {
             datePickerConfig: {
                 dateFormat: 'Y-m-d',
                 altFormat: 'd-m-Y',
-            }
+            },
+
+            componentKey: 0,
         }
     },
-    mounted: function () {
+    created: function () {
 
+        //console.error(this.saveddiseases);
         if(typeof this.saveddiseases !== 'undefined') {
+            //console.error('trajo valores');
             this.form.diseasecomponents = this.saveddiseases;
         }
+
         if(typeof this.saveddisabilities !== 'undefined') {
             this.form.disabilitycomponents = this.saveddisabilities;
         }
+
         if(typeof this.savedcontactmethods !== 'undefined') {
             this.form.contactcomponents = this.savedcontactmethods;
         }
+
         if(typeof this.form.diseasecomponents == 'undefined' || this.form.diseasecomponents.length === 0 ){
             this.form.diseasecomponents = [{ id:''}];
         }
@@ -90,15 +94,25 @@ Vue.component('applicant-form', {
             this.form.contactcomponents = [{ id:''}];
         }
 
-    }
-
-    ,
+    },
     methods: {
-        addNewDisease: function () {
-            this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
+
+        forceRerender: function () {
+            console.error('force');
+            this.componentKey += 1;
         },
+
+        addNewDisease: function () {
+            //console.error('agregar');
+            //this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
+            this.form.diseasecomponents.push(Vue.util.extend({}, { id:''} ));
+            //console.error(this.form.diseasecomponents);
+            this.forceRerender();
+        },
+
         deleteDisease: function (index) {
             Vue.delete(this.form.diseasecomponents, index);
+            this.forceRerender();
         },
         addNewDisability: function () {
             this.form.disabilitycomponents.push(Vue.util.extend({}, this.form.disabilitycomponent))

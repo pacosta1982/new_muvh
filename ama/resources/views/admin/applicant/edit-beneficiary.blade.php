@@ -8,7 +8,8 @@
 
     <div class="container-xl">
         <applicant-form
-            :action="'{{ url('admin/applicants') }}'"
+
+            :action="'{{ $applicant->resource_url }}'"
             :data = "{{ $applicant->toJson() }}"
             :educationlevels="{{$educationSelect->toJson()}}"
             :cityselect="{{$citySelect->toJson()}}"
