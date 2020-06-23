@@ -114124,8 +114124,8 @@ Vue.component('applicant-form', {
         government_id: '',
         marital_status: '',
         pregnant: 0,
-        pregnancy_due_date: '',
-        parent_applicant: '',
+        pregnancy_due_date: null,
+        parent_applicant: null,
         cadaster: '',
         property_id: '',
         occupation: '',
@@ -114185,20 +114185,20 @@ Vue.component('applicant-form', {
       this.form.contactcomponents = this.savedcontactmethods;
     }
 
-    if (typeof this.form.diseases == 'undefined' || this.form.diseases.length === 0) {
-      this.form.diseases = [{
+    if (typeof this.form.diseasecomponents == 'undefined' || this.form.diseasecomponents.length === 0) {
+      this.form.diseasecomponents = [{
         id: ''
       }];
     }
 
-    if (typeof this.form.disabilities == 'undefined' || this.form.disabilities.length === 0) {
-      this.form.disabilities = [{
+    if (typeof this.form.disabilitycomponents == 'undefined' || this.form.disabilitycomponents.length === 0) {
+      this.form.disabilitycomponents = [{
         id: ''
       }];
     }
 
-    if (typeof this.form.contacts == 'undefined' || this.form.contacts.length === 0) {
-      this.form.contacts = [{
+    if (typeof this.form.contactcomponents == 'undefined' || this.form.contactcomponents.length === 0) {
+      this.form.contactcomponents = [{
         id: ''
       }];
     }

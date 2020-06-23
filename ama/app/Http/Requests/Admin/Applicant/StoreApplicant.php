@@ -26,25 +26,33 @@ class StoreApplicant extends FormRequest
     public function rules(): array
     {
         return [
+
             'names' => ['required', 'string'],
             'last_names' => ['required', 'string'],
             'birthdate'  => ['required', 'date'],
             'gender' => ['required', 'string'],
-            'city_id' => ['required', 'string'],
-            'education_level' => ['required', 'string'],
+            'nationality' => ['required', 'string'],
             'government_id' => ['required', 'string'],
             'marital_status' => ['required', 'string'],
-            'pregnant' => ['required', 'string'],
-            'pregnancy_due_date' => ['required', 'string'],
-            'parent_applicant' => ['required', 'string'],
-            'applicant_relationship' => ['required', 'string'],
-            'cadaster ' => ['required', 'string'],
+            'pregnant' => ['required', 'bool'],
+            'pregnancy_due_date' => ['nullable', 'int'],
+            'parent_applicant' => ['nullable', 'int'],
             'property_id' => ['required', 'string'],
-            'occupation ' => ['required', 'string'],
-            'monthly_income' => ['required', 'string'],
-            'nationality' => ['required', 'string'],
+            'monthly_income' => ['required', 'numeric'],
             'address' => ['required', 'string'],
-            'neighborhood' => ['required', 'string']
+            'neighborhood' => ['required', 'string'],
+
+            'city' => ['required'],
+            'educationlevel' => ['required'],
+            'applicantrelationship' => ['sometimes'],
+
+            'cadaster' => ['required', 'string'],
+            'occupation' => ['required', 'string'],
+
+            'diseasecomponents' => ['sometimes', 'array'],
+            'disabilitycomponents' => ['sometimes', 'array'],
+            'contactcomponents' => ['sometimes', 'array'],
+
         ];
 
     }

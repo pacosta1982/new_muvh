@@ -188,14 +188,13 @@ class ApplicantsController extends Controller
 
         $this->authorize('admin.applicant.create');
 
-        $educationSelect = EducationLevel::all();
-        $citySelect = City::all();
+        $cities = City::all();
+        $educationlevels = EducationLevel::all();
+        $diseases = Disease::all();
+        $disabilities = Disability::all();
+        $contactmethods= ContactMethod::all();
 
-        $diseaseSelect = Disease::all();
-        $disabilitySelect = Disability::all();
-        $contactMethodSelect = ContactMethod::all();
-
-        return view('admin.applicant.create', compact( 'citySelect', 'educationSelect', 'diseaseSelect', 'disabilitySelect', 'contactMethodSelect'));
+        return view('admin.applicant.create', compact( 'cities', 'educationlevels', 'diseases', 'disabilities', 'contactmethods'));
 
     }
 
@@ -308,7 +307,7 @@ class ApplicantsController extends Controller
 
         // Sanitize input
         $sanitized = $request->getSanitized();
-        (dd($request->all()));
+        (dd($sanitized));
         exit;
 
         /*

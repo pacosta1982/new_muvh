@@ -12,12 +12,12 @@
                 <applicant-form
                     :action="'{{ url('admin/applicants') }}'"
 
-                    :cityselect="{{$citySelect->toJson()}}"
-                    :educationlevels="{{$educationSelect->toJson()}}"
+                    :cities="{{$cities->toJson()}}"
+                    :educationlevels="{{$educationlevels->toJson()}}"
 
-                    :diseaseselect="{{$diseaseSelect->toJson()}}"
-                    :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-                    :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+                    :diseases="{{$diseases->toJson()}}"
+                    :disabilities="{{$disabilities->toJson()}}"
+                    :contactmethods="{{$contactmethods->toJson()}}"
 
                     :showrelationships = false
                     :finddataurl = "'{{ url('admin/applicants') }}'"
