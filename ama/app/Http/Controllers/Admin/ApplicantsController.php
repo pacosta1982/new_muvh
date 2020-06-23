@@ -307,71 +307,12 @@ class ApplicantsController extends Controller
 
         // Sanitize input
         $sanitized = $request->getSanitized();
-        (dd($sanitized));
-        exit;
 
-        /*
-  "disease" => array:1 [
-    "id" => null
-  ]
-  "disability" => array:1 [
-    "id" => null
-  ]
-  "contact" => array:2 [
-    "id" => null
-    "description" => null
-  ]
-  "datePickerConfig" => array:5 [
-    "dateFormat" => "d-m-Y"
-    "altInput" => false
-    "noCalendar" => true
-    "altFormat" => "d.m.Y"
-    "locale" => null
-  ]
-  "diseases" => array:1 [
-    0 => array:1 [
-      "id" => null
-    ]
-  ]
-  "disabilities" => array:1 [
-    0 => array:1 [
-      "id" => null
-    ]
-  ]
-  "contacts" => array:1 [
-    0 => array:1 [
-      "id" => null
-    ]
-  ]
-  "address" => "Tte Molinas"
-  "wysiwygMedia" => []
-]*/
-
-        $data = $request->all();
-
+        $sanitized['city_id'] = $request->getCityId();
+        $sanitized['education_level'] = $request->getEducationLevelId();
 
         // Store the Applicant
-        //$applicant = Applicant::create($sanitized);
-
-        $applicant = Applicant::create([
-            "names" => $data["names"],
-            "last_names" => $data["last_names"],
-            //"birthdate" => $data["birthdate"],
-            "gender" => $data["gender"],
-            "city_id" => isset($data["city_id"]["id"])?$data["city_id"]["id"]:null,
-            "nationality" => $data["nationality"],
-            "education_level" => isset($data["education_level"]["id"])?$data["education_level"]["id"]:null,
-            "government_id" => $data["government_id"],
-            "marital_status" => "M",
-            "pregnant" => $data["pregnant"],
-            "pregnancy_due_date" => $data["pregnancy_due_date"],
-            "parent_applicant" => $data["parent_applicant"],
-            "applicant_relationship" => $data["applicant_relationship"],
-            "cadaster" => $data["cadaster"],
-            "property_id" => $data["property_id"],
-            "occupation" => $data["occupation"],
-            "financial_entity" => Auth::user()->financial_entity,
-        ]);
+        $applicant = Applicant::create($sanitized);
 
         if($applicant)
         {
@@ -490,12 +431,11 @@ class ApplicantsController extends Controller
     {
         $this->authorize('admin.applicant.edit', $applicant);
 
-        $educationSelect = EducationLevel::all();
-        $citySelect = City::all();
-        $diseaseSelect = Disease::all();
-        $disabilitySelect = Disability::all();
-        $contactMethodSelect = ContactMethod::all();
-        $atcSelect = ConstructionEntity::all();
+        $cities = City::all();
+        $educationlevels = EducationLevel::all();
+        $diseases = Disease::all();
+        $disabilities = Disability::all();
+        $contactmethods= ContactMethod::all();
 
         $questionnaireID = 1;
         $questions = QuestionnaireTemplate::where('id',$questionnaireID)->with('questionnaireTemplateQuestions')->get();
@@ -579,11 +519,11 @@ class ApplicantsController extends Controller
 
         return view('admin.applicant.edit', [
             'applicant' => $applicant,
-            'educationSelect' => $educationSelect,
-            'diseaseSelect' => $diseaseSelect,
-            'disabilitySelect' => $disabilitySelect,
-            'contactMethodSelect' => $contactMethodSelect,
-            'citySelect' => $citySelect,
+            'educationlevels' => $educationlevels,
+            'diseases' => $diseases,
+            'disabilities' => $disabilities,
+            'contactmethods' => $contactmethods,
+            'cities' => $cities,
             'questions' => $questions,
             'answers' => $answers,
             'questions2' => $questions2,
@@ -592,7 +532,6 @@ class ApplicantsController extends Controller
             'finDocuments' => $finDocuments,
             'techDocuments' => $techDocuments,
             'beneficiaries' => $beneficiaries,
-            'atcSelect' => $atcSelect
         ]);
     }
 

@@ -10,7 +10,7 @@
     <div class="form-group col-sm-4">
         <label for="education_level">ATC</label>
 
-        <multiselect
+        <!--<multiselect
             v-model="form.atc"
             :options="atcselect"
             :multiple="false"
@@ -19,7 +19,7 @@
             :taggable="true"
             tag-placeholder=""
             placeholder="{{ trans('admin.applicant.actions.search')  }}">
-        </multiselect>
+        </multiselect>-->
 
         <div v-if="errors.has('education_level')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('education_level') }}</div>
     </div>

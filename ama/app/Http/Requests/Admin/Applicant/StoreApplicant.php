@@ -73,16 +73,16 @@ class StoreApplicant extends FormRequest
 
     public function getEducationLevelId()
     {
-        if ($this->has('education_level')) {
-            return $this->get('education_level')['id'];
+        if ($this->has('educationlevel')) {
+            return $this->get('educationlevel')['id'];
         }
         return null;
     }
 
     public function getCityId()
     {
-        if ($this->has('city_id')) {
-            return $this->get('city_id')['id'];
+        if ($this->has('city')) {
+            return $this->get('city')['id'];
         }
         return null;
     }

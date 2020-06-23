@@ -50,7 +50,7 @@ class Applicant extends Model
     protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 'financial_entity_eval', 'construction_entity_eval'];
 
     protected $appends = ['resource_url','full_name'];
-    protected $with = ['relationship', 'financial', 'construction'];
+    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel'];
 
     public function getFullNameAttribute(){
         return "{$this->names} {$this->last_names}";
@@ -77,7 +77,7 @@ class Applicant extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function educationLevel()
+    public function educationlevel()
     {
         return $this->belongsTo('App\Models\EducationLevel', 'education_level');
     }

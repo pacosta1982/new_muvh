@@ -13,12 +13,12 @@
                     :action="'{{ url('admin/applicants') }}'"
                     :data = "{{ $applicant->toJson() }}"
 
-                    :educationlevels="{{$educationSelect->toJson()}}"
-                    :cityselect="{{$citySelect->toJson()}}"
+                    :cities="{{$cities->toJson()}}"
+                    :educationlevels="{{$educationlevels->toJson()}}"
 
-                    :diseaseselect="{{$diseaseSelect->toJson()}}"
-                    :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-                    :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+                    :diseases="{{$diseases->toJson()}}"
+                    :disabilities="{{$disabilities->toJson()}}"
+                    :contactmethods="{{$contactmethods->toJson()}}"
 
                     :showrelationships = false
                     :finddataurl = "'{{ url('admin/applicants') }}'"
@@ -576,12 +576,13 @@
                     <applicant-form
                     :action="'{{ url('admin/applicants') }}'"
                     :data = "{{ $applicant->toJson() }}"
-                    :educationlevels="{{$educationSelect->toJson()}}"
-                    :cityselect="{{$citySelect->toJson()}}"
-                    :diseaseselect="{{$diseaseSelect->toJson()}}"
-                    :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-                    :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
-                    :atcselect="{{$atcSelect->toJson()}}"
+
+                    :cities="{{$cities->toJson()}}"
+                    :educationlevels="{{$educationlevels->toJson()}}"
+                    :diseases="{{$diseases->toJson()}}"
+                    :disabilities="{{$disabilities->toJson()}}"
+                    :contactmethods="{{$contactmethods->toJson()}}"
+
                     :showrelationships = false
                     v-cloak
                     inline-template>
@@ -619,11 +620,13 @@
                     <applicant-form
                             :action="'{{ url('admin/applicants') }}'"
                             :data = "{{ $applicant->toJson() }}"
-                            :educationlevels="{{$educationSelect->toJson()}}"
-                            :cityselect="{{$citySelect->toJson()}}"
-                            :diseaseselect="{{$diseaseSelect->toJson()}}"
-                            :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-                            :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+
+                            :cities="{{$cities->toJson()}}"
+                            :educationlevels="{{$educationlevels->toJson()}}"
+                            :diseases="{{$diseases->toJson()}}"
+                            :disabilities="{{$disabilities->toJson()}}"
+                            :contactmethods="{{$contactmethods->toJson()}}"
+
                             :showrelationships = false
                             v-cloak
                             inline-template>
@@ -661,11 +664,13 @@
                     <applicant-form
                         :action="'{{ url('admin/applicants') }}'"
                         :data = "{{ $applicant->toJson() }}"
-                        :educationlevels="{{$educationSelect->toJson()}}"
-                        :cityselect="{{$citySelect->toJson()}}"
-                        :diseaseselect="{{$diseaseSelect->toJson()}}"
-                        :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-                        :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+
+                        :cities="{{$cities->toJson()}}"
+                        :educationlevels="{{$educationlevels->toJson()}}"
+                        :diseases="{{$diseases->toJson()}}"
+                        :disabilities="{{$disabilities->toJson()}}"
+                        :contactmethods="{{$contactmethods->toJson()}}"
+
                         :showrelationships = false
                         v-cloak
                         inline-template>
