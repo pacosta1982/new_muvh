@@ -2,9 +2,8 @@ import AppForm from '../app-components/Form/AppForm';
 
 Vue.component('applicant-form', {
     mixins: [AppForm],
-    props: ['atcselect','relationshipselect','diseaselist', 'disabilitylist', 'contactlist', 'cityselect',
-        'showrelationships', 'educationlevels', 'diseaseselect', 'disabilitiesselect', 'contactmethodsselect',
-        'finddataurl'
+    props: ['cities', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships',
+            'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl','showrelationships'
     ],
     data: function() {
         return {
@@ -13,27 +12,31 @@ Vue.component('applicant-form', {
                 last_names:  '' ,
                 birthdate:  '' ,
                 gender:  '' ,
-                city_id:  '' ,
                 nationality: '',
-                education_level:  '' ,
-                relationship: '',
                 government_id:  '' ,
                 marital_status:  '' ,
                 pregnant:  0 ,
                 pregnancy_due_date:  '' ,
                 parent_applicant:  '' ,
-                applicant_relationship:  '' ,
                 cadaster:  '' ,
                 property_id:  '' ,
                 occupation:  '' ,
-                monthly_income:  '' ,
-                disease: {
+                monthly_income:  '',
+                address: '',
+                neighborhood: '',
+                city:  '' ,
+                educationlevel:  '',
+                disease: '',
+                disability: '',
+                contactmethod: '',
+                applicantrelationship: '',
+                diseasecomponent: {
                     id: '',
                 },
-                disability: {
+                disabilitycomponent: {
                     id: '',
                 },
-                contact: {
+                contactcomponent: {
                     id: '',
                     description: '',
                 },
@@ -43,12 +46,11 @@ Vue.component('applicant-form', {
                     noCalendar: true,
                     altFormat: 'd.m.Y',
                     locale: null,
-
                 },
-                diseases: [],
-                disabilities: [],
-                contacts: [],
-                atc: '',
+                diseasecomponents: [],
+                disabilitycomponents: [],
+                contactcomponents: [],
+
             },
 
             pregnantOption: [
@@ -64,14 +66,14 @@ Vue.component('applicant-form', {
     },
     mounted: function () {
 
-        if(typeof this.diseaselist !== 'undefined') {
-            this.form.diseases = this.diseaselist;
+        if(typeof this.saveddiseases !== 'undefined') {
+            this.form.diseasecomponents = this.saveddiseases;
         }
-        if(typeof this.disabilitylist !== 'undefined') {
-            this.form.disabilities = this.disabilitylist;
+        if(typeof this.saveddisabilities !== 'undefined') {
+            this.form.disabilitycomponents = this.saveddisabilities;
         }
-        if(typeof this.contactlist !== 'undefined') {
-            this.form.contacts = this.contactlist;
+        if(typeof this.savedcontactmethods !== 'undefined') {
+            this.form.contactcomponents = this.savedcontactmethods;
         }
         if(typeof this.form.diseases == 'undefined' || this.form.diseases.length === 0 ){
             this.form.diseases = [{ id:''}];
@@ -88,22 +90,22 @@ Vue.component('applicant-form', {
     ,
     methods: {
         addNewDisease: function () {
-            this.form.diseases.push(Vue.util.extend({}, this.form.disease));
+            this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
         },
         deleteDisease: function (index) {
-            Vue.delete(this.form.diseases, index);
+            Vue.delete(this.form.diseasecomponents, index);
         },
         addNewDisability: function () {
-            this.form.disabilities.push(Vue.util.extend({}, this.form.disability))
+            this.form.disabilitycomponents.push(Vue.util.extend({}, this.form.disabilitycomponent))
         },
         deleteDisability: function (index) {
-            Vue.delete(this.form.disabilities, index);
+            Vue.delete(this.form.disabilitycomponents, index);
         },
         addNewContact: function () {
-            this.form.contacts.push(Vue.util.extend({}, this.form.contact))
+            this.form.contactcomponents.push(Vue.util.extend({}, this.form.contactcomponent))
         },
         deleteContact: function (index) {
-            Vue.delete(this.form.contacts, index);
+            Vue.delete(this.form.contactcomponents, index);
         },
         showModal () {
             this.$modal.show('dialog', {

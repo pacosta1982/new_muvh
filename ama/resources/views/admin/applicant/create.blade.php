@@ -12,8 +12,8 @@
                 <applicant-form
                     :action="'{{ url('admin/applicants') }}'"
 
-                    :educationlevels="{{$educationSelect->toJson()}}"
                     :cityselect="{{$citySelect->toJson()}}"
+                    :educationlevels="{{$educationSelect->toJson()}}"
 
                     :diseaseselect="{{$diseaseSelect->toJson()}}"
                     :disabilitiesselect="{{$disabilitySelect->toJson()}}"
