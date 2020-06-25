@@ -8,8 +8,6 @@
                 <div class="form-group col-sm-12">
                     <div class="input-group" style="display: flex">
 
-                        <input type="text" :value="form.diseasecomponents.length">
-
                         <multiselect
                             name="diseases[][id]"
                             v-model="disease.id"

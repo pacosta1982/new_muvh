@@ -11,8 +11,6 @@
             <tab name="Postulante">
                 <applicant-form
 
-                    key = "componentKey"
-
                     :action="'{{ $applicant->resource_url }}'"
                     :data = "{{ $applicant->toJson() }}"
 
