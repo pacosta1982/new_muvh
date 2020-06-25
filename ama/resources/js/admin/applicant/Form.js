@@ -65,54 +65,52 @@ Vue.component('applicant-form', {
                 altFormat: 'd-m-Y',
             },
 
-            componentKey: 0,
+            updatedVal: false,
         }
     },
-    created: function () {
+    updated: function () {
 
-        //console.error(this.saveddiseases);
-        if(typeof this.saveddiseases !== 'undefined') {
-            //console.error('trajo valores');
-            this.form.diseasecomponents = this.saveddiseases;
-        }
+        if(!this.updatedVal){
+            console.error('entró la primera')
+            this.updatedVal = true;
+            //console.error(this.saveddiseases);
+            if(typeof this.saveddiseases !== 'undefined') {
+                //console.error('trajo valores');
+                this.form.diseasecomponents = this.saveddiseases;
+            }
 
-        if(typeof this.saveddisabilities !== 'undefined') {
-            this.form.disabilitycomponents = this.saveddisabilities;
-        }
+            if(typeof this.saveddisabilities !== 'undefined') {
+                this.form.disabilitycomponents = this.saveddisabilities;
+            }
 
-        if(typeof this.savedcontactmethods !== 'undefined') {
-            this.form.contactcomponents = this.savedcontactmethods;
-        }
+            if(typeof this.savedcontactmethods !== 'undefined') {
+                this.form.contactcomponents = this.savedcontactmethods;
+            }
 
-        if(typeof this.form.diseasecomponents == 'undefined' || this.form.diseasecomponents.length === 0 ){
-            this.form.diseasecomponents = [{ id:''}];
-        }
-        if(typeof this.form.disabilitycomponents == 'undefined'  || this.form.disabilitycomponents.length === 0 ){
-            this.form.disabilitycomponents = [{ id:''}];
-        }
-        if(typeof this.form.contactcomponents == 'undefined' || this.form.contactcomponents.length === 0 ){
-            this.form.contactcomponents = [{ id:''}];
+            if(typeof this.form.diseasecomponents == 'undefined' || this.form.diseasecomponents.length === 0 ){
+                this.form.diseasecomponents = [{ id:''}];
+            }
+            if(typeof this.form.disabilitycomponents == 'undefined'  || this.form.disabilitycomponents.length === 0 ){
+                this.form.disabilitycomponents = [{ id:''}];
+            }
+            if(typeof this.form.contactcomponents == 'undefined' || this.form.contactcomponents.length === 0 ){
+                this.form.contactcomponents = [{ id:''}];
+            }
         }
 
     },
     methods: {
-
-        forceRerender: function () {
-            console.error('force');
-            this.componentKey += 1;
-        },
 
         addNewDisease: function () {
             //console.error('agregar');
             //this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
             this.form.diseasecomponents.push(Vue.util.extend({}, { id:''} ));
             //console.error(this.form.diseasecomponents);
-            this.forceRerender();
+            console.error(this.updatedVal)
         },
 
         deleteDisease: function (index) {
             Vue.delete(this.form.diseasecomponents, index);
-            this.forceRerender();
         },
         addNewDisability: function () {
             this.form.disabilitycomponents.push(Vue.util.extend({}, this.form.disabilitycomponent))
