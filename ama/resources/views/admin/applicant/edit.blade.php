@@ -577,7 +577,7 @@
                     </applicant-question-form>
             </tab>
             @endif
-            <!--
+
             <tab name="Confirmar">
                 @if($roles->contains('ama'))
                     <applicant-form
@@ -712,7 +712,7 @@
                     </applicant-form>
                 @endif
             </tab>
-            -->
+
         </tabs>
     </div>
 

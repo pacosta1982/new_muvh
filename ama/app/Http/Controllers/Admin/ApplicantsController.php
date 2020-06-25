@@ -543,8 +543,6 @@ class ApplicantsController extends Controller
 
         $sanitized = $request->getSanitized();
 
-        dd($sanitized);
-
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
 

@@ -34,7 +34,7 @@ class UpdateApplicant extends FormRequest
             'nationality' => ['required', 'string'],
             'government_id' => ['required', 'string'],
             'marital_status' => ['required', 'string'],
-            'pregnant' => ['required', 'bool'],
+            'pregnant' => ['sometimes', 'bool'],
             'pregnancy_due_date' => ['nullable', 'int'],
             'parent_applicant' => ['nullable', 'int'],
             'property_id' => ['required', 'string'],
