@@ -193,6 +193,7 @@ class ApplicantsController extends Controller
 
     public function edit(Applicant $applicant, Request $request)
     {
+
         $this->authorize('admin.applicant.edit', $applicant);
 
         $cities = City::all();
@@ -523,11 +524,10 @@ class ApplicantsController extends Controller
 
     }
 
-    public function createBeneficiary(Request $request, $id)
+    public function createBeneficiary(Request $request, Applicant $applicant)
     {
 
         $this->authorize('admin.applicant.create');
-
 
         $educationlevels = EducationLevel::all();
         $diseases = Disease::all();
@@ -535,68 +535,60 @@ class ApplicantsController extends Controller
         $contactmethods= ContactMethod::all();
         $applicantrelationships = ApplicantRelationship::all();
 
-        $applicantId = $id;
-        $parent = Applicant::where('id','=',$id)->first();
-
-        return view('admin.applicant.create-beneficiary', compact( 'parent','applicantrelationships','applicantId', 'educationlevels', 'diseases', 'disabilities', 'contactmethods'));
+        return view('admin.applicant.create-beneficiary', compact( 'applicant','applicantrelationships', 'educationlevels', 'diseases', 'disabilities', 'contactmethods'));
 
     }
 
-    public function storeBeneficiary(StoreBeneficiary $request, $id)
+    public function storeBeneficiary(StoreBeneficiary $request, Applicant $applicant)
     {
 
         $sanitized = $request->getSanitized();
 
         $sanitized['applicant_relationship'] = $request->getApplicantRelationshipId();
         $sanitized['education_level'] = $request->getEducationLevelId();
-        $sanitized['parent_applicant'] = $id;
+        $sanitized['parent_applicant'] = $applicant->id;
 
         $diseases = $sanitized['diseasecomponents'];
         $disabilities = $sanitized['disabilitycomponents'];
         $contactmethods = $sanitized['contactcomponents'];
 
         // Store the Applicant
-        $applicant = Applicant::create($sanitized);
+        $beneficiary = Applicant::create($sanitized);
 
-        if($applicant)
+        if($beneficiary)
         {
             try{
 
                 foreach($diseases as $disease){
                     if(!is_null($disease['id'])){
-                        ApplicantDisease::create(['applicant_id' => $applicant->id, 'disease_id' => $disease['id']['id']]);
+                        ApplicantDisease::create(['applicant_id' => $beneficiary->id, 'disease_id' => $disease['id']['id']]);
                     }
                 }
 
                 foreach($disabilities as $disability){
                     if(!is_null($disability['id'])){
-                        ApplicantDisability::create(['applicant_id' => $applicant->id, 'disability_id' => $disability['id']['id']]);
+                        ApplicantDisability::create(['applicant_id' => $beneficiary->id, 'disability_id' => $disability['id']['id']]);
                     }
                 }
 
                 foreach($contactmethods as $contactmethod){
                     if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
-                        ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
+                        ApplicantContactMethod::create(['applicant_id' => $beneficiary->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                     }
                 }}catch (\Exception $exception){
                 dd($exception->getMessage());
             }
 
-            ApplicantStatus::create([
-                'applicant_id' => $applicant->id,
-                'user_id' => Auth::user()->id,
-                'status_id' => 1
-            ]);
         }
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
         return redirect('admin/applicants');
     }
 
-    public function editBeneficiary(Applicant $beneficiary, Request $request, $id)
+    public function editBeneficiary(Applicant $applicant, Request $request, Applicant $beneficiary)
     {
 
         $this->authorize('admin.applicant.edit');
@@ -626,13 +618,8 @@ class ApplicantsController extends Controller
         }
         $savedcontactmethods = json_encode($aux);
 
-        $applicantId = $id;
-        $parent = Applicant::where('id','=',$id)->first();
-
-
-        return view('admin.applicant.edit-beneficiary', compact(  'parent',
-            'applicantId',
-            'beneficiary',
+        return view('admin.applicant.edit-beneficiary', compact(  'beneficiary',
+            'applicant',
             'educationlevels',
             'diseases',
             'disabilities',
@@ -645,7 +632,7 @@ class ApplicantsController extends Controller
 
     }
 
-    public function updateBeneficiary(UpdateBeneficiary $request, Applicant $beneficiary, $parent)
+    public function updateBeneficiary(UpdateBeneficiary $request, Applicant $applicant, Applicant $beneficiary)
     {
 
         $sanitized = $request->getSanitized();
@@ -683,7 +670,7 @@ class ApplicantsController extends Controller
         }
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$beneficiary->id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
         return redirect('admin/applicants');

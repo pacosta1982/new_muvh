@@ -9,7 +9,7 @@
     <div class="container-xl">
         <applicant-form
 
-            :action="'{{ url('admin/applicants/create-beneficiary/'.$applicantId) }}'"
+            :action="'{{ url('admin/applicants/'.$applicant->id.'/create-beneficiary') }}'"
 
             :educationlevels="{{$educationlevels->toJson()}}"
             :diseases="{{$diseases->toJson()}}"
@@ -28,7 +28,7 @@
                     <div class="col">
                         <div class="card">
                             <div class="card-header">
-                                <i class="fa fa-plus"></i> {{ trans('admin.beneficiary.actions.create') }} de {{ $parent->names }} {{ $parent->last_names }}
+                                <i class="fa fa-plus"></i> {{ trans('admin.beneficiary.actions.create') }} de {{ $applicant->names }} {{ $applicant->last_names }}
                             </div>
                             <div class="card-body">
                                 @include('admin.applicant.components.form-elements-beneficiary')

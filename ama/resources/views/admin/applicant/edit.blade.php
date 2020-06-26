@@ -88,7 +88,7 @@
                                     <i class="fa fa-align-justify"></i> {{ trans('admin.beneficiary.actions.index') }}
                                     @php($roles = Auth::user()->getRoleNames())
                                     @if($roles->contains('coop') || $roles->contains('ama'))
-                                        <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/create-beneficiary/'.$applicant->id ) }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.beneficiary.actions.create') }}</a>
+                                        <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/'.$applicant->id.'/create-beneficiary/' ) }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.beneficiary.actions.create') }}</a>
                                     @endif
                                 </div>
                                 <div class="card-body" v-cloak>
@@ -148,7 +148,7 @@
                                                 <td>
                                                     <div class="row no-gutters">
                                                         <div class="col-auto">
-                                                            <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit-beneficiary/{{ $applicant->id }}'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                            <a class="btn btn-sm btn-spinner btn-info" :href="'{{ url('admin/applicants') }}/{{$applicant->id}}/edit-beneficiary/'+item.id" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                         </div>
                                                         <form class="col" @submit.prevent="deleteItem(item.resource_url)">
                                                             <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>

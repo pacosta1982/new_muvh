@@ -6,12 +6,10 @@
 
     @php($roles = Auth::user()->getRoleNames())
 
-    {{ $beneficiary }}
-
     <div class="container-xl">
         <applicant-form
 
-            :action="'{{ url('admin/applicants/'.$applicantId.'/edit-beneficiary/'.$beneficiary->id) }}'"
+            :action="'{{ url('admin/applicants/'.$applicant->id.'/edit-beneficiary/'.$beneficiary->id) }}'"
             :data = "{{ $beneficiary->toJson() }}"
 
             :educationlevels="{{$educationlevels->toJson()}}"
@@ -36,7 +34,7 @@
                     <div class="col">
                         <div class="card">
                             <div class="card-header">
-                                <i class="fa fa-plus"></i> {{ trans('admin.beneficiary.actions.edit') }} de {{ $parent->names }} {{ $parent->last_names }}
+                                <i class="fa fa-plus"></i> {{ trans('admin.beneficiary.actions.edit') }} de {{ $applicant->names }} {{ $applicant->last_names }}
                             </div>
                             <div class="card-body">
                                 @include('admin.applicant.components.form-elements-beneficiary')
