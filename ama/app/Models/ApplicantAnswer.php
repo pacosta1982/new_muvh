@@ -17,7 +17,7 @@ class ApplicantAnswer extends Model
 {
     /**
      * The "type" of the auto-incrementing ID.
-     * 
+     *
      * @var string
      */
     protected $keyType = 'integer';
@@ -30,8 +30,18 @@ class ApplicantAnswer extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function applicantQuretionnaire()
+    public function questionnaireTemplate()
     {
-        return $this->belongsTo('App\Models\ApplicantQuretionnaire', 'applicant_questionnaire_id');
+        return $this->belongsTo('App\Models\QuestionnaireTemplate', 'questionnaire_template_id');
+    }
+
+    public function questionnaireTemplateQuestion()
+    {
+        return $this->belongsTo('App\Models\QuestionnaireTemplateQuestion', 'question_id');
+    }
+
+    public function applicant()
+    {
+        return $this->belongsTo('App\Models\Applicant', 'applicant_id');
     }
 }

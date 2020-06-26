@@ -199,9 +199,9 @@ Vue.component('applicant-question-form', {
 
         questions.forEach(function (question){
 
-            var answerValue = this.verifyAnswer(question.id,question.questionnaire_template_id,question.question_type);
-            var commentValue = this.verifyComment(question.id,question.questionnaire_template_id);
-            var dateValue = this.verifyDate(question.id,question.questionnaire_template_id);
+            var answerValue = this.verifyAnswer(question.id,question.question_type);
+            var commentValue = this.verifyComment(question.id);
+            var dateValue = this.verifyDate(question.id);
 
             var values = [];
             if(question.values){
@@ -227,11 +227,10 @@ Vue.component('applicant-question-form', {
         }.bind(this));
     },
     methods: {
-        verifyAnswer: function (questionid,templateid,type) {
+        verifyAnswer: function (questionid,type) {
 
             var newArray = this.answers.filter(function (answer) {
-                return answer.question_id === questionid &&
-                    answer.applicant_questionnaire_id === templateid;
+                return answer.question_id === questionid
             });
 
             if(newArray.length>0 && (newArray[0].answer).length){
@@ -245,11 +244,10 @@ Vue.component('applicant-question-form', {
             }
 
         },
-        verifyComment: function (questionid,templateid) {
+        verifyComment: function (questionid) {
 
             var newArray = this.answers.filter(function (answer) {
-                return answer.question_id === questionid &&
-                    answer.applicant_questionnaire_id === templateid;
+                return answer.question_id === questionid;
             });
 
             if(newArray.length>0){
@@ -258,11 +256,10 @@ Vue.component('applicant-question-form', {
 
             return '';
         },
-        verifyDate: function (questionid,templateid) {
+        verifyDate: function (questionid) {
 
             var newArray = this.answers.filter(function (answer) {
-                return answer.question_id === questionid &&
-                    answer.applicant_questionnaire_id === templateid;
+                return answer.question_id === questionid;
             });
 
             if(newArray.length>0){

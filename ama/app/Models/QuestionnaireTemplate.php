@@ -42,7 +42,7 @@ class QuestionnaireTemplate extends Model
      */
     public function applicantQuestionnaires()
     {
-        return $this->hasMany('App\Models\ApplicantQuestionnaire', 'quiestionnaire_template_id');
+        return $this->hasMany('App\Models\ApplicantAnswer', 'questionnaire_template_id');
     }
 
     /**

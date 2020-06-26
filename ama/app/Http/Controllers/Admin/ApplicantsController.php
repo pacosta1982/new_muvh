@@ -16,6 +16,7 @@ use App\Http\Requests\Admin\ApplicantDocument\IndexApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\StoreApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\UpdateApplicantDocument;
 use App\Models\Applicant;
+use App\Models\ApplicantAnswer;
 use App\Models\ApplicantContactMethod;
 use App\Models\ApplicantDisability;
 use App\Models\ApplicantDisease;
@@ -31,6 +32,7 @@ use App\Models\Disease;
 use App\Models\DocumentType;
 use App\Models\EducationLevel;
 use App\Models\QuestionnaireTemplate;
+use App\Models\QuestionnaireTemplateQuestion;
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -223,26 +225,16 @@ class ApplicantsController extends Controller
 
         $questionnaireID = 1;
         $questions = QuestionnaireTemplate::where('id',$questionnaireID)->with('questionnaireTemplateQuestions')->get();
-
         $answers = collect([]);
         if($questions->count()>0){
-            $applicantQ = ApplicantQuestionnaire::where('applicant_id',$applicant->id)->where('quiestionnaire_template_id',$questionnaireID)->get();
-            if($applicantQ->count()>0){
-                $answers = $applicantQ[0]->applicantAnswers;
-            }
+            $answers = ApplicantAnswer::where('applicant_id',$applicant->id)->where('questionnaire_template_id',$questionnaireID)->get();
         }
-
-        dd($answers);
-
 
         $questionnaireID = 2;
         $questions2 = QuestionnaireTemplate::where('id',$questionnaireID)->with('questionnaireTemplateQuestions')->get();
         $answers2 = collect([]);
         if($questions2->count()>0){
-            $applicantQ2 = ApplicantQuestionnaire::where('applicant_id',$applicant->id)->where('quiestionnaire_template_id',$questionnaireID)->get();
-            if($applicantQ2->count()>0){
-                $answers2 = $applicantQ[0]->applicantAnswers;
-            }
+            $answers2 = ApplicantAnswer::where('applicant_id',$applicant->id)->where('questionnaire_template_id',$questionnaireID)->get();
         }
 
         $applicantID=$applicant->id;

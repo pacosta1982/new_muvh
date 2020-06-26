@@ -1,9 +1,9 @@
 {
-    "/js/admin.js": "/js/admin.js",
-    "/js/app.js": "/js/app.js",
-    "/css/app.css": "/css/app.css",
-    "/css/admin.css": "/css/admin.css",
-    "/css/coreui-chartjs.css": "/css/coreui-chartjs.css",
-    "/js/Chart.min.js": "/js/Chart.min.js",
-    "/js/coreui-chartjs.bundle.js": "/js/coreui-chartjs.bundle.js"
+    "/js/admin.js": "/js/admin.js?id=47006ee7d0a3bd971da6",
+    "/js/app.js": "/js/app.js?id=feceb733df1b1c99837f",
+    "/css/app.css": "/css/app.css?id=d51d925c91219d969b35",
+    "/css/admin.css": "/css/admin.css?id=742acb18eaae20c11e2e",
+    "/css/coreui-chartjs.css": "/css/coreui-chartjs.css?id=f2ae400edf860e4b91f1",
+    "/js/Chart.min.js": "/js/Chart.min.js?id=b5c2301eb15826bf38c9",
+    "/js/coreui-chartjs.bundle.js": "/js/coreui-chartjs.bundle.js?id=688f0fbd215619f7d896"
 }
