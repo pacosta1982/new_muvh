@@ -232,6 +232,9 @@ class ApplicantsController extends Controller
             }
         }
 
+        dd($answers);
+
+
         $questionnaireID = 2;
         $questions2 = QuestionnaireTemplate::where('id',$questionnaireID)->with('questionnaireTemplateQuestions')->get();
         $answers2 = collect([]);
