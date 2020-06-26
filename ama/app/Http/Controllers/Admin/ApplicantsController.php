@@ -9,6 +9,8 @@ use App\Http\Requests\Admin\Applicant\DestroyApplicant;
 use App\Http\Requests\Admin\Applicant\IndexApplicant;
 use App\Http\Requests\Admin\Applicant\IndexBeneficiary;
 use App\Http\Requests\Admin\Applicant\StoreApplicant;
+use App\Http\Requests\Admin\Applicant\StoreBeneficiary;
+use App\Http\Requests\Admin\Applicant\UpdateBeneficiary;
 use App\Http\Requests\Admin\Applicant\UpdateApplicant;
 use App\Http\Requests\Admin\ApplicantDocument\IndexApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\StoreApplicantDocument;
@@ -47,17 +49,14 @@ use Maatwebsite\Excel\Facades\Excel;
 class ApplicantsController extends Controller
 {
 
-    /**
-     * Display a listing of the resource.
-     *
-     * @param IndexApplicant $request
-     * @return array|Factory|View
-     */
+    /* Applicants */
+
     public function index(IndexApplicant $request)
     {
 
         $financialEntity = Auth::user()->financial_entity;
         $constructionEntity = Auth::user()->construction_entity;
+
         $roles = Auth::user()->getRoleNames();
 
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
@@ -74,9 +73,9 @@ class ApplicantsController extends Controller
                 $query
                     ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
                     (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
-                    coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
                     inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
-                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
                     construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname
                     ')
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
@@ -97,7 +96,10 @@ class ApplicantsController extends Controller
                             ->where('applicants.financial_entity_eval',0);
                     }
 
-
+                    if(!isset($financialEntity) && !isset($constructionEntity)){
+                        $query
+                            ->where('applicants.financial_entity_eval',1);
+                    }
 
             }
         );
@@ -118,74 +120,6 @@ class ApplicantsController extends Controller
         return Excel::download(new ApplicantsExport, 'applicants.xlsx');
     }
 
-    public function indexBeneficiary(IndexBeneficiary $request, $id)
-    {
-
-        $applicantID = $id;
-
-        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
-            $request,
-            // set columns to query
-            ['applicants.id', 'names', 'last_names', 'government_id', 'monthly_income', 'applicant_relationship'],
-            // set columns to searchIn
-            ['applicants.id', 'names', 'last_names', 'government_id', 'applicant_relationships.name'],
-            function ($query) use ($applicantID){
-                $query
-                    ->leftJoin('applicant_relationships','applicant_relationship','=','applicant_relationships.id')
-                    ->where('parent_applicant','=',$applicantID);
-            }
-        );
-
-        if ($request->ajax()) {
-            if ($request->has('bulk')) {
-                return [
-                    'bulkItems' => $data->pluck('id')
-                ];
-            }
-            return ['data' => $data];
-        }
-
-        return view('admin.applicant.index', ['data' => $data]);
-
-    }
-
-    public function indexDocuments(IndexApplicantDocument $request, $id, $type)
-    {
-
-        $applicantID = $id;
-        $documentType = $type;
-
-        $data = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
-            $request,
-            ['applicant_documents.id', 'document_types.name', 'received_at'],
-            ['applicant_documents.id', 'document_types.name'],
-            function ($query) use ($applicantID,$documentType){
-                $query
-                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
-                    ->where('applicant_documents.applicant_id', '=', $applicantID)
-                    ->where('document_types.type','=',$documentType);
-            }
-        );
-
-        if ($request->ajax()) {
-            if ($request->has('bulk')) {
-                return [
-                    'bulkItems' => $data->pluck('id')
-                ];
-            }
-            return ['data' => $data];
-        }
-
-        return view('admin.applicant-document.index', ['data' => $data]);
-
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @throws AuthorizationException
-     * @return Factory|View
-     */
     public function create(Request $request)
     {
 
@@ -201,110 +135,6 @@ class ApplicantsController extends Controller
 
     }
 
-    public function documentCreate(Request $request, $id, $type)
-    {
-
-        $this->authorize('admin.applicant-document.create');
-
-        $applicantID = $id;
-
-        $used = ApplicantDocument::leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
-            ->where('applicant_id','=',$applicantID)
-            ->where('document_types.type','=',$type)
-            ->pluck('document_types.id')->toArray();
-
-        $documents = DocumentType::where('type' , '=' , $type)
-            ->whereNotIn('id', $used)->get();
-
-        return view('admin.applicant-document.create', compact('applicantID', 'documents', 'type'));
-
-    }
-
-    public function storeApplicantDocument(StoreApplicantDocument $request, $id)
-    {
-
-        $sanitized = $request->getSanitized();
-
-        $sanitized['document_id'] = $request->getDocumentId();
-
-        $applicantDocument = ApplicantDocument::create($sanitized);
-
-        if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-        }
-
-        return redirect('admin/applicant-documents');
-    }
-
-    public function documentUpdate(UpdateApplicantDocument $request, $id, $type)
-    {
-
-        // Sanitize input
-        $sanitized = $request->getSanitized();
-
-        // Update changed values ApplicantDocument
-        $applicantDocument->update($sanitized);
-
-        if ($request->ajax()) {
-            return [
-                'redirect' => url('admin/applicant-documents'),
-                'message' => trans('brackets/admin-ui::admin.operation.succeeded'),
-            ];
-        }
-
-        return redirect('admin/applicant-documents');
-
-    }
-
-    public function createBeneficiary(Request $request, $id)
-    {
-
-        $this->authorize('admin.applicant.create');
-
-        $educationSelect = EducationLevel::all();
-        $citySelect = City::all();
-        $diseaseSelect = Disease::all();
-        $disabilitySelect = Disability::all();
-        $contactMethodSelect = ContactMethod::all();
-        $applicantId = $id;
-        $parent = Applicant::where('id','=',$id)->first();
-
-        $relationshipSelect = ApplicantRelationship::all();
-
-
-        return view('admin.applicant.create-beneficiary', compact( 'parent','relationshipSelect','applicantId', 'citySelect', 'educationSelect', 'diseaseSelect', 'disabilitySelect', 'contactMethodSelect'));
-    }
-
-    public function editBeneficiary(Applicant $applicant, Request $request, $id)
-    {
-
-        $this->authorize('admin.applicant.edit');
-
-        $educationSelect = EducationLevel::all();
-        $citySelect = City::all();
-        $diseaseSelect = Disease::all();
-        $disabilitySelect = Disability::all();
-        $contactMethodSelect = ContactMethod::all();
-        $applicantId = $id;
-        $parent = Applicant::where('id','=',$id)->first();
-        $relationshipSelect = ApplicantRelationship::all();
-
-        return view('admin.applicant.edit-beneficiary', compact(  'parent','relationshipSelect','applicantId','applicant','citySelect', 'educationSelect', 'diseaseSelect', 'disabilitySelect', 'contactMethodSelect'));
-
-    }
-
-    public function questionnaire(\Illuminate\Http\Request $request)
-    {
-        dd($request->all());
-        exit;
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param StoreApplicant $request
-     * @return array|RedirectResponse|Redirector
-     */
     public function store(StoreApplicant $request)
     {
 
@@ -313,6 +143,7 @@ class ApplicantsController extends Controller
 
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
+        $sanitized['financial_entity'] = Auth::user()->financial_entity;
 
         $diseases = $sanitized['diseasecomponents'];
         $disabilities = $sanitized['disabilitycomponents'];
@@ -326,23 +157,23 @@ class ApplicantsController extends Controller
             try{
 
 
-            foreach($diseases as $disease){
-                if(!is_null($disease['id'])){
-                    ApplicantDisease::create(['applicant_id' => $applicant->id, 'disease_id' => $disease['id']['id']]);
+                foreach($diseases as $disease){
+                    if(!is_null($disease['id'])){
+                        ApplicantDisease::create(['applicant_id' => $applicant->id, 'disease_id' => $disease['id']['id']]);
+                    }
                 }
-            }
 
-            foreach($disabilities as $disability){
-                if(!is_null($disability['id'])){
-                    ApplicantDisability::create(['applicant_id' => $applicant->id, 'disability_id' => $disability['id']['id']]);
+                foreach($disabilities as $disability){
+                    if(!is_null($disability['id'])){
+                        ApplicantDisability::create(['applicant_id' => $applicant->id, 'disability_id' => $disability['id']['id']]);
+                    }
                 }
-            }
 
-            foreach($contactmethods as $contactmethod){
-                if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
-                    ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
-                }
-            }}catch (\Exception $exception){
+                foreach($contactmethods as $contactmethod){
+                    if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
+                        ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
+                    }
+                }}catch (\Exception $exception){
                 dd($exception->getMessage());
             }
 
@@ -354,46 +185,12 @@ class ApplicantsController extends Controller
         }
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
         return redirect('admin/applicants');
     }
 
-    public function storeBeneficiary(StoreApplicant $request, $id)
-    {
-
-        // Sanitize input
-        $sanitized = $request->getSanitized();
-
-        if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-        }
-
-        return redirect('admin/applicants');
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param Applicant $applicant
-     * @throws AuthorizationException
-     * @return void
-     */
-    public function show(Applicant $applicant)
-    {
-        $this->authorize('admin.applicant.show', $applicant);
-
-        // TODO your code goes here
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param Applicant $applicant
-     * @throws AuthorizationException
-     * @return Factory|View
-     */
     public function edit(Applicant $applicant, Request $request)
     {
         $this->authorize('admin.applicant.edit', $applicant);
@@ -523,21 +320,6 @@ class ApplicantsController extends Controller
         ]);
     }
 
-
-    private function getIDs($data){
-        $diseases = collect($data)->map(function ($item, $key) {
-            return $item['id'];
-        });
-        return $diseases->pluck('id');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param UpdateApplicant $request
-     * @param Applicant $applicant
-     * @return array|RedirectResponse|Redirector
-     */
     public function update(UpdateApplicant $request, Applicant $applicant)
     {
 
@@ -576,23 +358,19 @@ class ApplicantsController extends Controller
         }
 
         if ($request->ajax()) {
-            return [
-                'redirect' => url('admin/applicants'),
-                'message' => trans('brackets/admin-ui::admin.operation.succeeded'),
-            ];
+            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
         return redirect('admin/applicants');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param DestroyApplicant $request
-     * @param Applicant $applicant
-     * @throws Exception
-     * @return ResponseFactory|RedirectResponse|Response
-     */
+    public function show(Applicant $applicant)
+    {
+        $this->authorize('admin.applicant.show', $applicant);
+
+        // TODO your code goes here
+    }
+
     public function destroy(DestroyApplicant $request, Applicant $applicant)
     {
         $applicant->delete();
@@ -604,13 +382,6 @@ class ApplicantsController extends Controller
         return redirect()->back();
     }
 
-    /**
-     * Remove the specified resources from storage.
-     *
-     * @param BulkDestroyApplicant $request
-     * @throws Exception
-     * @return Response|bool
-     */
     public function bulkDestroy(BulkDestroyApplicant $request) : Response
     {
         DB::transaction(static function () use ($request) {
@@ -625,6 +396,307 @@ class ApplicantsController extends Controller
 
         return response(['message' => trans('brackets/admin-ui::admin.operation.succeeded')]);
     }
+
+    /* Fin Applicants */
+
+
+    /* Documents */
+
+    public function indexDocuments(IndexApplicantDocument $request, $id, $type)
+    {
+
+        $applicantID = $id;
+        $documentType = $type;
+
+        $data = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+            $request,
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
+            ['applicant_documents.id', 'document_types.name'],
+            function ($query) use ($applicantID,$documentType){
+                $query
+                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                    ->where('applicant_documents.applicant_id', '=', $applicantID)
+                    ->where('document_types.type','=',$documentType);
+            }
+        );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant-document.index', ['data' => $data]);
+
+    }
+
+    public function documentCreate(Request $request, $id, $type)
+    {
+
+        $this->authorize('admin.applicant-document.create');
+
+        $applicantID = $id;
+
+        $used = ApplicantDocument::leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+            ->where('applicant_id','=',$applicantID)
+            ->where('document_types.type','=',$type)
+            ->pluck('document_types.id')->toArray();
+
+        $documents = DocumentType::where('type' , '=' , $type)
+            ->whereNotIn('id', $used)->get();
+
+        return view('admin.applicant-document.create', compact('applicantID', 'documents', 'type'));
+
+    }
+
+    public function storeApplicantDocument(StoreApplicantDocument $request, $id)
+    {
+
+        $sanitized = $request->getSanitized();
+
+        $sanitized['document_id'] = $request->getDocumentId();
+
+        $applicantDocument = ApplicantDocument::create($sanitized);
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants/'.$id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicant-documents');
+    }
+
+    public function documentUpdate(UpdateApplicantDocument $request, ApplicantDocument $applicantDocument)
+    {
+
+        // Sanitize input
+        $sanitized = $request->getSanitized();
+
+        // Update changed values ApplicantDocument
+        $applicantDocument->update($sanitized);
+
+        if ($request->ajax()) {
+            return [
+                'redirect' => url('admin/applicant-documents'),
+                'message' => trans('brackets/admin-ui::admin.operation.succeeded'),
+            ];
+        }
+
+        return redirect('admin/applicant-documents');
+
+    }
+
+    /* Fin Documents */
+
+    /* Beneficiary */
+
+    public function indexBeneficiary(IndexBeneficiary $request, $id)
+    {
+
+        $applicantID = $id;
+
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            $request,
+            // set columns to query
+            ['applicants.id', 'names', 'last_names', 'government_id', 'monthly_income', 'applicant_relationship'],
+            // set columns to searchIn
+            ['applicants.id', 'names', 'last_names', 'government_id', 'applicant_relationships.name'],
+            function ($query) use ($applicantID){
+                $query
+                    ->leftJoin('applicant_relationships','applicant_relationship','=','applicant_relationships.id')
+                    ->where('parent_applicant','=',$applicantID);
+            }
+        );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.index', ['data' => $data]);
+
+    }
+
+    public function createBeneficiary(Request $request, $id)
+    {
+
+        $this->authorize('admin.applicant.create');
+
+
+        $educationlevels = EducationLevel::all();
+        $diseases = Disease::all();
+        $disabilities = Disability::all();
+        $contactmethods= ContactMethod::all();
+        $applicantrelationships = ApplicantRelationship::all();
+
+        $applicantId = $id;
+        $parent = Applicant::where('id','=',$id)->first();
+
+        return view('admin.applicant.create-beneficiary', compact( 'parent','applicantrelationships','applicantId', 'educationlevels', 'diseases', 'disabilities', 'contactmethods'));
+
+    }
+
+    public function storeBeneficiary(StoreBeneficiary $request, $id)
+    {
+
+        $sanitized = $request->getSanitized();
+
+        $sanitized['applicant_relationship'] = $request->getApplicantRelationshipId();
+        $sanitized['education_level'] = $request->getEducationLevelId();
+        $sanitized['parent_applicant'] = $id;
+
+        $diseases = $sanitized['diseasecomponents'];
+        $disabilities = $sanitized['disabilitycomponents'];
+        $contactmethods = $sanitized['contactcomponents'];
+
+        // Store the Applicant
+        $applicant = Applicant::create($sanitized);
+
+        if($applicant)
+        {
+            try{
+
+                foreach($diseases as $disease){
+                    if(!is_null($disease['id'])){
+                        ApplicantDisease::create(['applicant_id' => $applicant->id, 'disease_id' => $disease['id']['id']]);
+                    }
+                }
+
+                foreach($disabilities as $disability){
+                    if(!is_null($disability['id'])){
+                        ApplicantDisability::create(['applicant_id' => $applicant->id, 'disability_id' => $disability['id']['id']]);
+                    }
+                }
+
+                foreach($contactmethods as $contactmethod){
+                    if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
+                        ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
+                    }
+                }}catch (\Exception $exception){
+                dd($exception->getMessage());
+            }
+
+            ApplicantStatus::create([
+                'applicant_id' => $applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => 1
+            ]);
+        }
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants/'.$id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants');
+    }
+
+    public function editBeneficiary(Applicant $beneficiary, Request $request, $id)
+    {
+
+        $this->authorize('admin.applicant.edit');
+
+        $educationlevels = EducationLevel::all();
+        $diseases = Disease::all();
+        $disabilities = Disability::all();
+        $contactmethods= ContactMethod::all();
+        $applicantrelationships = ApplicantRelationship::all();
+
+        $aux = [];
+        foreach ($beneficiary->applicantDiseases as $key => $disease){
+            $aux[$key]['id'] = $disease->disease->toArray();
+        }
+        $saveddiseases = json_encode($aux);
+
+        $aux = [];
+        foreach ($beneficiary->applicantDisabilities as $key => $disability){
+            $aux[$key]['id'] = $disability->disability->toArray();
+        }
+        $saveddisabilities = json_encode($aux);
+
+        $aux = [];
+        foreach ($beneficiary->applicantContactMethods as $key => $method){
+            $aux[$key]['id'] = $method->contactMethod->toArray();
+            $aux[$key]['description'] = $method->toArray()['description'];
+        }
+        $savedcontactmethods = json_encode($aux);
+
+        $applicantId = $id;
+        $parent = Applicant::where('id','=',$id)->first();
+
+
+        return view('admin.applicant.edit-beneficiary', compact(  'parent',
+            'applicantId',
+            'beneficiary',
+            'educationlevels',
+            'diseases',
+            'disabilities',
+            'contactmethods',
+            'applicantrelationships',
+            'saveddiseases',
+            'saveddisabilities',
+            'savedcontactmethods'
+        ));
+
+    }
+
+    public function updateBeneficiary(UpdateBeneficiary $request, Applicant $beneficiary, $parent)
+    {
+
+        $sanitized = $request->getSanitized();
+
+        $sanitized['applicant_relationship'] = $request->getApplicantRelationshipId();
+        $sanitized['education_level'] = $request->getEducationLevelId();
+
+        $diseases = $sanitized['diseasecomponents'];
+        $disabilities = $sanitized['disabilitycomponents'];
+        $contactmethods = $sanitized['contactcomponents'];
+
+        ApplicantDisease::where('applicant_id', $beneficiary->id)->delete();
+        ApplicantDisability::where('applicant_id', $beneficiary->id)->delete();
+        ApplicantContactMethod::where('applicant_id', $beneficiary->id)->delete();
+
+        // Update changed values Applicant
+        if($beneficiary->update($sanitized)){
+            foreach($diseases as $disease){
+                if(!is_null($disease['id'])){
+                    ApplicantDisease::create(['applicant_id' => $beneficiary->id, 'disease_id' => $disease['id']['id']]);
+                }
+            }
+
+            foreach($disabilities as $disability){
+                if(!is_null($disability['id'])){
+                    ApplicantDisability::create(['applicant_id' => $beneficiary->id, 'disability_id' => $disability['id']['id']]);
+                }
+            }
+
+            foreach($contactmethods as $contactmethod){
+                if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
+                    ApplicantContactMethod::create(['applicant_id' => $beneficiary->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
+                }
+            }
+        }
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants/'.$beneficiary->id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants');
+    }
+
+    /* Fin Beneficiary */
+
+    public function questionnaire(\Illuminate\Http\Request $request)
+    {
+        dd($request->all());
+        exit;
+    }
+
 
     public function getIdentificaciones($id)
     {

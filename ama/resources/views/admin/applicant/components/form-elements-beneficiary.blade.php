@@ -1,11 +1,11 @@
 <template v-if="showrelationships === true">
     <div class="row" >
-        <div class="form-group col-sm-3">
+        <div class="form-group col-sm-6">
             <label for="applicant_relationship">{{ trans('admin.applicant.columns.applicant_relationship') }}</label>
 
             <multiselect
-                v-model="form.relationship"
-                :options="relationshipselect"
+                v-model="form.applicantrelationship"
+                :options="applicantrelationships"
                 :multiple="false"
                 track-by="id"
                 label="name"
@@ -67,8 +67,8 @@
 <div class="row">
     <div class="form-group col-sm-2">
         <label for="pregnant">{{ trans('admin.applicant.columns.pregnant') }}</label>
-        <select class="form-control" v-model="form.pregnant">
-            <option v-for="option in pregnantOption" :value="pregnantOption.value">@{{ option.text }}</option>
+        <select v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('pregnant'), 'form-control-success': fields.pregnant && fields.pregnant.valid}" v-model="form.pregnant" name="pregnant" id="pregnant">
+            <option v-for="option in pregnantOption" :value="option.value">@{{ option.text }}</option>
         </select>
         <div v-if="errors.has('pregnant')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('pregnant') }}</div>
     </div>
@@ -85,7 +85,7 @@
         <label for="education_level">{{ trans('admin.applicant.columns.education_level') }}</label>
 
         <multiselect
-            v-model="form.education_level"
+            v-model="form.educationlevel"
             :options="educationlevels"
             :multiple="false"
             track-by="id"

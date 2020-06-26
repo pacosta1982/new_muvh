@@ -14,7 +14,6 @@
 
                     :cities="{{$cities->toJson()}}"
                     :educationlevels="{{$educationlevels->toJson()}}"
-
                     :diseases="{{$diseases->toJson()}}"
                     :disabilities="{{$disabilities->toJson()}}"
                     :contactmethods="{{$contactmethods->toJson()}}"

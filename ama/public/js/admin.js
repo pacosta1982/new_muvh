@@ -114123,7 +114123,7 @@ Vue.component('applicant-form', {
         nationality: '',
         government_id: '',
         marital_status: '',
-        pregnant: 0,
+        pregnant: false,
         pregnancy_due_date: null,
         parent_applicant: null,
         cadaster: '',
@@ -114160,10 +114160,10 @@ Vue.component('applicant-form', {
       },
       pregnantOption: [{
         text: 'Si',
-        value: '1'
+        value: true
       }, {
         text: 'No',
-        value: '0'
+        value: false
       }],
       datePickerConfig: {
         dateFormat: 'Y-m-d',

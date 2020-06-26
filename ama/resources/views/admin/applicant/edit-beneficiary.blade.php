@@ -6,17 +6,25 @@
 
     @php($roles = Auth::user()->getRoleNames())
 
+    {{ $beneficiary }}
+
     <div class="container-xl">
         <applicant-form
 
-            :action="'{{ $applicant->resource_url }}'"
-            :data = "{{ $applicant->toJson() }}"
-            :educationlevels="{{$educationSelect->toJson()}}"
-            :cityselect="{{$citySelect->toJson()}}"
-            :diseaseselect="{{$diseaseSelect->toJson()}}"
-            :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-            :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
-            :relationshipselect="{{$relationshipSelect->toJson()}}"
+            :action="'{{ url('admin/applicants/'.$applicantId.'/edit-beneficiary/'.$beneficiary->id) }}'"
+            :data = "{{ $beneficiary->toJson() }}"
+
+            :educationlevels="{{$educationlevels->toJson()}}"
+
+            :diseases="{{$diseases->toJson()}}"
+            :disabilities="{{$disabilities->toJson()}}"
+            :contactmethods="{{$contactmethods->toJson()}}"
+            :applicantrelationships="{{$applicantrelationships->toJson()}}"
+
+            :saveddiseases="{{ $saveddiseases }}"
+            :saveddisabilities="{{ $saveddisabilities }}"
+            :savedcontactmethods="{{ $savedcontactmethods }}"
+
             :showrelationships = true
             :finddataurl = "'{{ url('admin/applicants') }}'"
             v-cloak

@@ -8,14 +8,17 @@
 
     <div class="container-xl">
         <applicant-form
+
             :action="'{{ url('admin/applicants/create-beneficiary/'.$applicantId) }}'"
-            :educationlevels="{{$educationSelect->toJson()}}"
-            :cityselect="{{$citySelect->toJson()}}"
-            :diseaseselect="{{$diseaseSelect->toJson()}}"
-            :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-            :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
-            :relationshipselect="{{$relationshipSelect->toJson()}}"
+
+            :educationlevels="{{$educationlevels->toJson()}}"
+            :diseases="{{$diseases->toJson()}}"
+            :disabilities="{{$disabilities->toJson()}}"
+            :contactmethods="{{$contactmethods->toJson()}}"
+            :applicantrelationships="{{$applicantrelationships->toJson()}}"
+
             :showrelationships = true
+
             :finddataurl = "'{{ url('admin/applicants') }}'"
             v-cloak
             inline-template>

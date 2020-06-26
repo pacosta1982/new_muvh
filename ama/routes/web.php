@@ -203,6 +203,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/create-beneficiary/{id}',                     'ApplicantsController@storeBeneficiary')->name('store-beneficiary');
             Route::get('/{applicant}/edit',                             'ApplicantsController@edit')->name('edit');
             Route::get('/{applicant}/edit-beneficiary/{id}',            'ApplicantsController@editBeneficiary')->name('edit-beneficiary');
+            Route::post('/{applicant}/edit-beneficiary/{id}',           'ApplicantsController@updateBeneficiary')->name('update-beneficiary');
             Route::post('/bulk-destroy',                                'ApplicantsController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{applicant}',                                 'ApplicantsController@update')->name('update');
             Route::delete('/{applicant}',                               'ApplicantsController@destroy')->name('destroy');

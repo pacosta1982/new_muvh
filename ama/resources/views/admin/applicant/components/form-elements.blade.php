@@ -83,7 +83,7 @@
         <div v-if="errors.has('gender')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('gender') }}</div>
     </div>
     <div class="form-group col-sm-3">
-        <label for="birthdate">ddd{{ trans('admin.applicant.columns.birthdate') }}</label>
+        <label for="birthdate">{{ trans('admin.applicant.columns.birthdate') }}</label>
         <div class="input-group input-group--custom">
             <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
             <datetime readonly v-model="form.birthdate" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('birthdate'), 'form-control-success': fields.birthdate && fields.birthdate.valid}" id="birthdate" name="birthdate" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
@@ -109,8 +109,8 @@
 <div class="row">
     <div class="form-group col-sm-2">
         <label for="pregnant">{{ trans('admin.applicant.columns.pregnant') }}</label>
-        <select class="form-control" v-model="form.pregnant">
-            <option v-for="option in pregnantOption" :value="pregnantOption.value">@{{ option.text }}</option>
+        <select v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('pregnant'), 'form-control-success': fields.pregnant && fields.pregnant.valid}" v-model="form.pregnant" name="pregnant" id="pregnant">
+            <option v-for="option in pregnantOption" :value="option.value">@{{ option.text }}</option>
         </select>
         <div v-if="errors.has('pregnant')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('pregnant') }}</div>
     </div>

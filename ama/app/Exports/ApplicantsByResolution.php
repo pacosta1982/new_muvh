@@ -99,9 +99,9 @@ class ApplicantsByResolution implements FromCollection, WithMapping, WithHeading
         return Applicant::selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at::timestamp as admission_data,
                     applicants.names||' '||applicants.last_names as applicant_full_name, applicants.government_id as government_id,
                     (select b.names||' '||b.last_names||'-'||b.government_id from applicants b where b.parent_applicant = applicants.id and b.applicant_relationship = 1 ) as spouse_data, applicants.marital_status as marital_status,
-                    coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
                     inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
-                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
                     construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname, cities.name as city_name, applicants.resolution_number
                     ")
             ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
