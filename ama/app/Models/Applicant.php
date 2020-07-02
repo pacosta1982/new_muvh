@@ -51,7 +51,7 @@ class Applicant extends Model
     protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 'financial_entity_eval', 'construction_entity_eval'];
 
     protected $appends = ['resource_url','full_name', 'birthdate'];
-    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship' ];
+    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc' ];
 
     public function getFullNameAttribute(){
         return "{$this->names} {$this->last_names}";
@@ -161,6 +161,11 @@ class Applicant extends Model
         return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity')->withDefault([
             'name' => '',
         ]);
+    }
+
+    public function atc()
+    {
+        return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity','id');
     }
 
     /* ************************ ACCESSOR ************************* */

@@ -114444,6 +114444,16 @@ Vue.component('confirm-ama-form', {
   mounted: function mounted() {},
   methods: {}
 });
+Vue.component('confirm-atc-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {}
+    };
+  },
+  mounted: function mounted() {},
+  methods: {}
+});
 
 /***/ }),
 

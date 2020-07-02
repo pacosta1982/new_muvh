@@ -584,7 +584,7 @@
                 @if($roles->contains('ama'))
                     <confirm-ama-form
                     :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-ama') }}'"
-
+                    :data = "{{ $applicant->toJson() }}"
                     :atcs="{{$atcs->toJson()}}"
 
                     :showrelationships = false
@@ -621,22 +621,12 @@
                 </confirm-ama-form>
                 @endif
                 @if($roles->contains('atc'))
-                    <applicant-form
-                            :action="'{{ url('admin/applicants') }}'"
-                            :data = "{{ $applicant->toJson() }}"
-
-                            :cities="{{$cities->toJson()}}"
-                            :educationlevels="{{$educationlevels->toJson()}}"
-                            :diseases="{{$diseases->toJson()}}"
-                            :disabilities="{{$disabilities->toJson()}}"
-                            :contactmethods="{{$contactmethods->toJson()}}"
-
-                            :showrelationships = false
+                        <confirm-atc-form
+                            :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-atc') }}'"
                             v-cloak
                             inline-template>
 
                             <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
-
                                 <div class="row">
                                     <div class="col">
                                         <div class="card">
@@ -644,12 +634,11 @@
                                                 <i class="fa fa-plus"></i> Finalizar
                                             </div>
                                             <div class="card-body">
-
+                                                <p>Se finaliza la evaluación técnica y se deriba a AMA</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="card">
                                     <div class="card-footer">
                                         <button type="submit" class="btn btn-primary" :disabled="submiting">
@@ -659,41 +648,39 @@
                                     </div>
                                 </div>
                                 <br>
-
                             </form>
-
-                        </applicant-form>
+                        </confirm-atc-form>
                 @endif
                 @if($roles->contains('coop'))
                     <confirm-coop-form
-                        :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-copp') }}'"
-                        v-cloak
-                        inline-template>
+                            :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-copp') }}'"
+                            v-cloak
+                            inline-template>
 
-                        <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
-                            <div class="row">
-                                <div class="col">
-                                    <div class="card">
-                                        <div class="card-header">
-                                            <i class="fa fa-plus"></i> Finalizar
-                                        </div>
-                                        <div class="card-body">
-                                            <p>Se finaliza la postulación y se deriba a AMA</p>
+                            <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <i class="fa fa-plus"></i> Finalizar
+                                            </div>
+                                            <div class="card-body">
+                                                <p>Se finaliza la evaluación financiera/social y se deriba a AMA</p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-footer">
-                                    <button type="submit" class="btn btn-primary" :disabled="submiting">
-                                        <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-                                        {{ trans('admin.applicant.actions.finalizar') }}
-                                    </button>
+                                <div class="card">
+                                    <div class="card-footer">
+                                        <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                            {{ trans('admin.applicant.actions.finalizar') }}
+                                        </button>
+                                    </div>
                                 </div>
-                            </div>
-                            <br>
-                        </form>
-                    </confirm-coop-form>
+                                <br>
+                            </form>
+                        </confirm-coop-form>
                 @endif
             </tab>
 

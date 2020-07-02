@@ -328,3 +328,17 @@ Vue.component('confirm-ama-form', {
 
     }
 });
+
+Vue.component('confirm-atc-form', {
+    mixins: [AppForm],
+    data: function() {
+        return {
+            form: {
+            },
+        }
+    },
+    mounted: function () {
+    },
+    methods: {
+    }
+});

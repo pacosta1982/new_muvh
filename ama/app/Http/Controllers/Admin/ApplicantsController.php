@@ -810,20 +810,29 @@ class ApplicantsController extends Controller
         return redirect('admin/applicants');
     }
 
+    public function confirmAtc(Applicant $applicant, Request $request)
+    {
+
+        $applicant->construction_entity_eval = true;
+        $applicant->save();
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants');
+    }
+
+
     public function confirmAma(Applicant $applicant, Request $request){
 
         $data = $request->all();
         $applicant->file_number = $data['file_number'];
         $applicant->resolution_number = $data['resolution_number'];
 
-
-        if(is_null($applicant->construction_entity) && isset($data['atc']['id']) && !is_null($data['atc']['id'])){
-            $applicant->construction_entity = $data['atc']['id'];
-        }else{
-            $applicant->construction_entity = null;
-        }
-
+        $applicant->construction_entity = $data['atc']['id'] ? $data['atc']['id'] :  null;
         $applicant->save();
+
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];

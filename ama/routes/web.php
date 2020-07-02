@@ -216,6 +216,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
             Route::post('/{applicant}/confirm-copp',                            'ApplicantsController@confirmCoop');
             Route::post('/{applicant}/confirm-ama',                            'ApplicantsController@confirmAma');
+            Route::post('/{applicant}/confirm-atc',                            'ApplicantsController@confirmAtc');
 
         });
     });
