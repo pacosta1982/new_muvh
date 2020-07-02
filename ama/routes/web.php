@@ -206,16 +206,21 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/{applicant}/edit-beneficiary/{beneficiary}',   'ApplicantsController@editBeneficiary')->name('edit-beneficiary');
             Route::post('/{applicant}/edit-beneficiary/{beneficiary}',  'ApplicantsController@updateBeneficiary')->name('update-beneficiary');
 
+            Route::post('/{applicant}/applicants-questionnaire/{template}',        'ApplicantsController@questionnaire');
+
             Route::post('/bulk-destroy',                                'ApplicantsController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{applicant}',                                 'ApplicantsController@update')->name('update');
             Route::delete('/{applicant}',                               'ApplicantsController@destroy')->name('destroy');
             Route::get('/{id}/identificaciones',                        'ApplicantsController@getIdentificaciones')->name('identificaciones');
             Route::get('/{id}/hadbenefit',                              'ApplicantsController@hadBenefit')->name('hadbenefit');
+
+            Route::post('/{applicant}/confirm-copp',                            'ApplicantsController@confirmCoop');
+            Route::post('/{applicant}/confirm-ama',                            'ApplicantsController@confirmAma');
+
         });
     });
 });
 
-Route::post('admin/applicants-questionnaire',                               'Admin\ApplicantsController@questionnaire');
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {

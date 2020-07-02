@@ -175,7 +175,8 @@ class ApplicantsController extends Controller
                     if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
                         ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                     }
-                }}catch (\Exception $exception){
+                }
+            }catch (\Exception $exception){
                 dd($exception->getMessage());
             }
 
@@ -203,6 +204,7 @@ class ApplicantsController extends Controller
         $diseases = Disease::all();
         $disabilities = Disability::all();
         $contactmethods= ContactMethod::all();
+        $atcs = ConstructionEntity::all();
 
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease){
@@ -302,6 +304,7 @@ class ApplicantsController extends Controller
             'disabilities' => $disabilities,
             'contactmethods' => $contactmethods,
             'cities' => $cities,
+            'atcs' => $atcs,
             'saveddiseases' => json_encode($saveddiseases),
             'saveddisabilities' => json_encode($saveddisabilities),
             'savedcontactmethods' => json_encode($savedcontactmethods),
@@ -570,7 +573,8 @@ class ApplicantsController extends Controller
                     if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
                         ApplicantContactMethod::create(['applicant_id' => $beneficiary->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                     }
-                }}catch (\Exception $exception){
+                }
+            }catch (\Exception $exception){
                 dd($exception->getMessage());
             }
 
@@ -673,10 +677,30 @@ class ApplicantsController extends Controller
 
     /* Fin Beneficiary */
 
-    public function questionnaire(\Illuminate\Http\Request $request)
+    public function questionnaire(\Illuminate\Http\Request $request, Applicant $applicant, $template)
     {
-        dd($request->all());
-        exit;
+
+        $this->authorize('admin.applicant.edit');
+        $data = $request->all();
+        $questions = $data['questions'];
+
+        ApplicantAnswer::where('applicant_id',$applicant->id)->where('questionnaire_template_id',$template)->delete();
+
+        foreach ($questions as $question){
+            ApplicantAnswer::create([
+                'answer' => $question['value'],
+                'extended_value' => $question['comment_text'],
+                'question_id' => $question['id'],
+                'received_at' => $question['received_at_value'],
+                'questionnaire_template_id' => $question['template'],
+                'applicant_id' => $applicant->id
+            ]);
+        }
+
+        if ($request->ajax()) {
+            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Respuestas actualizadas' ]];
+        }
+
     }
 
 
@@ -771,6 +795,43 @@ class ApplicantsController extends Controller
                 'message' => 'Error de comunicación'
             ]);
         }
+    }
+
+    public function confirmCoop(Applicant $applicant, Request $request)
+    {
+
+        $applicant->financial_entity_eval = true;
+        $applicant->save();
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants');
+    }
+
+    public function confirmAma(Applicant $applicant, Request $request){
+
+        $data = $request->all();
+        $applicant->file_number = $data['file_number'];
+        $applicant->resolution_number = $data['resolution_number'];
+
+
+        if(is_null($applicant->construction_entity) && isset($data['atc']['id']) && !is_null($data['atc']['id'])){
+            $applicant->construction_entity = $data['atc']['id'];
+        }else{
+            $applicant->construction_entity = null;
+        }
+
+        $applicant->save();
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants');
+
+
     }
 
 }

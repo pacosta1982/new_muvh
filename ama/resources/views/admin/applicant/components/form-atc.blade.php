@@ -1,25 +1,30 @@
 <div class="row">
-    <div class="form-group col-sm-2">
-        <label for="government_id" >Nro. Expediente</label>
-        <input @change="findData" type="text" v-model="form.government_id" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="Nro. Expendiente">
-        <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
+    <div class="form-group col-sm-3">
+        <label for="file_number" >Nro. Expediente</label>
+        <input type="text" v-model="form.file_number" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('file_number'), 'form-control-success': fields.file_number && fields.file_number.valid}" id="file_number" name="file_number" placeholder="Nro. Expendiente">
+        <div v-if="errors.has('file_number')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('file_number') }}</div>
+    </div>
+    <div class="form-group col-sm-3">
+        <label for="resolution_number" >Nro. Expediente</label>
+        <input type="text" v-model="form.resolution_number" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('resolution_number'), 'form-control-success': fields.resolution_number && fields.resolution_number.valid}" id="resolution_number" name="resolution_number" placeholder="Nro. Resolución">
+        <div v-if="errors.has('resolution_number')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('resolution_number') }}</div>
     </div>
 </div>
 
 <div class="row">
-    <div class="form-group col-sm-4">
+    <div class="form-group col-sm-6">
         <label for="education_level">ATC</label>
 
-        <!--<multiselect
+        <multiselect
             v-model="form.atc"
-            :options="atcselect"
+            :options="atcs"
             :multiple="false"
             track-by="id"
             label="name"
             :taggable="true"
             tag-placeholder=""
             placeholder="{{ trans('admin.applicant.actions.search')  }}">
-        </multiselect>-->
+        </multiselect>
 
         <div v-if="errors.has('education_level')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('education_level') }}</div>
     </div>

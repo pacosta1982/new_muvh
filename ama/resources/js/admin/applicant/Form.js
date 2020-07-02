@@ -189,7 +189,7 @@ Vue.component('applicant-question-form', {
             },
             datePickerConfig: {
                 dateFormat: 'Y-m-d',
-                altFormat: 'd-m-Y',
+                altFormat: 'd/m/Y',
             },
         }
     },
@@ -225,15 +225,32 @@ Vue.component('applicant-question-form', {
             });
 
         }.bind(this));
+
     },
     methods: {
+        onSuccess(data) {
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+
+                $('#questionButton').css({ 'pointer-events': 'all' });
+                $('#questionButton').find('i').removeClass().addClass('fa fa-download');
+                $('#questionButton').removeAttr("disabled");
+
+                $('#finalButton').css({ 'pointer-events': 'all' });
+                $('#finalButton').find('i').removeClass().addClass('fa fa-download');
+                $('#finalButton').removeAttr("disabled");
+
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
+        },
         verifyAnswer: function (questionid,type) {
 
             var newArray = this.answers.filter(function (answer) {
                 return answer.question_id === questionid
             });
 
-            if(newArray.length>0 && (newArray[0].answer).length){
+            if (newArray.length > 0 && !!(newArray[0].answer)) {
                 return newArray[0].answer;
             }
 
@@ -255,6 +272,7 @@ Vue.component('applicant-question-form', {
             }
 
             return '';
+
         },
         verifyDate: function (questionid) {
 
@@ -263,7 +281,11 @@ Vue.component('applicant-question-form', {
             });
 
             if(newArray.length>0){
-                return newArray[0].received_at;
+                if(!!newArray[0].received_at){
+                    var date = (newArray[0].received_at).split(' ');
+                    date = moment(date[0], "YYYY-MM-DD").format('YYYY-MM-DD')
+                    return date;
+                }
             }
 
             return '';
@@ -271,4 +293,38 @@ Vue.component('applicant-question-form', {
 
     }
 
+});
+
+Vue.component('confirm-coop-form', {
+    mixins: [AppForm],
+    data: function() {
+        return {
+            form: {
+            },
+        }
+    },
+    mounted: function () {
+    },
+    methods: {
+    }
+});
+
+Vue.component('confirm-ama-form', {
+    mixins: [AppForm],
+    props: ['atcs'],
+    data: function() {
+        return {
+            form: {
+                atc : '',
+                file_number: '',
+                resolution_number: '',
+            },
+        }
+    },
+    mounted: function () {
+
+    },
+    methods: {
+
+    }
 });

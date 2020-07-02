@@ -15,17 +15,14 @@ use Illuminate\Database\Eloquent\Model;
  */
 class ApplicantAnswer extends Model
 {
-    /**
-     * The "type" of the auto-incrementing ID.
-     *
-     * @var string
-     */
-    protected $keyType = 'integer';
+
+    protected $primaryKey = null;
+    public $incrementing = false;
 
     /**
      * @var array
      */
-    protected $fillable = ['applicant_questionnaire_id', 'answer', 'extended_value', 'created_at', 'updated_at'];
+    protected $fillable = ['answer', 'extended_value', 'created_at', 'updated_at', 'question_id', 'received_at', 'questionnaire_template_id', 'applicant_id'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
