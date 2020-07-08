@@ -15,23 +15,30 @@ use Illuminate\Database\Eloquent\Model;
  */
 class ApplicantAnswer extends Model
 {
-    /**
-     * The "type" of the auto-incrementing ID.
-     * 
-     * @var string
-     */
-    protected $keyType = 'integer';
+
+    protected $primaryKey = null;
+    public $incrementing = false;
 
     /**
      * @var array
      */
-    protected $fillable = ['applicant_questionnaire_id', 'answer', 'extended_value', 'created_at', 'updated_at'];
+    protected $fillable = ['answer', 'extended_value', 'created_at', 'updated_at', 'question_id', 'received_at', 'questionnaire_template_id', 'applicant_id'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function applicantQuretionnaire()
+    public function questionnaireTemplate()
     {
-        return $this->belongsTo('App\Models\ApplicantQuretionnaire', 'applicant_questionnaire_id');
+        return $this->belongsTo('App\Models\QuestionnaireTemplate', 'questionnaire_template_id');
+    }
+
+    public function questionnaireTemplateQuestion()
+    {
+        return $this->belongsTo('App\Models\QuestionnaireTemplateQuestion', 'question_id');
+    }
+
+    public function applicant()
+    {
+        return $this->belongsTo('App\Models\Applicant', 'applicant_id');
     }
 }

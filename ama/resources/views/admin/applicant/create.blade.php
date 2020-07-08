@@ -11,11 +11,13 @@
             <tab name="Postulante">
                 <applicant-form
                     :action="'{{ url('admin/applicants') }}'"
-                    :educationlevels="{{$educationSelect->toJson()}}"
-                    :cityselect="{{$citySelect->toJson()}}"
-                    :diseaseselect="{{$diseaseSelect->toJson()}}"
-                    :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-                    :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+
+                    :cities="{{$cities->toJson()}}"
+                    :educationlevels="{{$educationlevels->toJson()}}"
+                    :diseases="{{$diseases->toJson()}}"
+                    :disabilities="{{$disabilities->toJson()}}"
+                    :contactmethods="{{$contactmethods->toJson()}}"
+
                     :showrelationships = false
                     :finddataurl = "'{{ url('admin/applicants') }}'"
                     v-cloak

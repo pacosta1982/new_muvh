@@ -8,14 +8,21 @@
 
     <div class="container-xl">
         <applicant-form
-            :action="'{{ url('admin/applicants') }}'"
-            :data = "{{ $applicant->toJson() }}"
-            :educationlevels="{{$educationSelect->toJson()}}"
-            :cityselect="{{$citySelect->toJson()}}"
-            :diseaseselect="{{$diseaseSelect->toJson()}}"
-            :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-            :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
-            :relationshipselect="{{$relationshipSelect->toJson()}}"
+
+            :action="'{{ url('admin/applicants/'.$applicant->id.'/edit-beneficiary/'.$beneficiary->id) }}'"
+            :data = "{{ $beneficiary->toJson() }}"
+
+            :educationlevels="{{$educationlevels->toJson()}}"
+
+            :diseases="{{$diseases->toJson()}}"
+            :disabilities="{{$disabilities->toJson()}}"
+            :contactmethods="{{$contactmethods->toJson()}}"
+            :applicantrelationships="{{$applicantrelationships->toJson()}}"
+
+            :saveddiseases="{{ $saveddiseases }}"
+            :saveddisabilities="{{ $saveddisabilities }}"
+            :savedcontactmethods="{{ $savedcontactmethods }}"
+
             :showrelationships = true
             :finddataurl = "'{{ url('admin/applicants') }}'"
             v-cloak
@@ -27,7 +34,7 @@
                     <div class="col">
                         <div class="card">
                             <div class="card-header">
-                                <i class="fa fa-plus"></i> {{ trans('admin.beneficiary.actions.edit') }} de {{ $parent->names }} {{ $parent->last_names }}
+                                <i class="fa fa-plus"></i> {{ trans('admin.beneficiary.actions.edit') }} de {{ $applicant->names }} {{ $applicant->last_names }}
                             </div>
                             <div class="card-body">
                                 @include('admin.applicant.components.form-elements-beneficiary')

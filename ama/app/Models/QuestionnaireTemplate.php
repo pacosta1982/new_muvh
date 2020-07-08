@@ -42,7 +42,7 @@ class QuestionnaireTemplate extends Model
      */
     public function applicantQuestionnaires()
     {
-        return $this->hasMany('App\Models\ApplicantQuestionnaire', 'quiestionnaire_template_id');
+        return $this->hasMany('App\Models\ApplicantAnswer', 'questionnaire_template_id');
     }
 
     /**
@@ -50,7 +50,7 @@ class QuestionnaireTemplate extends Model
      */
     public function questionnaireTemplateQuestions()
     {
-        return $this->hasMany('App\Models\QuestionnaireTemplateQuestion')->orderBy('order');
+        return $this->hasMany('App\Models\QuestionnaireTemplateQuestion', 'questionnaire_template_id')->orderBy('order');
     }
 
     protected $appends = ['resource_url'];

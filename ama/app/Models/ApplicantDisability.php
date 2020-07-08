@@ -15,12 +15,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class ApplicantDisability extends Model
 {
-    /**
-     * The "type" of the auto-incrementing ID.
-     * 
-     * @var string
-     */
-    protected $keyType = 'integer';
+
+    protected $primaryKey = null;
+    public $incrementing = false;
 
     /**
      * @var array

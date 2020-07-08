@@ -25,7 +25,7 @@
 
             <template v-if="question.received_at === true">
                 <div class="form-group col-sm-3">
-                    <datetime v-model="form.received_at" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('received_at'), 'form-control-success': fields.received_at && fields.received_at.valid}" id="received_at" name="received_at" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
+                    <datetime v-model="question.received_at_value" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('received_at'), 'form-control-success': fields.received_at && fields.received_at.valid}" id="received_at" name="received_at" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
                 </div>
             </template>
 
@@ -50,7 +50,7 @@
 
             <template v-if="question.received_at === true">
                 <div class="form-group col-sm-3">
-                    <datetime v-model="form.received_at" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('received_at'), 'form-control-success': fields.received_at && fields.received_at.valid}" id="received_at" name="received_at" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
+                    <datetime v-model="question.received_at_value" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('received_at'), 'form-control-success': fields.received_at && fields.received_at.valid}" id="received_at" name="received_at" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
                 </div>
             </template>
 
@@ -82,8 +82,6 @@
                 </div>
             </template>
 
-
-
             <template v-if="question.comment === true">
                 <div v-bind:class="{'form-group col-sm-4': question.received_at,  'form-group col-sm-7': !question.received_at}">
                     <input type="text" v-model="question.comment_text" class="form-control" name="comment" :placeholder="[[question.comment_placeholder]]">
@@ -92,7 +90,7 @@
 
             <template v-if="question.received_at === true">
                 <div class="form-group col-sm-3">
-                    <datetime v-model="form.received_at" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('received_at'), 'form-control-success': fields.received_at && fields.received_at.valid}" id="received_at" name="received_at" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
+                    <datetime v-model="question.received_at_value" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('received_at'), 'form-control-success': fields.received_at && fields.received_at.valid}" id="received_at" name="received_at" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
                 </div>
             </template>
 

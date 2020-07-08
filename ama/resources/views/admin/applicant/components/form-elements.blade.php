@@ -49,11 +49,11 @@
         <div v-if="errors.has('neighborhood')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('neighborhood') }}</div>
     </div>
     <div class="form-group col-sm-4">
-        <label for="city_id">{{ trans('admin.applicant.columns.city_id') }}</label>
+        <label for="city">{{ trans('admin.applicant.columns.city_id') }}</label>
 
         <multiselect
-            v-model="form.city_id"
-            :options="cityselect"
+            v-model="form.city"
+            :options="cities"
             :multiple="false"
             track-by="id"
             label="name"
@@ -62,7 +62,7 @@
             placeholder="{{ trans('admin.applicant.actions.search')  }}">
         </multiselect>
 
-        <div v-if="errors.has('city_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('city_id') }}</div>
+        <div v-if="errors.has('city')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('city') }}</div>
     </div>
 </div>
 
@@ -109,8 +109,8 @@
 <div class="row">
     <div class="form-group col-sm-2">
         <label for="pregnant">{{ trans('admin.applicant.columns.pregnant') }}</label>
-        <select class="form-control" v-model="form.pregnant">
-            <option v-for="option in pregnantOption" :value="pregnantOption.value">@{{ option.text }}</option>
+        <select v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('pregnant'), 'form-control-success': fields.pregnant && fields.pregnant.valid}" v-model="form.pregnant" name="pregnant" id="pregnant">
+            <option v-for="option in pregnantOption" :value="option.value">@{{ option.text }}</option>
         </select>
         <div v-if="errors.has('pregnant')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('pregnant') }}</div>
     </div>
@@ -124,10 +124,10 @@
 
 <div class="row">
     <div class="form-group col-sm-4">
-        <label for="education_level">{{ trans('admin.applicant.columns.education_level') }}</label>
+        <label for="educationlevel">{{ trans('admin.applicant.columns.education_level') }}</label>
 
         <multiselect
-            v-model="form.education_level"
+            v-model="form.educationlevel"
             :options="educationlevels"
             :multiple="false"
             track-by="id"
@@ -137,7 +137,7 @@
             placeholder="{{ trans('admin.applicant.actions.search')  }}">
         </multiselect>
 
-        <div v-if="errors.has('education_level')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('education_level') }}</div>
+        <div v-if="errors.has('educationlevel')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('educationlevel') }}</div>
     </div>
     <div class="form-group col-sm-4">
         <label for="occupation">{{ trans('admin.applicant.columns.occupation') }}</label>

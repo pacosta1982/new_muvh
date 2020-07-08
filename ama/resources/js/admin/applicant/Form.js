@@ -2,108 +2,115 @@ import AppForm from '../app-components/Form/AppForm';
 
 Vue.component('applicant-form', {
     mixins: [AppForm],
-    props: ['atcselect','relationshipselect','diseaselist', 'disabilitylist', 'contactlist', 'cityselect',
-        'showrelationships', 'educationlevels', 'diseaseselect', 'disabilitiesselect', 'contactmethodsselect',
-        'finddataurl'
+    props: ['cities', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships',
+            'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl','showrelationships'
     ],
     data: function() {
         return {
             form: {
-                names:  '' ,
-                last_names:  '' ,
-                birthdate:  '' ,
-                gender:  '' ,
-                city_id:  '' ,
+                names:  '',
+                last_names:  '',
+                birthdate:  '',
+                gender:  '',
                 nationality: '',
-                education_level:  '' ,
-                relationship: '',
-                government_id:  '' ,
-                marital_status:  '' ,
-                pregnant:  0 ,
-                pregnancy_due_date:  '' ,
-                parent_applicant:  '' ,
-                applicant_relationship:  '' ,
-                cadaster:  '' ,
-                property_id:  '' ,
-                occupation:  '' ,
-                monthly_income:  '' ,
-                disease: {
+                government_id:  '',
+                marital_status:  '',
+                pregnant:  false,
+                pregnancy_due_date:  null,
+                parent_applicant:  null,
+                cadaster:  '',
+                property_id:  '',
+                occupation:  '',
+                monthly_income:  '',
+                address: '',
+                neighborhood: '',
+
+                city:  '' ,
+                educationlevel:  '',
+                disease: '',
+                disability: '',
+                contactmethod: '',
+                applicantrelationship: '',
+
+                diseasecomponent: {
                     id: '',
                 },
-                disability: {
+                disabilitycomponent: {
                     id: '',
                 },
-                contact: {
+                contactcomponent: {
                     id: '',
-                    description: '',
                 },
+
                 datePickerConfig: {
                     dateFormat: 'd-m-Y',
                     altInput: false,
                     noCalendar: true,
                     altFormat: 'd.m.Y',
                     locale: null,
-
                 },
-                diseases: [],
-                disabilities: [],
-                contacts: [],
-                atc: '',
+                diseasecomponents: [],
+                disabilitycomponents: [],
+                contactcomponents: [],
+
             },
 
             pregnantOption: [
-                { text: 'Si', value: '1' },
-                { text: 'No', value: '0' },
+                { text: 'Si', value: true },
+                { text: 'No', value: false },
             ],
 
             datePickerConfig: {
                 dateFormat: 'Y-m-d',
                 altFormat: 'd-m-Y',
-            }
+            },
         }
     },
-    mounted: function () {
+    created: function () {
 
-        if(typeof this.diseaselist !== 'undefined') {
-            this.form.diseases = this.diseaselist;
-        }
-        if(typeof this.disabilitylist !== 'undefined') {
-            this.form.disabilities = this.disabilitylist;
-        }
-        if(typeof this.contactlist !== 'undefined') {
-            this.form.contacts = this.contactlist;
-        }
-        if(typeof this.form.diseases == 'undefined' || this.form.diseases.length === 0 ){
-            this.form.diseases = [{ id:''}];
-        }
-        if(typeof this.form.disabilities == 'undefined'  || this.form.disabilities.length === 0 ){
-            this.form.disabilities = [{ id:''}];
-        }
-        if(typeof this.form.contacts == 'undefined' || this.form.contacts.length === 0 ){
-            this.form.contacts = [{ id:''}];
+        if(typeof this.saveddiseases !== 'undefined') {
+            this.$set(this.form, 'diseasecomponents', this.saveddiseases)
         }
 
-    }
+        if(typeof this.saveddisabilities !== 'undefined') {
+            this.$set(this.form, 'disabilitycomponents', this.saveddisabilities)
+        }
 
-    ,
+        if(typeof this.savedcontactmethods !== 'undefined') {
+            this.$set(this.form, 'contactcomponents', this.savedcontactmethods)
+        }
+
+        if(typeof this.form.diseasecomponents == 'undefined' || this.form.diseasecomponents.length === 0 ){
+            this.$set(this.form, 'diseasecomponents', [{ id:''}])
+        }
+        if(typeof this.form.disabilitycomponents == 'undefined'  || this.form.disabilitycomponents.length === 0 ){
+            this.$set(this.form, 'disabilitycomponents', [{ id:''}])
+        }
+        if(typeof this.form.contactcomponents == 'undefined' || this.form.contactcomponents.length === 0 ){
+            this.$set(this.form, 'contactcomponents', [{ id:''}])
+        }
+
+    },
     methods: {
+
         addNewDisease: function () {
-            this.form.diseases.push(Vue.util.extend({}, this.form.disease));
+            this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
         },
+
         deleteDisease: function (index) {
-            Vue.delete(this.form.diseases, index);
+            Vue.delete(this.form.diseasecomponents, index);
         },
         addNewDisability: function () {
-            this.form.disabilities.push(Vue.util.extend({}, this.form.disability))
+            this.form.disabilitycomponents.push(Vue.util.extend({}, this.form.disabilitycomponent))
         },
         deleteDisability: function (index) {
-            Vue.delete(this.form.disabilities, index);
+            Vue.delete(this.form.disabilitycomponents, index);
         },
         addNewContact: function () {
-            this.form.contacts.push(Vue.util.extend({}, this.form.contact))
+            this.form.contactcomponents.push(Vue.util.extend({}, this.form.contactcomponent))
         },
         deleteContact: function (index) {
-            Vue.delete(this.form.contacts, index);
+            Vue.delete(this.form.contactcomponents, index);
         },
         showModal () {
             this.$modal.show('dialog', {
@@ -122,25 +129,33 @@ Vue.component('applicant-form', {
 
             axios.get(this.finddataurl+'/'+this.form.government_id+'/hadbenefit').then(
                 (response) => {
-                    if(parseInt(response.data.message.cod)===1){
+                    if(response.data.error===false){
+                        if(parseInt(response.data.message.cod)===1){
+                            loader.hide();
+                            this.showModal();
+                        }
+                    }else{
+                        this.$notify({ type: 'error', title: 'Error buscando beneficios', text: response.data.message});
                         loader.hide();
-                        this.showModal();
                     }
                 });
 
             axios.get(this.finddataurl+'/'+this.form.government_id+'/identificaciones').then(
                 (response) => {
                     loader.hide();
-                    var data = response.data.message;
-                    this.form.names = data.nombres;
-                    this.form.last_names = data.apellido;
-                    this.form.gender = data.sexo;
-                    this.form.marital_status = data.estadoCivil;
-                    this.form.nationality = data.nacionalidadBean;
-                    var date = new Date(data.fechNacim);
-                    this.form.birthdate = date.toISOString().split('T')[0];
+                    if(response.data.error===false){
+                        var data = response.data.message;
+                        this.form.names = data.nombres;
+                        this.form.last_names = data.apellido;
+                        this.form.gender = data.sexo;
+                        this.form.marital_status = data.estadoCivil;
+                        this.form.nationality = data.nacionalidadBean;
+                        var date = new Date(data.fechNacim);
+                        this.form.birthdate = date.toISOString().split('T')[0];
+                    }else{
+                        this.$notify({ type: 'error', title: 'Error buscando datos', text: response.data.message});
+                    }
                 })
-
         },
         onCancel: function() {
             console.log('User cancelled the loader.')
@@ -174,7 +189,7 @@ Vue.component('applicant-question-form', {
             },
             datePickerConfig: {
                 dateFormat: 'Y-m-d',
-                altFormat: 'd-m-Y',
+                altFormat: 'd/m/Y',
             },
         }
     },
@@ -184,9 +199,9 @@ Vue.component('applicant-question-form', {
 
         questions.forEach(function (question){
 
-            var answerValue = this.verifyAnswer(question.id,question.questionnaire_template_id,question.question_type);
-            var commentValue = this.verifyComment(question.id,question.questionnaire_template_id);
-            var dateValue = this.verifyDate(question.id,question.questionnaire_template_id);
+            var answerValue = this.verifyAnswer(question.id,question.question_type);
+            var commentValue = this.verifyComment(question.id);
+            var dateValue = this.verifyDate(question.id);
 
             var values = [];
             if(question.values){
@@ -210,16 +225,32 @@ Vue.component('applicant-question-form', {
             });
 
         }.bind(this));
+
     },
     methods: {
-        verifyAnswer: function (questionid,templateid,type) {
+        onSuccess(data) {
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+
+                $('#questionButton').css({ 'pointer-events': 'all' });
+                $('#questionButton').find('i').removeClass().addClass('fa fa-download');
+                $('#questionButton').removeAttr("disabled");
+
+                $('#finalButton').css({ 'pointer-events': 'all' });
+                $('#finalButton').find('i').removeClass().addClass('fa fa-download');
+                $('#finalButton').removeAttr("disabled");
+
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
+        },
+        verifyAnswer: function (questionid,type) {
 
             var newArray = this.answers.filter(function (answer) {
-                return answer.question_id === questionid &&
-                    answer.applicant_questionnaire_id === templateid;
+                return answer.question_id === questionid
             });
 
-            if(newArray.length>0 && (newArray[0].answer).length){
+            if (newArray.length > 0 && !!(newArray[0].answer)) {
                 return newArray[0].answer;
             }
 
@@ -230,11 +261,10 @@ Vue.component('applicant-question-form', {
             }
 
         },
-        verifyComment: function (questionid,templateid) {
+        verifyComment: function (questionid) {
 
             var newArray = this.answers.filter(function (answer) {
-                return answer.question_id === questionid &&
-                    answer.applicant_questionnaire_id === templateid;
+                return answer.question_id === questionid;
             });
 
             if(newArray.length>0){
@@ -242,16 +272,20 @@ Vue.component('applicant-question-form', {
             }
 
             return '';
+
         },
-        verifyDate: function (questionid,templateid) {
+        verifyDate: function (questionid) {
 
             var newArray = this.answers.filter(function (answer) {
-                return answer.question_id === questionid &&
-                    answer.applicant_questionnaire_id === templateid;
+                return answer.question_id === questionid;
             });
 
             if(newArray.length>0){
-                return newArray[0].received_at;
+                if(!!newArray[0].received_at){
+                    var date = (newArray[0].received_at).split(' ');
+                    date = moment(date[0], "YYYY-MM-DD").format('YYYY-MM-DD')
+                    return date;
+                }
             }
 
             return '';
@@ -259,4 +293,52 @@ Vue.component('applicant-question-form', {
 
     }
 
+});
+
+Vue.component('confirm-coop-form', {
+    mixins: [AppForm],
+    data: function() {
+        return {
+            form: {
+            },
+        }
+    },
+    mounted: function () {
+    },
+    methods: {
+    }
+});
+
+Vue.component('confirm-ama-form', {
+    mixins: [AppForm],
+    props: ['atcs'],
+    data: function() {
+        return {
+            form: {
+                atc : '',
+                file_number: '',
+                resolution_number: '',
+            },
+        }
+    },
+    mounted: function () {
+
+    },
+    methods: {
+
+    }
+});
+
+Vue.component('confirm-atc-form', {
+    mixins: [AppForm],
+    data: function() {
+        return {
+            form: {
+            },
+        }
+    },
+    mounted: function () {
+    },
+    methods: {
+    }
 });

@@ -40,4 +40,10 @@ class QuestionnaireTemplateQuestion extends Model
     {
         return $this->belongsTo('App\Models\QuestionnaireTemplate');
     }
+
+    public function applicantAnswers()
+    {
+        return $this->hasMany('App\Models\ApplicantAnswer', 'question_id');
+    }
+
 }

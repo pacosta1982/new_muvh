@@ -4,14 +4,14 @@
     </div>
     <div class="card-block">
 
-        <div v-for="(contact, index) in form.contacts">
+        <div v-for="(contact, index) in form.contactcomponents">
             <div class="row">
                 <div class="form-group col-sm-4">
 
                     <multiselect
                         name="contacts[][id]"
                         v-model="contact.id"
-                        :options="contactmethodsselect"
+                        :options="contactmethods"
                         :multiple="false"
                         track-by="id"
                         label="name"

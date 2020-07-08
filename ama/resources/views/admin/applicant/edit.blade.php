@@ -10,15 +10,24 @@
         <tabs>
             <tab name="Postulante">
                 <applicant-form
-                    :action="'{{ url('admin/applicants') }}'"
+
+                    :action="'{{ $applicant->resource_url }}'"
                     :data = "{{ $applicant->toJson() }}"
-                    :educationlevels="{{$educationSelect->toJson()}}"
-                    :cityselect="{{$citySelect->toJson()}}"
-                    :diseaseselect="{{$diseaseSelect->toJson()}}"
-                    :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-                    :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
+
+                    :cities="{{$cities->toJson()}}"
+                    :educationlevels="{{$educationlevels->toJson()}}"
+
+                    :diseases="{{$diseases->toJson()}}"
+                    :disabilities="{{$disabilities->toJson()}}"
+                    :contactmethods="{{$contactmethods->toJson()}}"
+
+                    :saveddiseases="{{ $saveddiseases }}"
+                    :saveddisabilities="{{ $saveddisabilities }}"
+                    :savedcontactmethods="{{ $savedcontactmethods }}"
+
                     :showrelationships = false
                     :finddataurl = "'{{ url('admin/applicants') }}'"
+
                     v-cloak
                     inline-template>
 
@@ -79,7 +88,7 @@
                                     <i class="fa fa-align-justify"></i> {{ trans('admin.beneficiary.actions.index') }}
                                     @php($roles = Auth::user()->getRoleNames())
                                     @if($roles->contains('coop') || $roles->contains('ama'))
-                                        <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/create-beneficiary/'.$applicant->id ) }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.beneficiary.actions.create') }}</a>
+                                        <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/'.$applicant->id.'/create-beneficiary/' ) }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.beneficiary.actions.create') }}</a>
                                     @endif
                                 </div>
                                 <div class="card-body" v-cloak>
@@ -139,7 +148,7 @@
                                                 <td>
                                                     <div class="row no-gutters">
                                                         <div class="col-auto">
-                                                            <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit-beneficiary/{{ $applicant->id }}'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                            <a class="btn btn-sm btn-spinner btn-info" :href="'{{ url('admin/applicants') }}/{{$applicant->id}}/edit-beneficiary/'+item.id" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                         </div>
                                                         <form class="col" @submit.prevent="deleteItem(item.resource_url)">
                                                             <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
@@ -176,7 +185,7 @@
             @if($roles->contains('coop') || $roles->contains('ama'))
             <tab name="Cuestionario">
                 <applicant-question-form
-                    :action="'{{ url('admin/applicants-questionnaire') }}'"
+                    :action="'{{ url('admin/applicants/'.$applicant->id.'/applicants-questionnaire/1') }}'"
                     :questions="{{$questions->toJson()}}"
                     :answers="{{ $answers }}"
                     v-cloak
@@ -198,7 +207,7 @@
                         </div>
                         <div class="card">
                             <div class="card-footer">
-                                <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                <button id="questionButton" type="submit" class="btn btn-primary" :disabled="submiting">
                                     <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                                     {{ trans('brackets/admin-ui::admin.btn.save') }}
                                 </button>
@@ -533,9 +542,11 @@
             @if($roles->contains('ama'))
             <tab name="Calificación Final">
                     <applicant-question-form
-                        :action="'{{ url('admin/applicants-questionnaire') }}'"
+
+                        :action="'{{ url('admin/applicants/'.$applicant->id.'/applicants-questionnaire/2') }}'"
                         :questions="{{$questions2->toJson()}}"
                         :answers="{{ $answers2 }}"
+
                         v-cloak
                         inline-template>
 
@@ -555,7 +566,7 @@
                             </div>
                             <div class="card">
                                 <div class="card-footer">
-                                    <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                    <button  id="finalButton"  type="submit" class="btn btn-primary" :disabled="submiting">
                                         <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                                         {{ trans('brackets/admin-ui::admin.btn.save') }}
                                     </button>
@@ -568,17 +579,14 @@
                     </applicant-question-form>
             </tab>
             @endif
+
             <tab name="Confirmar">
                 @if($roles->contains('ama'))
-                    <applicant-form
-                    :action="'{{ url('admin/applicants') }}'"
+                    <confirm-ama-form
+                    :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-ama') }}'"
                     :data = "{{ $applicant->toJson() }}"
-                    :educationlevels="{{$educationSelect->toJson()}}"
-                    :cityselect="{{$citySelect->toJson()}}"
-                    :diseaseselect="{{$diseaseSelect->toJson()}}"
-                    :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-                    :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
-                    :atcselect="{{$atcSelect->toJson()}}"
+                    :atcs="{{$atcs->toJson()}}"
+
                     :showrelationships = false
                     v-cloak
                     inline-template>
@@ -589,7 +597,7 @@
                             <div class="col">
                                 <div class="card">
                                     <div class="card-header">
-                                        <i class="fa fa-plus"></i> Asignar ATC
+                                        <i class="fa fa-plus"></i> Confirmar
                                     </div>
                                     <div class="card-body">
                                         @include('admin.applicant.components.form-atc')
@@ -610,23 +618,15 @@
 
                     </form>
 
-                </applicant-form>
+                </confirm-ama-form>
                 @endif
                 @if($roles->contains('atc'))
-                    <applicant-form
-                            :action="'{{ url('admin/applicants') }}'"
-                            :data = "{{ $applicant->toJson() }}"
-                            :educationlevels="{{$educationSelect->toJson()}}"
-                            :cityselect="{{$citySelect->toJson()}}"
-                            :diseaseselect="{{$diseaseSelect->toJson()}}"
-                            :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-                            :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
-                            :showrelationships = false
+                        <confirm-atc-form
+                            :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-atc') }}'"
                             v-cloak
                             inline-template>
 
                             <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
-
                                 <div class="row">
                                     <div class="col">
                                         <div class="card">
@@ -634,12 +634,11 @@
                                                 <i class="fa fa-plus"></i> Finalizar
                                             </div>
                                             <div class="card-body">
-
+                                                <p>Se finaliza la evaluación técnica y se deriba a AMA</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="card">
                                     <div class="card-footer">
                                         <button type="submit" class="btn btn-primary" :disabled="submiting">
@@ -649,54 +648,42 @@
                                     </div>
                                 </div>
                                 <br>
-
                             </form>
-
-                        </applicant-form>
+                        </confirm-atc-form>
                 @endif
                 @if($roles->contains('coop'))
-                    <applicant-form
-                        :action="'{{ url('admin/applicants') }}'"
-                        :data = "{{ $applicant->toJson() }}"
-                        :educationlevels="{{$educationSelect->toJson()}}"
-                        :cityselect="{{$citySelect->toJson()}}"
-                        :diseaseselect="{{$diseaseSelect->toJson()}}"
-                        :disabilitiesselect="{{$disabilitySelect->toJson()}}"
-                        :contactmethodsselect="{{$contactMethodSelect->toJson()}}"
-                        :showrelationships = false
-                        v-cloak
-                        inline-template>
+                    <confirm-coop-form
+                            :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-copp') }}'"
+                            v-cloak
+                            inline-template>
 
-                        <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
-
-                            <div class="row">
-                                <div class="col">
-                                    <div class="card">
-                                        <div class="card-header">
-                                            <i class="fa fa-plus"></i> Finalizar
-                                        </div>
-                                        <div class="card-body">
-
+                            <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <i class="fa fa-plus"></i> Finalizar
+                                            </div>
+                                            <div class="card-body">
+                                                <p>Se finaliza la evaluación financiera/social y se deriba a AMA</p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="card">
-                                <div class="card-footer">
-                                    <button type="submit" class="btn btn-primary" :disabled="submiting">
-                                        <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-                                        {{ trans('admin.applicant.actions.finalizar') }}
-                                    </button>
+                                <div class="card">
+                                    <div class="card-footer">
+                                        <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                            {{ trans('admin.applicant.actions.finalizar') }}
+                                        </button>
+                                    </div>
                                 </div>
-                            </div>
-                            <br>
-
-                        </form>
-
-                    </applicant-form>
+                                <br>
+                            </form>
+                        </confirm-coop-form>
                 @endif
             </tab>
+
         </tabs>
     </div>
 
