@@ -18,6 +18,7 @@
                 <ul class="nav-dropdown-items">
 
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-by-resolution') }}">{{ trans('admin.reports.actions.applicants-by-resolution') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-by-resolution-social') }}">{{ trans('admin.reports.actions.applicants-by-resolution-social') }}</a></li>
 
                 </ul>
             </li>
