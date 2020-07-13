@@ -304,9 +304,24 @@ Vue.component('confirm-coop-form', {
         }
     },
     mounted: function () {
+   
     },
     methods: {
+        onSuccess(data) {
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+               
+                $('#btn-coop').css({ 'pointer-events': 'all' });
+                $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-coop').removeAttr("disabled");
+
+
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
+        }
     }
+    
 });
 
 Vue.component('confirm-ama-form', {

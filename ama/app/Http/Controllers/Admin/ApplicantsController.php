@@ -800,25 +800,131 @@ class ApplicantsController extends Controller
     public function confirmCoop(Applicant $applicant, Request $request)
     {
 
-        $applicant->financial_entity_eval = true;
-        $applicant->save();
+        $applicantID=$applicant->id;
+        $type='S';
+        $document = ApplicantDocument::leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+        ->where('applicant_id','=',$applicantID)
+        ->where('document_types.type','=',$type)
+        ->pluck('document_types.id')->toArray();
 
+        $message="";
+        $error=0;
+        //return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'dafdadsf' ]];
+        //return $document;
+        if(!in_array(1,$document)){
+            $message.="<br> * Fotocopia de Cédula de Identidad (solicitante, cónyuge/pareja) ";
+            $error=1;
+        }
+        if(!in_array(2,$document)){
+            $message.="<br> * Certificado de nacimiento original o copia autenticada, de los hijos/as menores de edad ";
+            $error=1;
+        }
+        if(!in_array(3,$document)){
+            $message.="<br> * Documentos que acrediten la tenencia legal del inmueble (a nombre del solicitante) ";
+            $error=1;
+        }
+        if(!in_array(4,$document)){
+            $message.="<br> * Justificación de ingreso ";
+            $error=1;
+        }
+        if(!in_array(5,$document)){
+            $message.="<br> * Nota para postulación al Aporte Estatal (Subsidio) ";
+            $error=1;
+        }
+        if(!in_array(6,$document)){
+            $message.="<br> * Formulario de Inscripción (firmado por el solicitante) ";
+            $error=1;
+        }
+        if(!in_array(7,$document)){
+            $message.="<br> * Fotos de la vivienda a ser refaccionada o ampliada";
+            $error=1;
+        }
+        if(trim($applicant->marital_status)=='CA'){
+            if(!in_array(16, $document)){
+                $message.="<br> * Persona no posee documento de casado ";
+                $error=1;
+            }
+        }
+        if(trim($applicant->marital_status)=='CO'){
+            if(!in_array(17, $document)){
+                $message.="<br> * Constancia de Unión de Hecho, emitida por el Juzgado de paz o declaración jurada de unión de hecho ";
+                $error=1;
+            }
+        }
+        if(trim($applicant->marital_status)=='VI'){
+            if(!in_array(19, $document)){
+                $message.="<br> * Certificado del Acta de defunción (En caso de no contar con C.I. Actualizada) ";
+                $error=1;
+            }
+        }
+        if(trim($applicant->marital_status)=='DI'){
+            if(!in_array(18, $document)){
+                $message.="<br> * Sentencia Definitiva (S.D.) de divorcio o separación de bienes o constancia de haber iniciado tramite de divorcio ";
+                $error=1;
+            }
+        }
+        if(trim($applicant->nationality)!='PARAGUAYA'){
+            if(!in_array(20, $document)){
+                $message.="<br> * Fotocopia autenticada de Cédula Paraguaya o radicación permanente ";
+                $error=1;
+            }
+        }
+        //falta hijo sosten
+        $parent=Applicant::where('parent_applicant',$applicantID)->with('applicant_relationship')->get();
+        if(!in_array(13, $parent)){
+            if(!in_array(21, $document)){
+                $message.="<br> * Constancia emitida por el Juzgado de paz o declaracion jurada ";
+                $error=1;
+            }
+        }
+        
+        $disease=ApplicantDisease::where('applicant_id',$applicantID)->get();
+        if($disease->count()>0){
+            if(!in_array(23, $document)){
+                $message.="<br> * Certificado Médico, expedido por MSPYBS ";
+                $error=1;
+            }
+        }
+        $disability=ApplicantDisability::where('applicant_id',$applicantID)->get();
+        if($disability->count()>0){
+            if(!in_array(22, $document)){
+                $message.="<br> * Certificado de Discapacidad expedido por SENADIS ";
+                $error=1;
+            }
+        }
+        
+        if($applicant->pregnant==true){
+            if(!in_array(24, $document)){
+                $message.="<br> * Certificado del médico tratante ";
+                $error=1;
+            }
+        }
+        if ($request->ajax() && $error==1) {
+            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $message ]];
+        }
+        
+        
+        /*         $applicant->financial_entity_eval = true;
+        $applicant->save();
+        
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/applicants');
+        return redirect('admin/applicants'); */
     }
 
     public function confirmAtc(Applicant $applicant, Request $request)
     {
+  
 
-        $applicant->construction_entity_eval = true;
+
+       $applicant->construction_entity_eval = true;
         $applicant->save();
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-        }
+        } 
 
         return redirect('admin/applicants');
     }

@@ -114427,7 +114427,24 @@ Vue.component('confirm-coop-form', {
     };
   },
   mounted: function mounted() {},
-  methods: {}
+  methods: {
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-coop').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-coop').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
 });
 Vue.component('confirm-ama-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
@@ -115587,7 +115604,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! /Users/jmendoza/www/bid-ama/ama/resources/js/admin/admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\xampp\htdocs\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })
