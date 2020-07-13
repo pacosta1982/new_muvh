@@ -641,7 +641,7 @@
                                 </div>
                                 <div class="card">
                                     <div class="card-footer">
-                                        <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                        <button id="btn-atc" type="submit" class="btn btn-primary" :disabled="submiting">
                                             <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                                             {{ trans('admin.applicant.actions.finalizar') }}
                                         </button>

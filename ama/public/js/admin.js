@@ -114469,7 +114469,24 @@ Vue.component('confirm-atc-form', {
     };
   },
   mounted: function mounted() {},
-  methods: {}
+  methods: {
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-atc').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-atc').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-atc').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
 });
 
 /***/ }),

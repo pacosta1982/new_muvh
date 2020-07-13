@@ -840,15 +840,20 @@ class ApplicantsController extends Controller
             $error=1;
         }
         //financial document 
-        if(!in_array(14,$document)){
+        $typefinancial='F';
+        $financialDocument = ApplicantDocument::leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+        ->where('applicant_id','=',$applicantID)
+        ->where('document_types.type','=',$typefinancial)
+        ->pluck('document_types.id')->toArray();
+        if(!in_array(14,$financialDocument)){
             $message.="<br> * Constancia de ahorro expedido por la IF/CAC o de aporte en especie según el caso";
             $error=1;
         }
-        if(!in_array(15,$document)){
+        if(!in_array(15,$financialDocument)){
             $message.="<br> * Constancia de aprobación microcrédito";
             $error=1;
         }
-        //
+        //financial document
         if(trim($applicant->marital_status)=='CA'){
             if(!in_array(16, $document)){
                 $message.="<br> * Persona no posee documento de casado ";
@@ -916,29 +921,65 @@ class ApplicantsController extends Controller
         }
         
         
-        /*         $applicant->financial_entity_eval = true;
+                 $applicant->financial_entity_eval = true;
         $applicant->save();
         
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/applicants'); */
+        return redirect('admin/applicants'); 
     }
 
     public function confirmAtc(Applicant $applicant, Request $request)
     {
-  
+        $applicantID=$applicant->id;
+        $type='T';
+        $document = ApplicantDocument::leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+        ->where('applicant_id','=',$applicantID)
+        ->where('document_types.type','=',$type)
+        ->pluck('document_types.id')->toArray();
+        //return $document;
+        $message="";
+        $error=0;
+
+        if(!in_array(8,$document)){
+            $message.="<br> * Presentación del Proyecto";
+            $error=1;
+        }
+        if(!in_array(9,$document)){
+            $message.="<br> * Cómputo métrico y presupuestario";
+            $error=1;
+        }
+        if(!in_array(10,$document)){
+            $message.="<br> * Planilla Diagnóstico déficit cualitativo";
+            $error=1;
+        }
+        if(!in_array(11,$document)){
+            $message.="<br> * Cronograma";
+            $error=1;
+        }
+        if(!in_array(12,$document)){
+            $message.="<br> * Resumen Ejecutivo";
+            $error=1;
+        }
+        if(!in_array(13,$document)){
+            $message.="<br> * Planos";
+            $error=1;
+        }
+        if ($request->ajax() && $error==1) {
+            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $message ]];
+        }
 
 
-       $applicant->construction_entity_eval = true;
+      $applicant->construction_entity_eval = true;
         $applicant->save();
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         } 
 
-        return redirect('admin/applicants');
+        return redirect('admin/applicants'); 
     }
 
 
