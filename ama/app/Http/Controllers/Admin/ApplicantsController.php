@@ -839,6 +839,16 @@ class ApplicantsController extends Controller
             $message.="<br> * Fotos de la vivienda a ser refaccionada o ampliada";
             $error=1;
         }
+        //financial document 
+        if(!in_array(14,$document)){
+            $message.="<br> * Constancia de ahorro expedido por la IF/CAC o de aporte en especie según el caso";
+            $error=1;
+        }
+        if(!in_array(15,$document)){
+            $message.="<br> * Constancia de aprobación microcrédito";
+            $error=1;
+        }
+        //
         if(trim($applicant->marital_status)=='CA'){
             if(!in_array(16, $document)){
                 $message.="<br> * Persona no posee documento de casado ";
@@ -869,13 +879,15 @@ class ApplicantsController extends Controller
                 $error=1;
             }
         }
-        //falta hijo sosten
-        $parent=Applicant::where('parent_applicant',$applicantID)->with('applicant_relationship')->get();
-        if(!in_array(13, $parent)){
+       
+        $parent=Applicant::where('parent_applicant',$applicantID)->where('applicant_relationship',13)->get();
+      
+        if($parent->count()>0){
             if(!in_array(21, $document)){
-                $message.="<br> * Constancia emitida por el Juzgado de paz o declaracion jurada ";
+                $message.="<br> * Constancia emitida por el Juzgado de paz o declaracion jurada de Hijo Sósten ";
                 $error=1;
             }
+        
         }
         
         $disease=ApplicantDisease::where('applicant_id',$applicantID)->get();
