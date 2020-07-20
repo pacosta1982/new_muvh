@@ -17,10 +17,13 @@ use Carbon\Carbon;
 class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithHeadings, WithDrawings, WithCustomStartCell, ShouldAutoSize, WithEvents
 {
 
-    private $resolution_number;
 
-    function __construct($resolution_number) {
-        $this->resolution_number = $resolution_number;
+    private $dateto;
+    private $datefrom;
+
+    function __construct($dateto, $datefrom) {
+        $this->dateto = $dateto;
+        $this->datefrom = $datefrom;
     }
 
     public function startCell(): string
@@ -124,7 +127,8 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
-                    ->whereNull('applicants.parent_applicant')->where('resolution_number','=',  $this->resolution_number)->get();
+                    ->whereNull('applicants.parent_applicant')
+                    ->whereBetween('applicants.created_at',[$this->dateto.' 00:00:00', $this->datefrom.' 23:59:59'])->get();
 
     }
 

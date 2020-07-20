@@ -8,28 +8,48 @@
         :data="{{ $data->toJson() }}"
         :url="'{{ url('admin/reports/applicants-by-resolution-social') }}'"
         :export-url = "'{{ url('admin/reports/applicants-by-resolution-social/export/') }}'"
+        :dateto="{{$dateto}}"
+        :datefrom="{{$datefrom}}"
         inline-template>
 
         <div class="row">
             <div class="col">
                 <div class="card">
                     <div class="card-header">
+
                         <i class="fa fa-align-justify"></i>{{ trans('admin.reports.actions.applicants-by-resolution-social') }}
                         <template v-if="collection.length>0">
-                            <export-button v-bind:resolution="collection[0].resolution_number" url="{{ url('admin/reports/applicants-by-resolution-social/export') }}/" text-button="{{ trans('admin.applicant.actions.export') }}"></export-button>
+                            <export-button-social  url="{{ url('admin/reports/applicants-by-resolution-social/export/'.$dateto.'/'.$datefrom.'/') }}" text-button="{{ trans('admin.applicant.actions.export') }}"></export-button-social>
                         </template>
+
                     </div>
                     <div class="card-body" v-cloak>
                         <div class="card-block">
-                            <form @submit.prevent="">
+                            
+                            <form class="form-horizontal form-edit" v-on:sumit.prevent="">
                                 <div class="row justify-content-md-between">
-                                    <div class="col col-lg-7 col-xl-5 form-group">
-                                        <div class="input-group">
-                                            <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-resolution') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" />
+                                    <div class="col col-lg-7 col-xl-3 form-group">
+                                        <div class="form-group">
+                                           
+                                                        <datetime  v-model="form.date_to" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('date_to'), 'form-control-success': fields.date_from && fields.date_to.valid}" id="date_to" name="date_to" placeholder="Fecha desde"></datetime>
+                                                    <div v-if="errors.has('date_to')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('date_from') }}</div>
+                                             
+                                          
+                                        </div>
+                                        <div class="form-group">
+                                              
+                                                        <datetime  v-model="form.date_from" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('date_from'), 'form-control-success': fields.date_from && fields.date_from.valid}" id="date_from" name="date_from" placeholder="Fecha hasta"></datetime>
+                                                    <div v-if="errors.has('date_from')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('date_from') }}</div>
+                                        
+                                        </div>
+                                        <div class="form-group">
+                                           {{--  <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-resolution') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" /> --}}
                                             <span class="input-group-append">
-                                                <button type="button" class="btn btn-primary" @click="filter('search', search)"><i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
+                                                <button id="btn-reportsocial" type="submit" class="btn btn-primary" >
+                                                    <i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
                                             </span>
                                         </div>
+                              
                                     </div>
                                     <div class="col-sm-auto form-group ">
                                         <select class="form-control" v-model="pagination.state.per_page">
@@ -40,6 +60,7 @@
                                     </div>
                                 </div>
                             </form>
+                        </div>
 
                             <table class="table table-hover table-listing">
                                 <thead>
