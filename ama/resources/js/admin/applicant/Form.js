@@ -337,7 +337,7 @@ Vue.component('confirm-ama-form', {
         }
     },
     mounted: function () {
-
+ 
     },
     methods: {
         onSuccess(data) {
