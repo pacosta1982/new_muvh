@@ -770,7 +770,7 @@ class ApplicantsController extends Controller
         $client = new Client();
 
         try {
-            $url = "http://10.2.79.17:8080/mbohape-core/sii/security";
+            $url = "http://10.1.79.7:8080/mbohape-core/sii/security";
             $res = $client->request('POST', $url, [
                 'connect_timeout' => 10,
                 'http_errors' => true,
@@ -785,7 +785,7 @@ class ApplicantsController extends Controller
                 $json = json_decode($res->getBody(), true);
                 $token = $json['token'];
 
-                $url = 'http://10.2.79.17:8080/frontend-identificaciones/api/persona/obtenerPersonaPorCedula/' . $id;
+                $url = 'http://10.1.79.7:8080/frontend-identificaciones/api/persona/obtenerPersonaPorCedula/' . $id;
                 $res = $client->request('GET', $url, [
                     'connect_timeout' => 10,
                     'http_errors' => true,
