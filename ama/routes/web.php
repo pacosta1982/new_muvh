@@ -308,8 +308,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/applicants-by-resolution/{resolution}',        'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
             Route::get('/applicants-by-resolution/export/{resolution}', 'ReportsController@applicantsByResolutionExport')->name('applicants-by-resolution');
             Route::get('/applicants-by-resolution-social',              'ReportsController@applicantsByResolutionSocial')->name('applicants-by-resolution-social');
-            Route::get('/applicants-by-resolution-social/{resolution}', 'ReportsController@applicantsByResolutionSocial')->name('applicants-by-resolution-social');
-            Route::get('/applicants-by-resolution-social/export/{resolution}', 'ReportsController@applicantsByResolutionSocialExport')->name('applicants-by-resolution-social-export');
+            Route::get('/applicants-by-resolution-social/{date_to}/{date_from}', 'ReportsController@applicantsByResolutionSocial')->name('applicants-by-resolution-social');
+            Route::get('/applicants-by-resolution-social/export/{date_to}/{date_from}', 'ReportsController@applicantsByResolutionSocialExport')->name('applicants-by-resolution-social-export');
         });
     });
 });

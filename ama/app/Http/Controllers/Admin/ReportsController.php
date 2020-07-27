@@ -18,9 +18,9 @@ class ReportsController extends Controller
     {
         return Excel::download(new ApplicantsByResolution($resolution_number), 'applicants.xlsx');
     }
-    public function applicantsByResolutionSocialExport($resolution_number)
+    public function applicantsByResolutionSocialExport($dateto, $datefrom)
     {
-        return Excel::download(new ApplicantsByResolutionSocial($resolution_number), date("Ymd").'_report_social.xlsx');
+        return Excel::download(new ApplicantsByResolutionSocial($dateto, $datefrom), date("Ymd").'_report_social.xlsx');
     }
 
     public function applicantsByResolution(IndexReport $request)
@@ -70,9 +70,16 @@ class ReportsController extends Controller
     {
 
         $data = $request->all();
+       // return date('Y-m-d');
+        if ($request->ajax()) {
+            return $request;
+        }
 
-        $resolution = $data['search'] ?? 0;
-
+        //$resolution = $data['search'] ?? 0;
+        $dateto = $data['date_to'] ?? date('Y-m').'-01';
+        $datefrom = $data['date_from'] ?? date('Y-m-d');
+        //$date_from = $data['date_from'] ?? '';
+        //if()
         // create and AdminListing instance for a specific model and
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
 
@@ -81,7 +88,7 @@ class ReportsController extends Controller
             ['id', 'file_number', 'admission_data', 'applicant_full_name', 'government_id', 'spouse_data', 'marital_status', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname', 'city_name', 'resolution_number'],
             ['resolution_number'],
 
-            function ($query) use ($resolution){
+            function ($query) use ($dateto, $datefrom){
 
                 $query
                     ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
@@ -99,18 +106,20 @@ class ReportsController extends Controller
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
-                    ->whereNull('applicants.parent_applicant')->where('resolution_number','=', $resolution);
+                    ->whereNull('applicants.parent_applicant')
+                    ->whereBetween('applicants.created_at',[$dateto.' 00:00:00', $datefrom.' 23:59:59']);
 
             }
 
         );
 
         if ($request->ajax()) {
-            return ['data' => $data, 'resolution' => $resolution];
+            //return $request->all();
+            return ['data' => $data, 'dateto' => $dateto, 'datefrom'=>$datefrom];
         }
         
         
-        return view('admin.report.social', ['data' => $data, 'resolution' => $resolution]);
+        return view('admin.report.social', ['data' => $data, 'dateto' => $dateto, 'datefrom'=>$datefrom]);
 
     }
 
