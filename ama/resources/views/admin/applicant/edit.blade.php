@@ -176,6 +176,9 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="card-footer">
+                                    <a class="btn btn-primary btn-sm pull-right m-b-0" href="#cuestionario" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -202,17 +205,17 @@
                                     <div class="card-body">
                                         @include('admin.applicant.components.form-questions')
                                     </div>
+                                    <div class="card-footer">
+                                        <button id="questionButton" type="submit" class="btn btn-primary" :disabled="submiting">
+                                            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                            {{ trans('brackets/admin-ui::admin.btn.save') }}
+                                        </button>
+                                        <a class="btn btn-primary btn-sm pull-right m-b-0" href="#doc-sociales" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="card">
-                            <div class="card-footer">
-                                <button id="questionButton" type="submit" class="btn btn-primary" :disabled="submiting">
-                                    <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-                                    {{ trans('brackets/admin-ui::admin.btn.save') }}
-                                </button>
-                            </div>
-                        </div>
+                        </div
+
                         <br>
 
                     </form>
@@ -316,6 +319,9 @@
                                             <a class="btn btn-primary btn-spinner" href="{{ url('admin/applicant-documents/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
                                         </div>
                                     </div>
+                                </div>
+                                <div class="card-footer">
+                                    <a class="btn btn-primary btn-sm pull-right m-b-0" href="#doc-financieros" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
                                 </div>
                             </div>
                         </div>
@@ -425,6 +431,9 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="card-footer">
+                                    <a class="btn btn-primary btn-sm pull-right m-b-0" href="#doc-tecnicos" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -432,7 +441,7 @@
             </tab>
             @endif
             @if($roles->contains('atc') || $roles->contains('ama'))
-            <tab name="Doc Técnicos">
+            <tab name="Doc Tecnicos">
                 <applicant-document-listing
                     :data="{{ $techDocuments->toJson() }}"
                     :url="'{{ url('admin/applicants/documents/'.$applicant->id.'/'.'T') }}'"
@@ -533,6 +542,9 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="card-footer">
+                                    <a class="btn btn-primary btn-sm pull-right m-b-0" href="#calificacion-final" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -540,7 +552,7 @@
             </tab>
             @endif
             @if($roles->contains('ama'))
-            <tab name="Calificación Final">
+            <tab name="Calificacion Final">
                     <applicant-question-form
 
                         :action="'{{ url('admin/applicants/'.$applicant->id.'/applicants-questionnaire/2') }}'"
@@ -570,6 +582,7 @@
                                         <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                                         {{ trans('brackets/admin-ui::admin.btn.save') }}
                                     </button>
+                                    <a class="btn btn-primary btn-sm pull-right m-b-0" href="#confirmar" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
                                 </div>
                             </div>
                             <br>
@@ -662,7 +675,7 @@
                                     <div class="col">
                                         <div class="card">
                                             <div class="card-header">
-                                                <i class="fa fa-plus"></i> Finalizar
+                                                <i class="fa fa-plus"></i> Derivar a AMA
                                             </div>
                                             <div class="card-body">
                                                 <p>Se finaliza la evaluación financiera/social y se deriba a AMA</p>
@@ -674,7 +687,7 @@
                                     <div class="card-footer">
                                         <button id="btn-coop" type="submit" class="btn btn-primary" :disabled="submiting">
                                             <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-                                            {{ trans('admin.applicant.actions.finalizar') }}
+                                            Derivar
                                         </button>
                                     </div>
                                 </div>

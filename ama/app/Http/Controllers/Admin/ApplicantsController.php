@@ -118,6 +118,64 @@ class ApplicantsController extends Controller
         return view('admin.applicant.index', ['data' => $data]);
     }
 
+    public function processed(IndexApplicant $request)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+
+        $roles = Auth::user()->getRoleNames();
+
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+        // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name' ],
+            function ($query) use ($financialEntity, $constructionEntity, $roles){
+
+                $query
+                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
+                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
+                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname
+                    ')
+                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
+                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
+                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereNull('applicants.parent_applicant')
+                    ->with('financial','construction');
+
+                if(isset($constructionEntity)){
+                    $query
+                        ->where('applicants.construction_entity','=', $constructionEntity);
+                }
+
+                if(isset($financialEntity)){
+                    $query
+                        ->where('applicants.financial_entity','=', $financialEntity);
+                }
+
+            }
+        );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.index', ['data' => $data]);
+    }
+
     public function export(){
         return Excel::download(new ApplicantsExport, 'applicants.xlsx');
     }
@@ -839,7 +897,7 @@ class ApplicantsController extends Controller
             $message.="<br> * Fotos de la vivienda a ser refaccionada o ampliada";
             $error=1;
         }
-        //financial document 
+        //financial document
         $typefinancial='F';
         $financialDocument = ApplicantDocument::leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
         ->where('applicant_id','=',$applicantID)
@@ -884,17 +942,17 @@ class ApplicantsController extends Controller
                 $error=1;
             }
         }
-       
+
         $parent=Applicant::where('parent_applicant',$applicantID)->where('applicant_relationship',13)->get();
-      
+
         if($parent->count()>0){
             if(!in_array(21, $document)){
                 $message.="<br> * Constancia emitida por el Juzgado de paz o declaracion jurada de Hijo Sósten ";
                 $error=1;
             }
-        
+
         }
-        
+
         $disease=ApplicantDisease::where('applicant_id',$applicantID)->get();
         if($disease->count()>0){
             if(!in_array(23, $document)){
@@ -909,7 +967,7 @@ class ApplicantsController extends Controller
                 $error=1;
             }
         }
-        
+
         if($applicant->pregnant==true){
             if(!in_array(24, $document)){
                 $message.="<br> * Certificado del médico tratante ";
@@ -919,16 +977,16 @@ class ApplicantsController extends Controller
         if ($request->ajax() && $error==1) {
             return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $message ]];
         }
-        
-        
+
+
                  $applicant->financial_entity_eval = true;
         $applicant->save();
-        
+
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/applicants'); 
+        return redirect('admin/applicants');
     }
 
     public function confirmAtc(Applicant $applicant, Request $request)
@@ -977,9 +1035,9 @@ class ApplicantsController extends Controller
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-        } 
+        }
 
-        return redirect('admin/applicants'); 
+        return redirect('admin/applicants');
     }
 
 
