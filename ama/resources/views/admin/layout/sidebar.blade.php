@@ -1,4 +1,5 @@
 @php($roles = Auth::user()->getRoleNames())
+
 <div class="sidebar">
     <nav class="sidebar-nav">
         <ul class="nav">
@@ -8,6 +9,34 @@
 
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
 
+          {{--Report--}}
+          @if($roles->contains('coop'))
+          <li class="nav-title">{{ trans('admin.sidebar.reports') }}</li>
+          <li class="nav-item nav-dropdown">
+              <a class="nav-link nav-dropdown-toggle" href="#">
+                  <i class="nav-icon fa fa-file-text"></i> {{ trans('admin.sidebar.general') }}
+              </a>
+              <ul class="nav-dropdown-items">
+                <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-coop-status?type_report=coop') }}">{{ trans('admin.reports.actions.applicants-coop-status') }}</a></li>
+                 
+
+              </ul>
+          </li>
+          @endif
+          @if($roles->contains('atc'))
+          <li class="nav-title">{{ trans('admin.sidebar.reports') }}</li>
+          <li class="nav-item nav-dropdown">
+              <a class="nav-link nav-dropdown-toggle" href="#">
+                  <i class="nav-icon fa fa-file-text"></i> {{ trans('admin.sidebar.general') }}
+              </a>
+              <ul class="nav-dropdown-items">
+                <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-coop-status?type_report=atc') }}">{{ trans('admin.reports.actions.applicants-coop-status') }}</a></li>
+                 
+
+              </ul>
+          </li>
+          @endif
+          {{-- end Report  --}}
             @if($roles->contains('ama'))
 
             <li class="nav-title">{{ trans('admin.sidebar.reports') }}</li>
@@ -18,7 +47,7 @@
                 <ul class="nav-dropdown-items">
 
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-by-resolution') }}">{{ trans('admin.reports.actions.applicants-by-resolution') }}</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-by-resolution-social') }}">{{ trans('admin.reports.actions.applicants-by-resolution-social') }}</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-by-resolution-social') }}">{{ trans('admin.reports.actions.applicants-by-resolution-social') }}</a></li>
 
                 </ul>
             </li>

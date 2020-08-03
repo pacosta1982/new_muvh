@@ -60,9 +60,9 @@ class ApplicantsController extends Controller
 
         $financialEntity = Auth::user()->financial_entity;
         $constructionEntity = Auth::user()->construction_entity;
+        //print_r($financialEntity);
 
         $roles = Auth::user()->getRoleNames();
-
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             // pass the request with params
             $request,
@@ -87,11 +87,13 @@ class ApplicantsController extends Controller
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
                     ->whereNull('applicants.parent_applicant')
                     ->with('financial','construction');
-
+                    
                     if(isset($constructionEntity)){
                         $query
                             ->where('applicants.construction_entity','=', $constructionEntity)
-                            ->where('applicants.construction_entity_eval',0);
+                            ->where('applicants.construction_entity_eval',0)
+                            ->orWhereNotNull('applicants.file_number')
+                            ->orWhereNotNull('applicants.resolution_number');
                     }
 
                     if(isset($financialEntity)){

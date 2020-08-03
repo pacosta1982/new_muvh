@@ -10,7 +10,8 @@ use App\Http\Requests\Admin\Report\SocialReport;
 use App\Models\Applicant;
 use Brackets\AdminListing\Facades\AdminListing;
 use Maatwebsite\Excel\Facades\Excel;
-
+use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 class ReportsController extends Controller
 {
 
@@ -21,6 +22,10 @@ class ReportsController extends Controller
     public function applicantsByResolutionSocialExport($dateto, $datefrom)
     {
         return Excel::download(new ApplicantsByResolutionSocial($dateto, $datefrom), date("Ymd").'_report_social.xlsx');
+    }
+    public function applicantsCoopStatusExport($dateto, $datefrom, $dispatched)
+    {
+        return Excel::download(new applicantsCoopStatusExport($dateto, $datefrom, $dispatched), date("Ymd").'_report_social.xlsx');
     }
 
     public function applicantsByResolution(IndexReport $request)
@@ -120,6 +125,117 @@ class ReportsController extends Controller
         
         
         return view('admin.report.social', ['data' => $data, 'dateto' => $dateto, 'datefrom'=>$datefrom]);
+
+    }
+    public function applicantsCoopStatus(SocialReport $request)
+    {
+
+        $data = $request->all();
+       // return date('Y-m-d');
+        if ($request->ajax()) {
+            return $request;
+        }
+        //return $request;
+
+        //$resolution = $data['search'] ?? 0;
+        $dateto = $data['date_to'] ?? date('Y-m').'-01';
+        $datefrom = $data['date_from'] ?? date('Y-m-d');
+        $send = $request->dispatched ?? '';
+        $entity = Auth::user()->construction_entity;
+        $typeReport=$data['type_report'];
+     
+        
+        $financialEntity = Auth::user()->financial_entity;
+        //$date_from = $data['date_from'] ?? '';
+        //if()
+        // create and AdminListing instance for a specific model and
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+
+            $request,
+
+            ['id', 'file_number', 'admission_data', 'applicant_full_name', 'government_id', 'spouse_data', 'marital_status', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname', 'city_name', 'resolution_number'],
+            ['resolution_number'],
+
+            function ($query) use ($dateto, $datefrom, $send, $financialEntity, $typeReport, $entity){
+                $start = Carbon::parse($dateto);
+                $end = Carbon::parse($datefrom);
+                $query
+                    ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id, 
+                    applicants.id as applicantsid,
+                    applicants.file_number as file_number,
+                    applicants.created_at as admission_data,
+                    applicants.names||' '||applicants.last_names as applicant_full_name, 
+                    applicants.government_id as government_id,
+                    (select b.names||' '||b.last_names||'-'||b.government_id from applicants b where b.parent_applicant = applicants.id and b.applicant_relationship = 1 ) as spouse_data, 
+                    applicants.marital_status as marital_status, 
+                    applicants.address as address, 
+                    applicants.neighborhood as neighborhood,
+                    -- applicants.financial_entity_eval as dispatched,
+                    (CASE
+                    WHEN financial_entity_eval = true THEN 'Enviado'
+                    WHEN financial_entity_eval = false THEN 'Pendiente'
+                    END ) as dispatched,
+                    -- applicants.financial_entity_eval as dispatched,
+                    (CASE
+                    WHEN construction_entity_eval = true THEN 'Enviado'
+                    WHEN construction_entity_eval = false THEN 'Pendiente'
+                    END ) as dispatched2,
+                    (select ap.description from applicant_statuses ap where ap.applicant_id= applicants.id and  ap.status_id=1 ) as description,
+                    coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    construction_entity, 
+                    financial_entity, 
+                    construction_entities.name as centityname, 
+                    financial_entities.name as fentityname, 
+                    cities.name as city_name, 
+                    applicants.resolution_number
+                    ")
+                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
+                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
+                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id');
+                    //->whereNull('applicants.parent_applicant');
+              
+                    
+
+                    if($typeReport=='coop'){
+                        $query
+                        ->where('applicants.financial_entity','=', $financialEntity);
+                        if($send){        
+                            $query->where('applicants.financial_entity_eval',$send);
+                            
+                            }
+                    }
+                    if($typeReport=='atc'){
+                        $query
+                            ->where('applicants.construction_entity','=', $entity)
+                            ->whereNotNull('applicants.file_number')
+                            ->whereNotNull('applicants.resolution_number');
+                         if($send){        
+                            $query->where('applicants.construction_entity_eval',$send);
+                        }
+                            
+                    }
+
+                        if(isset($data['date_to'])){
+                            $query->whereBetween('applicants.created_at',[$dateto.' 00:00:00', $datefrom.' 23:59:59']);
+                            
+                        }else{
+                            $query->whereBetween('applicants.created_at',[$start->format('Y-m-d').' 00:00:00', $end->format('Y-m-d').' 23:59:59']);
+                            
+                        }
+
+            }
+
+        );
+
+        if ($request->ajax()) {
+            //return $request->all();
+            return ['data' => $data, 'date_to' => $dateto, 'date_from'=>$datefrom];
+        }
+        
+        
+        return view('admin.report.coop-status', ['data' => $data, 'date_to' => Carbon::parse($dateto)->format('d-m-Y'), 'date_from'=>Carbon::parse($datefrom)->format('d-m-Y')]);
 
     }
 
