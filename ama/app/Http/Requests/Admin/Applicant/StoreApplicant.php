@@ -56,7 +56,24 @@ class StoreApplicant extends FormRequest
         ];
 
     }
-
+    public function messages()
+{
+    return [
+        'government_id.required' => 'Debe cargar el documento de identidad.',
+        'names.required' => 'Debe cargar el nombre de la persona.',
+        'last_names.required' => 'Debe cargar el apellido de la persona.',
+        'nationality.required' => 'Debe cargar la nacionalidad de la persona.',
+        'gender.required' => 'Debe cargar el genero de la persona.',
+        'birthdate.required' => 'Debe cargar la fecha de nacimiento',
+        'occupation.required' => 'Debe cargar la profesion',
+        'monthly_income.required' => 'Debe cargar el ingreso mensual',
+        'address.required' => 'Debe cargar la direccion',
+        'marital_status.required' => 'Debe cargar el estado civil',
+        'cadaster.required' => 'Debe cargar la cuenta catastral',
+        'educationlevel.required' => 'Debe cargar el nivel de educación',
+        'city.required' => 'Debe cargar la ciudad'
+    ];
+}
     /**
     * Modify input data
     *

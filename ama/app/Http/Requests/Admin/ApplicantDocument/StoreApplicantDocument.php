@@ -54,4 +54,10 @@ class StoreApplicantDocument extends FormRequest
 
         return $sanitized;
     }
+    public function messages()
+{
+    return [
+        'received_at.required' => 'Es necesario agregar una fecha al subir un documento.'
+    ];
+}
 }
