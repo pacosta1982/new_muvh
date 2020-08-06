@@ -382,3 +382,39 @@ Vue.component('confirm-atc-form', {
         }
     }
 });
+
+import { Bar, Doughnut } from 'vue-chartjs'
+
+Vue.component('line-chart', {
+    props:[ 'applicant', 'financial', 'construction'],
+    extends: Bar, Doughnut ,
+    options: {
+    
+        responsive: true,
+        maintainAspectRatio: false
+      },
+    mounted () {
+      // Overwriting base render method with actual data.
+      //console.log(this.labels);
+      this.renderChart({
+          //labels:[this.labels],
+          labels: ['Postulantes', 'Cooperativas', 'ATC'],
+          datasets: [
+              {
+                  label:'Resumen',
+                  backgroundColor: '#008FFB',    
+           
+            data: [this.applicant, this.financial, this.construction]
+            //data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11],
+      
+          }
+        ] 
+      }, this.options)
+    }
+  });
+
+ 
+
+
+
+  

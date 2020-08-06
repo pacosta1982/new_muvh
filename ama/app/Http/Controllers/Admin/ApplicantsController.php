@@ -32,6 +32,7 @@ use App\Models\Disability;
 use App\Models\Disease;
 use App\Models\DocumentType;
 use App\Models\EducationLevel;
+use App\Models\FinancialEntity;
 use App\Models\QuestionnaireTemplate;
 use App\Models\QuestionnaireTemplateQuestion;
 use Brackets\AdminListing\Facades\AdminListing;
@@ -48,7 +49,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use GuzzleHttp\Client;
 use Maatwebsite\Excel\Facades\Excel;
-
+use PhpOffice\PhpSpreadsheet\Calculation\Financial;
 
 class ApplicantsController extends Controller
 {
@@ -927,6 +928,22 @@ class ApplicantsController extends Controller
         return redirect('admin/applicants');  
  
  
+    }
+
+    public function  graphic(){
+        $financial = FinancialEntity::count('id');
+        $construction = ConstructionEntity::count('id');
+        $applicant=Applicant::count('id');
+        $label='Postulantes';
+        //dd(json_encode($label));
+        return view('admin.applicant.graphic', [
+            
+        'applicant' => json_encode($applicant), 
+        'labels'=>json_encode($label), 
+        'construction'=>json_encode($construction), 
+        'financial'=>json_encode($financial)]);
+        
+       // return view('admin.applicant-document.index', ['data' => $data]);
     }
 
 }

@@ -71,9 +71,10 @@
             <!-- /.row-->
         </div>
     </div>
+    <line-chart :chart-data="datacollection" :height="100"></line-chart>
 
-    <script src="{{ asset('js/Chart.min.js') }}"></script>
-    <script src="{{ asset('js/coreui-chartjs.bundle.js') }}"></script>
+{{--     <script src="{{ asset('js/Chart.min.js') }}"></script>
+    <script src="{{ asset('js/coreui-chartjs.bundle.js') }}"></script> --}}
 
 @endsection
 

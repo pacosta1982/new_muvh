@@ -53,3 +53,5 @@ Vue.component('tab', Tab);
 new Vue({
     mixins: [Admin],
 });
+
+
