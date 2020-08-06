@@ -29,7 +29,7 @@ class ApplicantDocument extends Model implements HasMedia
 
     public function registerMediaCollections() {
         $this->addMediaCollection('supporting-documents')
-            ->maxNumberOfFiles(1)
+            ->maxNumberOfFiles(10)
             ->disk('supporting-documents')
             ->accepts('image/jpeg,image/png');
     }

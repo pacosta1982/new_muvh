@@ -72,8 +72,8 @@ class ApplicantsController extends Controller
             ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
 
             // set columns to searchIn
-            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name' ],
-            function ($query) use ($financialEntity, $constructionEntity, $roles){
+            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
+            function ($query) use ($financialEntity, $constructionEntity, $roles) {
 
                 $query
                     ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
@@ -87,27 +87,26 @@ class ApplicantsController extends Controller
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
                     ->whereNull('applicants.parent_applicant')
-                    ->with('financial','construction');
-                    
-                    if(isset($constructionEntity)){
-                        $query
-                            ->where('applicants.construction_entity','=', $constructionEntity)
-                            ->where('applicants.construction_entity_eval',0)
-                            ->orWhereNotNull('applicants.file_number')
-                            ->orWhereNotNull('applicants.resolution_number');
-                    }
+                    ->with('financial', 'construction');
 
-                    if(isset($financialEntity)){
-                        $query
-                            ->where('applicants.financial_entity','=', $financialEntity)
-                            ->where('applicants.financial_entity_eval',0);
-                    }
+                if (isset($constructionEntity)) {
+                    $query
+                        ->where('applicants.construction_entity', '=', $constructionEntity)
+                        ->where('applicants.construction_entity_eval', 0)
+                        ->orWhereNotNull('applicants.file_number')
+                        ->orWhereNotNull('applicants.resolution_number');
+                }
 
-                    if(!isset($financialEntity) && !isset($constructionEntity)){
-                        $query
-                            ->where('applicants.financial_entity_eval',1);
-                    }
+                if (isset($financialEntity)) {
+                    $query
+                        ->where('applicants.financial_entity', '=', $financialEntity)
+                        ->where('applicants.financial_entity_eval', 0);
+                }
 
+                if (!isset($financialEntity) && !isset($constructionEntity)) {
+                    $query
+                        ->where('applicants.financial_entity_eval', 1);
+                }
             }
         );
 
@@ -123,7 +122,65 @@ class ApplicantsController extends Controller
         return view('admin.applicant.index', ['data' => $data]);
     }
 
-    public function export(){
+    public function processed(IndexApplicant $request)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+
+        $roles = Auth::user()->getRoleNames();
+
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
+            function ($query) use ($financialEntity, $constructionEntity, $roles) {
+
+                $query
+                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
+                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
+                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname
+                    ')
+                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
+                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
+                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereNull('applicants.parent_applicant')
+                    ->with('financial', 'construction');
+
+                if (isset($constructionEntity)) {
+                    $query
+                        ->where('applicants.construction_entity', '=', $constructionEntity);
+                }
+
+                if (isset($financialEntity)) {
+                    $query
+                        ->where('applicants.financial_entity', '=', $financialEntity);
+                }
+            }
+        );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.index', ['data' => $data]);
+    }
+
+    public function export()
+    {
         return Excel::download(new ApplicantsExport, 'applicants.xlsx');
     }
 
@@ -136,10 +193,9 @@ class ApplicantsController extends Controller
         $educationlevels = EducationLevel::all();
         $diseases = Disease::all();
         $disabilities = Disability::all();
-        $contactmethods= ContactMethod::all();
+        $contactmethods = ContactMethod::all();
 
-        return view('admin.applicant.create', compact( 'cities', 'educationlevels', 'diseases', 'disabilities', 'contactmethods'));
-
+        return view('admin.applicant.create', compact('cities', 'educationlevels', 'diseases', 'disabilities', 'contactmethods'));
     }
 
     public function store(StoreApplicant $request)
@@ -159,29 +215,28 @@ class ApplicantsController extends Controller
         // Store the Applicant
         $applicant = Applicant::create($sanitized);
 
-        if($applicant)
-        {
-            try{
+        if ($applicant) {
+            try {
 
 
-                foreach($diseases as $disease){
-                    if(!is_null($disease['id'])){
+                foreach ($diseases as $disease) {
+                    if (!is_null($disease['id'])) {
                         ApplicantDisease::create(['applicant_id' => $applicant->id, 'disease_id' => $disease['id']['id']]);
                     }
                 }
 
-                foreach($disabilities as $disability){
-                    if(!is_null($disability['id'])){
+                foreach ($disabilities as $disability) {
+                    if (!is_null($disability['id'])) {
                         ApplicantDisability::create(['applicant_id' => $applicant->id, 'disability_id' => $disability['id']['id']]);
                     }
                 }
 
-                foreach($contactmethods as $contactmethod){
-                    if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
+                foreach ($contactmethods as $contactmethod) {
+                    if (!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description']) > 0) {
                         ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                     }
                 }
-            }catch (\Exception $exception){
+            } catch (\Exception $exception) {
                 dd($exception->getMessage());
             }
 
@@ -193,7 +248,7 @@ class ApplicantsController extends Controller
         }
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants/' . $applicant->id . '/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
         return redirect('admin/applicants');
@@ -208,97 +263,97 @@ class ApplicantsController extends Controller
         $educationlevels = EducationLevel::all();
         $diseases = Disease::all();
         $disabilities = Disability::all();
-        $contactmethods= ContactMethod::all();
+        $contactmethods = ContactMethod::all();
         $atcs = ConstructionEntity::all();
 
         $aux = [];
-        foreach ($applicant->applicantDiseases as $key => $disease){
+        foreach ($applicant->applicantDiseases as $key => $disease) {
             $aux[$key]['id'] = $disease->disease->toArray();
         }
         $saveddiseases = $aux;
 
         $aux = [];
-        foreach ($applicant->applicantDisabilities as $key => $disability){
+        foreach ($applicant->applicantDisabilities as $key => $disability) {
             $aux[$key]['id'] = $disability->disability->toArray();
         }
         $saveddisabilities = $aux;
 
         $aux = [];
-        foreach ($applicant->applicantContactMethods as $key => $method){
+        foreach ($applicant->applicantContactMethods as $key => $method) {
             $aux[$key]['id'] = $method->contactMethod->toArray();
             $aux[$key]['description'] = $method->toArray()['description'];
         }
         $savedcontactmethods = $aux;
 
         $questionnaireID = 1;
-        $questions = QuestionnaireTemplate::where('id',$questionnaireID)->with('questionnaireTemplateQuestions')->get();
+        $questions = QuestionnaireTemplate::where('id', $questionnaireID)->with('questionnaireTemplateQuestions')->get();
         $answers = collect([]);
-        if($questions->count()>0){
-            $answers = ApplicantAnswer::where('applicant_id',$applicant->id)->where('questionnaire_template_id',$questionnaireID)->get();
+        if ($questions->count() > 0) {
+            $answers = ApplicantAnswer::where('applicant_id', $applicant->id)->where('questionnaire_template_id', $questionnaireID)->get();
         }
 
         $questionnaireID = 2;
-        $questions2 = QuestionnaireTemplate::where('id',$questionnaireID)->with('questionnaireTemplateQuestions')->get();
+        $questions2 = QuestionnaireTemplate::where('id', $questionnaireID)->with('questionnaireTemplateQuestions')->get();
         $answers2 = collect([]);
-        if($questions2->count()>0){
-            $answers2 = ApplicantAnswer::where('applicant_id',$applicant->id)->where('questionnaire_template_id',$questionnaireID)->get();
+        if ($questions2->count() > 0) {
+            $answers2 = ApplicantAnswer::where('applicant_id', $applicant->id)->where('questionnaire_template_id', $questionnaireID)->get();
         }
 
-        $applicantID=$applicant->id;
-        $documentType='S';
+        $applicantID = $applicant->id;
+        $documentType = 'S';
 
         $socialDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
             $request,
             ['applicant_documents.id', 'document_types.name', 'received_at'],
             ['applicant_documents.id', 'document_types.name'],
-            function ($query) use ($applicantID,$documentType){
+            function ($query) use ($applicantID, $documentType) {
                 $query
                     ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
                     ->where('applicant_documents.applicant_id', '=', $applicantID)
-                    ->where('document_types.type','=',$documentType);
+                    ->where('document_types.type', '=', $documentType);
             }
         );
 
-        $documentType='F';
+        $documentType = 'F';
 
         $finDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
             $request,
             ['applicant_documents.id', 'document_types.name', 'received_at'],
             ['applicant_documents.id', 'document_types.name'],
-            function ($query) use ($applicantID,$documentType){
+            function ($query) use ($applicantID, $documentType) {
                 $query
                     ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
                     ->where('applicant_documents.applicant_id', '=', $applicantID)
-                    ->where('document_types.type','=',$documentType);
+                    ->where('document_types.type', '=', $documentType);
             }
         );
 
-        $documentType='T';
+        $documentType = 'T';
 
         $techDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
             $request,
             ['applicant_documents.id', 'document_types.name', 'received_at'],
             ['applicant_documents.id', 'document_types.name'],
-            function ($query) use ($applicantID,$documentType){
+            function ($query) use ($applicantID, $documentType) {
                 $query
                     ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
                     ->where('applicant_documents.applicant_id', '=', $applicantID)
-                    ->where('document_types.type','=',$documentType);
+                    ->where('document_types.type', '=', $documentType);
             }
         );
 
         // create and AdminListing instance for a specific model and
         $beneficiaries = AdminListing::create(Applicant::class)->processRequestAndGet(
-        // pass the request with params
+            // pass the request with params
             $request,
             // set columns to query
             ['applicants.id', 'names', 'last_names', 'government_id', 'monthly_income', 'applicant_relationship'],
             // set columns to searchIn
             ['applicants.id', 'names', 'last_names', 'government_id', 'applicant_relationships.name'],
-            function ($query) use ($applicantID){
+            function ($query) use ($applicantID) {
                 $query
-                    ->leftJoin('applicant_relationships','applicant_relationship','=','applicant_relationships.id')
-                    ->where('parent_applicant','=',$applicantID);
+                    ->leftJoin('applicant_relationships', 'applicant_relationship', '=', 'applicant_relationships.id')
+                    ->where('parent_applicant', '=', $applicantID);
             }
         );
 
@@ -341,28 +396,28 @@ class ApplicantsController extends Controller
         ApplicantContactMethod::where('applicant_id', $applicant->id)->delete();
 
         // Update changed values Applicant
-        if($applicant->update($sanitized)){
-            foreach($diseases as $disease){
-                if(!is_null($disease['id'])){
+        if ($applicant->update($sanitized)) {
+            foreach ($diseases as $disease) {
+                if (!is_null($disease['id'])) {
                     ApplicantDisease::create(['applicant_id' => $applicant->id, 'disease_id' => $disease['id']['id']]);
                 }
             }
 
-            foreach($disabilities as $disability){
-                if(!is_null($disability['id'])){
+            foreach ($disabilities as $disability) {
+                if (!is_null($disability['id'])) {
                     ApplicantDisability::create(['applicant_id' => $applicant->id, 'disability_id' => $disability['id']['id']]);
                 }
             }
 
-            foreach($contactmethods as $contactmethod){
-                if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
+            foreach ($contactmethods as $contactmethod) {
+                if (!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description']) > 0) {
                     ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                 }
             }
         }
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants/' . $applicant->id . '/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
         return redirect('admin/applicants');
@@ -386,7 +441,7 @@ class ApplicantsController extends Controller
         return redirect()->back();
     }
 
-    public function bulkDestroy(BulkDestroyApplicant $request) : Response
+    public function bulkDestroy(BulkDestroyApplicant $request): Response
     {
         DB::transaction(static function () use ($request) {
             collect($request->data['ids'])
@@ -416,11 +471,11 @@ class ApplicantsController extends Controller
             $request,
             ['applicant_documents.id', 'document_types.name', 'received_at'],
             ['applicant_documents.id', 'document_types.name'],
-            function ($query) use ($applicantID,$documentType){
+            function ($query) use ($applicantID, $documentType) {
                 $query
                     ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
                     ->where('applicant_documents.applicant_id', '=', $applicantID)
-                    ->where('document_types.type','=',$documentType);
+                    ->where('document_types.type', '=', $documentType);
             }
         );
 
@@ -434,7 +489,6 @@ class ApplicantsController extends Controller
         }
 
         return view('admin.applicant-document.index', ['data' => $data]);
-
     }
 
     public function documentCreate(Request $request, $id, $type)
@@ -445,15 +499,14 @@ class ApplicantsController extends Controller
         $applicantID = $id;
 
         $used = ApplicantDocument::leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
-            ->where('applicant_id','=',$applicantID)
-            ->where('document_types.type','=',$type)
+            ->where('applicant_id', '=', $applicantID)
+            ->where('document_types.type', '=', $type)
             ->pluck('document_types.id')->toArray();
 
-        $documents = DocumentType::where('type' , '=' , $type)
+        $documents = DocumentType::where('type', '=', $type)
             ->whereNotIn('id', $used)->get();
 
         return view('admin.applicant-document.create', compact('applicantID', 'documents', 'type'));
-
     }
 
     public function storeApplicantDocument(StoreApplicantDocument $request, $id)
@@ -466,7 +519,7 @@ class ApplicantsController extends Controller
         $applicantDocument = ApplicantDocument::create($sanitized);
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants/' . $id . '/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
         return redirect('admin/applicant-documents');
@@ -489,7 +542,6 @@ class ApplicantsController extends Controller
         }
 
         return redirect('admin/applicant-documents');
-
     }
 
     /* Fin Documents */
@@ -507,10 +559,10 @@ class ApplicantsController extends Controller
             ['applicants.id', 'names', 'last_names', 'government_id', 'monthly_income', 'applicant_relationship'],
             // set columns to searchIn
             ['applicants.id', 'names', 'last_names', 'government_id', 'applicant_relationships.name'],
-            function ($query) use ($applicantID){
+            function ($query) use ($applicantID) {
                 $query
-                    ->leftJoin('applicant_relationships','applicant_relationship','=','applicant_relationships.id')
-                    ->where('parent_applicant','=',$applicantID);
+                    ->leftJoin('applicant_relationships', 'applicant_relationship', '=', 'applicant_relationships.id')
+                    ->where('parent_applicant', '=', $applicantID);
             }
         );
 
@@ -524,7 +576,6 @@ class ApplicantsController extends Controller
         }
 
         return view('admin.applicant.index', ['data' => $data]);
-
     }
 
     public function createBeneficiary(Request $request, Applicant $applicant)
@@ -535,11 +586,10 @@ class ApplicantsController extends Controller
         $educationlevels = EducationLevel::all();
         $diseases = Disease::all();
         $disabilities = Disability::all();
-        $contactmethods= ContactMethod::all();
+        $contactmethods = ContactMethod::all();
         $applicantrelationships = ApplicantRelationship::all();
 
-        return view('admin.applicant.create-beneficiary', compact( 'applicant','applicantrelationships', 'educationlevels', 'diseases', 'disabilities', 'contactmethods'));
-
+        return view('admin.applicant.create-beneficiary', compact('applicant', 'applicantrelationships', 'educationlevels', 'diseases', 'disabilities', 'contactmethods'));
     }
 
     public function storeBeneficiary(StoreBeneficiary $request, Applicant $applicant)
@@ -558,35 +608,33 @@ class ApplicantsController extends Controller
         // Store the Applicant
         $beneficiary = Applicant::create($sanitized);
 
-        if($beneficiary)
-        {
-            try{
+        if ($beneficiary) {
+            try {
 
-                foreach($diseases as $disease){
-                    if(!is_null($disease['id'])){
+                foreach ($diseases as $disease) {
+                    if (!is_null($disease['id'])) {
                         ApplicantDisease::create(['applicant_id' => $beneficiary->id, 'disease_id' => $disease['id']['id']]);
                     }
                 }
 
-                foreach($disabilities as $disability){
-                    if(!is_null($disability['id'])){
+                foreach ($disabilities as $disability) {
+                    if (!is_null($disability['id'])) {
                         ApplicantDisability::create(['applicant_id' => $beneficiary->id, 'disability_id' => $disability['id']['id']]);
                     }
                 }
 
-                foreach($contactmethods as $contactmethod){
-                    if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
+                foreach ($contactmethods as $contactmethod) {
+                    if (!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description']) > 0) {
                         ApplicantContactMethod::create(['applicant_id' => $beneficiary->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                     }
                 }
-            }catch (\Exception $exception){
+            } catch (\Exception $exception) {
                 dd($exception->getMessage());
             }
-
         }
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants/' . $applicant->id . '/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
         return redirect('admin/applicants');
@@ -600,29 +648,30 @@ class ApplicantsController extends Controller
         $educationlevels = EducationLevel::all();
         $diseases = Disease::all();
         $disabilities = Disability::all();
-        $contactmethods= ContactMethod::all();
+        $contactmethods = ContactMethod::all();
         $applicantrelationships = ApplicantRelationship::all();
 
         $aux = [];
-        foreach ($beneficiary->applicantDiseases as $key => $disease){
+        foreach ($beneficiary->applicantDiseases as $key => $disease) {
             $aux[$key]['id'] = $disease->disease->toArray();
         }
         $saveddiseases = json_encode($aux);
 
         $aux = [];
-        foreach ($beneficiary->applicantDisabilities as $key => $disability){
+        foreach ($beneficiary->applicantDisabilities as $key => $disability) {
             $aux[$key]['id'] = $disability->disability->toArray();
         }
         $saveddisabilities = json_encode($aux);
 
         $aux = [];
-        foreach ($beneficiary->applicantContactMethods as $key => $method){
+        foreach ($beneficiary->applicantContactMethods as $key => $method) {
             $aux[$key]['id'] = $method->contactMethod->toArray();
             $aux[$key]['description'] = $method->toArray()['description'];
         }
         $savedcontactmethods = json_encode($aux);
 
-        return view('admin.applicant.edit-beneficiary', compact(  'beneficiary',
+        return view('admin.applicant.edit-beneficiary', compact(
+            'beneficiary',
             'applicant',
             'educationlevels',
             'diseases',
@@ -633,7 +682,6 @@ class ApplicantsController extends Controller
             'saveddisabilities',
             'savedcontactmethods'
         ));
-
     }
 
     public function updateBeneficiary(UpdateBeneficiary $request, Applicant $applicant, Applicant $beneficiary)
@@ -653,28 +701,28 @@ class ApplicantsController extends Controller
         ApplicantContactMethod::where('applicant_id', $beneficiary->id)->delete();
 
         // Update changed values Applicant
-        if($beneficiary->update($sanitized)){
-            foreach($diseases as $disease){
-                if(!is_null($disease['id'])){
+        if ($beneficiary->update($sanitized)) {
+            foreach ($diseases as $disease) {
+                if (!is_null($disease['id'])) {
                     ApplicantDisease::create(['applicant_id' => $beneficiary->id, 'disease_id' => $disease['id']['id']]);
                 }
             }
 
-            foreach($disabilities as $disability){
-                if(!is_null($disability['id'])){
+            foreach ($disabilities as $disability) {
+                if (!is_null($disability['id'])) {
                     ApplicantDisability::create(['applicant_id' => $beneficiary->id, 'disability_id' => $disability['id']['id']]);
                 }
             }
 
-            foreach($contactmethods as $contactmethod){
-                if(!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description'])>0){
+            foreach ($contactmethods as $contactmethod) {
+                if (!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description']) > 0) {
                     ApplicantContactMethod::create(['applicant_id' => $beneficiary->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                 }
             }
         }
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants/' . $applicant->id . '/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
         return redirect('admin/applicants');
@@ -689,9 +737,9 @@ class ApplicantsController extends Controller
         $data = $request->all();
         $questions = $data['questions'];
 
-        ApplicantAnswer::where('applicant_id',$applicant->id)->where('questionnaire_template_id',$template)->delete();
+        ApplicantAnswer::where('applicant_id', $applicant->id)->where('questionnaire_template_id', $template)->delete();
 
-        foreach ($questions as $question){
+        foreach ($questions as $question) {
             ApplicantAnswer::create([
                 'answer' => $question['value'],
                 'extended_value' => $question['comment_text'],
@@ -703,9 +751,8 @@ class ApplicantsController extends Controller
         }
 
         if ($request->ajax()) {
-            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Respuestas actualizadas' ]];
+            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Respuestas actualizadas']];
         }
-
     }
 
 
@@ -753,20 +800,18 @@ class ApplicantsController extends Controller
                         'message' => 'Error de comunicación en Consulta'
                     ]);
                 }
-
             } else {
                 return response()->json([
                     'error' => true,
                     'message' => 'Error de Autenticación'
                 ]);
             }
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             return response()->json([
                 'error' => true,
                 'message' => 'Error de comunicación'
             ]);
         }
-
     }
 
     public function hadBenefit($id)
@@ -774,27 +819,27 @@ class ApplicantsController extends Controller
 
         $client = new Client();
 
-        try{
-            $url = "http://192.168.98.192:8000/api/getexpe/".$id;
+        try {
+            $url = "http://192.168.98.192:8000/api/getexpe/" . $id;
             $res = $client->request('GET', $url, [
                 'connect_timeout' => 10,
                 'http_errors' => true,
                 'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
             ]);
 
-            if($res->getStatusCode()==200){
-                $json=json_decode($res->getBody(),true);
+            if ($res->getStatusCode() == 200) {
+                $json = json_decode($res->getBody(), true);
                 return response()->json([
                     'error' => false,
                     'message' => $json
                 ]);
-            }else{
+            } else {
                 return response()->json([
                     'error' => true,
                     'message' => 'Error de Consulta'
                 ]);
             }
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             return response()->json([
                 'error' => true,
                 'message' => 'Error de comunicación'
@@ -805,115 +850,113 @@ class ApplicantsController extends Controller
     public function confirmCoop(Applicant $applicant, Request $request)
     {
 
-        $typefinancial='S';
+        $typefinancial = 'S';
         //validate principal
-        $val=new ValidateDocuments($typefinancial, $applicant->id, 1);
-        $reply= $val->validateRegular();
-        $ResponseValidate= array();
-        $ResponseValidate['message']='';
-        $ResponseValidate['error']=$reply['error'];
-        $ResponseValidate['message'].=$reply['message'];
+        $val = new ValidateDocuments($typefinancial, $applicant->id, 1);
+        $reply = $val->validateRegular();
+        $ResponseValidate = array();
+        $ResponseValidate['message'] = '';
+        $ResponseValidate['error'] = $reply['error'];
+        $ResponseValidate['message'] .= $reply['message'];
 
         // end validate principal
-        //opcional document 
-      
-        $val=new ValidateDocuments($typefinancial, $applicant->id, 3);
-        $reply= $val->validateRegular();
-        $ResponseValidate['error']=$reply['error'];
-        $ResponseValidate['message'].=$reply['message'];
+        //opcional document
 
-        //financial document 
-        $typefinancial='F';
-        $val=new ValidateDocuments($typefinancial, $applicant->id, 2);
-        $reply= $val->validateRegular();
-        $ResponseValidate['error']=$reply['error'];
-        $ResponseValidate['message'].=$reply['message'];
+        $val = new ValidateDocuments($typefinancial, $applicant->id, 3);
+        $reply = $val->validateRegular();
+        $ResponseValidate['error'] = $reply['error'];
+        $ResponseValidate['message'] .= $reply['message'];
+
+        //financial document
+        $typefinancial = 'F';
+        $val = new ValidateDocuments($typefinancial, $applicant->id, 2);
+        $reply = $val->validateRegular();
+        $ResponseValidate['error'] = $reply['error'];
+        $ResponseValidate['message'] .= $reply['message'];
 
         //end financial document
-        if ($request->ajax() && $ResponseValidate['error']==1) {
-            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $ResponseValidate['message'] ]];
-        } 
-        $ResponseValidate= array();
+        if ($request->ajax() && $ResponseValidate['error'] == 1) {
+            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $ResponseValidate['message']]];
+        }
+        $ResponseValidate = array();
         //end opcional document
-            $applicant->financial_entity_eval = true;
-            $applicant->save();
-            
-            if ($request->ajax()) {
-                return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-            }
-    
-            return redirect('admin/applicants'); 
- 
-        
-        
-    }
-
-    public function confirmAtc(Applicant $applicant, Request $request)
-    {
-        $typefinancial='T';
-       
-        $val=new ValidateDocuments($typefinancial, $applicant->id, 4);
-        $reply= $val->validateRegular();
-        $ResponseValidate= array();
-        $ResponseValidate['message']='';
-        $ResponseValidate['error']=$reply['error'];
-        $ResponseValidate['message'].=$reply['message'];
-
-        if ($request->ajax() && $ResponseValidate['error']==1) {
-            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $ResponseValidate['message'] ]];
-        } 
-        $ResponseValidate= array();
-
-      $applicant->construction_entity_eval = true;
+        $applicant->financial_entity_eval = true;
         $applicant->save();
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-        } 
+        }
 
-        return redirect('admin/applicants');  
+        return redirect('admin/applicants');
+    }
+
+    public function confirmAtc(Applicant $applicant, Request $request)
+    {
+        $typefinancial = 'T';
+
+        $val = new ValidateDocuments($typefinancial, $applicant->id, 4);
+        $reply = $val->validateRegular();
+        $ResponseValidate = array();
+        $ResponseValidate['message'] = '';
+        $ResponseValidate['error'] = $reply['error'];
+        $ResponseValidate['message'] .= $reply['message'];
+
+        if ($request->ajax() && $ResponseValidate['error'] == 1) {
+            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $ResponseValidate['message']]];
+        }
+        $ResponseValidate = array();
+
+        $applicant->construction_entity_eval = true;
+        $applicant->save();
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants');
     }
 
 
 
-    public function confirmAma(Applicant $applicant, Request $request){
-        
-        $typefinancial='S';
+    public function confirmAma(Applicant $applicant, Request $request)
+    {
+
+        $typefinancial = 'S';
         //validate principal
-        $val=new ValidateDocuments($typefinancial, $applicant->id, 1);
-        $reply= $val->validateRegular();
-        $ResponseValidate= array();
-        $ResponseValidate['message']='';
-        $ResponseValidate['error']=$reply['error'];
-        $ResponseValidate['message'].=$reply['message'];
+        $val = new ValidateDocuments($typefinancial, $applicant->id, 1);
+        $reply = $val->validateRegular();
+        $ResponseValidate = array();
+        $ResponseValidate['message'] = '';
+        $ResponseValidate['error'] = $reply['error'];
+        $ResponseValidate['message'] .= $reply['message'];
 
         // end validate principal
-        //opcional document 
-      
-        $val=new ValidateDocuments($typefinancial, $applicant->id, 3);
-        $reply= $val->validateRegular();
-        $ResponseValidate['error']=$reply['error'];
-        $ResponseValidate['message'].=$reply['message'];
+        //opcional document
 
-        //financial document 
-        $typefinancial='F';
-        $val=new ValidateDocuments($typefinancial, $applicant->id, 2);
-        $reply= $val->validateRegular();
-        $ResponseValidate['error']=$reply['error'];
-        $ResponseValidate['message'].=$reply['message'];
+        $val = new ValidateDocuments($typefinancial, $applicant->id, 3);
+        $reply = $val->validateRegular();
+        $ResponseValidate['error'] = $reply['error'];
+        $ResponseValidate['message'] .= $reply['message'];
+
+        //financial document
+        $typefinancial = 'F';
+        $val = new ValidateDocuments($typefinancial, $applicant->id, 2);
+        $reply = $val->validateRegular();
+        $ResponseValidate['error'] = $reply['error'];
+        $ResponseValidate['message'] .= $reply['message'];
 
         //end financial document
-        if ($request->ajax() && $ResponseValidate['error']==1) {
-            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $ResponseValidate['message'] ]];
-        } 
-        $ResponseValidate= array();
+        if ($request->ajax() && $ResponseValidate['error'] == 1) {
+            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $ResponseValidate['message']]];
+        }
+        $ResponseValidate = array();
         //end opcional document
-   
- 
-        
-       
+
+
+
+
         $data = $request->all();
- 
+
         $applicant->file_number = $data['file_number'];
         $applicant->resolution_number = $data['resolution_number'];
 
@@ -925,10 +968,9 @@ class ApplicantsController extends Controller
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/applicants');  
- 
- 
+        return redirect('admin/applicants');
     }
+<<<<<<< HEAD
 
     public function  graphic(){
         $financial = FinancialEntity::count('id');
@@ -946,4 +988,6 @@ class ApplicantsController extends Controller
        // return view('admin.applicant-document.index', ['data' => $data]);
     }
 
+=======
+>>>>>>> 4eb1abfde73c5219a369ba1923af92f918e5a05b
 }
