@@ -970,24 +970,22 @@ class ApplicantsController extends Controller
 
         return redirect('admin/applicants');
     }
-<<<<<<< HEAD
 
-    public function  graphic(){
+    public function  graphic()
+    {
         $financial = FinancialEntity::count('id');
         $construction = ConstructionEntity::count('id');
-        $applicant=Applicant::count('id');
-        $label='Postulantes';
+        $applicant = Applicant::count('id');
+        $label = 'Postulantes';
         //dd(json_encode($label));
         return view('admin.applicant.graphic', [
-            
-        'applicant' => json_encode($applicant), 
-        'labels'=>json_encode($label), 
-        'construction'=>json_encode($construction), 
-        'financial'=>json_encode($financial)]);
-        
-       // return view('admin.applicant-document.index', ['data' => $data]);
-    }
 
-=======
->>>>>>> 4eb1abfde73c5219a369ba1923af92f918e5a05b
+            'applicant' => json_encode($applicant),
+            'labels' => json_encode($label),
+            'construction' => json_encode($construction),
+            'financial' => json_encode($financial)
+        ]);
+
+        // return view('admin.applicant-document.index', ['data' => $data]);
+    }
 }
