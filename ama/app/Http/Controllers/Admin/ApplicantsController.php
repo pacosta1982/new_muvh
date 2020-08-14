@@ -51,6 +51,7 @@ use GuzzleHttp\Client;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpSpreadsheet\Calculation\Financial;
 
+
 class ApplicantsController extends Controller
 {
 
@@ -970,24 +971,34 @@ class ApplicantsController extends Controller
 
         return redirect('admin/applicants');
     }
-<<<<<<< HEAD
 
     public function  graphic(){
+        $constructionEntity = Auth::user()->construction_entity;
+        $financialEntity = Auth::user()->financial_entity;
+        $applicantEntity =Applicant::where('construction_entity', '=', $constructionEntity);
+        $aeCount = $applicantEntity->count();
+        $aepending =Applicant::where('construction_entity', '=', $constructionEntity)->where('construction_entity_eval','=', true);
+        $afpending =Applicant::where('financial_entity', '=', $financialEntity)->where('financial_entity_eval','=', true);
+        $afpendingCount = $afpending->count();
+        $aependingCount = $aepending->count();
         $financial = FinancialEntity::count('id');
         $construction = ConstructionEntity::count('id');
         $applicant=Applicant::count('id');
         $label='Postulantes';
-        //dd(json_encode($label));
+        //$croles = Auth::user()->getRoleNames();
+        //$croles = $user->getRoleNames();
+        //dd($aeCount);
         return view('admin.applicant.graphic', [
             
         'applicant' => json_encode($applicant), 
         'labels'=>json_encode($label), 
+        'aeCount'=>json_encode($aeCount),
+        'aependingCount'=>json_encode($aependingCount),
+        'afpendingCount'=>json_encode($afpendingCount),
         'construction'=>json_encode($construction), 
         'financial'=>json_encode($financial)]);
         
        // return view('admin.applicant-document.index', ['data' => $data]);
     }
 
-=======
->>>>>>> 4eb1abfde73c5219a369ba1923af92f918e5a05b
 }
