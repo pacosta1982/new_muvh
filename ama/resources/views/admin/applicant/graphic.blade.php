@@ -75,7 +75,7 @@
                         
                 
                     <div class="row justify-content-md-between">
-                    <div class="col col-lg-7 col-xl-3 form-group">
+                    <div class="col col-lg-7 col-xl-5 form-group">
                         {{--  <canvas id="my-chart" width="200" height="200"></canvas> --}}
                        
                         @php($roles = Auth::user()->getRoleNames())
@@ -106,6 +106,7 @@
                                 :applicant="{{ $applicant }}"
                                 :financial="{{  $financial }}"
                                 :aeCount="{{  $aeCount }}"
+                                :margin-left="40"
                                 :aependingCount="{{  $aependingCount }}"
                                 :construction="{{  $construction }}"
                                 />

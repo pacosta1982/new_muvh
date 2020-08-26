@@ -750,7 +750,11 @@ class ApplicantsController extends Controller
                 'applicant_id' => $applicant->id
             ]);
         }
-
+        ApplicantStatus::create([
+            'applicant_id' => $applicant->id,
+            'user_id' => Auth::user()->id,
+            'status_id' => 2
+        ]);
         if ($request->ajax()) {
             return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Respuestas actualizadas']];
         }
@@ -960,7 +964,7 @@ class ApplicantsController extends Controller
 
         $applicant->file_number = $data['file_number'];
         $applicant->resolution_number = $data['resolution_number'];
-
+        $applicant->receiving_file_date = date('Y-m-d');
         $applicant->construction_entity = $data['atc']['id'] ? $data['atc']['id'] :  null;
         $applicant->save();
 

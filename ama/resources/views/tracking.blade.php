@@ -92,7 +92,7 @@
                                     <th is='sortable' :column="'created_at'">Fecha</th>
                                     <th>Estados</th>
                                     <th>Usuario</th>
-                                    <th>Descripción</th>
+                                 {{--    <th>Descripción</th> --}}
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -100,7 +100,7 @@
                                     <td>@{{ item.created_at | date('DD-MM-YYYY') }}</td>
                                     <td>@{{ item.status ? item.status.name : '' }}</td>
                                     <td>@{{ item.user ? item.user.full_name : '' }}</td>
-                                    <td>@{{ item.description }}</td>
+                                   {{--  <td>@{{ item.description }}</td> --}}
                                 </tr>
                                 </tbody>
                             </table>

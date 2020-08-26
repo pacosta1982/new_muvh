@@ -29,7 +29,7 @@ class TrackingController extends Controller
                 $query->where('applicant_id', '=', $applicantId);
             })
             ->get();
-
+           
         if ($request->ajax()) {
             return ['data' => $data, 'applicant' => $applicant];
         }
@@ -37,7 +37,7 @@ class TrackingController extends Controller
         if(count($data)>0){
             dd($data);
         }
-
+      
         return view('tracking', ['data' => $data, 'applicant' => $applicant]);
 
     }
