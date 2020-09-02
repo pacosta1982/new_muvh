@@ -130952,6 +130952,28 @@ Vue.component('confirm-atc-form', {
   }
 });
 
+Vue.component('line-chart-coop', {
+  props: ['afpendingcount'],
+  "extends": vue_chartjs__WEBPACK_IMPORTED_MODULE_1__["Bar"],
+  Doughnut: vue_chartjs__WEBPACK_IMPORTED_MODULE_1__["Doughnut"],
+  options: {
+    responsive: true,
+    maintainAspectRatio: false
+  },
+  mounted: function mounted() {
+    // Overwriting base render method with actual data.
+    this.renderChart({
+      //labels:[this.labels],
+      labels: ['Postulantes'],
+      datasets: [{
+        label: 'Resumen',
+        backgroundColor: '#008FFB',
+        data: [this.afpendingcount] //data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11],
+
+      }]
+    }, this.options);
+  }
+});
 Vue.component('line-chart', {
   props: ['applicant', 'financial', 'construction'],
   "extends": vue_chartjs__WEBPACK_IMPORTED_MODULE_1__["Bar"],
@@ -130962,7 +130984,6 @@ Vue.component('line-chart', {
   },
   mounted: function mounted() {
     // Overwriting base render method with actual data.
-    //console.log(this.labels);
     this.renderChart({
       //labels:[this.labels],
       labels: ['Postulantes', 'Cooperativas', 'ATC'],
@@ -130970,6 +130991,30 @@ Vue.component('line-chart', {
         label: 'Resumen',
         backgroundColor: '#008FFB',
         data: [this.applicant, this.financial, this.construction] //data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11],
+
+      }]
+    }, this.options);
+  }
+});
+Vue.component('line-chart-atc', {
+  props: ['applicant', 'financial', 'construction', 'aecount', 'aependingcount'],
+  "extends": vue_chartjs__WEBPACK_IMPORTED_MODULE_1__["Bar"],
+  Doughnut: vue_chartjs__WEBPACK_IMPORTED_MODULE_1__["Doughnut"],
+  mixins: [vue_chartjs__WEBPACK_IMPORTED_MODULE_1__["mixins"]],
+  options: {
+    responsive: true,
+    maintainAspectRatio: true
+  },
+  mounted: function mounted() {
+    // Overwriting base render method with actual data.
+    //alert(this.aependingcount)
+    this.renderChart({
+      //labels:[this.labels],
+      labels: ['Total del ATC', 'Pendientes'],
+      datasets: [{
+        label: 'Resumen para ATC',
+        backgroundColor: '#008FFB',
+        data: [this.aecount, this.aependingcount] //data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11],
 
       }]
     }, this.options);

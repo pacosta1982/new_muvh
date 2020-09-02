@@ -51,6 +51,7 @@ use GuzzleHttp\Client;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpSpreadsheet\Calculation\Financial;
 
+
 class ApplicantsController extends Controller
 {
 
@@ -749,7 +750,11 @@ class ApplicantsController extends Controller
                 'applicant_id' => $applicant->id
             ]);
         }
-
+        ApplicantStatus::create([
+            'applicant_id' => $applicant->id,
+            'user_id' => Auth::user()->id,
+            'status_id' => 2
+        ]);
         if ($request->ajax()) {
             return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Respuestas actualizadas']];
         }
@@ -959,7 +964,7 @@ class ApplicantsController extends Controller
 
         $applicant->file_number = $data['file_number'];
         $applicant->resolution_number = $data['resolution_number'];
-
+        $applicant->receiving_file_date = date('Y-m-d');
         $applicant->construction_entity = $data['atc']['id'] ? $data['atc']['id'] :  null;
         $applicant->save();
 
@@ -973,15 +978,28 @@ class ApplicantsController extends Controller
 
     public function  graphic()
     {
+        $constructionEntity = Auth::user()->construction_entity;
+        $financialEntity = Auth::user()->financial_entity;
+        $applicantEntity = Applicant::where('construction_entity', '=', $constructionEntity);
+        $aeCount = $applicantEntity->count();
+        $aepending = Applicant::where('construction_entity', '=', $constructionEntity)->where('construction_entity_eval', '=', true);
+        $afpending = Applicant::where('financial_entity', '=', $financialEntity)->where('financial_entity_eval', '=', true);
+        $afpendingCount = $afpending->count();
+        $aependingCount = $aepending->count();
         $financial = FinancialEntity::count('id');
         $construction = ConstructionEntity::count('id');
         $applicant = Applicant::count('id');
         $label = 'Postulantes';
-        //dd(json_encode($label));
+        //$croles = Auth::user()->getRoleNames();
+        //$croles = $user->getRoleNames();
+        //dd($aeCount);
         return view('admin.applicant.graphic', [
 
             'applicant' => json_encode($applicant),
             'labels' => json_encode($label),
+            'aeCount' => json_encode($aeCount),
+            'aependingCount' => json_encode($aependingCount),
+            'afpendingCount' => json_encode($afpendingCount),
             'construction' => json_encode($construction),
             'financial' => json_encode($financial)
         ]);

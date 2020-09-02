@@ -35,7 +35,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
     {
         return [
             AfterSheet::class    => function(AfterSheet $event) {
-                $cellRange = 'A6:O6'; // All headers
+                $cellRange = 'A6:R6'; // All headers
                 $event->sheet->getDelegate()->getStyle($cellRange)->getFont()->setSize(12);
 
                 $event->sheet->getDelegate()->getStyle($cellRange)
@@ -53,7 +53,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
 
                 $lastRow = $event->sheet->getHighestRow();
 
-                $event->sheet->getDelegate()->getStyle('J6:L'.$lastRow)
+                $event->sheet->getDelegate()->getStyle('J6:R'.$lastRow)
                     ->getAlignment()->setWrapText(true);
 
                 $styleArray = array(
@@ -62,7 +62,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
                         'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
                     )
                 );
-                $event->sheet->getDelegate()->getStyle('A6:O'.$lastRow)->applyFromArray($styleArray);
+                $event->sheet->getDelegate()->getStyle('A6:R'.$lastRow)->applyFromArray($styleArray);
 
 
             },
@@ -119,6 +119,14 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
                     applicants.address as address, 
                     applicants.neighborhood as neighborhood,
                     (select ap.description from applicant_statuses ap where ap.applicant_id= applicants.id and  ap.status_id=1 ) as description,
+                    (select  case when aa.answer = '1' then 'SI' else 'NO' end as social_evaluation
+                    from applicant_answers aa 
+                    where aa.applicant_id=applicants.id  
+                    and aa.question_id=7) as social_evaluation,
+                    (select  case when aa.answer = '1' then 'SI' else 'NO' end as answer_status
+                    from applicant_answers aa 
+                    where aa.applicant_id=applicants.id  
+                    and aa.question_id=15) as social_rating,
                     coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
                     inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
                     where beneficiaries.parent_applicant = applicants.id and compute_income = true ) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
@@ -137,7 +145,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
 
         return [
             'Nro',
-            'Expediente',
+            'Coop.',
             'Ingreso',
             'Beneficiario',
             'CI Nro',
@@ -146,11 +154,15 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
             'Estado Civil',
             'Dirección',
             'Barrio',
+            'Municipio',
+            'ATC Asignada',
+            'Nro. Expediente',
+            'Fecha ingreso Expediente',
+            'Evaluacion Social',
+            'Calific. Social',
+            
             'Observación',
             'Ingreso',
-            'ATC',
-            'Coop.',
-            'Ciudad',
         ];
 
     }
@@ -161,7 +173,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
 
         return [
             $applicant->id,
-            $applicant->file_number,
+            $applicant->fentityname,
             $date->format('d-m-Y'),
             $applicant->applicant_full_name,
             $applicant->government_id,
@@ -170,11 +182,15 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
             $applicant->marital_status,
             $applicant->address,
             $applicant->neighborhood,
+            $applicant->city_name,
+            $applicant->centityname,
+            $applicant->file_number,
+            $applicant->receiving_file_date,
+            $applicant->social_evaluation,
+            $applicant->social_rating,
+
             $applicant->description,
             $applicant->total_monthly_income,
-            $applicant->centityname,
-            $applicant->fentityname,
-            $applicant->city_name,
         ];
     }
 
