@@ -118,6 +118,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
                     (select b.names||' '||b.last_names||'-'||b.government_id from applicants b where b.parent_applicant = applicants.id and b.applicant_relationship = 1 ) as spouse_data, applicants.marital_status as marital_status, 
                     applicants.address as address, 
                     applicants.neighborhood as neighborhood,
+                    applicants.receiving_file_date as  receiving_file_date,
                     (select ap.description from applicant_statuses ap where ap.applicant_id= applicants.id and  ap.status_id=1 ) as description,
                     (select  case when aa.answer = '1' then 'SI' else 'NO' end as social_evaluation
                     from applicant_answers aa 
@@ -188,7 +189,6 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
             $applicant->receiving_file_date,
             $applicant->social_evaluation,
             $applicant->social_rating,
-
             $applicant->description,
             $applicant->total_monthly_income,
         ];
