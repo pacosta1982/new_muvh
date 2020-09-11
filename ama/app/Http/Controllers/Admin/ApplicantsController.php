@@ -926,6 +926,7 @@ class ApplicantsController extends Controller
     public function confirmAma(Applicant $applicant, Request $request)
     {
 
+        //dd($request->all());
         $typefinancial = 'S';
         //validate principal
         $val = new ValidateDocuments($typefinancial, $applicant->id, 1);
@@ -1079,7 +1080,7 @@ class ApplicantsController extends Controller
             }
         );
 
-        return view('admin.applicant.graphic', [
+        return view('admin.applicant.dashboard', [
 
             'applicant' => json_encode($applicant),
             'labels' => json_encode($label),
