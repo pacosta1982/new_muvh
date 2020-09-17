@@ -768,7 +768,7 @@ class ApplicantsController extends Controller
         $client = new Client();
 
         try {
-            $url = "http://10.1.79.7:8080/mbohape-core/sii/security";
+            $url = "http://" . env("URL_ENV", "192.168.202.43:8080") . "/mbohape-core/sii/security";
             $res = $client->request('POST', $url, [
                 'connect_timeout' => 10,
                 'http_errors' => true,
@@ -783,7 +783,7 @@ class ApplicantsController extends Controller
                 $json = json_decode($res->getBody(), true);
                 $token = $json['token'];
 
-                $url = 'http://10.1.79.7:8080/frontend-identificaciones/api/persona/obtenerPersonaPorCedula/' . $id;
+                $url = "http://" . env("URL_ENV", "192.168.202.43:8080") . '/frontend-identificaciones/api/persona/obtenerPersonaPorCedula/' . $id;
                 $res = $client->request('GET', $url, [
                     'connect_timeout' => 10,
                     'http_errors' => true,
@@ -927,6 +927,7 @@ class ApplicantsController extends Controller
     public function confirmAma(Applicant $applicant, Request $request)
     {
 
+        //dd($request->all());
         $typefinancial = 'S';
         //validate principal
         $val = new ValidateDocuments($typefinancial, $applicant->id, 1);
@@ -983,33 +984,124 @@ class ApplicantsController extends Controller
         return redirect('admin/applicants');
     }
 
-    public function  graphic(){
+    public function  graphic(IndexApplicant $request)
+    {
         $constructionEntity = Auth::user()->construction_entity;
         $financialEntity = Auth::user()->financial_entity;
-        $applicantEntity =Applicant::where('construction_entity', '=', $constructionEntity);
+        $applicantEntity = Applicant::where('construction_entity', '=', $constructionEntity);
         $aeCount = $applicantEntity->count();
-        $aepending =Applicant::where('construction_entity', '=', $constructionEntity)->where('construction_entity_eval','=', true);
-        $afpending =Applicant::where('financial_entity', '=', $financialEntity)->where('financial_entity_eval','=', true);
+        $aepending = Applicant::where('construction_entity', '=', $constructionEntity)->where('construction_entity_eval', '=', true);
+        $afpending = Applicant::where('financial_entity', '=', $financialEntity)->where('financial_entity_eval', '=', true);
         $afpendingCount = $afpending->count();
         $aependingCount = $aepending->count();
         $financial = FinancialEntity::count('id');
         $construction = ConstructionEntity::count('id');
-        $applicant=Applicant::count('id');
-        $label='Postulantes';
+        $applicant = Applicant::count('id');
+        $label = 'Postulantes';
+        $roles = Auth::user()->getRoleNames();
+        $user = Auth::user();
         //$croles = Auth::user()->getRoleNames();
         //$croles = $user->getRoleNames();
         //dd($aeCount);
-        return view('admin.applicant.graphic', [
-            
-        'applicant' => json_encode($applicant), 
-        'labels'=>json_encode($label), 
-        'aeCount'=>json_encode($aeCount),
-        'aependingCount'=>json_encode($aependingCount),
-        'afpendingCount'=>json_encode($afpendingCount),
-        'construction'=>json_encode($construction), 
-        'financial'=>json_encode($financial)]);
-        
-       // return view('admin.applicant-document.index', ['data' => $data]);
-    }
 
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
+            function ($query) use ($financialEntity, $constructionEntity, $roles) {
+
+                $query
+                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
+                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
+                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname
+                    ')
+                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
+                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
+                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereNull('applicants.parent_applicant')
+                    ->with('financial', 'construction');
+
+                if (isset($constructionEntity)) {
+                    $query
+                        ->where('applicants.construction_entity', '=', $constructionEntity)
+                        ->where('applicants.construction_entity_eval', 0)
+                        ->orWhereNotNull('applicants.file_number')
+                        ->orWhereNotNull('applicants.resolution_number');
+                }
+
+                if (isset($financialEntity)) {
+                    $query
+                        ->where('applicants.financial_entity', '=', $financialEntity)
+                        ->where('applicants.financial_entity_eval', 0);
+                }
+
+                if (!isset($financialEntity) && !isset($constructionEntity)) {
+                    $query
+                        ->where('applicants.financial_entity_eval', 1);
+                }
+            }
+        );
+
+        $dataprocessed = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
+            function ($query) use ($financialEntity, $constructionEntity, $roles) {
+
+                $query
+                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
+                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
+                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname
+                    ')
+                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
+                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
+                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereNull('applicants.parent_applicant')
+                    ->with('financial', 'construction');
+
+                if (isset($constructionEntity)) {
+                    $query
+                        ->where('applicants.construction_entity', '=', $constructionEntity);
+                }
+
+                if (isset($financialEntity)) {
+                    $query
+                        ->where('applicants.financial_entity', '=', $financialEntity);
+                }
+            }
+        );
+
+        return view('admin.applicant.dashboard', [
+
+            'applicant' => json_encode($applicant),
+            'labels' => json_encode($label),
+            'aeCount' => json_encode($aeCount),
+            'aependingCount' => json_encode($aependingCount),
+            'afpendingCount' => json_encode($afpendingCount),
+            'construction' => json_encode($construction),
+            'financial' => json_encode($financial),
+            'roles' => $roles,
+            'user' => $user,
+            'data' => $data,
+            'dataprocessed' => $dataprocessed
+        ]);
+
+        // return view('admin.applicant-document.index', ['data' => $data]);
+    }
 }
