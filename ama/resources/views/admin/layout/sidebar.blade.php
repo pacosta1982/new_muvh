@@ -1,4 +1,8 @@
-@php($roles = Auth::user()->getRoleNames())
+@php
+    $roles = Auth::user()->getRoleNames();
+@endphp
+
+
 
 <div class="sidebar">
     <nav class="sidebar-nav">
@@ -6,8 +10,12 @@
             <li class="nav-title">{{ trans('brackets/admin-ui::admin.sidebar.content') }}</li>
 
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant.title') }}</a></li>
+            @if($roles->contains('coop') || $roles->contains('atc'))
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/processed') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant-processed.title') }}</a></li>
-
+            @endif
+            @if($roles->contains('ama'))
+            <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/processed') }}"><i class="nav-icon fa fa-plus-circle"></i>{{ trans('admin.applicant.qualified') }}</a></li>
+            @endif
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
 
           {{--Report--}}
@@ -19,7 +27,7 @@
               </a>
               <ul class="nav-dropdown-items">
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-coop-status?type_report=coop') }}">{{ trans('admin.reports.actions.applicants-coop-status') }}</a></li>
-                 
+
 
               </ul>
           </li>
@@ -32,7 +40,7 @@
               </a>
               <ul class="nav-dropdown-items">
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-coop-status?type_report=atc') }}">{{ trans('admin.reports.actions.applicants-coop-status') }}</a></li>
-                 
+
 
               </ul>
           </li>

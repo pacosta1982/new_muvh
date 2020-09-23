@@ -13,10 +13,10 @@
                 <a href="/admin/reports/applicants-by-resolution-social"><button class="btn btn-lg btn-block btn-square btn-lg btn-success" type="button">Reportes</button></a>
                 </div>
                 <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
-                <a href="/admin/applicants/processed"><button class="btn btn-lg btn-block btn-square btn-warning" type="button">Procesados</button></a>
+                <a href="/admin/applicants/processed"><button class="btn btn-lg btn-block btn-square btn-warning" type="button">{{ trans('admin.applicant.qualified') }}</button></a>
                 </div>
                 <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
-                <button class="btn btn-lg btn-block btn-square btn-danger" type="button">Rechazados</button>
+                <button class="btn btn-lg btn-block btn-square btn-danger" type="button">{{ trans('admin.applicant.disqualified') }}</button>
                 </div>
                 </div>
         </footer>

@@ -4,7 +4,10 @@
 
 @section('body')
 
-    @php($roles = Auth::user()->getRoleNames())
+    @php
+        $roles = Auth::user()->getRoleNames();
+    @endphp
+
 
     <div class="container-xl">
         <tabs>
@@ -86,7 +89,6 @@
                             <div class="card">
                                 <div class="card-header">
                                     <i class="fa fa-align-justify"></i> {{ trans('admin.beneficiary.actions.index') }}
-                                    @php($roles = Auth::user()->getRoleNames())
                                     @if($roles->contains('coop') || $roles->contains('ama'))
                                         <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/'.$applicant->id.'/create-beneficiary/' ) }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.beneficiary.actions.create') }}</a>
                                     @endif
