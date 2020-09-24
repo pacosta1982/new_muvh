@@ -27,7 +27,7 @@ class AssignmentHistory extends Model
     /**
      * @var array
      */
-    protected $fillable = [ 'entity_id', 'applicant_id',  'assignment_date', 'observations', 'created_at', 'updated_at'];
+    protected $fillable = [ 'entity_id', 'user_id', 'applicant_id',  'assignment_date', 'observations', 'created_at', 'updated_at'];
 
     protected $with = ['applicant','constructionEntity'];
 

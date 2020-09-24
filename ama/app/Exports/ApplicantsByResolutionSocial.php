@@ -35,7 +35,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
     {
         return [
             AfterSheet::class    => function(AfterSheet $event) {
-                $cellRange = 'A6:R6'; // All headers
+                $cellRange = 'A6:S6'; // All headers
                 $event->sheet->getDelegate()->getStyle($cellRange)->getFont()->setSize(12);
 
                 $event->sheet->getDelegate()->getStyle($cellRange)
@@ -53,7 +53,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
 
                 $lastRow = $event->sheet->getHighestRow();
 
-                $event->sheet->getDelegate()->getStyle('J6:R'.$lastRow)
+                $event->sheet->getDelegate()->getStyle('J6:S'.$lastRow)
                     ->getAlignment()->setWrapText(true);
 
                 $styleArray = array(
@@ -62,7 +62,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
                         'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
                     )
                 );
-                $event->sheet->getDelegate()->getStyle('A6:R'.$lastRow)->applyFromArray($styleArray);
+                $event->sheet->getDelegate()->getStyle('A6:S'.$lastRow)->applyFromArray($styleArray);
 
 
             },
@@ -124,6 +124,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
                     from applicant_answers aa 
                     where aa.applicant_id=applicants.id  
                     and aa.question_id=7) as social_evaluation,
+                    (SELECT ah.assignment_date from assignment_histories as ah where ah.applicant_id=applicants.id) as assignment_date,
                     (select  case when aa.answer = '1' then 'SI' else 'NO' end as answer_status
                     from applicant_answers aa 
                     where aa.applicant_id=applicants.id  
@@ -161,7 +162,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
             'Fecha ingreso Expediente',
             'Evaluacion Social',
             'Calific. Social',
-            
+            'Fecha de asignacion ATC',
             'Observación',
             'Ingreso',
         ];
@@ -171,6 +172,8 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
     public function map($applicant): array
     {
         $date = Carbon::parse($applicant->admission_data);
+        $date2 = Carbon::parse($applicant->receiving_file_date);
+        $date3 = Carbon::parse($applicant->assignment_date);
 
         return [
             $applicant->id,
@@ -186,9 +189,10 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
             $applicant->city_name,
             $applicant->centityname,
             $applicant->file_number,
-            $applicant->receiving_file_date,
+            $applicant->receiving_file_date, //Fecha ingreso Expediente
             $applicant->social_evaluation,
             $applicant->social_rating,
+            $applicant->assignment_date,
             $applicant->description,
             $applicant->total_monthly_income,
         ];

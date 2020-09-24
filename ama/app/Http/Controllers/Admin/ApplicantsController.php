@@ -974,7 +974,8 @@ class ApplicantsController extends Controller
              'applicant_id' => $request->id,
             'entity_id' => $request->atc['id'],
             'assignment_date' => date('Y-m-d'),
-            'observations'=>'Primera asignacion' 
+            'observations'=>'Primera asignacion', 
+            'user_id' => Auth::user()->id,
         ]);
 
         if ($request->ajax()) {
