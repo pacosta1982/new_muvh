@@ -107,7 +107,7 @@ class ApplicantsController extends Controller
 
                 if (!isset($financialEntity) && !isset($constructionEntity)) {
                     $query
-                        ->where('applicants.financial_entity_eval', 1);
+                        ->where('applicants.financial_entity_eval', true);
                 }
             }
         );
@@ -1046,7 +1046,7 @@ class ApplicantsController extends Controller
 
                 if (!isset($financialEntity) && !isset($constructionEntity)) {
                     $query
-                        ->where('applicants.financial_entity_eval', 1);
+                        ->where('applicants.financial_entity_eval', true);
                 }
             }
         );
