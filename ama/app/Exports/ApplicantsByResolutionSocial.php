@@ -124,7 +124,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
                     from applicant_answers aa 
                     where aa.applicant_id=applicants.id  
                     and aa.question_id=7) as social_evaluation,
-                    (SELECT ah.assignment_date from assignment_histories as ah where ah.applicant_id=applicants.id) as assignment_date,
+                    (SELECT max(ah.assignment_date) from assignment_histories as ah where ah.applicant_id=applicants.id) as assignment_date,
                     (select  case when aa.answer = '1' then 'SI' else 'NO' end as answer_status
                     from applicant_answers aa 
                     where aa.applicant_id=applicants.id  

@@ -921,6 +921,30 @@ class ApplicantsController extends Controller
 
         return redirect('admin/applicants');
     }
+    public function assigAtc(Applicant $applicant, Request $request)
+    {
+        //$data = $request->all();
+        //return ($data['atc']['id']);
+        //return ($request->atc['id']);
+        $applicant->construction_entity = $request->atc['id'];
+        if ( $applicant->save()) {
+            AssignmentHistory::create([
+                'applicant_id' => $applicant->id,
+               'entity_id' => $request->atc['id'],
+               'assignment_date' => date('Y-m-d'),
+               'observations'=>$request->observations, 
+               'user_id' => Auth::user()->id,
+           ]);
+           
+        }
+
+       // exit();
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants');
+    }
 
 
 

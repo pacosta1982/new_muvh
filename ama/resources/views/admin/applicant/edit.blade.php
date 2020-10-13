@@ -593,8 +593,8 @@
             </tab>
             @endif
 
+            @if($roles->contains('ama') && empty($applicant->file_number))
             <tab name="Confirmar">
-                @if($roles->contains('ama'))
                     <confirm-ama-form
                     :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-ama') }}'"
                     :data = "{{ $applicant->toJson() }}"
@@ -632,8 +632,10 @@
                     </form>
 
                 </confirm-ama-form>
+            </tabs>
                 @endif
-                @if($roles->contains('atc'))
+                @if($roles->contains('atc') )
+                <tab name="Confirmar">
                         <confirm-atc-form
                             :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-atc') }}'"
                             v-cloak
@@ -663,8 +665,10 @@
                                 <br>
                             </form>
                         </confirm-atc-form>
+                    </tabs>
                 @endif
                 @if($roles->contains('coop'))
+                <tab name="Confirmar">
                     <confirm-coop-form
                             :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-copp') }}'"
                             v-cloak
@@ -694,8 +698,51 @@
                                 <br>
                             </form>
                         </confirm-coop-form>
+                        </tab>
                 @endif
-            </tab>
+                @if($roles->contains('ama') &&  !empty($applicant->file_number))
+                
+                    <tab name="Reasignación">
+                        <assig-ama-form
+                            :action="'{{ url('admin/applicants/'.$applicant->id.'/assig-atc') }}'"
+                            :data = "{{ $applicant->toJson() }}"
+                            :atcs="{{$atcs->toJson()}}"
+                          
+
+                            :showrelationships = false
+                            v-cloak
+                            inline-template>
+                           
+                            <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <i class="fa fa-plus"></i> Reasignación de ATCs
+                                            </div>
+                                            <div class="card-body">
+                                                @include('admin.applicant.components.form-atc-assig')
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-footer">
+                                        <button id="btn-ama" type="submit" class="btn btn-primary" :disabled="submiting">
+                                            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                            {{ trans('brackets/admin-ui::admin.btn.save') }}
+                                        </button>
+                                    </div>
+                                </div>
+                                <br>
+
+                            </form>
+
+                        </assig-ama-form>
+                    </tab>
+                @endif
 
         </tabs>
     </div>
