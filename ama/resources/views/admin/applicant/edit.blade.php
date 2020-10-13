@@ -702,7 +702,7 @@
                 @endif
                 @if($roles->contains('ama') &&  !empty($applicant->file_number))
                 
-                    <tab name="Reasignación">
+                    <tab name="Reasignaciones">
                         <assig-ama-form
                             :action="'{{ url('admin/applicants/'.$applicant->id.'/assig-atc') }}'"
                             :data = "{{ $applicant->toJson() }}"
@@ -719,7 +719,7 @@
                                     <div class="col">
                                         <div class="card">
                                             <div class="card-header">
-                                                <i class="fa fa-plus"></i> Reasignación de ATCs
+                                                <i class="fa fa-plus"></i> Descalificar soliciante
                                             </div>
                                             <div class="card-body">
                                                 @include('admin.applicant.components.form-atc-assig')
@@ -742,7 +742,57 @@
 
                         </assig-ama-form>
                     </tab>
-                @endif
+                    @endif
+                    @if($roles->contains('ama') &&  !empty($applicant->file_number))
+                
+                        <tab name="Descalificar">
+                            <decline-ama-form
+                            :action="'{{ url('admin/applicants/'.$applicant->id.'/decline-ama') }}'"
+                            :data = "{{ $applicant->toJson() }}"
+                            :atcs="{{$atcs->toJson()}}"
+                          
+
+                            :showrelationships = false
+                            v-cloak
+                            inline-template>
+                           
+                            <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <i class="fa fa-plus"></i> Descalificar soliciante
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row">
+                                                        <div class="form-group col-sm-3">
+                                                            <label for="observations" >Observaciones</label>
+                                                            <textarea v-model="form.observations" id="form.observations" name="form.observations" id="" cols="80" rows="10"></textarea>
+                                                            {{-- <input  type="text" v-model="form.file_number" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('file_number'), 'form-control-success': fields.file_number && fields.file_number.valid}" id="file_number" name="file_number" placeholder="Nro. Expendiente"> --}}
+                                                            <div v-if="errors.has('observations')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('observations') }}</div>
+                                                        </div>
+                                                    </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-footer">
+                                        <button id="btn-ama" type="submit" class="btn btn-primary" :disabled="submiting">
+                                            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                            {{ trans('brackets/admin-ui::admin.btn.save') }}
+                                        </button>
+                                    </div>
+                                </div>
+                                <br>
+
+                            </form>
+
+                        </decline-ama-form>
+                        </tab>
+                     @endif
 
         </tabs>
     </div>
