@@ -948,7 +948,7 @@ class ApplicantsController extends Controller
     public function declineAma(Applicant $applicant, Request $request)
     {
 
-        if ( $applicant->save()) {
+     
             ApplicantStatus::create([
                 'applicant_id' => $applicant->id,
                 'user_id' => Auth::user()->id,
@@ -956,7 +956,7 @@ class ApplicantsController extends Controller
                 'description'=>$request->observations
 
             ]);
-        }
+  
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
