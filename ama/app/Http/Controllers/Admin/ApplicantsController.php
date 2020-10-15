@@ -25,6 +25,7 @@ use App\Models\ApplicantDocument;
 use App\Models\ApplicantQuestionnaire;
 use App\Models\ApplicantRelationship;
 use App\Models\ApplicantStatus;
+use App\Models\AssignmentHistory;
 use App\Models\City;
 use App\Models\ConstructionEntity;
 use App\Models\ContactMethod;
@@ -969,6 +970,13 @@ class ApplicantsController extends Controller
         $applicant->construction_entity = $data['atc']['id'] ? $data['atc']['id'] :  null;
         $applicant->save();
 
+        AssignmentHistory::create([
+             'applicant_id' => $request->id,
+            'entity_id' => $request->atc['id'],
+            'assignment_date' => date('Y-m-d'),
+            'observations'=>'Primera asignacion', 
+            'user_id' => Auth::user()->id,
+        ]);
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
