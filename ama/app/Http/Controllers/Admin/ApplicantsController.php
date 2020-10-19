@@ -66,6 +66,7 @@ class ApplicantsController extends Controller
         //print_r($financialEntity);
 
         $roles = Auth::user()->getRoleNames();
+
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             // pass the request with params
             $request,
@@ -88,6 +89,7 @@ class ApplicantsController extends Controller
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereNotIn('applicants.id', ApplicantStatus::where('status_id','=',11)->pluck('applicant_id')->toArray())
                     ->whereNull('applicants.parent_applicant')
                     ->with('financial', 'construction');
 
@@ -107,7 +109,7 @@ class ApplicantsController extends Controller
 
                 if (!isset($financialEntity) && !isset($constructionEntity)) {
                     $query
-                        ->where('applicants.financial_entity_eval', 1);
+                        ->where('applicants.financial_entity_eval', true);
                 }
             }
         );
@@ -921,6 +923,46 @@ class ApplicantsController extends Controller
 
         return redirect('admin/applicants');
     }
+    public function assigAtc(Applicant $applicant, Request $request)
+    {
+
+        $applicant->construction_entity = $request->atc['id'];
+        if ( $applicant->save()) {
+            AssignmentHistory::create([
+                'applicant_id' => $applicant->id,
+               'entity_id' => $request->atc['id'],
+               'assignment_date' => date('Y-m-d'),
+               'observations'=>$request->observations, 
+               'user_id' => Auth::user()->id,
+           ]);
+           
+        }
+
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants');
+    }
+    public function declineAma(Applicant $applicant, Request $request)
+    {
+
+     
+            ApplicantStatus::create([
+                'applicant_id' => $applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => 11,
+                'description'=>$request->observations
+
+            ]);
+  
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants');
+    }
 
 
 
@@ -1046,7 +1088,7 @@ class ApplicantsController extends Controller
 
                 if (!isset($financialEntity) && !isset($constructionEntity)) {
                     $query
-                        ->where('applicants.financial_entity_eval', 1);
+                        ->where('applicants.financial_entity_eval', true);
                 }
             }
         );
