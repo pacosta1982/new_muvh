@@ -634,7 +634,7 @@
                     </form>
 
                 </confirm-ama-form>
-            </tabs>
+            </tab>
                 @endif
                 @if($roles->contains('atc') )
                 <tab name="Confirmar">
@@ -667,7 +667,7 @@
                                 <br>
                             </form>
                         </confirm-atc-form>
-                    </tabs>
+                    </tab>
                 @endif
                 @if($roles->contains('coop'))
                 <tab name="Confirmar">
@@ -768,9 +768,9 @@
                                             </div>
                                             <div class="card-body">
                                                 <div class="row">
-                                                        <div class="form-group col-sm-3">
+                                                    <div class="form-group col-lg-6">
                                                             <label for="observations" >Observaciones</label>
-                                                            <textarea v-model="form.observations" id="form.observations" name="form.observations" id="" cols="80" rows="10"></textarea>
+                                                            <textarea v-model="form.observations" class="form-control" id="form.observations" name="form.observations" id="" cols="80" rows="10"></textarea>
                                                             {{-- <input  type="text" v-model="form.file_number" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('file_number'), 'form-control-success': fields.file_number && fields.file_number.valid}" id="file_number" name="file_number" placeholder="Nro. Expendiente"> --}}
                                                             <div v-if="errors.has('observations')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('observations') }}</div>
                                                         </div>
