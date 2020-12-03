@@ -13,6 +13,7 @@
                             v-model="disease.id"
                             :options="diseases"
                             :multiple="false"
+                           
                             track-by="id"
                             label="name"
                             :taggable="true"

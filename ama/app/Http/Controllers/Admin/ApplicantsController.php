@@ -51,6 +51,7 @@ use Illuminate\Support\Facades\Auth;
 use GuzzleHttp\Client;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpSpreadsheet\Calculation\Financial;
+use Illuminate\Support\Collection;
 
 
 class ApplicantsController extends Controller
@@ -269,7 +270,9 @@ class ApplicantsController extends Controller
         $disabilities = Disability::all();
         $contactmethods = ContactMethod::all();
         $atcs = ConstructionEntity::all();
-
+        $statu = ApplicantStatus::where('applicant_id','=',$applicant->id)->get();
+        //dd($status->toSql(), $status->getBindings());
+        
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
             $aux[$key]['id'] = $disease->disease->toArray();
@@ -360,7 +363,13 @@ class ApplicantsController extends Controller
                     ->where('parent_applicant', '=', $applicantID);
             }
         );
+        $confirm = new Collection([
+            ['id' => '1', 'descri' => 'Aprobado'],
+            ['id' => '2', 'descri' => 'Pendiente'],
+            ['id' => '3', 'descri' => 'Inactivar'],
 
+        ]);
+        //dd($confirm);
         return view('admin.applicant.edit', [
             'applicant' => $applicant,
             'educationlevels' => $educationlevels,
@@ -380,6 +389,8 @@ class ApplicantsController extends Controller
             'finDocuments' => $finDocuments,
             'techDocuments' => $techDocuments,
             'beneficiaries' => $beneficiaries,
+            'status' => $statu,
+            'confirmations' => $confirm,
         ]);
     }
 
@@ -753,11 +764,20 @@ class ApplicantsController extends Controller
                 'applicant_id' => $applicant->id
             ]);
         }
-        ApplicantStatus::create([
-            'applicant_id' => $applicant->id,
-            'user_id' => Auth::user()->id,
-            'status_id' => 2
-        ]);
+        
+        if($template==1){
+            ApplicantStatus::create([
+                'applicant_id' => $applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => 2
+            ]);
+        }else{
+            ApplicantStatus::create([
+                'applicant_id' => $applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => 5
+            ]);
+        }
         if ($request->ajax()) {
             return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Respuestas actualizadas']];
         }
@@ -857,8 +877,21 @@ class ApplicantsController extends Controller
 
     public function confirmCoop(Applicant $applicant, Request $request)
     {
+        $data =$request->all();
+        print_r($data);
+        if($data['confirmations']['id']==1){ //aprobado
 
-        $typefinancial = 'S';
+        }else if($data['confirmations']['id']==2){ //pendiente
+        
+        }else if($data['confirmations']['id']==3){ //Inactivar
+            
+            ApplicantStatus::create([
+                'applicant_id' => $applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => 5
+            ]);
+        }
+       /*  $typefinancial = 'S';
         //validate principal
         $val = new ValidateDocuments($typefinancial, $applicant->id, 1);
         $reply = $val->validateRegular();
@@ -888,6 +921,7 @@ class ApplicantsController extends Controller
         }
         $ResponseValidate = array();
         //end opcional document
+        
         $applicant->financial_entity_eval = true;
         $applicant->save();
 
@@ -895,7 +929,7 @@ class ApplicantsController extends Controller
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/applicants');
+        return redirect('admin/applicants'); */
     }
 
     public function confirmAtc(Applicant $applicant, Request $request)
@@ -937,7 +971,12 @@ class ApplicantsController extends Controller
            ]);
            
         }
+        ApplicantStatus::create([
+            'applicant_id' => $applicant->id,
+            'user_id' => Auth::user()->id,
+            'status_id' => 12 //Reasignacion ATC
 
+        ]);
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
@@ -952,7 +991,7 @@ class ApplicantsController extends Controller
             ApplicantStatus::create([
                 'applicant_id' => $applicant->id,
                 'user_id' => Auth::user()->id,
-                'status_id' => 11,
+                'status_id' => 11, // Solicitud Rechazada
                 'description'=>$request->observations
 
             ]);

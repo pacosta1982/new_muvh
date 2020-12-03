@@ -130867,12 +130867,20 @@ Vue.component('applicant-question-form', {
 });
 Vue.component('confirm-coop-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['status', 'confirmations'],
   data: function data() {
     return {
-      form: {}
+      form: {
+        statu: '',
+        confirmations: '',
+        motive: ''
+      }
     };
   },
-  mounted: function mounted() {},
+  mounted: function mounted() {
+    //console.log(this.status[0].status['name']);
+    this.form.statu = this.status[0].status['name']; //this.form.names = data.nombres;
+  },
   methods: {
     onSuccess: function onSuccess(data) {
       if (data.notify) {

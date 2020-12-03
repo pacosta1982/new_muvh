@@ -62,6 +62,11 @@ class Applicant extends Model
     {
         return isset($this->attributes['birthdate']) ? (new Carbon($this->attributes['birthdate']))->format('Y-m-d') : null;
     }
+    public function setAddressAttribute()
+    {
+        $this->attributes['address'] = mb_strtoupper($this->address);
+        //return ucfirst($this->address);
+    }
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo

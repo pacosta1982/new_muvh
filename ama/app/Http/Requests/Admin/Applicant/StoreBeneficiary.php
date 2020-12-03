@@ -37,10 +37,10 @@ class StoreBeneficiary extends FormRequest
             'pregnant' => ['required', 'bool'],
             'pregnancy_due_date' => ['nullable', 'int'],
             'parent_applicant' => ['nullable', 'int'],
-            'monthly_income' => ['required', 'numeric'],
+            
             'educationlevel' => ['required'],
             'applicantrelationship' => ['sometimes'],
-            'occupation' => ['required', 'string'],
+            
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],
             'contactcomponents' => ['sometimes', 'array'],
@@ -57,8 +57,8 @@ class StoreBeneficiary extends FormRequest
         'nationality.required' => 'Debe cargar la nacionalidad de la persona.',
         'gender.required' => 'Debe cargar el genero de la persona.',
         'birthdate.required' => 'Debe cargar la fecha de nacimiento',
-        'occupation.required' => 'Debe cargar la profesion',
-        'monthly_income.required' => 'Debe cargar el ingreso mensual'
+     
+        
     ];
 }
     /**

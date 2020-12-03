@@ -297,14 +297,24 @@ Vue.component('applicant-question-form', {
 
 Vue.component('confirm-coop-form', {
     mixins: [AppForm],
+    props: ['status', 'confirmations'],
     data: function() {
         return {
             form: {
+                    statu: '',
+                    confirmations:'',
+                    motive:''
             },
+            
         }
     },
     mounted: function () {
-   
+        //console.log(this.status[0].status['name']);
+        
+                this.form.statu= this.status[0].status['name'];
+                //this.form.names = data.nombres;
+           
+        
     },
     methods: {
         onSuccess(data) {

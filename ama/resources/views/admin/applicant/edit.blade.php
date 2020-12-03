@@ -9,7 +9,7 @@
     @endphp
 
 
-    <div class="container-xl">
+    <div class="container-fluid">
         <tabs>
             <tab name="Postulante">
                 <applicant-form
@@ -78,7 +78,7 @@
                 </applicant-form>
             </tab>
             @if($roles->contains('coop') || $roles->contains('ama'))
-            <tab name="Benficiarios">
+            <tab name="Grupo Familiar">
                 <applicant-listing
                     :data="{{ $beneficiaries->toJson() }}"
                     :url="'{{ url('admin/applicants/beneficiary/'.$applicant->id ) }}'"
@@ -594,7 +594,11 @@
                     </applicant-question-form>
             </tab>
             @endif
+            @if(empty($applicant->financial_entity))
+            <tab name="Asignar Coop.">
 
+            </tab>
+            @endif
             @if($roles->contains('ama') && empty($applicant->file_number))
             <tab name="Confirmar">
                     <confirm-ama-form
@@ -673,9 +677,11 @@
                 <tab name="Confirmar">
                     <confirm-coop-form
                             :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-copp') }}'"
+                            :status="{{$status->toJson()}}"
+                            :confirmations="{{$confirmations->toJson()}}"
                             v-cloak
                             inline-template>
-
+                        
                             <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
                                 <div class="row">
                                     <div class="col">
@@ -683,6 +689,37 @@
                                             <div class="card-header">
                                                 <i class="fa fa-plus"></i> Derivar a AMA
                                             </div>
+                                                <div class="row">
+                                                    <div class="form-group col-lg-5">
+                                                        <label for="statu" >Status Actual</label>
+                                                        <input type="text" v-model="form.statu" disabled="disabled" class="form-control">
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-lg-5">
+                                                        <label for="confirmar">Confirmar</label>
+                                                   
+                                                        <multiselect
+                                                        v-model="form.confirmations"
+                                                        :options="confirmations"
+                                                        :multiple="false"
+                                                        track-by="id"
+                                                        label="descri"
+                                                        :taggable="true"
+                                                        tag-placeholder=""
+                                                        placeholder="{{ trans('admin.applicant.actions.search')  }}">
+                                                    </multiselect>
+
+                                          
+
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-lg-12">
+                                                        <label for="confirmar">Motivo</label><br/>
+                                                        <textarea v-model="form.motive" id="" cols="60" rows="10"></textarea>
+                                                    </div>
+                                                </div>
                                             <div class="card-body">
                                                 <p>Se finaliza la evaluación financiera/social y se deriba a AMA</p>
                                             </div>
