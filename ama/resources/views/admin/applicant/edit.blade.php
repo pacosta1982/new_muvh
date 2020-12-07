@@ -9,8 +9,19 @@
     @endphp
 
 
-    <div class="container-fluid">
-        <tabs>
+<div class="container-fluid">
+    <tabs>
+        <div class="alert alert-primary" role="alert">
+            @if($applicant->financial->name)
+            <h4>Cooperativa {{$applicant->financial->name}}</h4>
+            @else
+            <a class="btn btn-primary btn-sm" href="#cooperativa" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Agregar Cooperativa</a>
+            @endif
+        </div>
+        
+        <div class="alert alert-secondary" role="alert">
+            <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }}</h3>
+        </div>
             <tab name="Postulante">
                 <applicant-form
 
@@ -70,11 +81,16 @@
                                     {{ trans('brackets/admin-ui::admin.btn.save') }}
                                 </button>
                             </div>
+                            @if($applicant->id)
+                            <div class="card-footer">
+                                <a class="btn btn-primary btn-sm pull-right m-b-0" href="#Grupo Familiar" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
+                            </div>
+                            @endif
                         </div>
                         <br>
-
                     </form>
-
+                 
+                    
                 </applicant-form>
             </tab>
             @if($roles->contains('coop') || $roles->contains('ama'))
@@ -88,7 +104,7 @@
                         <div class="col">
                             <div class="card">
                                 <div class="card-header">
-                                    <i class="fa fa-align-justify"></i> {{ trans('admin.beneficiary.actions.index') }}
+                                    <i class="fa fa-align-justify"></i> {{ trans('admin.beneficiary.actions.index') }} 
                                     @if($roles->contains('coop') || $roles->contains('ama'))
                                         <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/'.$applicant->id.'/create-beneficiary/' ) }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.beneficiary.actions.create') }}</a>
                                     @endif
@@ -179,7 +195,16 @@
                                     </div>
                                 </div>
                                 <div class="card-footer">
-                                    <a class="btn btn-primary btn-sm pull-right m-b-0" href="#cuestionario" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
+                                    <div class="row" v-if="pagination.state.total > 0">
+                                        
+                                            <div class="form-group col-sm-6">
+                                                <a class="btn btn-primary btn-sm pull-left m-b-0" href="#postulantes" role="button"><i class="fa fa-arrow-left"></i>&nbsp; Anterior</a>
+                                            </div>
+                                            <div class="form-group col-sm-6">
+                                                <a class="btn btn-primary btn-sm pull-right m-b-0" href="#cuestionario" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
+                                            </div>
+                                       
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -830,7 +855,10 @@
                             </form>
 
                         </decline-ama-form>
-                        </tab>
+                    </tab>
+                    <tab name="cooperativa">
+                        <h2>Cooperativa</h2>
+                    </tab>
                      @endif
 
         </tabs>
