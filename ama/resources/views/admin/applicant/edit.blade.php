@@ -13,13 +13,11 @@
     <tabs>
         <div class="alert alert-primary" role="alert">
             @if($applicant->financial->name)
-            <h4>Cooperativa {{$applicant->financial->name}}</h4>
+            <h3>IF/CAC: {{$applicant->financial->name}}</h3>
             @else
-            <a class="btn btn-primary btn-sm" href="#cooperativa" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Agregar Cooperativa</a>
+            <a class="btn btn-primary btn-sm" href="#" data-toggle="modal" data-target="#exampleModal" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Agregar Cooperativa</a>
             @endif
-        </div>
-        
-        <div class="alert alert-secondary" role="alert">
+       
             <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }}</h3>
         </div>
             <tab name="Postulante">
@@ -856,12 +854,58 @@
 
                         </decline-ama-form>
                     </tab>
-                    <tab name="cooperativa">
-                        <h2>Cooperativa</h2>
-                    </tab>
+                 
                      @endif
 
         </tabs>
     </div>
+    <!-- Modal -->
+    <assig-coop-form
+    :action="'{{ url('admin/applicants/'.$applicant->id.'/assig-coop') }}'"
+    :data = "{{ $applicant->toJson() }}"
+    :coops="{{$coops->toJson()}}"
+    v-cloak
+    inline-template>
+    <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
 
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Seleccionar cooperativa</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="form-group col-md-12">
+                    <label for="coops">Asignar Cooperativa</label>
+                    <multiselect
+                        v-model="form.coops"
+                        :options="coops"
+                        :multiple="false"
+                        track-by="id"
+                        label="name"
+                        :taggable="true"
+                        tag-placeholder=""
+                        placeholder="{{ trans('admin.applicant.actions.search')  }}">
+                    </multiselect>
+            
+                    <div v-if="errors.has('coops')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('coops') }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button id="btn-ama" type="submit" class="btn btn-primary" :disabled="submiting">
+            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+            {{ trans('brackets/admin-ui::admin.btn.save') }}
+        </button>
+        </div>
+      </div>
+    </div>
+  </div>
+    </form>
+</assig-coop-form>
 @endsection

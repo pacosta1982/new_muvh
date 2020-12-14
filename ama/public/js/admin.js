@@ -131015,6 +131015,34 @@ Vue.component('confirm-atc-form', {
     }
   }
 });
+Vue.component('assig-coop-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['coops'],
+  data: function data() {
+    return {
+      form: {}
+    };
+  },
+  mounted: function mounted() {},
+  methods: {
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-atc').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-atc').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-atc').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
 
 Vue.component('line-chart-coop', {
   props: ['afpendingcount'],

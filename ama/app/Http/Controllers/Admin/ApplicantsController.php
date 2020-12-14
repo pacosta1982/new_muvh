@@ -270,9 +270,12 @@ class ApplicantsController extends Controller
         $disabilities = Disability::all();
         $contactmethods = ContactMethod::all();
         $atcs = ConstructionEntity::all();
+        $coops = FinancialEntity::all();
         $statu = ApplicantStatus::where('applicant_id','=',$applicant->id)->get();
         //dd($status->toSql(), $status->getBindings());
-        
+        //return $avatar = Auth::user()->getMedia();
+        //Auth::user()->id,
+
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
             $aux[$key]['id'] = $disease->disease->toArray();
@@ -378,6 +381,7 @@ class ApplicantsController extends Controller
             'contactmethods' => $contactmethods,
             'cities' => $cities,
             'atcs' => $atcs,
+            'coops' => $coops,
             'saveddiseases' => json_encode($saveddiseases),
             'saveddisabilities' => json_encode($saveddisabilities),
             'savedcontactmethods' => json_encode($savedcontactmethods),
@@ -602,7 +606,7 @@ class ApplicantsController extends Controller
         $diseases = Disease::all();
         $disabilities = Disability::all();
         $contactmethods = ContactMethod::all();
-        $applicantrelationships = ApplicantRelationship::all();
+        $applicantrelationships = ApplicantRelationship::all(); 
 
         return view('admin.applicant.create-beneficiary', compact('applicant', 'applicantrelationships', 'educationlevels', 'diseases', 'disabilities', 'contactmethods'));
     }
@@ -960,6 +964,34 @@ class ApplicantsController extends Controller
     public function assigAtc(Applicant $applicant, Request $request)
     {
 
+        $applicant->construction_entity = $request->atc['id'];
+        if ( $applicant->save()) {
+            AssignmentHistory::create([
+                'applicant_id' => $applicant->id,
+               'entity_id' => $request->atc['id'],
+               'assignment_date' => date('Y-m-d'),
+               'observations'=>$request->observations, 
+               'user_id' => Auth::user()->id,
+           ]);
+           
+        }
+        ApplicantStatus::create([
+            'applicant_id' => $applicant->id,
+            'user_id' => Auth::user()->id,
+            'status_id' => 12 //Reasignacion ATC
+
+        ]);
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants');
+    }
+    public function assigCoop(Applicant $applicant, Request $request)
+    {
+
+        return $request;
         $applicant->construction_entity = $request->atc['id'];
         if ( $applicant->save()) {
             AssignmentHistory::create([
