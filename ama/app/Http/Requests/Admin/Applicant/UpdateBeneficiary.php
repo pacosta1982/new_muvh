@@ -41,6 +41,7 @@ class UpdateBeneficiary extends FormRequest
             'educationlevel' => ['required'],
             'applicantrelationship' => ['sometimes'],
             'occupation' => ['required', 'string'],
+            'ruc' => ['nullable', 'string'],
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],
             'contactcomponents' => ['sometimes', 'array'],

@@ -400,7 +400,7 @@ class ApplicantsController extends Controller
 
     public function update(UpdateApplicant $request, Applicant $applicant)
     {
-
+        //return $request->all();
         $sanitized = $request->getSanitized();
 
         $sanitized['city_id'] = $request->getCityId();

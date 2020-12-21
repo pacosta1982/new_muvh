@@ -103,6 +103,11 @@
         <input type="text" v-model="form.cadaster" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('cadaster'), 'form-control-success': fields.cadaster && fields.cadaster.valid}" id="cadaster" name="cadaster" placeholder="{{ trans('admin.applicant.columns.cadaster') }}">
         <div v-if="errors.has('cadaster')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('cadaster') }}</div>
     </div>
+    <div class="form-group col-sm-4">
+        <label for="ruc">{{ trans('admin.applicant.columns.ruc') }}</label>
+        <input type="text" v-model="form.ruc" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('ruc'), 'form-control-success': fields.ruc && fields.cadaster.valid}" id="ruc" name="ruc" placeholder="{{ trans('admin.applicant.columns.ruc') }}">
+        <div v-if="errors.has('ruc')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('ruc') }}</div>
+    </div>
 </div>
 
 <template v-if="form.gender === 'F'">

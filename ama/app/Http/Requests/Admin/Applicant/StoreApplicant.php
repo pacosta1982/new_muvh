@@ -48,6 +48,7 @@ class StoreApplicant extends FormRequest
 
             'cadaster' => ['required', 'string'],
             'occupation' => ['required', 'string'],
+            'ruc' => ['nullable', 'string'],
 
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],

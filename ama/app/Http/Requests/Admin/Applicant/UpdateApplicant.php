@@ -41,13 +41,14 @@ class UpdateApplicant extends FormRequest
             'monthly_income' => ['required', 'numeric'],
             'address' => ['required', 'string'],
             'neighborhood' => ['required', 'string'],
-
+            
             'city' => ['required'],
             'educationlevel' => ['required'],
             'applicantrelationship' => ['sometimes'],
-
+            
             'cadaster' => ['required', 'string'],
             'occupation' => ['required', 'string'],
+            'ruc' => ['nullable', 'string'],
 
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],

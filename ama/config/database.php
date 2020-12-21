@@ -75,6 +75,7 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'schema' => 'public',
+            'strict'      => false,
             'sslmode' => 'prefer',
         ],
 

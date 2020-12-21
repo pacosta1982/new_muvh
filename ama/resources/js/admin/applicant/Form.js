@@ -21,6 +21,7 @@ Vue.component('applicant-form', {
                 cadaster:  '',
                 property_id:  '',
                 occupation:  '',
+                ruc:  '',
                 monthly_income:  '',
                 address: '',
                 neighborhood: '',

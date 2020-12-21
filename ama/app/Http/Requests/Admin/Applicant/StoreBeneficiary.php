@@ -37,7 +37,7 @@ class StoreBeneficiary extends FormRequest
             'pregnant' => ['required', 'bool'],
             'pregnancy_due_date' => ['nullable', 'int'],
             'parent_applicant' => ['nullable', 'int'],
-            
+            'ruc' => ['nullable', 'string'],
             'educationlevel' => ['required'],
             'applicantrelationship' => ['sometimes'],
             

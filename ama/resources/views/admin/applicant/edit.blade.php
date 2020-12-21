@@ -16,6 +16,9 @@
             <h3>IF/CAC: {{$applicant->financial->name}}</h3>
             @else
             <a class="btn btn-primary btn-sm" href="#" data-toggle="modal" data-target="#exampleModal" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Agregar Cooperativa</a>
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                Launch demo modal
+              </button>
             @endif
        
             <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }}</h3>
@@ -81,7 +84,8 @@
                             </div>
                             @if($applicant->id)
                             <div class="card-footer">
-                                <a class="btn btn-primary btn-sm pull-right m-b-0" href="#Grupo Familiar" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
+                                
+                                <a class="btn btn-primary btn-sm pull-right m-b-0" href="#grupo-familiar" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
                             </div>
                             @endif
                         </div>
@@ -196,7 +200,7 @@
                                     <div class="row" v-if="pagination.state.total > 0">
                                         
                                             <div class="form-group col-sm-6">
-                                                <a class="btn btn-primary btn-sm pull-left m-b-0" href="#postulantes" role="button"><i class="fa fa-arrow-left"></i>&nbsp; Anterior</a>
+                                                <a class="btn btn-primary btn-sm pull-left m-b-0" href="#postulante" role="button"><i class="fa fa-arrow-left"></i>&nbsp; Anterior</a>
                                             </div>
                                             <div class="form-group col-sm-6">
                                                 <a class="btn btn-primary btn-sm pull-right m-b-0" href="#cuestionario" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
@@ -235,6 +239,9 @@
                                             <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                                             {{ trans('brackets/admin-ui::admin.btn.save') }}
                                         </button>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a class="btn btn-primary btn-sm pull-left m-b-0" href="#grupo-familiar" role="button"><i class="fa fa-arrow-left"></i>&nbsp; Anterior</a>
                                         <a class="btn btn-primary btn-sm pull-right m-b-0" href="#doc-sociales" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
                                     </div>
                                 </div>
@@ -258,7 +265,7 @@
                         <div class="col">
                             <div class="card">
                                 <div class="card-header">
-                                    <i class="fa fa-align-justify"></i> {{ trans('admin.applicant-document.actions.index') }}
+                                    <i class="fa fa-align-justify"></i> {{ trans('admin.applicant-document.actions.index.social') }}
                                     <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/documents/create/'.$applicant->id.'/'.'S') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
                                 </div>
                                 <div class="card-body" v-cloak>
@@ -346,6 +353,7 @@
                                     </div>
                                 </div>
                                 <div class="card-footer">
+                                    <a class="btn btn-primary btn-sm pull-left m-b-0" href="#cuestionario" role="button"><i class="fa fa-arrow-left"></i>&nbsp; Anterior</a>
                                     <a class="btn btn-primary btn-sm pull-right m-b-0" href="#doc-financieros" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
                                 </div>
                             </div>
@@ -365,7 +373,7 @@
                         <div class="col">
                             <div class="card">
                                 <div class="card-header">
-                                    <i class="fa fa-align-justify"></i> {{ trans('admin.applicant-document.actions.index') }}
+                                    <i class="fa fa-align-justify"></i> {{ trans('admin.applicant-document.actions.index.financial') }}
                                     <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/documents/create/'.$applicant->id.'/'.'F') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
                                 </div>
                                 <div class="card-body" v-cloak>
@@ -457,6 +465,7 @@
                                     </div>
                                 </div>
                                 <div class="card-footer">
+                                    <a class="btn btn-primary btn-sm pull-left m-b-0" href="#doc-sociales" role="button"><i class="fa fa-arrow-left"></i>&nbsp; Anterior</a>
                                     <a class="btn btn-primary btn-sm pull-right m-b-0" href="#doc-tecnicos" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
                                 </div>
                             </div>
@@ -568,6 +577,7 @@
                                     </div>
                                 </div>
                                 <div class="card-footer">
+                                    <a class="btn btn-primary btn-sm pull-left m-b-0" href="#doc-financieros" role="button"><i class="fa fa-arrow-left"></i>&nbsp; Anterior</a>
                                     <a class="btn btn-primary btn-sm pull-right m-b-0" href="#calificacion-final" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
                                 </div>
                             </div>
@@ -601,12 +611,15 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card">
-                                <div class="card-footer">
-                                    <button  id="finalButton"  type="submit" class="btn btn-primary" :disabled="submiting">
-                                        <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-                                        {{ trans('brackets/admin-ui::admin.btn.save') }}
-                                    </button>
+                            <div class="card-footer">
+                            
+                                <button  id="finalButton"  type="submit" class="btn btn-primary" :disabled="submiting">
+                                    <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                    {{ trans('brackets/admin-ui::admin.btn.save') }}
+                                </button>
+                            </div>
+                            <div class="card-footer">
+                                    <a class="btn btn-primary btn-sm pull-left m-b-0" href="#doc-tecnicos" role="button"><i class="fa fa-arrow-left"></i>&nbsp; Anterior</a>
                                     <a class="btn btn-primary btn-sm pull-right m-b-0" href="#confirmar" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
                                 </div>
                             </div>
@@ -617,12 +630,8 @@
                     </applicant-question-form>
             </tab>
             @endif
-            @if(empty($applicant->financial_entity))
-            <tab name="Asignar Coop.">
-
-            </tab>
-            @endif
-            @if($roles->contains('ama') && empty($applicant->file_number))
+  
+            @if($roles->contains('ama') && isset($applicant->file_number))
             <tab name="Confirmar">
                     <confirm-ama-form
                     :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-ama') }}'"
@@ -859,17 +868,10 @@
 
         </tabs>
     </div>
-    <!-- Modal -->
-    <assig-coop-form
-    :action="'{{ url('admin/applicants/'.$applicant->id.'/assig-coop') }}'"
-    :data = "{{ $applicant->toJson() }}"
-    :coops="{{$coops->toJson()}}"
-    v-cloak
-    inline-template>
-    <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
 
-<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <!-- Modal -->
+   {{--  <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="exampleModalLabel">Seleccionar cooperativa</h5>
@@ -878,8 +880,16 @@
           </button>
         </div>
         <div class="modal-body">
-            <div class="row">
-                <div class="form-group col-md-12">
+    
+            <div class="form-group col-md-6">
+                <div class="row">
+                    <assig-coop-form
+                    :action="'{{ url('admin/applicants/'.$applicant->id.'/assig-coop') }}'"
+                    
+                    :coops="{{$coops->toJson()}}"
+                    v-cloak
+                    inline-template>
+                       
                     <label for="coops">Asignar Cooperativa</label>
                     <multiselect
                         v-model="form.coops"
@@ -892,20 +902,57 @@
                         placeholder="{{ trans('admin.applicant.actions.search')  }}">
                     </multiselect>
             
+                    
                     <div v-if="errors.has('coops')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('coops') }}</div>
                 </div>
             </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-          <button id="btn-ama" type="submit" class="btn btn-primary" :disabled="submiting">
-            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-            {{ trans('brackets/admin-ui::admin.btn.save') }}
-        </button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <button id="btn-ama" type="submit" class="btn btn-primary" :disabled="submiting">
+                <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                {{ trans('brackets/admin-ui::admin.btn.save') }}
+            </button>
         </div>
+    </assig-coop-form>
+      </div>
+    </div>
+  </div> --}}
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Seleccionar cooperativa</h5>     
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <assig-coop-form
+        :action="'{{ url('admin/applicants/'.$applicant->id.'/assig-coop') }}'"
+        :data = "{{ $applicant->toJson() }}"
+        inline-template>
+        <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+
+                <div class="modal-body">                 
+                    <div class="form-group col-sm-6">
+            
+                        <label for="observations" >Observaciones</label>
+                        <select class="form-control form-control-sm" name="coop">
+                            @foreach($coops as $coop)
+                            <option value="{{$coop->id}}">{{$coop->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+        
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+        </form>
+    </assig-coop-form>
       </div>
     </div>
   </div>
-    </form>
-</assig-coop-form>
 @endsection
