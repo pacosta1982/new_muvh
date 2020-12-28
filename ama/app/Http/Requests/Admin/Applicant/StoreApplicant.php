@@ -72,7 +72,8 @@ class StoreApplicant extends FormRequest
         'marital_status.required' => 'Debe cargar el estado civil',
         'cadaster.required' => 'Debe cargar la cuenta catastral',
         'educationlevel.required' => 'Debe cargar el nivel de educación',
-        'city.required' => 'Debe cargar la ciudad'
+        'city.required' => 'Debe cargar la ciudad',
+        'ruc' => 'Cargue RUC',
     ];
 }
     /**

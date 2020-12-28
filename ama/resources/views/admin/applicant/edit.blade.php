@@ -15,9 +15,9 @@
             @if($applicant->financial->name)
             <h3>IF/CAC: {{$applicant->financial->name}}</h3>
             @else
-            <a class="btn btn-primary btn-sm" href="#" data-toggle="modal" data-target="#exampleModal" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Agregar Cooperativa</a>
+            
             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-                Launch demo modal
+                <i class="fa fa-plus"></i>&nbsp; Agregar Cooperativa
               </button>
             @endif
        
@@ -928,12 +928,9 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <assig-coop-form
-        :action="'{{ url('admin/applicants/'.$applicant->id.'/assig-coop') }}'"
-        :data = "{{ $applicant->toJson() }}"
-        inline-template>
-        <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
-
+  
+        <form class="form-horizontal form-create" method="post"  action='../{{$applicant->id}}/assig-coop'>
+            <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
                 <div class="modal-body">                 
                     <div class="form-group col-sm-6">
             
@@ -951,7 +948,7 @@
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
         </form>
-    </assig-coop-form>
+  
       </div>
     </div>
   </div>

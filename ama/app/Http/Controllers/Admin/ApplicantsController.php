@@ -991,30 +991,20 @@ class ApplicantsController extends Controller
     public function assigCoop(Applicant $applicant, Request $request)
     {
 
-        return $request;
-        $applicant->construction_entity = $request->atc['id'];
+         $applicant->financial_entity = $request->coop;
         if ( $applicant->save()) {
-            AssignmentHistory::create([
-                'applicant_id' => $applicant->id,
-               'entity_id' => $request->atc['id'],
-               'assignment_date' => date('Y-m-d'),
-               'observations'=>$request->observations, 
-               'user_id' => Auth::user()->id,
-           ]);
+            if ($request->ajax()) {
+                return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            }
+            return redirect('admin/applicants/'.$applicant->id.'/edit'); 
            
-        }
-        ApplicantStatus::create([
-            'applicant_id' => $applicant->id,
-            'user_id' => Auth::user()->id,
-            'status_id' => 12 //Reasignacion ATC
+        }else
+        {
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.error')];
+            }
+        
+  
 
-        ]);
-
-        if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-        }
-
-        return redirect('admin/applicants');
     }
     public function declineAma(Applicant $applicant, Request $request)
     {

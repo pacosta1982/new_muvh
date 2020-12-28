@@ -81,7 +81,7 @@
 </template>
 
 <div class="row">
-    <div class="form-group col-sm-4">
+    <div class="form-group col-sm-3">
         <label for="education_level">{{ trans('admin.applicant.columns.education_level') }}</label>
 
         <multiselect
@@ -97,15 +97,20 @@
 
         <div v-if="errors.has('education_level')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('education_level') }}</div>
     </div>
-    <div class="form-group col-sm-4">
+    <div class="form-group col-sm-3">
         <label for="occupation">{{ trans('admin.applicant.columns.occupation') }}</label>
         <input type="text" v-model="form.occupation" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('occupation'), 'form-control-success': fields.occupation && fields.occupation.valid}" id="occupation" name="occupation" placeholder="{{ trans('admin.applicant.columns.occupation') }}">
         <div v-if="errors.has('occupation')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('occupation') }}</div>
     </div>
-    <div class="form-group col-sm-4">
+    <div class="form-group col-sm-3">
         <label for="monthly_income">{{ trans('admin.applicant.columns.monthly_income') }}</label>
         <input type="text" v-model="form.monthly_income" v-validate="'decimal'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('monthly_income'), 'form-control-success': fields.monthly_income && fields.monthly_income.valid}" id="monthly_income" name="monthly_income" placeholder="{{ trans('admin.applicant.columns.monthly_income') }}">
         <div v-if="errors.has('monthly_income')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('monthly_income') }}</div>
+    </div>
+    <div class="form-group col-sm-3">
+        <label for="ruc">{{ trans('admin.applicant.columns.ruc') }}</label>
+        <input type="text" v-model="form.ruc" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('ruc'), 'form-control-success': fields.ruc && fields.cadaster.valid}" id="ruc" name="ruc" placeholder="{{ trans('admin.applicant.columns.ruc') }}">
+        <div v-if="errors.has('ruc')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('ruc') }}</div>
     </div>
 </div>
 
