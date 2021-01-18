@@ -485,10 +485,14 @@
                         <div class="col">
                             <div class="card">
                                 <div class="card-header">
-                                    <i class="fa fa-align-justify"></i> {{ trans('admin.applicant-document.actions.index') }}
-                                    <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/documents/create/'.$applicant->id.'/'.'T') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
+                                    <i class="fa fa-align-justify"></i> {{ trans('admin.applicant-document.actions.edit') }}
+                                    <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" 
+                                    href="{{ url('admin/applicants/documents/create/'.$applicant->id.'/'.'T') }}" 
+                                    role="button">
+                                    <i class="fa fa-plus"></i>
+                                        &nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
                                 </div>
-                                <div class="card-body" v-cloak>
+                                <div class="card-body" >
                                     <div class="card-block">
                                         <form @submit.prevent="">
                                             <div class="row justify-content-md-between">
@@ -709,8 +713,8 @@
                 <tab name="Confirmar">
                     <confirm-coop-form
                             :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-copp') }}'"
-                            :status="{{$status->toJson()}}"
-                            :confirmations="{{$confirmations->toJson()}}"
+                            :status="{{$status}}"
+                            :confirmations="{{$confirmations}}"
                             v-cloak
                             inline-template>
                         
@@ -733,7 +737,7 @@
                                                    
                                                         <multiselect
                                                         v-model="form.confirmations"
-                                                        :options="confirmations"
+                                                        :options="confirmation"
                                                         :multiple="false"
                                                         track-by="id"
                                                         label="descri"

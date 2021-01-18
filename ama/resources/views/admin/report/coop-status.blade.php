@@ -93,12 +93,7 @@
                                 </div>
                             </form>
                         </div>
-{{
-request()->get('type_report')
-    
-}}
-
-
+                        
                             <table class="table table-hover table-listing">
                                 <thead>
                                     <tr>

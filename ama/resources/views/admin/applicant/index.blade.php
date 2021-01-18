@@ -63,9 +63,10 @@
                                         <th is='sortable' :column="'total_beneficiaries'">{{ trans('admin.applicant.columns.beneficiaries_short') }}</th>
                                         <th is='sortable' :column="'total_monthly_income'" style="text-align: right">{{ trans('admin.applicant.columns.sum') }}</th>
                                         @if($roles->contains('ama'))
-                                            <th is='sortable' :column="'fentityname'">{{ trans('admin.applicant.columns.financial_entity') }}</th>
-                                            <th is='sortable' :column="'centityname'">{{ trans('admin.applicant.columns.construction_entity') }}</th>
+                                        <th is='sortable' :column="'fentityname'">{{ trans('admin.applicant.columns.financial_entity') }}</th>
+                                        <th is='sortable' :column="'centityname'">{{ trans('admin.applicant.columns.construction_entity') }}</th>
                                         @endif
+                                        <th is='sortable' :column="'applicant_status'" style="text-align: center">{{ trans('admin.applicant.columns.applicant_status') }}</th>
 
                                         <th></th>
                                     </tr>
@@ -82,7 +83,8 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
+                                    <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''" >
+                                       
                                         <td class="bulk-checkbox">
                                             <input class="form-check-input" :id="'enabled' + item.id" type="checkbox" v-model="bulkItems[item.id]" v-validate="''" :data-vv-name="'enabled' + item.id"  :name="'enabled' + item.id + '_fake_element'" @click="onBulkItemClicked(item.id)" :disabled="bulkCheckingAllLoader">
                                             <label class="form-check-label" :for="'enabled' + item.id">
@@ -96,9 +98,11 @@
                                         <td style="text-align: center">@{{ item.total_beneficiaries }}</td>
                                         <td style="text-align: right">@{{ item.total_monthly_income | numberFormat }}</td>
                                         @if($roles->contains('ama'))
-                                            <td v-tooltip="item.financial.name">@{{ item.financial ? item.financial.name : '' | limitCharecters(10) }}</td>
-                                            <td v-tooltip="item.construction.name">@{{ item.construction.name ? item.construction.name : '' | limitCharecters(10) }}</td>
+                                        <td v-tooltip="item.financial.name">@{{ item.financial ? item.financial.name : '' | limitCharecters(10) }}</td>
+                                        <td v-tooltip="item.construction.name">@{{ item.construction.name ? item.construction.name : '' | limitCharecters(10) }}</td>
                                         @endif
+                                        <td  v-if="item.applicant_status_id==11" class="bg-danger font-weight-bold" style="text-align: center">@{{ item.applicant_status }}</td>
+                                        <td  v-else-if="item.applicant_status_id!=11"  style="text-align: center">@{{ item.applicant_status }}</td>
                                         <td>
                                             <div class="row no-gutters">
                                                 <div class="col-auto">

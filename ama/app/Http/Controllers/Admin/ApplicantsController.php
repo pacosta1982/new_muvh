@@ -85,7 +85,9 @@ class ApplicantsController extends Controller
                     coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
                     inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
                     where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
-                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname
+                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname,
+                    (select statuses."name" as applicant_status from statuses WHERE id= (SELECT status_id from applicant_statuses where applicants."id"= applicant_statuses.applicant_id ORDER BY created_at desc limit 1))
+                    
                     ')
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
@@ -152,7 +154,10 @@ class ApplicantsController extends Controller
                     coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
                     inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
                     where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
-                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname
+                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname,
+                    (select statuses."name" as applicant_status from statuses WHERE id= (SELECT max(status_id) from applicant_statuses where applicants."id"= applicant_statuses.applicant_id)),
+                    (select statuses."id" as applicant_status_id from statuses WHERE id= (SELECT max(status_id) from applicant_statuses where applicants."id"= applicant_statuses.applicant_id))
+                    
                     ')
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
@@ -369,7 +374,7 @@ class ApplicantsController extends Controller
         $confirm = new Collection([
             ['id' => '1', 'descri' => 'Aprobado'],
             ['id' => '2', 'descri' => 'Pendiente'],
-            ['id' => '3', 'descri' => 'Inactivar'],
+            ['id' => '3', 'descri' => 'Inactivar']
 
         ]);
         //dd($confirm);
@@ -381,7 +386,7 @@ class ApplicantsController extends Controller
             'contactmethods' => $contactmethods,
             'cities' => $cities,
             'atcs' => $atcs,
-            'coops' => $coops,
+            'coops' => json_decode($coops),
             'saveddiseases' => json_encode($saveddiseases),
             'saveddisabilities' => json_encode($saveddisabilities),
             'savedcontactmethods' => json_encode($savedcontactmethods),
@@ -393,8 +398,8 @@ class ApplicantsController extends Controller
             'finDocuments' => $finDocuments,
             'techDocuments' => $techDocuments,
             'beneficiaries' => $beneficiaries,
-            'status' => $statu,
-            'confirmations' => $confirm,
+            'status' => json_encode($statu),
+            'confirmations' => json_encode($confirm),
         ]);
     }
 
@@ -882,7 +887,7 @@ class ApplicantsController extends Controller
     public function confirmCoop(Applicant $applicant, Request $request)
     {
         $data =$request->all();
-        print_r($data);
+        //print_r($data);
         if($data['confirmations']['id']==1){ //aprobado
 
         }else if($data['confirmations']['id']==2){ //pendiente
