@@ -64,6 +64,7 @@ Vue.component('applicant-form', {
             datePickerConfig: {
                 dateFormat: 'Y-m-d',
                 altFormat: 'd-m-Y',
+                noCalendar: true
             },
         }
     },
@@ -149,7 +150,7 @@ Vue.component('applicant-form', {
                         this.form.names = data.nombres;
                         this.form.last_names = data.apellido;
                         this.form.gender = data.sexo;
-                        this.form.marital_status = data.estadoCivil;
+                        this.form.marital_status = data.estadoCivil.trim()  ;
                         this.form.nationality = data.nacionalidadBean;
                         var date = new Date(data.fechNacim);
                         this.form.birthdate = date.toISOString().split('T')[0];

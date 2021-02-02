@@ -37,11 +37,19 @@ class CitiesController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'name', 'state_id'],
+            ['id', 'name', 'state_id', 'states'],
 
             // set columns to searchIn
-            ['id', 'name']
+            ['id', 'name', 'state_id', 'states'],
+            function ($query) {
+               $query->selectRaw('cities.id as id, cities.name as name, cities.state_id as state_id, states.name states');
+                $query->leftJoin('states', 'cities.state_id', '=', 'states.id');
+                
+            }
         );
+       
+       //dd($data);
+       
 
         if ($request->ajax()) {
             if ($request->has('bulk')) {
@@ -51,7 +59,7 @@ class CitiesController extends Controller
             }
             return ['data' => $data];
         }
-
+       // print_r($data);
         return view('admin.city.index', ['data' => $data]);
     }
 

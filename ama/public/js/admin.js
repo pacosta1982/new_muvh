@@ -130623,7 +130623,8 @@ Vue.component('applicant-form', {
       }],
       datePickerConfig: {
         dateFormat: 'Y-m-d',
-        altFormat: 'd-m-Y'
+        altFormat: 'd-m-Y',
+        noCalendar: true
       }
     };
   },
@@ -130717,7 +130718,7 @@ Vue.component('applicant-form', {
           _this.form.names = data.nombres;
           _this.form.last_names = data.apellido;
           _this.form.gender = data.sexo;
-          _this.form.marital_status = data.estadoCivil;
+          _this.form.marital_status = data.estadoCivil.trim();
           _this.form.nationality = data.nacionalidadBean;
           var date = new Date(data.fechNacim);
           _this.form.birthdate = date.toISOString().split('T')[0];

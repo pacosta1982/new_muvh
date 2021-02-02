@@ -36,6 +36,7 @@ use App\Models\EducationLevel;
 use App\Models\FinancialEntity;
 use App\Models\QuestionnaireTemplate;
 use App\Models\QuestionnaireTemplateQuestion;
+use App\Models\Status;
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -276,11 +277,9 @@ class ApplicantsController extends Controller
         $contactmethods = ContactMethod::all();
         $atcs = ConstructionEntity::all();
         $coops = FinancialEntity::all();
-        $statu = ApplicantStatus::where('applicant_id','=',$applicant->id)->get();
-        //dd($status->toSql(), $status->getBindings());
-        //return $avatar = Auth::user()->getMedia();
-        //Auth::user()->id,
-
+        $status_id = ApplicantStatus::where('applicant_id','=',$applicant->id)->max('status_id');
+        $statu = Status::where('id','=',$status_id)->pluck('name');
+       
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
             $aux[$key]['id'] = $disease->disease->toArray();
@@ -377,7 +376,7 @@ class ApplicantsController extends Controller
             ['id' => '3', 'descri' => 'Inactivar']
 
         ]);
-        //dd($confirm);
+        //dd($statu);
         return view('admin.applicant.edit', [
             'applicant' => $applicant,
             'educationlevels' => $educationlevels,
@@ -398,7 +397,7 @@ class ApplicantsController extends Controller
             'finDocuments' => $finDocuments,
             'techDocuments' => $techDocuments,
             'beneficiaries' => $beneficiaries,
-            'status' => json_encode($statu),
+            'statuse' => $statu,
             'confirmations' => json_encode($confirm),
         ]);
     }
@@ -774,19 +773,7 @@ class ApplicantsController extends Controller
             ]);
         }
         
-        if($template==1){
-            ApplicantStatus::create([
-                'applicant_id' => $applicant->id,
-                'user_id' => Auth::user()->id,
-                'status_id' => 2
-            ]);
-        }else{
-            ApplicantStatus::create([
-                'applicant_id' => $applicant->id,
-                'user_id' => Auth::user()->id,
-                'status_id' => 5
-            ]);
-        }
+     
         if ($request->ajax()) {
             return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Respuestas actualizadas']];
         }
@@ -887,7 +874,7 @@ class ApplicantsController extends Controller
     public function confirmCoop(Applicant $applicant, Request $request)
     {
         $data =$request->all();
-        //print_r($data);
+        print_r($data);
         if($data['confirmations']['id']==1){ //aprobado
 
         }else if($data['confirmations']['id']==2){ //pendiente

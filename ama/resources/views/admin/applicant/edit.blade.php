@@ -6,9 +6,10 @@
 
     @php
         $roles = Auth::user()->getRoleNames();
+       // dd($applicant)
+       $statename = isset($statuse[0]) ? $statuse[0] :'';
+       
     @endphp
-
-
 <div class="container-fluid">
     <tabs>
         <div class="alert alert-primary" role="alert">
@@ -16,14 +17,24 @@
             <h3>IF/CAC: {{$applicant->financial->name}}</h3>
             @else
             
-            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-                <i class="fa fa-plus"></i>&nbsp; Agregar Cooperativa
-              </button>
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                    <i class="fa fa-plus"></i>&nbsp; Agregar Cooperativa
+                </button>
+
             @endif
        
-            <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }}</h3>
+            <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }} </h3>
+
+            <h3>Estado: {{$statename }} 
+              
+                </h3>
+
+             
+                      
+
+
         </div>
-            <tab name="Postulante">
+            <tab name="Solicitante">
                 <applicant-form
 
                     :action="'{{ $applicant->resource_url }}'"
@@ -713,7 +724,7 @@
                 <tab name="Confirmar">
                     <confirm-coop-form
                             :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-copp') }}'"
-                            :status="{{$status}}"
+                            
                             :confirmations="{{$confirmations}}"
                             v-cloak
                             inline-template>
@@ -725,34 +736,11 @@
                                             <div class="card-header">
                                                 <i class="fa fa-plus"></i> Derivar a AMA
                                             </div>
-                                                <div class="row">
-                                                    <div class="form-group col-lg-5">
-                                                        <label for="statu" >Status Actual</label>
-                                                        <input type="text" v-model="form.statu" disabled="disabled" class="form-control">
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="form-group col-lg-5">
-                                                        <label for="confirmar">Confirmar</label>
-                                                   
-                                                        <multiselect
-                                                        v-model="form.confirmations"
-                                                        :options="confirmation"
-                                                        :multiple="false"
-                                                        track-by="id"
-                                                        label="descri"
-                                                        :taggable="true"
-                                                        tag-placeholder=""
-                                                        placeholder="{{ trans('admin.applicant.actions.search')  }}">
-                                                    </multiselect>
-
-                                          
-
-                                                    </div>
-                                                </div>
+                                    
+                                      
                                                 <div class="row">
                                                     <div class="form-group col-lg-12">
-                                                        <label for="confirmar">Motivo</label><br/>
+                                                        <label for="confirmar">Observaciones</label><br/>
                                                         <textarea v-model="form.motive" id="" cols="60" rows="10"></textarea>
                                                     </div>
                                                 </div>
@@ -794,7 +782,7 @@
                                     <div class="col">
                                         <div class="card">
                                             <div class="card-header">
-                                                <i class="fa fa-plus"></i> Descalificar soliciante
+                                                <i class="fa fa-plus"></i> Reasignación soliciante
                                             </div>
                                             <div class="card-body">
                                                 @include('admin.applicant.components.form-atc-assig')
@@ -873,56 +861,8 @@
         </tabs>
     </div>
 
-    <!-- Modal -->
-   {{--  <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Seleccionar cooperativa</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-    
-            <div class="form-group col-md-6">
-                <div class="row">
-                    <assig-coop-form
-                    :action="'{{ url('admin/applicants/'.$applicant->id.'/assig-coop') }}'"
-                    
-                    :coops="{{$coops->toJson()}}"
-                    v-cloak
-                    inline-template>
-                       
-                    <label for="coops">Asignar Cooperativa</label>
-                    <multiselect
-                        v-model="form.coops"
-                        :options="coops"
-                        :multiple="false"
-                        track-by="id"
-                        label="name"
-                        :taggable="true"
-                        tag-placeholder=""
-                        placeholder="{{ trans('admin.applicant.actions.search')  }}">
-                    </multiselect>
-            
-                    
-                    <div v-if="errors.has('coops')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('coops') }}</div>
-                </div>
-            </div>
-        </div>
-        <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-            <button id="btn-ama" type="submit" class="btn btn-primary" :disabled="submiting">
-                <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-                {{ trans('brackets/admin-ui::admin.btn.save') }}
-            </button>
-        </div>
-    </assig-coop-form>
-      </div>
-    </div>
-  </div> --}}
-  <!-- Modal -->
+     
+  <!-- Modal 1 -->
   <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
