@@ -22,8 +22,13 @@
 <div class="row">
     <div class="form-group col-sm-2">
         <label for="government_id" >{{ trans('admin.applicant.columns.government_id') }}</label>
+        <div class="input-group mb-3">
         <input @change="findData" type="text" v-model="form.government_id" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="{{ trans('admin.applicant.columns.government_id') }}">
         <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
+        <div class="input-group-append">
+            <button @click="findData" class="btn btn-primary" type="button"><i class="fa fa-random" aria-hidden="true"></i></button>
+          </div>
+          </div>
     </div>
     <div class="form-group col-sm-5">
         <label for="names">{{ trans('admin.applicant.columns.names') }}</label>
