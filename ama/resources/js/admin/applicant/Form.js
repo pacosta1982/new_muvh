@@ -64,7 +64,7 @@ Vue.component('applicant-form', {
             datePickerConfig: {
                 dateFormat: 'Y-m-d',
                 altFormat: 'd-m-Y',
-                noCalendar: true,
+                noCalendar: true
             },
         }
     },
@@ -150,7 +150,7 @@ Vue.component('applicant-form', {
                         this.form.names = data.nombres;
                         this.form.last_names = data.apellido;
                         this.form.gender = data.sexo;
-                        this.form.marital_status = data.estadoCivil;
+                        this.form.marital_status = data.estadoCivil.trim()  ;
                         this.form.nationality = data.nacionalidadBean;
                         var date = new Date(data.fechNacim);
                         this.form.birthdate = date.toISOString().split('T')[0];
@@ -307,22 +307,22 @@ Vue.component('confirm-coop-form', {
                     confirmations:'',
                     motive:''
             },
-
+            
         }
     },
     mounted: function () {
         //console.log(this.status[0].status['name']);
-
+        
                 this.form.statu= this.status[0].status['name'];
                 //this.form.names = data.nombres;
-
-
+           
+        
     },
     methods: {
         onSuccess(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-
+               
                 $('#btn-coop').css({ 'pointer-events': 'all' });
                 $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-coop').removeAttr("disabled");
@@ -333,7 +333,7 @@ Vue.component('confirm-coop-form', {
             }
         }
     }
-
+    
 });
 
 Vue.component('confirm-ama-form', {
@@ -349,13 +349,13 @@ Vue.component('confirm-ama-form', {
         }
     },
     mounted: function () {
-
+ 
     },
     methods: {
         onSuccess(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-
+               
                 $('#btn-ama').css({ 'pointer-events': 'all' });
                 $('#btn-ama').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-ama').removeAttr("disabled");
@@ -373,19 +373,19 @@ Vue.component('assig-ama-form', {
     data: function() {
         return {
             form: {
-
+           
             },
         }
     },
     mounted: function () {
-
+ 
     },
     methods: {
         onSuccess(data) {
-
+           
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-
+               
                 $('#btn-ama').css({ 'pointer-events': 'all' });
                 $('#btn-ama').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-ama').removeAttr("disabled");
@@ -403,19 +403,19 @@ Vue.component('decline-ama-form', {
     data: function() {
         return {
             form: {
-
+           
             },
         }
     },
     mounted: function () {
-
+ 
     },
     methods: {
         onSuccess(data) {
-
+           
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-
+               
                 $('#btn-ama').css({ 'pointer-events': 'all' });
                 $('#btn-ama').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-ama').removeAttr("disabled");
@@ -442,7 +442,7 @@ Vue.component('confirm-atc-form', {
         onSuccess(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-
+               
                 $('#btn-atc').css({ 'pointer-events': 'all' });
                 $('#btn-atc').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-atc').removeAttr("disabled");
@@ -469,7 +469,7 @@ Vue.component('assig-coop-form', {
         onSuccess(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-
+               
                 $('#btn-atc').css({ 'pointer-events': 'all' });
                 $('#btn-atc').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-atc').removeAttr("disabled");
@@ -488,26 +488,26 @@ Vue.component('line-chart-coop', {
     props:[  'afpendingcount'],
     extends: Bar, Doughnut ,
     options: {
-
+    
         responsive: true,
         maintainAspectRatio: false
       },
     mounted () {
       // Overwriting base render method with actual data.
-
+   
       this.renderChart({
           //labels:[this.labels],
           labels: ['Postulantes'],
           datasets: [
               {
                   label:'Resumen',
-                  backgroundColor: '#008FFB',
-
+                  backgroundColor: '#008FFB',    
+           
             data: [this.afpendingcount]
             //data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11],
-
+      
           }
-        ]
+        ] 
       }, this.options)
     }
   });
@@ -515,26 +515,26 @@ Vue.component('line-chart', {
     props:[ 'applicant', 'financial', 'construction'],
     extends: Bar, Doughnut ,
     options: {
-
+    
         responsive: true,
         maintainAspectRatio: false
       },
     mounted () {
       // Overwriting base render method with actual data.
-
+   
       this.renderChart({
           //labels:[this.labels],
           labels: ['Postulantes', 'Cooperativas', 'ATC'],
           datasets: [
               {
                   label:'Resumen',
-                  backgroundColor: '#008FFB',
-
+                  backgroundColor: '#008FFB',    
+           
             data: [this.applicant, this.financial, this.construction]
             //data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11],
-
+      
           }
-        ]
+        ] 
       }, this.options)
     }
   });
@@ -545,7 +545,7 @@ Vue.component('line-chart-atc', {
     mixins: [mixins],
     options: {
 
-        responsive: true ,
+        responsive: true ,         
         maintainAspectRatio: true
       },
     mounted () {
@@ -557,17 +557,18 @@ Vue.component('line-chart-atc', {
           datasets: [
               {
                   label:'Resumen para ATC',
-                  backgroundColor: '#008FFB',
-
+                  backgroundColor: '#008FFB',    
+           
             data: [ this.aecount, this.aependingcount]
             //data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11],
           }
-        ]
+        ] 
       }, this.options)
     }
   });
 
+ 
 
 
 
-
+  

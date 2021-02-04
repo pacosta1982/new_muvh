@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Imports\ApplicantImport;
 use App\Exports\ApplicantsExport;
 use App\Library\ValidateDocuments;
 use App\Http\Controllers\Controller;
@@ -37,6 +36,7 @@ use App\Models\EducationLevel;
 use App\Models\FinancialEntity;
 use App\Models\QuestionnaireTemplate;
 use App\Models\QuestionnaireTemplateQuestion;
+use App\Models\Status;
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -88,12 +88,12 @@ class ApplicantsController extends Controller
                     where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
                     construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname,
                     (select statuses."name" as applicant_status from statuses WHERE id= (SELECT status_id from applicant_statuses where applicants."id"= applicant_statuses.applicant_id ORDER BY created_at desc limit 1))
-
+                    
                     ')
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
-                    ->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 11)->pluck('applicant_id')->toArray())
+                    ->whereNotIn('applicants.id', ApplicantStatus::where('status_id','=',14)->pluck('applicant_id')->toArray())
                     ->whereNull('applicants.parent_applicant')
                     ->with('financial', 'construction');
 
@@ -158,11 +158,72 @@ class ApplicantsController extends Controller
                     construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname,
                     (select statuses."name" as applicant_status from statuses WHERE id= (SELECT max(status_id) from applicant_statuses where applicants."id"= applicant_statuses.applicant_id)),
                     (select statuses."id" as applicant_status_id from statuses WHERE id= (SELECT max(status_id) from applicant_statuses where applicants."id"= applicant_statuses.applicant_id))
-
+                    
                     ')
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereNotIn('applicants.id', ApplicantStatus::where('status_id','=',14)->pluck('applicant_id')->toArray())
+                    ->whereNull('applicants.parent_applicant')
+                    ->with('financial', 'construction');
+
+                if (isset($constructionEntity)) {
+                    $query
+                        ->where('applicants.construction_entity', '=', $constructionEntity);
+                }
+
+                if (isset($financialEntity)) {
+                    $query
+                        ->where('applicants.financial_entity', '=', $financialEntity);
+                }
+            }
+        );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.index', ['data' => $data]);
+    }
+    public function disqualified(IndexApplicant $request)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+
+        $roles = Auth::user()->getRoleNames();
+
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
+            function ($query) use ($financialEntity, $constructionEntity, $roles) {
+
+                $query
+                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
+                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
+                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname,
+                    (select statuses."name" as applicant_status from statuses WHERE id= (SELECT max(status_id) from applicant_statuses where applicants."id"= applicant_statuses.applicant_id)),
+                    (select statuses."id" as applicant_status_id from statuses WHERE id= (SELECT max(status_id) from applicant_statuses where applicants."id"= applicant_statuses.applicant_id))
+                    
+                    ')
+                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
+                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
+                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereIn('applicants.id', ApplicantStatus::where('status_id','=',14)->pluck('applicant_id')->toArray())
                     ->whereNull('applicants.parent_applicant')
                     ->with('financial', 'construction');
 
@@ -265,13 +326,6 @@ class ApplicantsController extends Controller
         return redirect('admin/applicants');
     }
 
-    public function import()
-    {
-        Excel::import(new ApplicantImport, storage_path('test_migracion.xlsx'));
-
-        return redirect('/')->with('success', 'All good!');
-    }
-
     public function edit(Applicant $applicant, Request $request)
     {
 
@@ -284,11 +338,9 @@ class ApplicantsController extends Controller
         $contactmethods = ContactMethod::all();
         $atcs = ConstructionEntity::all();
         $coops = FinancialEntity::all();
-        $statu = ApplicantStatus::where('applicant_id', '=', $applicant->id)->get();
-        //dd($status->toSql(), $status->getBindings());
-        //return $avatar = Auth::user()->getMedia();
-        //Auth::user()->id,
-
+        $status_id = ApplicantStatus::where('applicant_id','=',$applicant->id)->max('status_id');
+        $statu = Status::where('id','=',$status_id)->pluck('name');
+       
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
             $aux[$key]['id'] = $disease->disease->toArray();
@@ -385,7 +437,7 @@ class ApplicantsController extends Controller
             ['id' => '3', 'descri' => 'Inactivar']
 
         ]);
-        //dd($confirm);
+        //dd($statu);
         return view('admin.applicant.edit', [
             'applicant' => $applicant,
             'educationlevels' => $educationlevels,
@@ -406,7 +458,7 @@ class ApplicantsController extends Controller
             'finDocuments' => $finDocuments,
             'techDocuments' => $techDocuments,
             'beneficiaries' => $beneficiaries,
-            'status' => json_encode($statu),
+            'statuse' => $statu,
             'confirmations' => json_encode($confirm),
         ]);
     }
@@ -619,7 +671,7 @@ class ApplicantsController extends Controller
         $diseases = Disease::all();
         $disabilities = Disability::all();
         $contactmethods = ContactMethod::all();
-        $applicantrelationships = ApplicantRelationship::all();
+        $applicantrelationships = ApplicantRelationship::all(); 
 
         return view('admin.applicant.create-beneficiary', compact('applicant', 'applicantrelationships', 'educationlevels', 'diseases', 'disabilities', 'contactmethods'));
     }
@@ -781,20 +833,8 @@ class ApplicantsController extends Controller
                 'applicant_id' => $applicant->id
             ]);
         }
-
-        if ($template == 1) {
-            ApplicantStatus::create([
-                'applicant_id' => $applicant->id,
-                'user_id' => Auth::user()->id,
-                'status_id' => 2
-            ]);
-        } else {
-            ApplicantStatus::create([
-                'applicant_id' => $applicant->id,
-                'user_id' => Auth::user()->id,
-                'status_id' => 5
-            ]);
-        }
+        
+     
         if ($request->ajax()) {
             return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Respuestas actualizadas']];
         }
@@ -894,21 +934,21 @@ class ApplicantsController extends Controller
 
     public function confirmCoop(Applicant $applicant, Request $request)
     {
-        $data = $request->all();
-        //print_r($data);
-        if ($data['confirmations']['id'] == 1) { //aprobado
+        $data =$request->all();
+        print_r($data);
+        if($data['confirmations']['id']==1){ //aprobado
 
-        } else if ($data['confirmations']['id'] == 2) { //pendiente
-
-        } else if ($data['confirmations']['id'] == 3) { //Inactivar
-
+        }else if($data['confirmations']['id']==2){ //pendiente
+        
+        }else if($data['confirmations']['id']==3){ //Inactivar
+            
             ApplicantStatus::create([
                 'applicant_id' => $applicant->id,
                 'user_id' => Auth::user()->id,
                 'status_id' => 5
             ]);
         }
-        /*  $typefinancial = 'S';
+       /*  $typefinancial = 'S';
         //validate principal
         $val = new ValidateDocuments($typefinancial, $applicant->id, 1);
         $reply = $val->validateRegular();
@@ -938,7 +978,7 @@ class ApplicantsController extends Controller
         }
         $ResponseValidate = array();
         //end opcional document
-
+        
         $applicant->financial_entity_eval = true;
         $applicant->save();
 
@@ -978,14 +1018,15 @@ class ApplicantsController extends Controller
     {
 
         $applicant->construction_entity = $request->atc['id'];
-        if ($applicant->save()) {
+        if ( $applicant->save()) {
             AssignmentHistory::create([
                 'applicant_id' => $applicant->id,
-                'entity_id' => $request->atc['id'],
-                'assignment_date' => date('Y-m-d'),
-                'observations' => $request->observations,
-                'user_id' => Auth::user()->id,
-            ]);
+               'entity_id' => $request->atc['id'],
+               'assignment_date' => date('Y-m-d'),
+               'observations'=>$request->observations, 
+               'user_id' => Auth::user()->id,
+           ]);
+           
         }
         ApplicantStatus::create([
             'applicant_id' => $applicant->id,
@@ -1003,28 +1044,33 @@ class ApplicantsController extends Controller
     public function assigCoop(Applicant $applicant, Request $request)
     {
 
-        $applicant->financial_entity = $request->coop;
-        if ($applicant->save()) {
+         $applicant->financial_entity = $request->coop;
+        if ( $applicant->save()) {
             if ($request->ajax()) {
                 return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
             }
-            return redirect('admin/applicants/' . $applicant->id . '/edit');
-        } else {
+            return redirect('admin/applicants/'.$applicant->id.'/edit'); 
+           
+        }else
+        {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.error')];
-        }
+            }
+        
+  
+
     }
     public function declineAma(Applicant $applicant, Request $request)
     {
 
+     
+            ApplicantStatus::create([
+                'applicant_id' => $applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => 11, // Solicitud Rechazada
+                'description'=>$request->observations
 
-        ApplicantStatus::create([
-            'applicant_id' => $applicant->id,
-            'user_id' => Auth::user()->id,
-            'status_id' => 11, // Solicitud Rechazada
-            'description' => $request->observations
-
-        ]);
-
+            ]);
+  
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
@@ -1081,10 +1127,10 @@ class ApplicantsController extends Controller
         $applicant->save();
 
         AssignmentHistory::create([
-            'applicant_id' => $request->id,
+             'applicant_id' => $request->id,
             'entity_id' => $request->atc['id'],
             'assignment_date' => date('Y-m-d'),
-            'observations' => 'Primera asignacion',
+            'observations'=>'Primera asignacion', 
             'user_id' => Auth::user()->id,
         ]);
 

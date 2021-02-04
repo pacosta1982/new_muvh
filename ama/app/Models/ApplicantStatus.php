@@ -42,9 +42,9 @@ class ApplicantStatus extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function statuses()
+    public function status()
     {
-        return $this->belongsTo('App\Models\Statuse');
+        return $this->belongsTo('App\Models\Status', 'status_id', 'id');
     }
 
     public function user()

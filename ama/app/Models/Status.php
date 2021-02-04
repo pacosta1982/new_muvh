@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Statuse extends Model
+class Status extends Model
 {
     protected $fillable = [
         'name'  
@@ -25,6 +25,6 @@ class Statuse extends Model
 
     public function getResourceUrlAttribute()
     {
-        return url('/admin/states/'.$this->getKey());
+        return url('/admin/status/'.$this->getKey());
     }
 }

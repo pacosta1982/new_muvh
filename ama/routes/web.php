@@ -193,6 +193,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::prefix('applicants')->name('applicants/')->group(static function () {
             Route::get('/',                                             'ApplicantsController@index')->name('index');
             Route::get('/processed',                                    'ApplicantsController@processed')->name('processed');
+            Route::get('/disqualified',                                  'ApplicantsController@disqualified')->name('disqualified');
             Route::get('/beneficiary/{id}',                             'ApplicantsController@indexBeneficiary')->name('index-beneficiary');
             Route::get('/documents/{id}/{type}',                        'ApplicantsController@indexDocuments')->name('index-documents');
             Route::get('/documents/create/{id}/{type}',                 'ApplicantsController@documentCreate')->name('document-create');

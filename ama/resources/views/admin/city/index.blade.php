@@ -75,9 +75,9 @@
                                             </label>
                                         </td>
 
-                                    <td>@{{ item.id }}</td>
+                                        <td>@{{ item.id }}</td>
                                         <td>@{{ item.name }}</td>
-                                        <td>@{{ item.state_id }}</td>
+                                        <td>@{{ item.states }}</td>
                                         
                                         <td>
                                             <div class="row no-gutters">

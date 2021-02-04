@@ -66,7 +66,7 @@
                 </applicant-form>
             </tab>
             @if($roles->contains('coop') || $roles->contains('ama'))
-            <tab name="Benficiarios" :is-disabled="true"></tab>
+            <tab name="Grupo Familiar" :is-disabled="true"></tab>
             @endif
 
             @if($roles->contains('coop') || $roles->contains('ama'))
