@@ -93,7 +93,7 @@ class ApplicantsController extends Controller
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
-                    ->whereNotIn('applicants.id', ApplicantStatus::where('status_id','=',11)->pluck('applicant_id')->toArray())
+                    ->whereNotIn('applicants.id', ApplicantStatus::where('status_id','=',14)->pluck('applicant_id')->toArray())
                     ->whereNull('applicants.parent_applicant')
                     ->with('financial', 'construction');
 
@@ -163,6 +163,67 @@ class ApplicantsController extends Controller
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereNotIn('applicants.id', ApplicantStatus::where('status_id','=',14)->pluck('applicant_id')->toArray())
+                    ->whereNull('applicants.parent_applicant')
+                    ->with('financial', 'construction');
+
+                if (isset($constructionEntity)) {
+                    $query
+                        ->where('applicants.construction_entity', '=', $constructionEntity);
+                }
+
+                if (isset($financialEntity)) {
+                    $query
+                        ->where('applicants.financial_entity', '=', $financialEntity);
+                }
+            }
+        );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.index', ['data' => $data]);
+    }
+    public function disqualified(IndexApplicant $request)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+
+        $roles = Auth::user()->getRoleNames();
+
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
+            function ($query) use ($financialEntity, $constructionEntity, $roles) {
+
+                $query
+                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
+                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
+                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname,
+                    (select statuses."name" as applicant_status from statuses WHERE id= (SELECT max(status_id) from applicant_statuses where applicants."id"= applicant_statuses.applicant_id)),
+                    (select statuses."id" as applicant_status_id from statuses WHERE id= (SELECT max(status_id) from applicant_statuses where applicants."id"= applicant_statuses.applicant_id))
+                    
+                    ')
+                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
+                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
+                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereIn('applicants.id', ApplicantStatus::where('status_id','=',14)->pluck('applicant_id')->toArray())
                     ->whereNull('applicants.parent_applicant')
                     ->with('financial', 'construction');
 
