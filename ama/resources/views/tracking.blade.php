@@ -86,21 +86,21 @@
 
                     <div class="card-body" v-cloak>
                         <div class="card-block">
-                            <table class="table table-hover table-listing">
+                            <table class="table table-hover">
                                 <thead>
                                 <tr>
                                     <th is='sortable' :column="'created_at'">Fecha</th>
                                     <th>Estados</th>
                                     <th>Usuario</th>
-                                 {{--    <th>Descripción</th> --}}
+                                    <th>Descripción</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
+                                <tr v-for="(item, index) in collection" :key="item.id">
                                     <td>@{{ item.created_at | date('DD-MM-YYYY') }}</td>
                                     <td>@{{ item.status ? item.status.name : '' }}</td>
                                     <td>@{{ item.user ? item.user.full_name : '' }}</td>
-                                   {{--  <td>@{{ item.description }}</td> --}}
+                                    <td>@{{ item.description ? item.description : 'No hay observaciones' }}</td> 
                                 </tr>
                                 </tbody>
                             </table>

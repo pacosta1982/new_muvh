@@ -942,11 +942,7 @@ class ApplicantsController extends Controller
         
         }else if($data['confirmations']['id']==3){ //Inactivar
             
-            ApplicantStatus::create([
-                'applicant_id' => $applicant->id,
-                'user_id' => Auth::user()->id,
-                'status_id' => 5
-            ]);
+         
         }
        /*  $typefinancial = 'S';
         //validate principal
