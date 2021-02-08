@@ -138,7 +138,8 @@ class ApplicantsController extends Controller
 
         $roles = Auth::user()->getRoleNames();
 
-        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+        $data = AdminListing::create(Applicant::class)
+        ->processRequestAndGet(
             // pass the request with params
             $request,
 
@@ -146,7 +147,7 @@ class ApplicantsController extends Controller
             ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
 
             // set columns to searchIn
-            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
+            ['government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
             function ($query) use ($financialEntity, $constructionEntity, $roles) {
 
                 $query
@@ -188,7 +189,7 @@ class ApplicantsController extends Controller
             return ['data' => $data];
         }
 
-        return view('admin.applicant.index', ['data' => $data]);
+        return view('admin.applicant.processed', ['data' => $data]);
     }
     public function disqualified(IndexApplicant $request)
     {
@@ -248,7 +249,7 @@ class ApplicantsController extends Controller
             return ['data' => $data];
         }
 
-        return view('admin.applicant.index', ['data' => $data]);
+        return view('admin.applicant.disqualified', ['data' => $data]);
     }
 
     public function export()
