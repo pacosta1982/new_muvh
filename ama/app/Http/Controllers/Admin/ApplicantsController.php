@@ -92,7 +92,7 @@ class ApplicantsController extends Controller
                     (select statuses."name" as applicant_status from statuses WHERE id= (SELECT status_id from applicant_statuses where applicants."id"= applicant_statuses.applicant_id ORDER BY created_at desc limit 1))
 
                     ')
-                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
+
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
                     ->whereNotIn('applicants.id', ApplicantStatus::where('status_id','=',14)->pluck('applicant_id')->toArray())
