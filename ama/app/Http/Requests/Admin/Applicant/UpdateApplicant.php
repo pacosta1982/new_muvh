@@ -34,22 +34,12 @@ class UpdateApplicant extends FormRequest
             'nationality' => ['required', 'string'],
             'government_id' => ['required', 'string'],
             'marital_status' => ['required', 'string'],
-            'pregnant' => ['sometimes', 'bool'],
+            'pregnant' => ['required', 'bool'],
             'pregnancy_due_date' => ['nullable', 'int'],
             'parent_applicant' => ['nullable', 'int'],
-            'property_id' => ['required', 'string'],
-            'monthly_income' => ['required', 'numeric'],
-            'address' => ['required', 'string'],
-            'neighborhood' => ['required', 'string'],
-            
-            'city' => ['required'],
+            'ruc' => ['nullable', 'string'],
             'educationlevel' => ['required'],
             'applicantrelationship' => ['sometimes'],
-            
-            'cadaster' => ['required', 'string'],
-            'occupation' => ['required', 'string'],
-            'ruc' => ['nullable', 'string'],
-
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],
             'contactcomponents' => ['sometimes', 'array'],
@@ -62,6 +52,19 @@ class UpdateApplicant extends FormRequest
      *
      * @return array
      */
+    public function messages()
+    {
+        return [
+            'government_id.required' => 'Debe cargar el documento de identidad.',
+            'names.required' => 'Debe cargar el nombre de la persona.',
+            'last_names.required' => 'Debe cargar el apellido de la persona.',
+            'nationality.required' => 'Debe cargar la nacionalidad de la persona.',
+            'gender.required' => 'Debe cargar el genero de la persona.',
+            'birthdate.required' => 'Debe cargar la fecha de nacimiento',
+         
+            
+        ];
+    }
     public function getSanitized(): array
     {
         $sanitized = $this->validated();

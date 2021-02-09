@@ -81,9 +81,13 @@ class Applicant extends Model
      */
     public function city()
     {
-        return $this->belongsTo(City::class, 'city_id', 'id')->withDefault([
+        return $this->belongsTo('App\Models\City', 'city_id')->withDefault([
             'name' => '',
-        ]);;
+        ]);
+        //    return $this->belongsTo('App\Models\FinancialEntity', 'financial_entity')->withDefault([
+           // 'name' => '',
+        // ]);
+       // return $this->belongsTo('App\Models\City', 'city_id','id');
     }
 
     /**

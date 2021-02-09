@@ -94,7 +94,7 @@
                                         <td>@{{ item.names }}</td>
                                         <td>@{{ item.last_names }}</td>
                                         <td style="text-align: right">@{{ item.government_id | numberFormat }}</td>
-                                        <td>@{{ item.city_name }}</td>
+                                        <td>@{{ item }}</td>
                                         <td style="text-align: center">@{{ item.total_beneficiaries }}</td>
                                         <td style="text-align: right">@{{ item.total_monthly_income | numberFormat }}</td>
                                         @if($roles->contains('ama'))
