@@ -44,7 +44,7 @@ class ApplicantStatus extends Model
      */
     public function status()
     {
-        return $this->belongsTo('App\Models\Status', 'status_id', 'id');
+        return $this->belongsTo('App\Models\Status');
     }
 
     public function user()
