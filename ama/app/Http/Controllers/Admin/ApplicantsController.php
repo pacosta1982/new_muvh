@@ -147,7 +147,7 @@ class ApplicantsController extends Controller
             ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
 
             // set columns to searchIn
-            ['government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
+            ['id', 'names', 'last_names','government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
             function ($query) use ($financialEntity, $constructionEntity, $roles) {
 
                 $query
@@ -937,15 +937,8 @@ class ApplicantsController extends Controller
     {
         $data =$request->all();
         print_r($data);
-        if($data['confirmations']['id']==1){ //aprobado
-
-        }else if($data['confirmations']['id']==2){ //pendiente
-        
-        }else if($data['confirmations']['id']==3){ //Inactivar
-            
-         
-        }
-       /*  $typefinancial = 'S';
+    
+         $typefinancial = 'S';
         //validate principal
         $val = new ValidateDocuments($typefinancial, $applicant->id, 1);
         $reply = $val->validateRegular();
@@ -983,7 +976,7 @@ class ApplicantsController extends Controller
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/applicants'); */
+        return redirect('admin/applicants'); 
     }
 
     public function confirmAtc(Applicant $applicant, Request $request)

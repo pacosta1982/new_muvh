@@ -8,7 +8,7 @@
 
     <div class="container-xl">
         <tabs>
-            <tab name="Postulante">
+            <tab name="Solicitantes">
                 <applicant-form
                     :action="'{{ url('admin/applicants') }}'"
 

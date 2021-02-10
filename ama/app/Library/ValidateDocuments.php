@@ -37,7 +37,8 @@ class ValidateDocuments
         ->pluck('document_types.id')->toArray();
         //SOCIAL
         if($this->sort==1){
-            $validations = array(1,2,3,4,5,6,7);
+            //obligatorios: 1,3,4,6, 
+            $validations = array(1,3,4,6);
             foreach ($validations as $value){ 
                  if(!in_array($value,$document)){
                     $message.=" <br> * ".$this->documents($value);
