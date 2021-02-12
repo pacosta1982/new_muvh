@@ -55,7 +55,6 @@ class ValidateDocuments
                     $error=1;
                 } 
             }
-        }
         //opcional
         if($this->sort==3){
             $applicant=Applicant::where('id','=',$this->applicantID)->get('marital_status')->toArray();

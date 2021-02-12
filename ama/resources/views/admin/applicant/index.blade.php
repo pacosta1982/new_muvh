@@ -84,7 +84,7 @@
                                 </thead>
                                 <tbody>
                                     <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''" >
-                                       
+
                                         <td class="bulk-checkbox">
                                             <input class="form-check-input" :id="'enabled' + item.id" type="checkbox" v-model="bulkItems[item.id]" v-validate="''" :data-vv-name="'enabled' + item.id"  :name="'enabled' + item.id + '_fake_element'" @click="onBulkItemClicked(item.id)" :disabled="bulkCheckingAllLoader">
                                             <label class="form-check-label" :for="'enabled' + item.id">
@@ -94,15 +94,14 @@
                                         <td>@{{ item.names }}</td>
                                         <td>@{{ item.last_names }}</td>
                                         <td style="text-align: right">@{{ item.government_id | numberFormat }}</td>
-                                        <td>@{{ item }}</td>
-                                        <td style="text-align: center">@{{ item.total_beneficiaries }}</td>
-                                        <td style="text-align: right">@{{ item.total_monthly_income | numberFormat }}</td>
+                                        <td>@{{ item.city ? item.city.name : '' }}</td>
+                                        <td style="text-align: center">@{{ item.beneficiaries.length + 1 }}</td>
+                                        <td style="text-align: right">@{{ (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0) | numberFormat }}</td>
                                         @if($roles->contains('ama'))
                                         <td v-tooltip="item.financial.name">@{{ item.financial ? item.financial.name : '' | limitCharecters(10) }}</td>
                                         <td v-tooltip="item.construction.name">@{{ item.construction.name ? item.construction.name : '' | limitCharecters(10) }}</td>
                                         @endif
-                                        <td  v-if="item.applicant_status_id==14" class="bg-danger font-weight-bold" style="text-align: center">@{{ item.applicant_status }}</td>
-                                        <td  v-else-if="item.applicant_status_id!=11"  style="text-align: center">@{{ item.applicant_status }}</td>
+                                        <td style="text-align: center">@{{ item.statuses.status.name }}</td>
                                         <td>
                                             <div class="row no-gutters">
                                                 <div class="col-auto">

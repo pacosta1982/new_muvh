@@ -94,9 +94,9 @@
                                         <td>@{{ item.names }}</td>
                                         <td>@{{ item.last_names }}</td>
                                         <td style="text-align: right">@{{ item.government_id | numberFormat }}</td>
-                                        <td>@{{ item.city_name }}</td>
-                                        <td style="text-align: center">@{{ item.total_beneficiaries }}</td>
-                                        <td style="text-align: right">@{{ item.total_monthly_income | numberFormat }}</td>
+                                        <td>@{{ item.city ? item.city.name : '' }}</td>
+                                        <td style="text-align: center">@{{ item.beneficiaries.length + 1 }}</td>
+                                        <td style="text-align: right">@{{ (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0) | numberFormat }}</td>
                                         @if($roles->contains('ama'))
                                         <td v-tooltip="item.financial.name">@{{ item.financial ? item.financial.name : '' | limitCharecters(10) }}</td>
                                         <td v-tooltip="item.construction.name">@{{ item.construction.name ? item.construction.name : '' | limitCharecters(10) }}</td>
