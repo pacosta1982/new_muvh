@@ -24,7 +24,7 @@ class TrackingController extends Controller
 
         $data = AdminListing::create(ApplicantStatus::class)
             ->attachPagination($request->currentPage, 55)
-            ->attachOrdering($request->orderBy, $request->orderDirection ?? 'asc')
+            ->attachOrdering($request->orderBy, $request->created_at ?? 'desc')
             ->modifyQuery(function($query) use ($applicantId){
                 $query->where('applicant_id', '=', $applicantId);
             })

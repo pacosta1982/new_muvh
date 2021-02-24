@@ -29,7 +29,7 @@ class ApplicantStatus extends Model
      */
     protected $fillable = ['applicant_id', 'status_id', 'user_id', 'created_at', 'updated_at', 'description'];
 
-   // protected $with = ['status','user'];
+    protected $with = ['status','user'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -44,7 +44,7 @@ class ApplicantStatus extends Model
      */
     public function status()
     {
-        return $this->belongsTo('App\Models\Status', 'status_id', 'id');
+        return $this->belongsTo('App\Models\Status');
     }
 
     public function user()

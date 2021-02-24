@@ -40,7 +40,6 @@ class StoreBeneficiary extends FormRequest
             'ruc' => ['nullable', 'string'],
             'educationlevel' => ['required'],
             'applicantrelationship' => ['sometimes'],
-            
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],
             'contactcomponents' => ['sometimes', 'array'],

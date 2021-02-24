@@ -34,14 +34,15 @@ class City extends Model
     {
         return $this->belongsTo('App\Models\State');
     }
+    public function applicant()
+    {
+        return $this->belongsTo('App\Models\Applicant');
+    }
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function applicants()
-    {
-        return $this->hasMany('App\Models\Applicant');
-    }
+   
 
     protected $appends = ['resource_url'];
 

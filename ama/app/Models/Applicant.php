@@ -45,15 +45,15 @@ class Applicant extends Model
      * @var string
      */
     protected $keyType = 'integer';
-    public $timestamps = false;
+
     /**
      * @var array
      */
-    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 'financial_entity_eval', 'construction_entity_eval', 'ruc', 'origin', 'created_at'];
+    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 'financial_entity_eval', 'construction_entity_eval', 'ruc'];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
-    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc'];
-
+    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc', 'statuses', 'beneficiaries', 'conyuge'];
+    //protected $withCount = ['beneficiaries'];
     public function getFullNameAttribute()
     {
         return "{$this->names} {$this->last_names}";
@@ -63,7 +63,7 @@ class Applicant extends Model
     {
         return isset($this->attributes['birthdate']) ? (new Carbon($this->attributes['birthdate']))->format('Y-m-d') : null;
     }
-    /*public function setAddressAttribute()
+    public function setAddressAttribute()
     {
         $this->attributes['address'] = mb_strtoupper($this->address);
         //return ucfirst($this->address);
@@ -77,14 +77,32 @@ class Applicant extends Model
         return $this->belongsTo('App\Models\State');
     }
 
+    public function conyuge()
+    {
+        return $this->hasOne('App\Models\Applicant', 'parent_applicant')->where('applicant_relationship', 1);
+    }
+
+    public function beneficiaries()
+    {
+        return $this->hasMany('App\Models\Applicant', 'parent_applicant');
+        //return $this->hasMany('App\Models\Applicant')->where('parent_applicant', $this->id)->count();
+    }
+
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function city()
     {
-        return $this->belongsTo(City::class, 'city_id', 'id')->withDefault([
+        /*return $this->belongsTo(City::class, 'city_id', 'id')->withDefault([
             'name' => '',
-        ]);;
+        ]);;*/
+        return $this->belongsTo('App\Models\City');
+    }
+
+    public function statuses()
+    {
+        return $this->hasOne('App\Models\ApplicantStatus')->latest('id');
     }
 
     /**

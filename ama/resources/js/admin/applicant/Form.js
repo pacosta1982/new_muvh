@@ -117,7 +117,7 @@ Vue.component('applicant-form', {
         showModal () {
             this.$modal.show('dialog', {
                 title: 'Atención!',
-                text: 'Este postulante ya cuenta con certificado de Subsidio como Titular!',
+                text: 'Este solicitante ya cuenta con certificado de Subsidio como Titular!',
                 buttons: [
                     { title: 'Ok' }
                 ]

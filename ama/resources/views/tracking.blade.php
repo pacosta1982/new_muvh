@@ -21,7 +21,7 @@
                             <div class="row justify-content-md-between">
                                 <div class="col col-lg-12 form-group">
                                     <div class="input-group">
-                                        <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-resolution') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" />
+                                        <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-goverment_id') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" />
                                         <span class="input-group-append">
                                                 <button type="button" class="btn btn-primary" @click="filter('search', search)"><i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
                                             </span>
@@ -86,21 +86,21 @@
 
                     <div class="card-body" v-cloak>
                         <div class="card-block">
-                            <table class="table table-hover table-listing">
+                            <table class="table table-hover">
                                 <thead>
                                 <tr>
                                     <th is='sortable' :column="'created_at'">Fecha</th>
                                     <th>Estados</th>
                                     <th>Usuario</th>
-                                 {{--    <th>Descripción</th> --}}
+                                    <th>Descripción</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
+                                <tr v-for="(item, index) in collection" :key="item.id">
                                     <td>@{{ item.created_at | date('DD-MM-YYYY') }}</td>
                                     <td>@{{ item.status ? item.status.name : '' }}</td>
                                     <td>@{{ item.user ? item.user.full_name : '' }}</td>
-                                   {{--  <td>@{{ item.description }}</td> --}}
+                                    <td>@{{ item.description ? item.description : 'No hay observaciones' }}</td> 
                                 </tr>
                                 </tbody>
                             </table>
