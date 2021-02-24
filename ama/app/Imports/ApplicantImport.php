@@ -124,8 +124,11 @@ class ApplicantImport implements OnEachRow
                 'neighborhood' => $row[8],
                 'financial_entity' => $row[36],
                 'construction_entity' => $row[38],
+                'resolution_number' => $row[25],
+                'file_number' => $row[25],
                 'origin' => $row[39],
-                'created_at' => $date,
+                'financial_entity_eval' => true
+                //'created_at' => $date,
 
             ]);
 
@@ -143,11 +146,11 @@ class ApplicantImport implements OnEachRow
                 ]);
             }
 
-            if ($row[35] == 2) {
+            if ($row[35] == 14) {
                 ApplicantStatus::create([
                     'applicant_id' => $applicant->id,
                     'user_id' => Auth::user()->id,
-                    'status_id' => 2
+                    'status_id' => 14
                 ]);
             }
 
