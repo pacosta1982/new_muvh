@@ -33,7 +33,6 @@ class StoreApplicant extends FormRequest
             'gender' => ['required', 'string'],
             'nationality' => ['required', 'string'],
             'government_id' => ['required', 'string'],
-            'marital_status' => ['required', 'string'],
             'pregnant' => ['required', 'bool'],
             'pregnancy_due_date' => ['nullable', 'int'],
             'parent_applicant' => ['nullable', 'int'],            
@@ -59,7 +58,6 @@ class StoreApplicant extends FormRequest
         'gender.required' => 'Debe cargar el genero de la persona.',
         'birthdate.required' => 'Debe cargar la fecha de nacimiento',
         'address.required' => 'Debe cargar la direccion',
-        'marital_status.required' => 'Debe cargar el estado civil',
         'city.required' => 'Debe cargar la ciudad',
         'ruc' => 'Cargue RUC',
     ];

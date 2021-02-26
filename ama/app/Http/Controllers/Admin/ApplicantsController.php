@@ -949,7 +949,7 @@ class ApplicantsController extends Controller
     public function confirmCoop(Applicant $applicant, Request $request)
     {
         $data =$request->all();
-        print_r($data);
+       // print_r($data);
     
          $typefinancial = 'S';
         //validate principal
