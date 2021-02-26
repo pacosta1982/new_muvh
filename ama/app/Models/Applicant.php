@@ -51,10 +51,11 @@ class Applicant extends Model
      */
     protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 'financial_entity_eval', 'construction_entity_eval', 'ruc'];
 
-    protected $appends = ['resource_url','full_name', 'birthdate'];
-    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc', 'statuses','beneficiaries', 'conyuge' ];
+    protected $appends = ['resource_url', 'full_name', 'birthdate'];
+    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc', 'statuses', 'beneficiaries', 'conyuge'];
     //protected $withCount = ['beneficiaries'];
-    public function getFullNameAttribute(){
+    public function getFullNameAttribute()
+    {
         return "{$this->names} {$this->last_names}";
     }
 
@@ -78,7 +79,7 @@ class Applicant extends Model
 
     public function conyuge()
     {
-        return $this->hasOne('App\Models\Applicant', 'parent_applicant')->where('applicant_relationship',1);
+        return $this->hasOne('App\Models\Applicant', 'parent_applicant')->where('applicant_relationship', 1);
     }
 
     public function beneficiaries()
@@ -117,7 +118,7 @@ class Applicant extends Model
      */
     public function applicant()
     {
-        return $this->belongsTo('App\Models\Applicant', 'parent_applicant','id');
+        return $this->belongsTo('App\Models\Applicant', 'parent_applicant', 'id');
     }
 
     /**
@@ -189,13 +190,13 @@ class Applicant extends Model
 
     public function atc()
     {
-        return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity','id');
+        return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity', 'id');
     }
 
     /* ************************ ACCESSOR ************************* */
 
-    public function getResourceUrlAttribute() {
-        return url('/admin/applicants/'.$this->getKey());
+    public function getResourceUrlAttribute()
+    {
+        return url('/admin/applicants/' . $this->getKey());
     }
-
 }
