@@ -321,3 +321,9 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 });
 
 Route::get('/application-tracking', 'TrackingController@index')->name('tracking');
+Route::get('auth/google', 'LoginController@redirectToGoogle');
+Route::get('auth/google/callback', 'LoginController@handleGoogleCallback');
+
+Auth::routes();
+
+Route::get('/home', 'HomeController@index')->name('home');
