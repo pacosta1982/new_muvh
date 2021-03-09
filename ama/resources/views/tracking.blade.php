@@ -100,7 +100,7 @@
                                     <td>@{{ item.created_at | date('DD-MM-YYYY') }}</td>
                                     <td>@{{ item.status ? item.status.name : '' }}</td>
                                     <td>@{{ item.user ? item.user.full_name : '' }}</td>
-                                    <td>@{{ item.description ? item.description : 'No hay observaciones' }}</td> 
+                                    <td>@{{ item.description ? item.description : 'No hay observaciones' }}</td>
                                 </tr>
                                 </tbody>
                             </table>

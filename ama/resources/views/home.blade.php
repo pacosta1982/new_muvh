@@ -1,6 +1,8 @@
-@extends('layouts.app')
+@extends('brackets/admin-ui::admin.layout.usersys')
 
-@section('content')
+@section('title', trans('admin.applicant.actions.trakings'))
+
+@section('body')
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-md-8">
