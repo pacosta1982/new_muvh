@@ -327,3 +327,4 @@ Route::get('auth/google/callback', 'LoginController@handleGoogleCallback');
 Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
+Route::get('/create', 'HomeController@create')->name('create');

@@ -8,6 +8,10 @@
 
     <div class="app-body">
 
+        @if(View::exists('admin.layout.sidebar'))
+            @include('admin.layout.sidebarusersys')
+        @endif
+
         <main class="main">
 
             <div class="container-fluid" id="app" :class="{'loading': loading}">
