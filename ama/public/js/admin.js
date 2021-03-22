@@ -132103,6 +132103,48 @@ Vue.component('applicant-listing-coop', {
     }
   }
 });
+Vue.component('applicant-by-coop', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['date_to', 'date_from'],
+  data: function data() {
+    return {
+      form: {
+        date_from: '',
+        date_to: '',
+        is_published: false,
+        type_report: ''
+      },
+      datePickerConfig: {
+        dateFormat: 'd-m-Y',
+        altFormat: 'Y-m-d'
+      }
+    };
+  },
+  mounted: function mounted() {
+    console.log(this.date_from); //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
+
+    this.form.date_to = this.date_to;
+    this.form.date_from = this.date_from; // $('#btn-reportsocial').prop("disabled", true);
+  },
+  methods: {
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-coop').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-coop').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
 
 /***/ }),
 
@@ -132329,7 +132371,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\xampp\htdocs\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })
