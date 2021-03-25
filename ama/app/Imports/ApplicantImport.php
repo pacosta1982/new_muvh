@@ -6,10 +6,12 @@ use App\Models\Applicant;
 use App\Models\ApplicantStatus;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithStartRow;
+use Carbon\Carbon;
 use GuzzleHttp\Client;
 use Maatwebsite\Excel\Row;
 use Maatwebsite\Excel\Concerns\OnEachRow;
 use Illuminate\Support\Facades\Auth;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
 
 
 class ApplicantImport implements OnEachRow
@@ -90,6 +92,17 @@ class ApplicantImport implements OnEachRow
         }
     }
 
+    private function transformDateTime(string $value, string $format = 'Y-m-d')
+    {
+        try {
+            $var = preg_split("#/#", $value);
+            dd($var);
+            return Carbon::instance(Date::excelToDateTimeObject($value))->format($format);
+        } catch (\ErrorException $e) {
+            return Carbon::createFromFormat($format, $value);
+        }
+    }
+
     public function onRow(Row $row)
     {
         /*$rowIndex = $row->getIndex();
@@ -105,40 +118,106 @@ class ApplicantImport implements OnEachRow
             //$datos = $this->getData($row[4]);
 
             //dd($datos);
-            if (!isset($row[2])) {
+            /*if (!isset($row[2])) {
                 $dt = new \DateTime($row[2]);
                 $date = $dt->format('Y-d-m');
             } else {
                 $date = '2020-12-12';
-            }
-
+            }*/
+            //$test = Date::excelToDateTimeObject($row[2])->format('Y-m-d');
+            //dd($test);
+            //dd($row[2]);
+            //$dt = new \DateTime($test);
+            //dd($dt);
+            //dd(strval($row[0]));
 
             $applicant = Applicant::create([
-                'names' => $row[3],
-                //'last_names' => $datos['apellido'] ? $datos['apellido'] : 'N/A',
+                'names' => $row[4],
+                'government_id' => $row[5],
                 'state_id' => '11',
-                'city_id' => $row[37],
-                'government_id' => $row[4],
-                'construction_entity' => $row[38],
-                'address' => $row[7],
-                'neighborhood' => $row[8],
-                'financial_entity' => $row[36],
-                'construction_entity' => $row[38],
-                'resolution_number' => $row[25],
-                'file_number' => $row[25],
-                'origin' => $row[39],
-                'financial_entity_eval' => true
-                //'created_at' => $date,
+                'financial_entity_eval' => true,
+                'city_id' => $row[40],
+                'financial_entity' => $row[39],
+                'construction_entity' => $row[41],
+                'address' => $row[10],
+                'neighborhood' => $row[11],
+                'resolution_number' => $row[26],
+                'file_number' => $row[20],
+                'origin' => $row[42],
 
             ]);
+            //dd(\DateTime::createFromFormat('Y-m-d H:i:s', $row[2]) . ' hola ' . $row[2]);
+            if ($row[2] !== NULL) {
+                // it's a date
 
-            ApplicantStatus::create([
-                'applicant_id' => $applicant->id,
-                'user_id' => Auth::user()->id,
-                'status_id' => 1
-            ]);
+                ApplicantStatus::create([
+                    'applicant_id' => $applicant->id,
+                    'user_id' => Auth::user()->id,
+                    'status_id' => 1,
+                    'created_at' => $this->transformDateTime($row[2]) //Date::excelToDateTimeObject($row[2])->format('Y-m-d'),
+                    //'updated_at' => $timestamp1,
 
-            if ($row[35] == 3) {
+                ]);
+            } else {
+                ApplicantStatus::create([
+                    'applicant_id' => $applicant->id,
+                    'user_id' => Auth::user()->id,
+                    'status_id' => 1,
+                    //'created_at' => $timestamp1,
+                    //'updated_at' => $timestamp1,
+
+                ]);
+            }
+
+            //$dateString = $row[2];
+            //$timestamp = strtotime(str_replace("/", "-", $dateString));
+            /*if ($row[2] == NULL) {
+                ApplicantStatus::create([
+                    'applicant_id' => $applicant->id,
+                    'user_id' => Auth::user()->id,
+                    'status_id' => 1,
+                    //'created_at' => $timestamp1,
+                    //'updated_at' => $timestamp1,
+
+                ]);
+            } else {
+
+                if (\DateTime::createFromFormat('Y-m-d H:i:s', $row[2]) !== FALSE) {
+                    // it's a date
+                  }else{
+                    ApplicantStatus::create([
+                        'applicant_id' => $applicant->id,
+                        'user_id' => Auth::user()->id,
+                        'status_id' => 1,
+                        //'created_at' => $timestamp1,
+                        //'updated_at' => $timestamp1,
+
+                    ]);
+                  }*/
+
+            /*try {
+                    $date1 = $row[2];
+                    $timestamp1 = strtotime($date1);
+                } catch (\Throwable $th) {
+                    dd($timestamp1);
+                }*/
+
+            //echo $timestamp1;
+            /*
+                ApplicantStatus::create([
+                    'applicant_id' => $applicant->id,
+                    'user_id' => Auth::user()->id,
+                    'status_id' => 1,
+                    'created_at' => $timestamp1,
+                    //'updated_at' => $timestamp1,
+
+                ]);
+            }*/
+
+
+
+
+            /*if ($row[35] == 3) {
                 ApplicantStatus::create([
                     'applicant_id' => $applicant->id,
                     'user_id' => Auth::user()->id,
@@ -152,19 +231,19 @@ class ApplicantImport implements OnEachRow
                     'user_id' => Auth::user()->id,
                     'status_id' => 14
                 ]);
-            }
+            }*/
 
-            if ($row[5] == 'N/A') {
+            /*if ($row[5] == 'N/A') {
             } else {
                 Applicant::create([
-                    'names' => $row[5],
-                    'government_id' => $row[4],
+                    'names' => $row[6],
+                    'government_id' => $row[7],
                     'parent_applicant' => $applicant->id,
                     'state_id' => '11',
                     'city_id' => $applicant->city_id,
                     'applicant_relationship' => 1
                 ]);
-            }
+            }*/
         }
 
 

@@ -316,6 +316,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/applicants-by-resolution-social/export/{date_to}/{date_from}',         'ReportsController@applicantsByResolutionSocialExport')->name('applicants-by-resolution-social-export');
             Route::get('/applicants-coop-status',                                               'ReportsController@applicantsCoopStatus')->name('applicantsCoopStatus');
             Route::get('/applicants-coop-status/export/{date_to}/{date_from}',                  'ReportsController@applicantsCoopStatusExport')->name('applicantsCoopStatusExport');
+            Route::get('/applicants-by-coop',                                                   'ReportsController@applicantsByCoop')->name('applicants-by-coop');
         });
     });
 });

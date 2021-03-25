@@ -132013,6 +132013,7 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+/* harmony import */ var vue_chartjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue-chartjs */ "./node_modules/vue-chartjs/es/index.js");
 
 Vue.component('reoprt-listing', {
   mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
@@ -132101,6 +132102,71 @@ Vue.component('applicant-listing-coop', {
         window.location.replace(data.redirect);
       }
     }
+  }
+});
+Vue.component('applicant-by-coop', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['date_to', 'date_from'],
+  data: function data() {
+    return {
+      form: {
+        date_from: '',
+        date_to: '',
+        is_published: false,
+        type_report: ''
+      },
+      datePickerConfig: {
+        dateFormat: 'd-m-Y',
+        altFormat: 'Y-m-d'
+      }
+    };
+  },
+  mounted: function mounted() {
+    console.log(this.date_from); //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
+
+    this.form.date_to = this.date_to;
+    this.form.date_from = this.date_from; // $('#btn-reportsocial').prop("disabled", true);
+  },
+  methods: {
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-coop').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-coop').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
+
+Vue.component('line-chart-summary', {
+  props: ['afpendingcount', 'labels'],
+  "extends": vue_chartjs__WEBPACK_IMPORTED_MODULE_1__["Pie"],
+  options: {
+    responsive: true,
+    maintainAspectRatio: false
+  },
+  mounted: function mounted() {
+    // Overwriting base render method with actual data.
+    //console.log(labels);
+    this.renderChart({
+      labels: this.labels,
+      //labels: ['Postulantes', 'Romero'],
+      datasets: [{
+        label: 'Resumen',
+        backgroundColor: '#008FFB',
+        //data: [this.afpendingcount]
+        data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11]
+      }]
+    }, this.options);
   }
 });
 
@@ -132329,7 +132395,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\xampp\htdocs\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })

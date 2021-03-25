@@ -101,3 +101,79 @@ Vue.component('applicant-listing-coop', {
 
     }
 });
+Vue.component('applicant-by-coop', {
+    mixins: [AppListing],
+    props: ['date_to', 'date_from'],
+    data: function() {
+        return {
+            form: {
+                date_from: '',
+                date_to: '',
+                is_published:  false,
+                type_report:  ''
+            },
+           
+            datePickerConfig: {
+                                dateFormat: 'd-m-Y',
+                                altFormat: 'Y-m-d',
+            }
+            
+        }
+        
+    },
+    mounted: function () {
+        console.log(this.date_from);
+        //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
+        this.form.date_to=this.date_to;
+        this.form.date_from=this.date_from
+       // $('#btn-reportsocial').prop("disabled", true);
+            
+        
+    },
+    methods:{
+        onSuccess(data) {
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+               
+                $('#btn-coop').css({ 'pointer-events': 'all' });
+                $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-coop').removeAttr("disabled");
+
+
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
+        }
+
+
+    }
+});
+import { Bar, Doughnut, Pie, mixins  } from 'vue-chartjs'
+
+Vue.component('line-chart-summary', {
+    props:[  'afpendingcount', 'labels'],
+    extends: Pie ,
+    options: {
+    
+        responsive: true,
+        maintainAspectRatio: false
+      },
+    mounted () {
+      // Overwriting base render method with actual data.
+   //console.log(labels);
+      this.renderChart({
+          labels:this.labels,
+          //labels: ['Postulantes', 'Romero'],
+          datasets: [
+              {
+                  label:'Resumen',
+                  backgroundColor: '#008FFB',    
+           
+            //data: [this.afpendingcount]
+            data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11],
+      
+          }
+        ] 
+      }, this.options)
+    }
+  });
