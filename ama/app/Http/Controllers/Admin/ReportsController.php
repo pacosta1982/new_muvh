@@ -84,6 +84,10 @@ class ReportsController extends Controller
         $labels = FinancialEntity::all()->pluck('name'); // coop label chart
        //$labelsNumbers = Applicant::all()->sum('financial_entity'); // coop label chart
        // $labelsNumbers = Applicant::withCount('financial')->groupby('names')->get();
+       $users = Applicant::groupBy('financial_entities.name', 'applicants.financial_entity')
+       ->selectRaw('sum(financial_entity) as sum, financial_entity, financial_entities.name')
+       ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+       ->with('financial')->pluck('sum', 'financial_entities.name');
       /*   $labels =array();
         foreach ($coops as $item) {
             array_push($labels, $item->name);
@@ -93,7 +97,9 @@ class ReportsController extends Controller
             echo ($post->financial_count);
             echo "<br/>";
         } */
-        //dd($labelsNumbers);
+        echo "<pre>";
+        print_r($users);
+        echo "<pre/>";
         // create and AdminListing instance for a specific model and
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
 
