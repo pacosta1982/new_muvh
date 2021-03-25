@@ -27,11 +27,11 @@ class StoreApplicant extends FormRequest
     {
         return [
 
-            'names' => ['required', 'string'],
-            'last_names' => ['required', 'string'],
-            'birthdate'  => ['required', 'date'],
-            'gender' => ['required', 'string'],
-            'nationality' => ['required', 'string'],
+            'names' => ['nullable', 'string'],
+            'last_names' => ['nullable', 'string'],
+            'birthdate'  => ['nullable', 'date'],
+            'gender' => ['nullable', 'string'],
+            'nationality' => ['nullable', 'string'],
             'government_id' => ['required', 'string'],
             'pregnant' => ['required', 'bool'],
             'pregnancy_due_date' => ['nullable', 'int'],
