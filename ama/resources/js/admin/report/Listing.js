@@ -148,3 +148,32 @@ Vue.component('applicant-by-coop', {
 
     }
 });
+import { Bar, Doughnut, Pie, mixins  } from 'vue-chartjs'
+
+Vue.component('line-chart-summary', {
+    props:[  'afpendingcount', 'labels'],
+    extends: Pie ,
+    options: {
+    
+        responsive: true,
+        maintainAspectRatio: false
+      },
+    mounted () {
+      // Overwriting base render method with actual data.
+   //console.log(labels);
+      this.renderChart({
+          labels:this.labels,
+          //labels: ['Postulantes', 'Romero'],
+          datasets: [
+              {
+                  label:'Resumen',
+                  backgroundColor: '#008FFB',    
+           
+            //data: [this.afpendingcount]
+            data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11],
+      
+          }
+        ] 
+      }, this.options)
+    }
+  });

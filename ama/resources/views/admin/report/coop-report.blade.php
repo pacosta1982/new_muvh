@@ -4,6 +4,19 @@
 
 @section('body')
 <tabs>
+    <tab name="Grafico General">
+        @php
+            //print_r($labels)
+        @endphp
+        {{-- <line-chart :chart-data="datacollection" :height="100"></line-chart> --}}
+        <line-chart-summary
+        :afpendingcount="125"
+       :labels="{{$labels}}"
+        :height="100"
+
+        />
+
+    </tab>
     <tab name="Detalles por cooperativas">
     <applicant-by-coop
         :data="{{ $data->toJson() }}"
@@ -27,7 +40,7 @@
                                     <div class="col col-lg-7 col-xl-3 form-group">
                                         <div class="form-group">
                                            
-                                            <label for="observations" >Observaciones</label>
+                                            <label for="cooperativas" >Seleccionar Cooperativas</label>
                                             <select class="form-control form-control-sm" name="coop">
                                                 @foreach($coops as $coop)
                                                 <option value="{{$coop->id}}">{{$coop->name}}</option>

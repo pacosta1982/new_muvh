@@ -78,9 +78,22 @@ class ReportsController extends Controller
 
         $data = $request->all();
 
-        $resolution = $data['search'] ?? 0;
-        $coops = FinancialEntity::all();
-
+        $codCoop = $data['coop'] ?? 0;
+        $coops = FinancialEntity::all(); // coop report
+        //print_r($coops->name);
+        $labels = FinancialEntity::all()->pluck('name'); // coop label chart
+       //$labelsNumbers = Applicant::all()->sum('financial_entity'); // coop label chart
+       // $labelsNumbers = Applicant::withCount('financial')->groupby('names')->get();
+      /*   $labels =array();
+        foreach ($coops as $item) {
+            array_push($labels, $item->name);
+        } */
+        
+  /*       foreach ($labelsNumbers as $post) {
+            echo ($post->financial_count);
+            echo "<br/>";
+        } */
+        //dd($labelsNumbers);
         // create and AdminListing instance for a specific model and
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
 
@@ -89,7 +102,7 @@ class ReportsController extends Controller
             ['id', 'file_number', 'admission_data', 'applicant_full_name', 'government_id', 'spouse_data', 'marital_status' , 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname', 'city_name', 'resolution_number'],
             ['resolution_number'],
 
-            function ($query) use ($resolution){
+            function ($query) use ($codCoop){
 
                 $query
                     ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
@@ -103,18 +116,19 @@ class ReportsController extends Controller
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
-                    ->whereNull('applicants.parent_applicant')->where('resolution_number','=', $resolution);
+                    ->whereNull('applicants.parent_applicant')
+                    ->where('financial_entity','=', $codCoop);
 
             }
 
         );
 
         if ($request->ajax()) {
-            return ['data' => $data, 'resolution' => $resolution,  'coops' => json_decode($coops)];
+            return ['data' => $data, 'codCoop' => $codCoop,  'coops' => json_decode($coops)];
         }
         
         
-        return view('admin.report.coop-report', ['data' => $data, 'resolution' => $resolution,  'coops' => json_decode($coops)]);
+        return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'labels'=>$labels ,'coops' => json_decode($coops)]);
 
     }
     public function applicantsByResolutionSocial(SocialReport $request)

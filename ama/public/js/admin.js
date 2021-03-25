@@ -132013,6 +132013,7 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+/* harmony import */ var vue_chartjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue-chartjs */ "./node_modules/vue-chartjs/es/index.js");
 
 Vue.component('reoprt-listing', {
   mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
@@ -132143,6 +132144,29 @@ Vue.component('applicant-by-coop', {
         window.location.replace(data.redirect);
       }
     }
+  }
+});
+
+Vue.component('line-chart-summary', {
+  props: ['afpendingcount', 'labels'],
+  "extends": vue_chartjs__WEBPACK_IMPORTED_MODULE_1__["Pie"],
+  options: {
+    responsive: true,
+    maintainAspectRatio: false
+  },
+  mounted: function mounted() {
+    // Overwriting base render method with actual data.
+    //console.log(labels);
+    this.renderChart({
+      labels: this.labels,
+      //labels: ['Postulantes', 'Romero'],
+      datasets: [{
+        label: 'Resumen',
+        backgroundColor: '#008FFB',
+        //data: [this.afpendingcount]
+        data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11]
+      }]
+    }, this.options);
   }
 });
 
