@@ -9,13 +9,9 @@
             //print_r($labels)
         @endphp
         {{-- <line-chart :chart-data="datacollection" :height="100"></line-chart> --}}
-        <line-chart-summary
-        :afpendingcount="125"
-       :labels="{{$labels}}"
-        :height="100"
-
-        />
-
+   
+        {!! $chart->container() !!}
+        {!! $chart->script() !!}
     </tab>
     <tab name="Detalles por cooperativas">
     <applicant-by-coop
@@ -127,4 +123,5 @@
     </applicant-by-coop>
     </tab>
 </tabs>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.1/Chart.min.js" charset="utf-8"></script>
 @endsection

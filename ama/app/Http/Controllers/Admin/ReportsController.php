@@ -14,6 +14,7 @@ use Brackets\AdminListing\Facades\AdminListing;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use App\Charts\AmaChart;
 class ReportsController extends Controller
 {
 
@@ -88,6 +89,11 @@ class ReportsController extends Controller
        ->selectRaw('sum(financial_entity) as sum, financial_entity, financial_entities.name')
        ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
        ->with('financial')->pluck('sum', 'financial_entities.name');
+
+       $chart = new AmaChart;
+       $chart->labels(['One', 'Two', 'Three']);
+       $chart->dataset('My dataset 1', 'bar', [1, 2, 3, 4]);
+
       /*   $labels =array();
         foreach ($coops as $item) {
             array_push($labels, $item->name);
@@ -97,9 +103,7 @@ class ReportsController extends Controller
             echo ($post->financial_count);
             echo "<br/>";
         } */
-        echo "<pre>";
-        print_r($users);
-        echo "<pre/>";
+       $users->keys();
         // create and AdminListing instance for a specific model and
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
 
@@ -133,8 +137,8 @@ class ReportsController extends Controller
             return ['data' => $data, 'codCoop' => $codCoop,  'coops' => json_decode($coops)];
         }
         
-        
-        return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'labels'=>$labels ,'coops' => json_decode($coops)]);
+        //return view('sample_view', ['chart' => $chart]));
+        return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'chart' => $chart, 'labels'=>$labels ,'coops' => json_decode($coops)]);
 
     }
     public function applicantsByResolutionSocial(SocialReport $request)
