@@ -7,7 +7,9 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Applicant;
 use App\Models\City;
 use App\Models\EducationLevel;
+use App\Models\ApplicantDocument;
 use App\Http\Requests\StoreApplicantUser;
+use Brackets\AdminListing\Facades\AdminListing;
 
 class HomeController extends Controller
 {
@@ -26,12 +28,24 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
 
         $applicant = Applicant::where('created_by',Auth::user()->id)->first();
+        $applicantID = $applicant->id;
+        $techDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+            $request,
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
+            ['applicant_documents.id', 'document_types.name'],
+            function ($query) use ($applicantID) {
+                $query
+                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                    ->where('applicant_documents.applicant_id', '=', $applicantID);
+                    //->where('document_types.type', '=', $documentType);
+            }
+        );
         //dd($applicant);
-        return view('home', compact('applicant'));
+        return view('home', compact('applicant','techDocuments'));
     }
 
 

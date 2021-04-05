@@ -8,8 +8,8 @@
     <div class="card-body">
     <blockquote class="card-bodyquote">
     <h2>Bienvenido {{ Auth::user()->name }}</h2>
-    <p>Seleccione una de las siguientes opciones para continuar</p>
-    <footer>
+    <p>Resumen de Postulación</p>
+    <!--<footer>
         <div class="row align-items-center">
             <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
                 <a href="/applicants"><button  class="btn btn-lg btn-block btn-square btn-secondary" type="button">Postulantes</button></a>
@@ -21,13 +21,13 @@
             <a href="/applicants/processed"><button class="btn btn-lg btn-block btn-square btn-warning" type="button">{{ trans('admin.applicant.history') }}</button></a>
             </div>
         </div>
-    </footer>
+    </footer>-->
     </blockquote>
     </div>
 </div>
 
 @if ($applicant)
-{{ $applicant->names }}
+@include('tabs')
 @else
 <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
     <a href="/create"><button  class="btn btn-lg btn-block text-white btn-square bg-primary btn-secondary" type="button">Ingrese Postulante</button></a>
