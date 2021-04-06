@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use DB;
 use App\Exports\ApplicantsByResolution;
 use App\Exports\ApplicantsByResolutionSocial;
 use App\Http\Controllers\Controller;
@@ -15,6 +16,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use App\Charts\AmaChart;
+
 class ReportsController extends Controller
 {
 
@@ -83,28 +85,26 @@ class ReportsController extends Controller
         $coops = FinancialEntity::all(); // coop report
         //print_r($coops->name);
         $labels = FinancialEntity::all()->pluck('name'); // coop label chart
-       //$labelsNumbers = Applicant::all()->sum('financial_entity'); // coop label chart
-       // $labelsNumbers = Applicant::withCount('financial')->groupby('names')->get();
+
        $users = Applicant::groupBy('financial_entities.name', 'applicants.financial_entity')
        ->selectRaw('sum(financial_entity) as sum, financial_entity, financial_entities.name')
        ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
        ->with('financial')->pluck('sum', 'financial_entities.name');
+        //return $users;
+        //$product->pivot->quantity;
+       
+        $colours=array();
+        for ($i=0; $i<=16; $i++) {
+            $colours[] = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+        }
 
+    //return print_r($colours);
        $chart = new AmaChart;
-       $chart->labels(['One', 'Two', 'Three']);
-       $chart->dataset('My dataset 1', 'bar', [1, 2, 3, 4]);
+       $chart->labels($users->keys());
+       $chart->dataset('Solicitantes por Cooperativa', 'bar', $users->values())->backgroundColor('#18BB9C');
+       $chart->colours = $colours;
 
-      /*   $labels =array();
-        foreach ($coops as $item) {
-            array_push($labels, $item->name);
-        } */
-        
-  /*       foreach ($labelsNumbers as $post) {
-            echo ($post->financial_count);
-            echo "<br/>";
-        } */
-       $users->keys();
-        // create and AdminListing instance for a specific model and
+   
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
 
             $request,
