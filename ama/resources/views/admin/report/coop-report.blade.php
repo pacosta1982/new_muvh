@@ -100,15 +100,16 @@
                                     </tr>
                                 </tbody>
                             </table>
-
-                            <div class="row" v-if="pagination.state.total > 0">
+                       {{--       {{ $data->links() }}--}}
+                            
+                           <div class="row" v-if="pagination.state.total > 0">
                                 <div class="col-sm">
                                     <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
                                 </div>
                                 <div class="col-sm-auto">
                                     <pagination></pagination>
                                 </div>
-                            </div>
+                            </div> 
 
                             <div class="no-items-found" v-if="!collection.length > 0">
                                 <i class="icon-magnifier"></i>
@@ -123,5 +124,5 @@
     </applicant-by-coop>
     </tab>
 </tabs>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.1/Chart.min.js" charset="utf-8"></script>
+
 @endsection

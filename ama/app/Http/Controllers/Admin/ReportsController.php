@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use App\Charts\AmaChart;
 
+
 class ReportsController extends Controller
 {
 
@@ -86,34 +87,21 @@ class ReportsController extends Controller
         //print_r($coops->name);
         $labels = FinancialEntity::all()->pluck('name'); // coop label chart
 
-       $users = Applicant::groupBy('financial_entities.name', 'applicants.financial_entity')
-       ->selectRaw('sum(financial_entity) as sum, financial_entity, financial_entities.name')
+       $statisticsCoop = Applicant::groupBy('financial_entities.name', 'applicants.financial_entity')
+       ->selectRaw('Count(financial_entity) as sum, financial_entity, financial_entities.name')
        ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
        ->with('financial')->pluck('sum', 'financial_entities.name');
-        //return $users;
-        //$product->pivot->quantity;
-       
-        $colours=array();
-        for ($i=0; $i<=16; $i++) {
-            $colours[] = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-        }
-
-    //return print_r($colours);
+  
        $chart = new AmaChart;
-       $chart->labels($users->keys());
-       $chart->dataset('Solicitantes por Cooperativa', 'bar', $users->values())->backgroundColor('#18BB9C');
-       $chart->colours = $colours;
-
-   
+       $chart->labels($statisticsCoop->keys());
+       $chart->dataset('Solicitantes por Cooperativa', 'bar', $statisticsCoop->values())->backgroundColor('#18BB9C');
+       
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
-
             $request,
 
             ['id', 'file_number', 'admission_data', 'applicant_full_name', 'government_id', 'spouse_data', 'marital_status' , 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname', 'city_name', 'resolution_number'],
             ['resolution_number'],
-
             function ($query) use ($codCoop){
-
                 $query
                     ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
                     applicants.names||' '||applicants.last_names as applicant_full_name, applicants.government_id as government_id,
@@ -128,16 +116,18 @@ class ReportsController extends Controller
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
                     ->whereNull('applicants.parent_applicant')
                     ->where('financial_entity','=', $codCoop);
-
             }
-
         );
-
+     
         if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
             return ['data' => $data, 'codCoop' => $codCoop,  'coops' => json_decode($coops)];
-        }
-        
-        //return view('sample_view', ['chart' => $chart]));
+        }   
+      
         return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'chart' => $chart, 'labels'=>$labels ,'coops' => json_decode($coops)]);
 
     }
