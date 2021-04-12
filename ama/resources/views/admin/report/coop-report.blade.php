@@ -13,6 +13,11 @@
         {!! $chart->container() !!}
         {!! $chart->script() !!}
     </tab>
+    <tab name="Estados Actuales">
+   
+        {!! $chart->container() !!}
+        {!! $chart->script() !!}
+    </tab>
     <tab name="Detalles por cooperativas">
     <applicant-by-coop
         :data="{{ $data->toJson() }}"

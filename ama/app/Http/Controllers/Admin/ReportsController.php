@@ -11,6 +11,7 @@ use App\Http\Requests\Admin\Report\SocialReport;
 use App\Http\Requests\Admin\Report\CoopReport;
 use App\Models\Applicant;
 use App\Models\FinancialEntity;
+use App\Models\Status;
 use Brackets\AdminListing\Facades\AdminListing;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Auth;
@@ -94,8 +95,24 @@ class ReportsController extends Controller
   
        $chart = new AmaChart;
        $chart->labels($statisticsCoop->keys());
-       $chart->dataset('Solicitantes por Cooperativa', 'bar', $statisticsCoop->values())->backgroundColor('#18BB9C');
+       $chart->dataset('Solicitantes por Cooperativa', 'bar', $statisticsCoop->values())
+       ->backgroundColor('#18BB9C');
        
+        //Status data
+       $statusData = Status::selectRaw('DISTINCT(b.name),
+       
+       (select COUNT(applicant_statuses.status_id) from applicant_statuses where applicant_statuses.status_id = statuses.id)')
+       ->leftJoin('statuses', 'applicant_statuses.status_id', '=', 'statuses.id')->get();
+
+        return $statusData;
+
+       $statusChart = new AmaChart;
+       $statusChart->labels($statusData->keys());
+       $statusChart->dataset('Solicitantes por Cooperativa', 'bar', $statisticsCoop->values())
+       ->backgroundColor('#18BB9C');
+       //$chart->export(true);
+       
+
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             $request,
 
