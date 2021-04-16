@@ -17,6 +17,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use App\Charts\AmaChart;
+use App\Charts\AmaChartStatus;
 
 
 class ReportsController extends Controller
@@ -95,21 +96,26 @@ class ReportsController extends Controller
   
        $chart = new AmaChart;
        $chart->labels($statisticsCoop->keys());
+       for ($i=0; $i<=count($statisticsCoop); $i++) {
+        $coloursOne[] = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+    }
        $chart->dataset('Solicitantes por Cooperativa', 'bar', $statisticsCoop->values())
-       ->backgroundColor('#18BB9C');
+       ->backgroundColor($coloursOne);
        
         //Status data
-       $statusData = Status::selectRaw('DISTINCT(b.name),
-       
-       (select COUNT(applicant_statuses.status_id) from applicant_statuses where applicant_statuses.status_id = statuses.id)')
-       ->leftJoin('statuses', 'applicant_statuses.status_id', '=', 'statuses.id')->get();
+       $statusData = Status::selectRaw('distinct (statuses.name),
+       (select COUNT(applicant_statuses.status_id) from applicant_statuses where applicant_statuses.status_id = statuses.id) as sum')
+       ->leftJoin('applicant_statuses', 'applicant_statuses.status_id', '=', 'statuses.id')->pluck('sum', 'statuses.name');
 
-        return $statusData;
+        //return $statusData;
 
-       $statusChart = new AmaChart;
+       $statusChart = new AmaChartStatus;
        $statusChart->labels($statusData->keys());
-       $statusChart->dataset('Solicitantes por Cooperativa', 'bar', $statisticsCoop->values())
-       ->backgroundColor('#18BB9C');
+       for ($i=0; $i<=count($statusData); $i++) {
+        $colours[] = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+    }
+       $statusChart->dataset('Solicitantes por Cooperativa', 'pie', $statusData->values())
+       ->backgroundColor($colours);
        //$chart->export(true);
        
 
@@ -145,7 +151,7 @@ class ReportsController extends Controller
             return ['data' => $data, 'codCoop' => $codCoop,  'coops' => json_decode($coops)];
         }   
       
-        return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'chart' => $chart, 'labels'=>$labels ,'coops' => json_decode($coops)]);
+        return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'chart' => $chart, 'statusChart' => $statusChart, 'labels'=>$labels ,'coops' => json_decode($coops)]);
 
     }
     public function applicantsByResolutionSocial(SocialReport $request)

@@ -4,19 +4,24 @@
 
 @section('body')
 <tabs>
-    <tab name="Grafico General">
+    <tab name="Grafico General" href="javascript:location.reload()">
         @php
             //print_r($labels)
         @endphp
         {{-- <line-chart :chart-data="datacollection" :height="100"></line-chart> --}}
-   
+        <button onclick="location.reload()" class="btn-primary" >
+            Actualizar <i class="fa fa-repeat"></i>
+       </button>
         {!! $chart->container() !!}
         {!! $chart->script() !!}
     </tab>
     <tab name="Estados Actuales">
-   
-        {!! $chart->container() !!}
-        {!! $chart->script() !!}
+        
+        <button onclick="location.reload()" class="btn-primary" >
+             Actualizar <i class="fa fa-repeat"></i>
+        </button>
+        {!! $statusChart->container() !!}
+        {!! $statusChart->script() !!}
     </tab>
     <tab name="Detalles por cooperativas">
     <applicant-by-coop
