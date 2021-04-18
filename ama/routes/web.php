@@ -326,6 +326,10 @@ Route::get('auth/google/callback', 'LoginController@handleGoogleCallback');
 
 Auth::routes();
 
-Route::get('/home', 'HomeController@index')->name('home');
-Route::get('/create', 'HomeController@create')->name('create');
-Route::post('/store', 'HomeController@store')->name('create');
+Route::get('/home', 'HomeController@index');
+Route::get('/create', 'HomeController@create');
+Route::post('/store', 'HomeController@store');
+Route::get('/documents/create/{id}/{type}','HomeController@documentCreate');
+Route::post('/documents/create/{id}/{type}','HomeController@storeApplicantDocument');
+Route::get('/transition', 'HomeController@transition');
+Route::get('/transitionsave', 'HomeController@storeTransition');
