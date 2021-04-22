@@ -29,7 +29,7 @@
 @if ($applicant)
 @include('tabs')
 @else
-    <a href="/create"><button  class="btn btn-lg btn-block text-white btn-square bg-primary btn-secondary" type="button"><i class="fa fa-plus"></i> Ingrese Postulante</button></a>
+    <a href="/create" class="btn btn-block bg-primary"><i class="fa fa-plus"></i> Ingrese Postulante</a>
 @endif
 
 

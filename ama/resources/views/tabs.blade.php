@@ -1,14 +1,15 @@
 @if ( $applicant->statuses->status->id == 1 )
-<a href="/transition"><button  class="btn btn-lg btn-block text-white btn-square bg-warning btn-secondary" type="button"> <strong>Enviar Postulación</strong> </button></a>
+<a href="/transition" class="btn btn-block bg-warning" type="button"> <strong><i class="fa fa-paper-plane"></i> Enviar Postulación</strong></a>
 @else
 <div class="alert alert-info alert-dismissible fade show" role="alert">
     La Postulación se encuentra en el estado: <strong> {{ $applicant->statuses->status->name }} </strong>
 </div>
 @endif
 
+<br>
 
 <div class="card">
-    <h5 class="card-header">TITULAR: {{$applicant->names}} {{$applicant->last_names}} - DOCUMENTO: {{$applicant->government_id}}</h5>
+    <h5 class="card-header">TITULAR: {{$applicant->names}} {{$applicant->last_names}} - DOCUMENTO: {{number_format($applicant->government_id,0,'','.')}}</h5>
     <div class="card-body">
       <div class="row">
             <div class="form-group col-sm-4">
@@ -31,18 +32,18 @@
                 <p class="card-text">Nacimiento: {{$applicant->birthdate}}</p>
             </div>
             <div class="form-group col-sm-4">
-                <p class="card-text">Ingreso Mensual: {{$applicant->monthly_income}}</p>
+                <p class="card-text">Ingreso Mensual: {{ number_format($applicant->monthly_income,0,'','.') }}</p>
             </div>
     </div>
     @if ( $applicant->statuses->status->id == 1 )
-    <a href="#" class="btn btn-primary">Editar</a>
+    <a href="{{$applicant->id}}/edit" class="btn btn-primary">Editar</a>
     @endif
     </div>
   </div>
 
 @if ($conyuge)
 <div class="card">
-    <h5 class="card-header">Conyuge: {{$conyuge->names}} {{$conyuge->last_names}} - DOCUMENTO: {{$conyuge->government_id}}</h5>
+    <h5 class="card-header">CONYUGE: {{$conyuge->names}} {{$conyuge->last_names}} - DOCUMENTO: {{number_format($conyuge->government_id,0,'','.')}}</h5>
     <div class="card-body">
     <div class="row">
             <div class="form-group col-sm-4">
@@ -53,17 +54,19 @@
                 <p class="card-text">Nacimiento: {{$conyuge->birthdate}}</p>
             </div>
             <div class="form-group col-sm-4">
-                <p class="card-text">Ingreso Mensual: {{$conyuge->monthly_income}}</p>
+                <p class="card-text">Ingreso Mensual: {{number_format($conyuge->monthly_income,0,'','.') }}</p>
             </div>
     </div>
     @if ( $applicant->statuses->status->id == 1 )
-    <a href="#" class="btn btn-primary">Editar</a>
+    <a href="{{$conyuge->id}}/editconyuge" class="btn btn-primary">Editar</a>
     @endif
     </div>
   </div>
 @else
-    <a href="/create"><button  class="btn btn-lg btn-block text-white btn-square bg-primary btn-secondary" type="button">Ingrese Conyuge</button></a>
-<br>
+    @if ( $applicant->statuses->status->id == 1 )
+        <a href="/createconyuge"><button  class="btn btn-block bg-primary" type="button"><i class="fa fa-plus"></i> Ingrese Conyuge</button></a>
+    <br>
+    @endif
 @endif
 
 
@@ -71,7 +74,7 @@
 
   <applicant-document-listing
   :data="{{ $techDocuments->toJson() }}"
-  :url="'{{ url('admin/applicants/documents/'.$applicant->id.'/'.'T') }}'"
+  :url="'{{ url('documents/'.$applicant->id.'/'.'S') }}'"
   inline-template>
 
   <div class="row">
@@ -149,9 +152,6 @@
                                           </div>
                                       </template>
                                       @if ( $applicant->statuses->status->id == 1 )
-                                      <div class="col-auto">
-                                          <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
-                                      </div>
                                       <form class="col" @submit.prevent="deleteItem(item.resource_url)">
                                           <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
                                       </form>

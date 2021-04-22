@@ -329,7 +329,21 @@ Auth::routes();
 Route::get('/home', 'HomeController@index');
 Route::get('/create', 'HomeController@create');
 Route::post('/store', 'HomeController@store');
-Route::get('/documents/create/{id}/{type}','HomeController@documentCreate');
-Route::post('/documents/create/{id}/{type}','HomeController@storeApplicantDocument');
+
+Route::get('/createconyuge', 'HomeController@createconyuge');
+Route::post('/storeconyuge', 'HomeController@storeconyuge');
+
+Route::get('/{applicant}/edit', 'HomeController@edit');
+Route::get('/{applicant}/editconyuge', 'HomeController@editconyuge');
+
+Route::post('/{applicant}/update', 'HomeController@update');
+Route::post('/{applicant}/updateconyuge', 'HomeController@updateconyuge');
+
+
+Route::get('/documents/create/{id}/{type}', 'HomeController@documentCreate');
+Route::post('/documents/create/{id}/{type}', 'HomeController@storeApplicantDocument');
 Route::get('/transition', 'HomeController@transition');
 Route::get('/transitionsave', 'HomeController@storeTransition');
+
+Route::get('/{id}/hadbenefit', 'Admin\ApplicantsController@hadBenefit');
+Route::get('/{id}/identificaciones', 'Admin\ApplicantsController@getIdentificaciones');

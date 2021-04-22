@@ -13,6 +13,7 @@
 :finddataurl = "'{{ url('admin/applicants') }}'"
 :cities="{{$cities->toJson()}}"
 :educationlevels="{{$educationlevels->toJson()}}"
+:contactmethods="{{$contactmethods->toJson()}}"
 v-cloak
 inline-template>
 
@@ -24,6 +25,7 @@ inline-template>
 
     <div class="card-body">
         @include('form-elements')
+        @include('form-elements-contact-methods')
     </div>
 
     <div class="card-footer">

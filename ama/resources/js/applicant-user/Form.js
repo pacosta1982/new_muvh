@@ -31,6 +31,7 @@ Vue.component('applicantuser-form', {
                 disability: '',
                 contactmethod: '',
                 applicantrelationship: '',
+                contactcomponents: [],
 
             },
             datePickerConfig: {
@@ -38,16 +39,35 @@ Vue.component('applicantuser-form', {
                 altFormat: 'd-m-Y',
                 noCalendar: true
             },
+
         }
     },
-    methods:{
+    created: function () {
+
+        if(typeof this.savedcontactmethods !== 'undefined') {
+            this.$set(this.form, 'contactcomponents', this.savedcontactmethods)
+        }
+
+
+        if(typeof this.form.contactcomponents == 'undefined' || this.form.contactcomponents.length === 0 ){
+            this.$set(this.form, 'contactcomponents', [{ id:''}])
+        }
+
+    },
+    methods: {
+        addNewContact: function () {
+            this.form.contactcomponents.push(Vue.util.extend({}, this.form.contactcomponent))
+        },
+        deleteContact: function (index) {
+            Vue.delete(this.form.contactcomponents, index);
+        },
         findData: function () {
 
             let loader = this.$loading.show({
                 canCancel: false,
             });
 
-            axios.get(this.finddataurl+'/'+this.form.government_id+'/hadbenefit').then(
+            axios.get(this.form.government_id+'/hadbenefit').then(
                 (response) => {
                     if(response.data.error===false){
                         if(parseInt(response.data.message.cod)===1){
@@ -60,7 +80,7 @@ Vue.component('applicantuser-form', {
                     }
                 });
 
-            axios.get(this.finddataurl+'/'+this.form.government_id+'/identificaciones').then(
+            axios.get(this.form.government_id+'/identificaciones').then(
                 (response) => {
                     loader.hide();
                     if(response.data.error===false){
@@ -73,7 +93,8 @@ Vue.component('applicantuser-form', {
                         var date = new Date(data.fechNacim);
                         this.form.birthdate = date.toISOString().split('T')[0];
                     }else{
-                        this.$notify({ type: 'error', title: 'Error buscando datos', text: response.data.message});
+                        this.$notify({ type: 'error', title: 'Error buscando datos', text: response.data.message });
+                        loader.hide();
                     }
                 })
         },
