@@ -23,6 +23,14 @@
         {!! $statusChart->container() !!}
         {!! $statusChart->script() !!}
     </tab>
+    <tab name="ATC asignados a solicitantes">
+        
+        <button onclick="location.reload()" class="btn-primary" >
+             Actualizar <i class="fa fa-repeat"></i>
+        </button>
+        {!! $atcCountChart->container() !!}
+        {!! $atcCountChart->script() !!}
+    </tab>
     <tab name="Detalles por cooperativas">
     <applicant-by-coop
         :data="{{ $data->toJson() }}"
