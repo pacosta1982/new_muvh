@@ -194,6 +194,24 @@ class Applicant extends Model
         return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity', 'id');
     }
 
+    public function scopeFinaStatus($status, $financial_entity)
+    {
+        //return $query->where('type', $type);
+       
+            
+      if($status > 0){
+        $query->where('applicant_statuses.status_id','=',$status);
+       }
+       return  $query->groupBy('financial_entities.name', 'applicants.financial_entity')
+       ->selectRaw('COUNT(applicant_statuses.status_id) sum, financial_entities."name"')
+       ->leftJoin('applicant_statuses', 'applicant_statuses.applicant_id', '=', 'applicants.id')
+       ->leftJoin('financial_entities', 'financial_entities.id', '=', 'applicants.financial_entity' )
+       ->leftJoin('statuses', 'statuses.id', '=', 'applicant_statuses.status_id')
+       ->where('applicants.financial_entity','=',$financial_entity)
+       ->pluck('sum', 'financial_entities.name');
+    }
+
+
     /* ************************ ACCESSOR ************************* */
 
     public function getResourceUrlAttribute()
