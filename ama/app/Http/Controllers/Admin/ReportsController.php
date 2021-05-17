@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use App\Charts\AmaChart;
 use App\Charts\AmaChartStatus;
-use App\Charts\AmaChartAtc;
+
 
 
 class ReportsController extends Controller
@@ -92,17 +92,44 @@ class ReportsController extends Controller
         $labels = FinancialEntity::all()->pluck('name'); // coop label chart
 
        $statisticsCoop = Applicant::groupBy('financial_entities.name', 'applicants.financial_entity')
-       ->selectRaw('Count(financial_entity) as sum, financial_entity, financial_entities.name')
-       ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
-       ->with('financial')->pluck('sum', 'financial_entities.name');
-  
+       ->selectRaw('COUNT(applicant_statuses.status_id) sum, financial_entities."name"')
+       ->leftJoin('applicant_statuses', 'applicant_statuses.applicant_id', '=', 'applicants.id')
+       ->leftJoin('financial_entities', 'financial_entities.id', '=', 'applicants.financial_entity' )
+       ->leftJoin('statuses', 'statuses.id', '=', 'applicant_statuses.status_id')
+       ->pluck('sum', 'financial_entities.name');
+       $statisticsCoop2 = Applicant::groupBy('financial_entities.name', 'applicants.financial_entity')
+       ->selectRaw('COUNT(applicant_statuses.status_id) sum, financial_entities."name"')
+       ->leftJoin('applicant_statuses', 'applicant_statuses.applicant_id', '=', 'applicants.id')
+       ->leftJoin('financial_entities', 'financial_entities.id', '=', 'applicants.financial_entity' )
+       ->leftJoin('statuses', 'statuses.id', '=', 'applicant_statuses.status_id')
+       ->where('applicant_statuses.status_id','=',14)
+       ->pluck('sum', 'financial_entities.name');
+
+       /*
+       $CoopDesc = Applicant::FinaStatus(14, 2)->get();   
+        return $CoopDesc;
+       select COUNT(applicant_statuses.status_id) aprobadoLuque, financial_entities."name"
+									from applicants
+								LEFT JOIN applicant_statuses on applicant_statuses.applicant_id=applicants.id
+								LEFT JOIN financial_entities on financial_entities.id = applicants.financial_entity
+								LEFT JOIN statuses on statuses.id=applicant_statuses.status_id
+						WHERE
+						applicant_statuses.status_id=14
+						
+									--and applicant_statuses.applicant_id in(select applicants.id from applicants WHERE applicants.financial_entity=2)
+GROUP BY financial_entities."name", applicants.financial_entity
+									
+       */
+
        $chart = new AmaChart;
        $chart->labels($statisticsCoop->keys());
        for ($i=0; $i<=count($statisticsCoop); $i++) {
         $coloursOne[] = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
     }
-       $chart->dataset('Solicitantes por Cooperativa', 'bar', $statisticsCoop->values())
-       ->backgroundColor($coloursOne);
+       $chart->dataset('Solicitantes por Cooperativa', 'line', $statisticsCoop->values())
+       ->backgroundColor('#0ABDF9');
+       $chart->dataset('Descalificados por Cooperativa', 'line', $statisticsCoop2->values())
+       ->backgroundColor('#28730E');
        
         //Status data
        $statusData = Status::selectRaw('distinct (statuses.name),
@@ -131,9 +158,7 @@ class ReportsController extends Controller
     }
        $atcCountChart->dataset('Atc Asignados', 'bar', $atcCount->values())
        ->backgroundColor($colours);
-
-       //return $atcCount;
-
+        //return $atcCount;
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             $request,
 
