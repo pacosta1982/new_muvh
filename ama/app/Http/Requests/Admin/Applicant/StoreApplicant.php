@@ -35,7 +35,7 @@ class StoreApplicant extends FormRequest
             'government_id' => ['required', 'string'],
             'pregnant' => ['required', 'bool'],
             'pregnancy_due_date' => ['nullable', 'int'],
-            'parent_applicant' => ['nullable', 'int'],            
+            'parent_applicant' => ['nullable', 'int'],
             'address' => ['required', 'string'],
             'neighborhood' => ['required', 'string'],
             'city' => ['required'],
@@ -59,6 +59,7 @@ class StoreApplicant extends FormRequest
         'birthdate.required' => 'Debe cargar la fecha de nacimiento',
         'address.required' => 'Debe cargar la direccion',
         'city.required' => 'Debe cargar la ciudad',
+        'neighborhood.required' => 'Debe cargar el Barrio',
         'ruc' => 'Cargue RUC',
     ];
 }

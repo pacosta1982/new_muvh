@@ -49,7 +49,7 @@ class Applicant extends Model
     /**
      * @var array
      */
-    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 'financial_entity_eval', 'construction_entity_eval', 'ruc', 'origin'];
+    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at'];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
     protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc', 'statuses', 'beneficiaries', 'conyuge'];
@@ -63,7 +63,6 @@ class Applicant extends Model
     {
         return isset($this->attributes['birthdate']) ? (new Carbon($this->attributes['birthdate']))->format('Y-m-d') : null;
     }
-
     /*public function setAddressAttribute()
     {
         return $this->attributes['address'] = mb_strtoupper($this->address);

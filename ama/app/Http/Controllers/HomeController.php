@@ -3,6 +3,23 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Applicant;
+use App\Models\City;
+use App\Models\EducationLevel;
+use App\Models\DocumentType;
+use App\Models\ApplicantDocument;
+use App\Models\ApplicantStatus;
+use App\Models\ContactMethod;
+use App\Models\ApplicantContactMethod;
+use App\Http\Requests\StoreApplicantUser;
+use App\Http\Requests\StoreApplicantUserDocument;
+use App\Http\Requests\StoreApplicantUserConyuge;
+use App\Http\Requests\UpdateApplicantUserConyuge;
+use App\Http\Requests\UpdateApplicantUser;
+
+
+use Brackets\AdminListing\Facades\AdminListing;
 
 class HomeController extends Controller
 {
@@ -21,8 +38,276 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('home');
+
+        $applicant = Applicant::where('created_by', Auth::user()->id)->first();
+        if ($applicant) {
+            $applicantID = $applicant->id;
+
+
+            $conyuge = Applicant::where('parent_applicant', $applicantID)
+                ->where('applicant_relationship', 1)
+                ->first();
+
+
+            $techDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+                $request,
+                ['applicant_documents.id', 'document_types.name', 'received_at'],
+                ['applicant_documents.id', 'document_types.name'],
+                function ($query) use ($applicantID) {
+                    $query
+                        ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                        ->where('applicant_documents.applicant_id', '=', $applicantID);
+                    //->where('document_types.type', '=', $documentType);
+                }
+            );
+        } else {
+            $techDocuments = [];
+            $conyuge = [];
+        }
+        //dd($techDocuments->toJson());
+        return view('home', compact('applicant', 'techDocuments', 'conyuge'));
+    }
+
+
+    public function create()
+    {
+        $cities = City::all();
+        $educationlevels = EducationLevel::all();
+        $contactmethods = ContactMethod::all();
+        return view('create', compact('cities', 'educationlevels', 'contactmethods'));
+    }
+
+    public function store(StoreApplicantUser $request)
+    {
+
+        $sanitized = $request->getSanitized();
+        $sanitized['city_id'] = $request->getCityId();
+        $sanitized['education_level'] = $request->getEducationLevelId();
+        $sanitized['created_by'] = Auth::user()->id;
+        $sanitized['state_id'] = 11;
+        $contactmethods = $sanitized['contactcomponents'];
+
+        $applicant = Applicant::create($sanitized);
+
+        if ($applicant) {
+            try {
+                foreach ($contactmethods as $contactmethod) {
+                    if (!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description']) > 0) {
+                        ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
+                    }
+                }
+            } catch (\Exception $exception) {
+                dd($exception->getMessage());
+            }
+
+            ApplicantStatus::create([
+                'applicant_id' => $applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => 1
+            ]);
+        }
+
+        if ($request->ajax()) {
+            return ['redirect' => url('home/'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('home');
+    }
+
+    public function createconyuge()
+    {
+        $cities = City::all();
+        $educationlevels = EducationLevel::all();
+        return view('createconyuge', compact('cities', 'educationlevels'));
+    }
+
+    public function storeconyuge(StoreApplicantUserConyuge $request)
+    {
+
+        $applicant = Applicant::where('created_by', Auth::user()->id)->first();
+        $applicantID = $applicant->id;
+
+        $sanitized = $request->getSanitized();
+        //$sanitized['city_id'] = $request->getCityId();
+        $sanitized['education_level'] = $request->getEducationLevelId();
+        $sanitized['created_by'] = Auth::user()->id;
+        $sanitized['parent_applicant'] = $applicantID;
+        $sanitized['applicant_relationship'] = 1;
+        //$sanitized['state_id'] = 11;
+
+        $applicant = Applicant::create($sanitized);
+
+        /*ApplicantStatus::create([
+            'applicant_id' => $applicant->id,
+            'user_id' => Auth::user()->id,
+            'status_id' => 1
+        ]);*/
+
+        if ($request->ajax()) {
+            return ['redirect' => url('home/'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('home');
+    }
+
+    public function edit(Applicant $applicant, Request $request)
+    {
+
+        //$this->authorize('admin.applicant.edit', $applicant);
+
+        $cities = City::all();
+        $educationlevels = EducationLevel::all();
+        $contactmethods = ContactMethod::all();
+
+        $aux = [];
+        foreach ($applicant->applicantContactMethods as $key => $method) {
+            $aux[$key]['id'] = $method->contactMethod->toArray();
+            $aux[$key]['description'] = $method->toArray()['description'];
+        }
+        //dd($aux);
+        $savedcontactmethods = $aux;
+
+        return view('edit', [
+            'applicant' => $applicant,
+            'cities' => $cities,
+            'educationlevels' => $educationlevels,
+            'contactmethods' => $contactmethods,
+            'savedcontactmethods' => json_encode($savedcontactmethods),
+        ]);
+    }
+
+    public function editconyuge(Applicant $applicant, Request $request)
+    {
+
+        //$this->authorize('admin.applicant.edit', $applicant);
+
+        $cities = City::all();
+        $educationlevels = EducationLevel::all();
+
+        return view('editconyuge', [
+            'applicant' => $applicant,
+            'cities' => $cities,
+            'educationlevels' => $educationlevels,
+
+        ]);
+    }
+
+    public function update(UpdateApplicantUser $request, Applicant $applicant)
+    {
+        //return $request->all();
+
+        $sanitized = $request->getSanitized();
+        //dd($sanitized);
+        $sanitized['city_id'] = $request->getCityId();
+        $sanitized['education_level'] = $request->getEducationLevelId();
+        $contactmethods = $sanitized['contactcomponents'];
+        //dd($sanitized);
+
+        ApplicantContactMethod::where('applicant_id', $applicant->id)->delete();
+
+        if ($applicant->update($sanitized)) {
+            foreach ($contactmethods as $contactmethod) {
+                if (!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description']) > 0) {
+                    ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
+                }
+            }
+        }
+
+
+
+        if ($request->ajax()) {
+            return ['redirect' => url('home'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('home');
+    }
+
+
+    public function updateconyuge(UpdateApplicantUserConyuge $request, Applicant $applicant)
+    {
+        //return $request->all();
+        $sanitized = $request->getSanitized();
+        $sanitized['education_level'] = $request->getEducationLevelId();
+        //dd($applicant);
+        $applicant->update($sanitized);
+
+        if ($request->ajax()) {
+            return ['redirect' => url('home'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('home');
+    }
+
+
+    public function documentCreate(Request $request, $id, $type)
+    {
+
+        //$this->authorize('admin.applicant-document.create');
+
+        $applicantID = $id;
+
+        $used = ApplicantDocument::leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+            ->where('applicant_id', '=', $applicantID)
+            ->where('document_types.type', '=', $type)
+            ->pluck('document_types.id')->toArray();
+
+
+
+        $documents = DocumentType::where('type', '=', $type)
+            ->whereNotIn('id', $used)->get();
+
+        return view('userapplicantdocument.create', compact('applicantID', 'documents', 'type'));
+    }
+
+    public function storeApplicantDocument(StoreApplicantUserDocument $request, $id)
+    {
+
+        $sanitized = $request->getSanitized();
+
+        $sanitized['document_id'] = $request->getDocumentId();
+
+        $applicantDocument = ApplicantDocument::create($sanitized);
+
+        if ($request->ajax()) {
+            return ['redirect' => url('home'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('home');
+    }
+
+    public function transition()
+    {
+        $applicant = Applicant::where('created_by', Auth::user()->id)->first();
+        $applicantID = $applicant->id;
+        $conyuge = Applicant::where('parent_applicant', $applicantID)
+            ->where('applicant_relationship', 1)
+            ->first();
+
+        $used = ApplicantDocument::leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+            ->where('applicant_id', '=', $applicantID)
+            ->where('document_types.type', '=', 'S')
+            ->get();
+        $contact = ApplicantContactMethod::where('applicant_id', $applicant->id)->get();
+        //->pluck('document_types.id')->toArray();
+
+        //dd($used);
+
+        return view('transition', compact('applicant', 'conyuge', 'used', 'contact'));
+    }
+
+    public function storeTransition()
+    {
+
+        $applicant = Applicant::where('created_by', Auth::user()->id)->first();
+
+        ApplicantStatus::create([
+            'applicant_id' => $applicant->id,
+            'user_id' => Auth::user()->id,
+            'status_id' => 3
+        ]);
+
+        return redirect('home');
     }
 }
