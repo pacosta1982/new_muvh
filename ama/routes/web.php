@@ -322,8 +322,14 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 });
 
 Route::get('/application-tracking', 'TrackingController@index')->name('tracking');
+
+//Gmail Login
 Route::get('auth/google', 'LoginController@redirectToGoogle');
 Route::get('auth/google/callback', 'LoginController@handleGoogleCallback');
+
+//facebook login
+Route::get('/redirectfb', 'SocialAuthFacebookController@redirect');
+Route::get('/callbackfb', 'SocialAuthFacebookController@callback');
 
 Auth::routes();
 
@@ -348,3 +354,7 @@ Route::get('/transitionsave', 'HomeController@storeTransition');
 
 Route::get('/{id}/hadbenefit', 'Admin\ApplicantsController@hadBenefit');
 Route::get('/{id}/identificaciones', 'Admin\ApplicantsController@getIdentificaciones');
+
+
+//Mail
+Route::get('mail/send', 'MailController@send');
