@@ -30,7 +30,7 @@ class UpdateApplicantUser extends FormRequest
             'names' => ['required', 'string'],
             'last_names' => ['required', 'string'],
             'birthdate'  => ['required', 'date'],
-            'gender' => ['required', 'string'],
+            //'gender' => ['required', 'string'],
             'nationality' => ['required', 'string'],
             'government_id' => ['required', 'string'],
             'monthly_income' => ['required'],
@@ -39,6 +39,7 @@ class UpdateApplicantUser extends FormRequest
             'address' => ['required', 'string'],
             'neighborhood' => ['required', 'string'],
             'city' => ['required'],
+            'phone' => ['required'],
             //'pregnant' => ['required', 'bool'],
             //'pregnancy_due_date' => ['nullable', 'int'],
             //'parent_applicant' => ['nullable', 'int'],
@@ -46,7 +47,7 @@ class UpdateApplicantUser extends FormRequest
             //'applicantrelationship' => ['sometimes'],
             //'diseasecomponents' => ['sometimes', 'array'],
             //'disabilitycomponents' => ['sometimes', 'array'],
-            'contactcomponents' => ['sometimes', 'array'],
+            //'contactcomponents' => ['sometimes', 'array'],
 
         ];
     }
@@ -63,8 +64,9 @@ class UpdateApplicantUser extends FormRequest
             'names.required' => 'Debe cargar el nombre de la persona.',
             'last_names.required' => 'Debe cargar el apellido de la persona.',
             'nationality.required' => 'Debe cargar la nacionalidad de la persona.',
-            'gender.required' => 'Debe cargar el genero de la persona.',
+            //'gender.required' => 'Debe cargar el genero de la persona.',
             'birthdate.required' => 'Debe cargar la fecha de nacimiento',
+            'phone.required' => 'Debe cargar Telefono Celular',
 
 
         ];

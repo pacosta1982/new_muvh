@@ -12,13 +12,13 @@ class MailController extends Controller
     {
 
         $objDemo = new \stdClass();
-        $objDemo->demo_one = 'Demo One Value';
-        $objDemo->demo_two = 'Demo Two Value';
-        $objDemo->sender = 'SenderUserName';
-        $objDemo->receiver = 'ReceiverUserName';
+        $objDemo->demo_one = 'PEDRO ALEJANDRO ACOSTA MELO';
+        $objDemo->demo_two = 'MARIA ALEJANDRA DURE GONZALEZ';
+        $objDemo->sender = 'Equipo AMA';
+        $objDemo->receiver = 'Pedro Acosta';
 
         //dd($objDemo);
 
-        Mail::to("acosta.aleoli@gmail.com")->send(new DemoEmail($objDemo));
+        Mail::to("postulacionamamuvh@gmail.com")->send(new DemoEmail($objDemo));
     }
 }

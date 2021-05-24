@@ -18,6 +18,9 @@ use App\Http\Requests\StoreApplicantUserConyuge;
 use App\Http\Requests\UpdateApplicantUserConyuge;
 use App\Http\Requests\UpdateApplicantUser;
 
+use App\Mail\DemoEmail;
+use Illuminate\Support\Facades\Mail;
+
 
 use Brackets\AdminListing\Facades\AdminListing;
 
@@ -75,24 +78,30 @@ class HomeController extends Controller
     {
         $cities = City::all();
         $educationlevels = EducationLevel::all();
-        $contactmethods = ContactMethod::all();
-        return view('create', compact('cities', 'educationlevels', 'contactmethods'));
+        //$contactmethods = ContactMethod::all();
+        return view('create', compact('cities', 'educationlevels'));
     }
 
     public function store(StoreApplicantUser $request)
     {
 
+
         $sanitized = $request->getSanitized();
+
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
         $sanitized['created_by'] = Auth::user()->id;
         $sanitized['state_id'] = 11;
-        $contactmethods = $sanitized['contactcomponents'];
+        $celular = $request['phone'];
+        //$contactmethods = $sanitized['contactcomponents'];
+        //dd($celular);
+
+        //dd($sanitized);
 
         $applicant = Applicant::create($sanitized);
 
         if ($applicant) {
-            try {
+            /*try {
                 foreach ($contactmethods as $contactmethod) {
                     if (!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description']) > 0) {
                         ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
@@ -100,7 +109,13 @@ class HomeController extends Controller
                 }
             } catch (\Exception $exception) {
                 dd($exception->getMessage());
-            }
+            }*/
+
+            ApplicantContactMethod::create([
+                'applicant_id' => $applicant->id,
+                'contact_method_id' => 3,
+                'description' => $celular
+            ]);
 
             ApplicantStatus::create([
                 'applicant_id' => $applicant->id,
@@ -159,7 +174,7 @@ class HomeController extends Controller
 
         $cities = City::all();
         $educationlevels = EducationLevel::all();
-        $contactmethods = ContactMethod::all();
+        //$contactmethods = ContactMethod::all();
 
         $aux = [];
         foreach ($applicant->applicantContactMethods as $key => $method) {
@@ -168,12 +183,13 @@ class HomeController extends Controller
         }
         //dd($aux);
         $savedcontactmethods = $aux;
-
+        //dd($applicant->applicantGetCellphone->description);
+        $applicant['phone'] = $applicant->applicantGetCellphone->description ? $applicant->applicantGetCellphone->description : '';
         return view('edit', [
             'applicant' => $applicant,
             'cities' => $cities,
             'educationlevels' => $educationlevels,
-            'contactmethods' => $contactmethods,
+            //'contactmethods' => $contactmethods,
             'savedcontactmethods' => json_encode($savedcontactmethods),
         ]);
     }
@@ -202,17 +218,27 @@ class HomeController extends Controller
         //dd($sanitized);
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
-        $contactmethods = $sanitized['contactcomponents'];
+        $celular = $request['phone'];
+        //$contactmethods = $sanitized['contactcomponents'];
         //dd($sanitized);
 
-        ApplicantContactMethod::where('applicant_id', $applicant->id)->delete();
+        //ApplicantContactMethod::where('applicant_id', $applicant->id)->delete();
 
         if ($applicant->update($sanitized)) {
-            foreach ($contactmethods as $contactmethod) {
+
+            ApplicantContactMethod::where('applicant_id', $applicant->id)
+                ->where('contact_method_id', 3)
+                ->delete();
+            ApplicantContactMethod::create([
+                'applicant_id' => $applicant->id,
+                'contact_method_id' => 3,
+                'description' => $celular
+            ]);
+            /*foreach ($contactmethods as $contactmethod) {
                 if (!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description']) > 0) {
                     ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                 }
-            }
+            }*/
         }
 
 
@@ -301,12 +327,32 @@ class HomeController extends Controller
     {
 
         $applicant = Applicant::where('created_by', Auth::user()->id)->first();
+        $conyuge = Applicant::where('parent_applicant', $applicant->id)
+            ->where('applicant_relationship', 1)
+            ->first();
 
         ApplicantStatus::create([
             'applicant_id' => $applicant->id,
             'user_id' => Auth::user()->id,
             'status_id' => 3
         ]);
+
+
+
+        try {
+            $objDemo = new \stdClass();
+            $objDemo->demo_one = $applicant->names . ' ' . $applicant->last_names;
+            $objDemo->demo_two = $conyuge->names . ' ' . $conyuge->last_names;
+            $objDemo->sender = 'Equipo AMA';
+            $objDemo->receiver = 'Pedro Acosta';
+
+            //dd($objDemo);
+
+            Mail::to(Auth::user()->email)->send(new DemoEmail($objDemo));
+        } catch (\Throwable $th) {
+            //throw $th;
+            dd($th);
+        }
 
         return redirect('home');
     }

@@ -331,6 +331,11 @@ Route::get('auth/google/callback', 'LoginController@handleGoogleCallback');
 Route::get('/redirectfb', 'SocialAuthFacebookController@redirect');
 Route::get('/callbackfb', 'SocialAuthFacebookController@callback');
 
+//politica
+Route::get('policy', function () {
+    return view('policy');
+});
+
 Auth::routes();
 
 Route::get('/home', 'HomeController@index');

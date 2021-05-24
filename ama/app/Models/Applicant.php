@@ -129,6 +129,13 @@ class Applicant extends Model
         return $this->hasMany('App\Models\ApplicantContactMethod');
     }
 
+    public function applicantGetCellphone()
+    {
+        return $this->hasOne('App\Models\ApplicantContactMethod')->where('contact_method_id', 3);
+        //return $this->hasOne('App\Models\Applicant', 'parent_applicant')->where('applicant_relationship', 1);
+        //return '3';
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
@@ -196,18 +203,18 @@ class Applicant extends Model
     public function scopeFinaStatus($status, $financial_entity)
     {
         //return $query->where('type', $type);
-       
-            
-      if($status > 0){
-        $query->where('applicant_statuses.status_id','=',$status);
-       }
-       return  $query->groupBy('financial_entities.name', 'applicants.financial_entity')
-       ->selectRaw('COUNT(applicant_statuses.status_id) sum, financial_entities."name"')
-       ->leftJoin('applicant_statuses', 'applicant_statuses.applicant_id', '=', 'applicants.id')
-       ->leftJoin('financial_entities', 'financial_entities.id', '=', 'applicants.financial_entity' )
-       ->leftJoin('statuses', 'statuses.id', '=', 'applicant_statuses.status_id')
-       ->where('applicants.financial_entity','=',$financial_entity)
-       ->pluck('sum', 'financial_entities.name');
+
+
+        if ($status > 0) {
+            $query->where('applicant_statuses.status_id', '=', $status);
+        }
+        return  $query->groupBy('financial_entities.name', 'applicants.financial_entity')
+            ->selectRaw('COUNT(applicant_statuses.status_id) sum, financial_entities."name"')
+            ->leftJoin('applicant_statuses', 'applicant_statuses.applicant_id', '=', 'applicants.id')
+            ->leftJoin('financial_entities', 'financial_entities.id', '=', 'applicants.financial_entity')
+            ->leftJoin('statuses', 'statuses.id', '=', 'applicant_statuses.status_id')
+            ->where('applicants.financial_entity', '=', $financial_entity)
+            ->pluck('sum', 'financial_entities.name');
     }
 
 

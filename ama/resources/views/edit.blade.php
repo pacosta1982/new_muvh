@@ -7,15 +7,13 @@
 <div class="container-xl">
 
     <div class="card">
-
 <applicantuser-form
 :action="'{{ url($applicant->id.'/update') }}'"
 :data="{{ $applicant->toJson() }}"
 :finddataurl = "'{{ url('admin/applicants') }}'"
 :cities="{{$cities->toJson()}}"
 :educationlevels="{{$educationlevels->toJson()}}"
-:contactmethods="{{$contactmethods->toJson()}}"
-:savedcontactmethods="{{ $savedcontactmethods }}"
+
 v-cloak
 inline-template>
 
@@ -27,7 +25,6 @@ inline-template>
 
     <div class="card-body">
         @include('form-elements')
-        @include('form-elements-contact-methods')
     </div>
 
     <div class="card-footer">

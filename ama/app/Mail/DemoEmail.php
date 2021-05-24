@@ -32,14 +32,15 @@ class DemoEmail extends Mailable
     {
         //dd('mail');
         return $this->from('sender@example.com')
-            ->view('mails.demo')
-            ->text('mails.demo_plain')
-            ->with(
+            ->subject('Postulación AMA')
+            ->view('mails.demo');
+        //->text('mails.demo_plain')
+        /*->with(
                 [
                     'testVarOne' => '1',
                     'testVarTwo' => '2',
                 ]
-            );
+            );*/
         /*->attach(public_path('/images') . '/demo.jpg', [
                 'as' => 'demo.jpg',
                 'mime' => 'image/jpeg',

@@ -62,11 +62,11 @@
         <input readonly type="text"  v-model="form.marital_status" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('marital_status'), 'form-control-success': fields.marital_status && fields.marital_status.valid}" id="marital_status" name="marital_status" placeholder="{{ trans('admin.applicant.columns.marital_status') }}">
         <div v-if="errors.has('marital_status')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('marital_status') }}</div>
     </div>-->
-    <div class="form-group col-sm-4" :class="{'has-danger': errors.has('gender')}">
+    <!--<div class="form-group col-sm-4" :class="{'has-danger': errors.has('gender')}">
         <label for="gender">{{ trans('admin.applicant.columns.gender') }}</label>
         <input readonly type="text" v-model="form.gender" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('gender'), 'form-control-success': fields.gender && fields.gender.valid}" id="gender" name="gender" placeholder="{{ trans('admin.applicant.columns.gender') }}">
         <div v-if="errors.has('gender')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('gender') }}</div>
-    </div>
+    </div> -->
     <div class="form-group col-sm-4" :class="{'has-danger': errors.has('birthdate')}">
         <label for="birthdate">{{ trans('admin.applicant.columns.birthdate') }}</label>
         <div class="input-group input-group--custom">
@@ -84,6 +84,11 @@
         </datetime>
         </div>
         <div v-if="errors.has('birthdate')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('birthdate') }}</div>
+    </div>
+        <div class="form-group col-sm-4" :class="{'has-danger': errors.has('monthly_income')}">
+        <label for="monthly_income">{{ trans('admin.applicant.columns.monthly_income') }}</label>
+        <input type="text" v-model="form.monthly_income" v-validate="'decimal'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('monthly_income'), 'form-control-success': fields.monthly_income && fields.monthly_income.valid}" id="monthly_income" name="monthly_income" placeholder="{{ trans('admin.applicant.columns.monthly_income') }}">
+        <div v-if="errors.has('monthly_income')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('monthly_income') }}</div>
     </div>
 </div>
 
@@ -109,9 +114,5 @@
         <input type="text" v-model="form.occupation" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('occupation'), 'form-control-success': fields.occupation && fields.occupation.valid}" id="occupation" name="occupation" placeholder="{{ trans('admin.applicant.columns.occupation') }}">
         <div v-if="errors.has('occupation')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('occupation') }}</div>
     </div>
-    <div class="form-group col-sm-4" :class="{'has-danger': errors.has('monthly_income')}">
-        <label for="monthly_income">{{ trans('admin.applicant.columns.monthly_income') }}</label>
-        <input type="text" v-model="form.monthly_income" v-validate="'decimal'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('monthly_income'), 'form-control-success': fields.monthly_income && fields.monthly_income.valid}" id="monthly_income" name="monthly_income" placeholder="{{ trans('admin.applicant.columns.monthly_income') }}">
-        <div v-if="errors.has('monthly_income')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('monthly_income') }}</div>
-    </div>
+
 </div>

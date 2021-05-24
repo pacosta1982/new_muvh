@@ -59,7 +59,11 @@
                                     <a href="{{ url('auth/google') }}" class="btn btn-youtube btn-block"><i class="fa fa-google"></i>
                                        <strong>Iniciar con Google</strong>
                                     </a>
+                                    @if($errors->any())
+                                        <h6 style="color:red">{{$errors->first()}}</h6>
+                                    @endif
                                 </div>
+
 
                                 <div class="form-group">
                                     <a href="{{ url('/redirectfb') }}" class="btn btn-facebook btn-block"><i class="fa fa-facebook"></i>

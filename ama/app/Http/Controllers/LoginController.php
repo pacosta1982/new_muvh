@@ -47,7 +47,9 @@ class LoginController extends Controller
                 $finduser = User::where('email', $user->email)->first();
 
                 if ($finduser) {
-                    dd('Correo ya se registro con otra red social');
+                    //dd('Correo ya se registro con otra red social');
+                    //return ['redirect' => url('login'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+                    return redirect('login')->withErrors(['Correo ya se registro con otra red social']);
                 } else {
                     $newUser = User::create([
                         'name' => $user->name,

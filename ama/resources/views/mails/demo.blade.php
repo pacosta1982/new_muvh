@@ -1,20 +1,12 @@
-Hello <i>{{ $demo->receiver }}</i>,
-<p>This is a demo email for testing purposes! Also, it's the HTML version.</p>
-
-<p><u>Demo object values:</u></p>
-
+Hola  <i>{{ $demo->receiver }}</i>,
+<p>Haz hecho una postulacion correctamente</p>
+<p><u>Datos de la Postulación:</u></p>
 <div>
-<p><b>Demo One:</b>&nbsp;{{ $demo->demo_one }}</p>
-<p><b>Demo Two:</b>&nbsp;{{ $demo->demo_two }}</p>
+<p><b>Postulante:</b>&nbsp;{{ $demo->demo_one }}</p>
+<p><b>Conyuge:</b>&nbsp;{{ $demo->demo_two }}</p>
 </div>
-
-<p><u>Values passed by With method:</u></p>
-
-<div>
-<p><b>testVarOne:</b>&nbsp;{{ $testVarOne }}</p>
-<p><b>testVarTwo:</b>&nbsp;{{ $testVarTwo }}</p>
-</div>
-
-Thank You,
+<p>Nos pondremos en contacto contigo en la brevedad posible</p>
+<br/>
+Gracias,
 <br/>
 <i>{{ $demo->sender }}</i>
