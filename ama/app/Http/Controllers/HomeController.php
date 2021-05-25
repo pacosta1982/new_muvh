@@ -44,11 +44,14 @@ class HomeController extends Controller
     public function index(Request $request)
     {
 
-        $applicant = Applicant::where('created_by', Auth::user()->id)->first();
+        $applicant = Applicant::where('created_by', Auth::user()->id)
+            ->where('parent_applicant', null)
+            ->first();
+        //dd($applicant);
         if ($applicant) {
             $applicantID = $applicant->id;
 
-
+            //dd($applicant);
             $conyuge = Applicant::where('parent_applicant', $applicantID)
                 ->where('applicant_relationship', 1)
                 ->first();
