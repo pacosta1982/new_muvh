@@ -336,6 +336,10 @@ Route::get('policy', function () {
     return view('policy');
 });
 
+Route::get('terms', function () {
+    return view('terms');
+});
+
 Auth::routes();
 
 Route::get('/home', 'HomeController@index');
