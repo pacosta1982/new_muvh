@@ -79,7 +79,11 @@ class HomeController extends Controller
 
     public function create()
     {
-        $cities = City::all();
+        $cities = City::whereNotIn('id', [160, 176, 163, 164, 165, 170, 175, 177, 178])
+            ->orderBy('name')
+            ->get();
+        //dd($cities);
+        //array_push($used, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24);
         $educationlevels = EducationLevel::all();
         //$contactmethods = ContactMethod::all();
         return view('create', compact('cities', 'educationlevels'));
@@ -175,7 +179,10 @@ class HomeController extends Controller
 
         //$this->authorize('admin.applicant.edit', $applicant);
 
-        $cities = City::all();
+        $cities = City::whereNotIn('id', [160, 176, 163, 164, 165, 170, 175, 177, 178])
+            ->orderBy('name')
+            ->get();
+        //dd($cities);
         $educationlevels = EducationLevel::all();
         //$contactmethods = ContactMethod::all();
 
@@ -281,10 +288,12 @@ class HomeController extends Controller
             ->where('applicant_id', '=', $applicantID)
             ->where('document_types.type', '=', $type)
             ->pluck('document_types.id')->toArray();
-
+        array_push($used, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24);
+        //dd($used);
 
 
         $documents = DocumentType::where('type', '=', $type)
+            //->whereNotIn('id', '5')
             ->whereNotIn('id', $used)->get();
 
         return view('userapplicantdocument.create', compact('applicantID', 'documents', 'type'));
@@ -296,6 +305,7 @@ class HomeController extends Controller
         $sanitized = $request->getSanitized();
 
         $sanitized['document_id'] = $request->getDocumentId();
+        $sanitized['received_at'] = date('Y-m-d h:i:s');
 
         $applicantDocument = ApplicantDocument::create($sanitized);
 

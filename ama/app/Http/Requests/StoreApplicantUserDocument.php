@@ -28,7 +28,7 @@ class StoreApplicantUserDocument extends FormRequest
         return [
             'applicant_id' => ['required'],
             'document' => ['required'],
-            'received_at' => ['required'],
+            //'received_at' => ['required'],
 
         ];
     }
@@ -42,10 +42,10 @@ class StoreApplicantUserDocument extends FormRequest
     }
 
     /**
-    * Modify input data
-    *
-    * @return array
-    */
+     * Modify input data
+     *
+     * @return array
+     */
     public function getSanitized(): array
     {
         $sanitized = $this->validated();
@@ -55,9 +55,11 @@ class StoreApplicantUserDocument extends FormRequest
         return $sanitized;
     }
     public function messages()
-{
-    return [
-        'received_at.required' => 'Es necesario agregar una fecha al subir un documento.'
-    ];
-}
+    {
+        return [
+            //'received_at.required' => 'Es necesario agregar una fecha al subir un documento.'
+            'document.required' => 'Es necesario seleccionar un documento.'
+
+        ];
+    }
 }
