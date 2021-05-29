@@ -5,37 +5,39 @@
 @section('body')
 
     <div class="container-xl">
-
         <div class="card">
-
-
-
-            <form action="{{ url('documents/create/'.$applicantID.'/'.$type) }}" method="post" enctype="multipart/form-data">
-            <h3 class="text-center mb-5">Upload File in Laravel</h3>
-            @csrf
-
-                <select name="document" id="document">
-                    @foreach ($documents as $item)
-                        <option value="{{$item->id}}">{{$item->name}}</option>
-                    @endforeach
-
-                </select>
-
-            <div class="custom-file">
-                <input type="file" name="file" class="custom-file-input" id="chooseFile">
-                <label class="custom-file-label" for="chooseFile">Select file</label>
+            <form action="{{ url('documents/create/'.$applicantID.'/'.$type) }}" class="form-horizontal form-create"  method="post" enctype="multipart/form-data">
+            <div class="card-header">
+                <i class="fa fa-plus"></i> {{ trans('admin.applicant-document.actions.create') }}
             </div>
+            @csrf
+            <div class="card-body">
+                <div class="form-group col-sm-12" :class="{'has-danger': errors.has('address')}">
+                    <label for="document" >{{ trans('admin.applicant-document.columns.document_id') }}</label>
+                    <div>
+                        <select name="document" id="document" class="form-control" placeholder="{{ trans('admin.documents.actions.search')  }}">
+                                <option value="">Seleccione Documento</option>
+                            @foreach ($documents as $item)
+                                <option value="{{$item->id}}">{{$item->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group col-sm-12" :class="{'has-danger': errors.has('address')}">
+                    <label for="document" >{{ trans('admin.applicant-document.columns.file') }}</label>
+                    <div>
+                        <input type="file" name="file" class="form-control-file" id="chooseFile">
+                    </div>
+                </div>
 
-            <button type="submit" name="submit" class="btn btn-primary btn-block mt-4">
-                Upload Files
-            </button>
-        </form>
-
-
-
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-primary" >
+                    <i class="fa fa-download"></i>
+                    {{ trans('brackets/admin-ui::admin.btn.save') }}
+                </button>
+            </div>
+            </form>
         </div>
-
         </div>
-
-
 @endsection
