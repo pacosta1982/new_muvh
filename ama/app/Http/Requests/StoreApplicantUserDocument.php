@@ -27,10 +27,10 @@ class StoreApplicantUserDocument extends FormRequest
     {
         return [
             //'applicant_id' => ['required'],
-            //'document' => ['required'],
-            //'file' => ['required'],
+            'document' => ['required'],
+            'file' => ['required'],
             //'received_at' => ['required'],
-            //=> 'required|mimes:csv,txt,xlx,xls,pdf|max:2048'
+            //'required|mimes:csv,txt,xlx,xls,pdf|max:2048'
 
         ];
     }
@@ -61,7 +61,7 @@ class StoreApplicantUserDocument extends FormRequest
         return [
             //'received_at.required' => 'Es necesario agregar una fecha al subir un documento.'
             'document.required' => 'Es necesario seleccionar un documento.',
-            'file.required' => 'Seleccione el documento a adjuntar',
+            'file.required' => 'Seleccione el archivo a adjuntar',
             'file.mimes' => 'Solo se permite imagenes y archivos PDF'
 
         ];

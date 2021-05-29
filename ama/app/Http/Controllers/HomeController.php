@@ -305,28 +305,38 @@ class HomeController extends Controller
     {
 
         //dd($request->input('document'));
-        $fileName = time() . '_' . $request->file->getClientOriginalName();
+
+        $fileNameAux = date('Y-m-d h:i:s') . '-' . $id . '-' . $request->input('document'); //. '_' . $request->file->getClientOriginalName();
+        $extension = pathinfo($request->file->getClientOriginalName(), PATHINFO_EXTENSION);
+        $fileName = base64_encode($fileNameAux);
+
+        //dd($fileName . '.' . $extension);
         $applicantDocument = ApplicantDocument::create([
             'applicant_id' => $id,
             'document_id' => $request->input('document'),
             'received_at' => date('Y-m-d h:i:s')
         ]);
+        $arr = array(
+            'name' => $request->file->getClientOriginalName(),
+            'file_name' => $request->file->getClientOriginalName(),
+        );
+        $arr_tojson = json_encode($arr);
         $media = MediaDocument::create([
             'model_type' => 'App\Models\ApplicantDocument',
             'model_id' => $applicantDocument->id,
             'collection_name' => 'supporting-documents',
             'name' => $fileName,
-            'file_name' => $fileName,
-            'mime_type' => 'image/jpeg',
+            'file_name' => $fileName . '.' . $extension,
+            'mime_type' => $request->file->getMimeType(),
             'disk' => 'supporting-documents',
-            'size' => '85500',
+            'size' => $request->file->getSize(),
             'manipulations' => '[]',
-            'custom_properties' => '{}',
+            'custom_properties' => $arr_tojson,
             'responsive_images' => '[]',
             'order_column' => '1',
         ]);
         //Storage::disk('supporting-documents')->put($request->file('file'), 'supporting-documents');
-        $filePath = $request->file('file')->storeAs($media->id, $fileName, 'supporting-documents');
+        $filePath = $request->file('file')->storeAs($media->id, $fileName . '.' . $extension, 'supporting-documents');
         //dd($request);
         /*$sanitized = $request->getSanitized();
         //$fileName = time() . '_' . $sanitized->file->getClientOriginalName();
