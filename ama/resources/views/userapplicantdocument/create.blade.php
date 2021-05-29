@@ -8,33 +8,30 @@
 
         <div class="card">
 
-        <applicant-document-form
-            :action="'{{ url('documents/create/'.$applicantID.'/'.$type) }}'"
-            :documents="{{$documents->toJson()}}"
-            :applicantid = "{{ $applicantID }}"
-            v-cloak
-            inline-template>
 
-            <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
 
-                <div class="card-header">
-                    <i class="fa fa-plus"></i> {{ trans('admin.applicant-document.actions.create') }}
-                </div>
+            <form action="{{ url('documents/create/'.$applicantID.'/'.$type) }}" method="post" enctype="multipart/form-data">
+            <h3 class="text-center mb-5">Upload File in Laravel</h3>
+            @csrf
 
-                <div class="card-body">
-                    @include('userapplicantdocument.components.form-elements')
-                </div>
+                <select name="document" id="document">
+                    @foreach ($documents as $item)
+                        <option value="{{$item->id}}">{{$item->name}}</option>
+                    @endforeach
 
-                <div class="card-footer">
-                    <button type="submit" class="btn btn-primary" :disabled="submiting">
-                        <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-                        {{ trans('brackets/admin-ui::admin.btn.save') }}
-                    </button>
-                </div>
+                </select>
 
-            </form>
+            <div class="custom-file">
+                <input type="file" name="file" class="custom-file-input" id="chooseFile">
+                <label class="custom-file-label" for="chooseFile">Select file</label>
+            </div>
 
-        </applicant-document-form>
+            <button type="submit" name="submit" class="btn btn-primary btn-block mt-4">
+                Upload Files
+            </button>
+        </form>
+
+
 
         </div>
 

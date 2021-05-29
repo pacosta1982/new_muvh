@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Applicant;
 use App\Models\City;
+use App\Models\MediaDocument;
 use App\Models\EducationLevel;
 use App\Models\DocumentType;
 use App\Models\ApplicantDocument;
@@ -17,6 +18,7 @@ use App\Http\Requests\StoreApplicantUserDocument;
 use App\Http\Requests\StoreApplicantUserConyuge;
 use App\Http\Requests\UpdateApplicantUserConyuge;
 use App\Http\Requests\UpdateApplicantUser;
+use Illuminate\Support\Facades\Storage;
 
 use App\Mail\DemoEmail;
 use Illuminate\Support\Facades\Mail;
@@ -302,12 +304,38 @@ class HomeController extends Controller
     public function storeApplicantDocument(StoreApplicantUserDocument $request, $id)
     {
 
-        $sanitized = $request->getSanitized();
-
+        //dd($request->input('document'));
+        $fileName = time() . '_' . $request->file->getClientOriginalName();
+        $applicantDocument = ApplicantDocument::create([
+            'applicant_id' => $id,
+            'document_id' => $request->input('document'),
+            'received_at' => date('Y-m-d h:i:s')
+        ]);
+        $media = MediaDocument::create([
+            'model_type' => 'App\Models\ApplicantDocument',
+            'model_id' => $applicantDocument->id,
+            'collection_name' => 'supporting-documents',
+            'name' => $fileName,
+            'file_name' => $fileName,
+            'mime_type' => 'image/jpeg',
+            'disk' => 'supporting-documents',
+            'size' => '85500',
+            'manipulations' => '[]',
+            'custom_properties' => '{}',
+            'responsive_images' => '[]',
+            'order_column' => '1',
+        ]);
+        //Storage::disk('supporting-documents')->put($request->file('file'), 'supporting-documents');
+        $filePath = $request->file('file')->storeAs($media->id, $fileName, 'supporting-documents');
+        //dd($request);
+        /*$sanitized = $request->getSanitized();
+        //$fileName = time() . '_' . $sanitized->file->getClientOriginalName();
+        //$filePath = $sanitized->file('file')->storeAs('uploads', $fileName, 'public');
+        dd($sanitized);
         $sanitized['document_id'] = $request->getDocumentId();
         $sanitized['received_at'] = date('Y-m-d h:i:s');
 
-        $applicantDocument = ApplicantDocument::create($sanitized);
+        $applicantDocument = ApplicantDocument::create($sanitized);*/
 
         if ($request->ajax()) {
             return ['redirect' => url('home'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
