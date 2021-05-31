@@ -355,9 +355,13 @@ Route::get('/{applicant}/editconyuge', 'HomeController@editconyuge');
 Route::post('/{applicant}/update', 'HomeController@update');
 Route::post('/{applicant}/updateconyuge', 'HomeController@updateconyuge');
 
-
+//Documentos
 Route::get('/documents/create/{id}/{type}', 'HomeController@documentCreate');
 Route::post('/documents/create/{id}/{type}', 'HomeController@storeApplicantDocument');
+Route::get('/getDocuments', 'HomeController@getDocuments');
+//Borrar Documentos
+Route::delete('delete/{document}', 'HomeController@destroy');
+
 Route::get('/transition', 'HomeController@transition');
 Route::get('/transitionsave', 'HomeController@storeTransition');
 

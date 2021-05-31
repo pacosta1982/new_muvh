@@ -78,6 +78,35 @@ class HomeController extends Controller
         return view('home', compact('applicant', 'techDocuments', 'conyuge'));
     }
 
+    public function getDocuments(Request $request)
+    {
+
+        $applicant = Applicant::where('created_by', Auth::user()->id)
+            ->where('parent_applicant', null)
+            ->first();
+        $applicantID = $applicant->id;
+        $techDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+            $request,
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
+            ['applicant_documents.id', 'document_types.name'],
+            function ($query) use ($applicantID) {
+                $query
+                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                    ->where('applicant_documents.applicant_id', '=', $applicantID);
+                //->where('document_types.type', '=', $documentType);
+            }
+        );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $techDocuments->pluck('id')
+                ];
+            }
+            return ['data' => $techDocuments];
+        }
+    }
+
 
     public function create()
     {
@@ -372,6 +401,16 @@ class HomeController extends Controller
         //dd($used);
 
         return view('transition', compact('applicant', 'conyuge', 'used', 'contact'));
+    }
+
+    public function destroy($id)
+    {
+        $doc = ApplicantDocument::find($id);
+        if ($doc->delete()) {
+            return response(['message' => trans('brackets/admin-ui::admin.operation.succeeded')]);
+        } else {
+            return response(['message' => trans('brackets/admin-ui::admin.operation.error')]);
+        }
     }
 
     public function storeTransition()

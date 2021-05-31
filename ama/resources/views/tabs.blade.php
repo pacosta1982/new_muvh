@@ -83,7 +83,7 @@
 
   <applicant-document-listing
   :data="{{ $techDocuments->toJson() }}"
-  :url="'{{ url('documents/'.$applicant->id.'/'.'S') }}'"
+  :url="'{{ url('getDocuments/') }}'"
   inline-template>
 
   <div class="row">
@@ -161,7 +161,7 @@
                                           </div>
                                       </template>
                                       @if ( $applicant->statuses->status->id == 1 )
-                                      <form class="col" @submit.prevent="deleteItem(item.resource_url)">
+                                      <form class="col" @submit.prevent="deleteDocument(item.id)">
                                           <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
                                       </form>
                                       @endif
