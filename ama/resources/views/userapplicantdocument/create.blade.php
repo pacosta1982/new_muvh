@@ -7,12 +7,18 @@
     <div class="container-xl">
         <div class="card">
 
+
             <form action="{{ url('documents/create/'.$applicantID.'/'.$type) }}" class="form-horizontal form-create"  method="post" enctype="multipart/form-data">
             <div class="card-header">
                 <i class="fa fa-plus"></i> {{ trans('admin.applicant-document.actions.create') }}
             </div>
             @csrf
             <div class="card-body">
+                <div class="alert alert-success">
+                <ul>
+                    <li>Solo es necesario subir fotos de las cédulas y en el caso del documento de la tenencia subir foto de la portada del mismo.</li>
+                </ul>
+            </div>
                 @if (count($errors) > 0)
                 <div class="alert alert-danger">
                     <ul>
