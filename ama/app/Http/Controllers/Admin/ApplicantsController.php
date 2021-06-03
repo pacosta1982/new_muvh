@@ -74,14 +74,15 @@ class ApplicantsController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'names', 'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity'],
+            ['id', 'names', 'last_names', 'government_id', 'city_id', 'monthly_income'],
 
             // set columns to searchIn
-            ['id', 'names', 'last_names', 'government_id', 'city_id',  'construction_entity', 'financial_entity'],
+            ['id', 'names', 'last_names', 'government_id', 'city_id'],
             function ($query) use ($financialEntity, $constructionEntity, $roles) {
-                $query->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 14)->pluck('applicant_id')->toArray())
+                $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
                     ->whereNull('applicants.parent_applicant')
-                    ->with('financial', 'construction');
+                    ->whereNotNull('applicants.created_by');
+                //->with('financial', 'construction');
                 /*$query
                     ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
                     (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
