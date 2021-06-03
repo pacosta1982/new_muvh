@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Models\Applicant;
+use App\Models\ApplicantStatus;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
@@ -15,7 +16,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
     public function collection()
     {
 
-        return Applicant::selectRaw('applicants.id as id,
+        return Applicant::/*selectRaw('applicants.id as id,
                     applicants.names as names,
                     applicants.last_names as last_names,applicants.
                     government_id as government_id,
@@ -24,9 +25,12 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
                     coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
                     inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
                     where beneficiaries.parent_applicant = applicants.id and compute_income = true ) + coalesce(applicants.monthly_income,0),0) as total_monthly_income
-                    ')
-            ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
-            ->whereNull('applicants.parent_applicant')->get();
+                    ')*/
+            //->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
+            whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
+            ->whereNull('applicants.parent_applicant')
+            ->whereNotNull('applicants.created_by')
+            ->get();
     }
 
     public function headings(): array
@@ -54,9 +58,9 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             $applicant->names,
             $applicant->last_names,
             $applicant->government_id,
-            $applicant->city_name,
-            $applicant->total_beneficiaries,
-            $applicant->total_monthly_income,
+            $applicant->city->name,
+            $applicant->beneficiaries->count() + 1,
+            $applicant->monthly_income + ($applicant->conyuge ? $applicant->conyuge->monthly_income : 0),
         ];
     }
 }
