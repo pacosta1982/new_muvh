@@ -25,9 +25,7 @@
        
             <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }} </h3>
 
-            <h3>Estado: {{$statename }} 
-              
-                </h3>
+            <h3>Estado: {{$statename }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalCenter" >Cambiar Estado</button> </h3>
 
              
                       

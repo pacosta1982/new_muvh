@@ -130564,6 +130564,8 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
 /* harmony import */ var vue_chartjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue-chartjs */ "./node_modules/vue-chartjs/es/index.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_2__);
 
 Vue.component('applicant-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
@@ -130858,7 +130860,7 @@ Vue.component('applicant-question-form', {
       if (newArray.length > 0) {
         if (!!newArray[0].received_at) {
           var date = newArray[0].received_at.split(' ');
-          date = moment(date[0], "YYYY-MM-DD").format('YYYY-MM-DD');
+          date = moment__WEBPACK_IMPORTED_MODULE_2___default()(date[0], "YYYY-MM-DD").format('YYYY-MM-DD');
           return date;
         }
       }
@@ -131112,6 +131114,12 @@ Vue.component('line-chart-atc', {
 
       }]
     }, this.options);
+  }
+});
+
+Vue.filter('formatDate', function (value) {
+  if (value) {
+    return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('MM/DD/YYYY hh:mm');
   }
 });
 
@@ -131761,6 +131769,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _financial_entity__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./financial-entity */ "./resources/js/admin/financial-entity/index.js");
 /* harmony import */ var _report__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./report */ "./resources/js/admin/report/index.js");
 /* harmony import */ var _tracking__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../tracking */ "./resources/js/tracking/index.js");
+/* harmony import */ var _applicant_user__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../applicant-user */ "./resources/js/applicant-user/index.js");
+
 
 
 
@@ -132297,6 +132307,138 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/status/Listing.js");
 /* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/status/Form.js");
 
+
+
+/***/ }),
+
+/***/ "./resources/js/applicant-user/Form.js":
+/*!*********************************************!*\
+  !*** ./resources/js/applicant-user/Form.js ***!
+  \*********************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _admin_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../admin/app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('applicantuser-form', {
+  mixins: [_admin_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['cities', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships', 'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl', 'showrelationships'],
+  data: function data() {
+    return {
+      form: {
+        names: '',
+        last_names: '',
+        birthdate: '',
+        gender: '',
+        nationality: '',
+        government_id: '',
+        marital_status: '',
+        pregnant: false,
+        pregnancy_due_date: null,
+        parent_applicant: null,
+        cadaster: '',
+        property_id: '',
+        occupation: '',
+        ruc: '',
+        monthly_income: '',
+        address: '',
+        neighborhood: '',
+        city: '',
+        educationlevel: '',
+        disease: '',
+        disability: '',
+        contactmethod: '',
+        applicantrelationship: '',
+        contactcomponents: []
+      },
+      datePickerConfig: {
+        dateFormat: 'Y-m-d',
+        altFormat: 'd-m-Y',
+        noCalendar: true
+      }
+    };
+  },
+  created: function created() {
+    if (typeof this.savedcontactmethods !== 'undefined') {
+      this.$set(this.form, 'contactcomponents', this.savedcontactmethods);
+    }
+
+    if (typeof this.form.contactcomponents == 'undefined' || this.form.contactcomponents.length === 0) {
+      this.$set(this.form, 'contactcomponents', [{
+        id: ''
+      }]);
+    }
+  },
+  methods: {
+    addNewContact: function addNewContact() {
+      this.form.contactcomponents.push(Vue.util.extend({}, this.form.contactcomponent));
+    },
+    deleteContact: function deleteContact(index) {
+      Vue["delete"](this.form.contactcomponents, index);
+    },
+    findData: function findData() {
+      var _this = this;
+
+      var loader = this.$loading.show({
+        canCancel: false
+      });
+      axios.get(this.form.government_id + '/hadbenefit').then(function (response) {
+        if (response.data.error === false) {
+          if (parseInt(response.data.message.cod) === 1) {
+            loader.hide();
+
+            _this.showModal();
+          }
+        } else {
+          _this.$notify({
+            type: 'error',
+            title: 'Error buscando beneficios',
+            text: response.data.message
+          });
+
+          loader.hide();
+        }
+      });
+      axios.get(this.form.government_id + '/identificaciones').then(function (response) {
+        loader.hide();
+
+        if (response.data.error === false) {
+          var data = response.data.message;
+          _this.form.names = data.nombres;
+          _this.form.last_names = data.apellido;
+          _this.form.gender = data.sexo;
+          _this.form.marital_status = data.estadoCivil.trim();
+          _this.form.nationality = data.nacionalidadBean;
+          var date = new Date(data.fechNacim);
+          _this.form.birthdate = date.toISOString().split('T')[0];
+        } else {
+          _this.$notify({
+            type: 'error',
+            title: 'Error buscando datos',
+            text: response.data.message
+          });
+
+          loader.hide();
+        }
+      });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/applicant-user/index.js":
+/*!**********************************************!*\
+  !*** ./resources/js/applicant-user/index.js ***!
+  \**********************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Form */ "./resources/js/applicant-user/Form.js");
 
 
 /***/ }),

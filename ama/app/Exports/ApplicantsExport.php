@@ -20,6 +20,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
                     applicants.last_names as last_names,applicants.
                     government_id as government_id,
                     cities.name as city_name,
+                    (select description from applicant_contact_methods a where a.contact_method_id=1 and applicant_id = applicants.id ) as phone,
                     coalesce((select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ),0)::numeric as total_beneficiaries,
                     coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
                     inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
@@ -37,6 +38,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             'Apellidos',
             'Documento',
             'Ciudad',
+            'Telefono',
             'Beneficiarios',
             'Ingreso Familiar',
         ];
@@ -55,6 +57,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             $applicant->last_names,
             $applicant->government_id,
             $applicant->city_name,
+            $applicant->phone,
             $applicant->total_beneficiaries,
             $applicant->total_monthly_income,
         ];

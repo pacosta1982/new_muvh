@@ -74,7 +74,7 @@ class ApplicantsController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'names', 'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity'],
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
 
             // set columns to searchIn
             ['id', 'names','last_names','government_id', 'city_id',  'construction_entity', 'financial_entity'],

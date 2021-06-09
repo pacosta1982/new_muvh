@@ -67,6 +67,8 @@
                                         <th is='sortable' :column="'centityname'">{{ trans('admin.applicant.columns.construction_entity') }}</th>
                                         @endif
                                         <th is='sortable' :column="'applicant_status'" style="text-align: center">{{ trans('admin.applicant.columns.applicant_status') }}</th>
+                                        <th is='sortable' :column="'created_at'" style="text-align: center">{{ trans('admin.applicant.columns.create_at') }}</th>
+                                        <th is='sortable' :column="'created_at'" style="text-align: center">{{ trans('admin.applicant.columns.dias') }}</th>
 
                                         <th></th>
                                     </tr>
@@ -102,6 +104,8 @@
                                         <td v-tooltip="item.construction.name">@{{ item.construction.name ? item.construction.name : '' | limitCharecters(10) }}</td>
                                         @endif
                                         <td style="text-align: center">@{{ item.statuses.status.name }}</td>
+                                        <td style="text-align: center">@{{ item.created_at| formatDate }}</td>
+                                        
                                         <td>
                                             <div class="row no-gutters">
                                                 <div class="col-auto">
