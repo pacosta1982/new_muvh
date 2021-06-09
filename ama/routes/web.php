@@ -326,6 +326,19 @@ Route::get('/application-tracking', 'TrackingController@index')->name('tracking'
 Route::get('auth/google', 'LoginController@redirectToGoogle')->name('auth.google');
 Route::get('auth/google/callback', 'LoginController@handleGoogleCallback');
 
+//facebook login
+Route::get('/redirectfb', 'SocialAuthFacebookController@redirect');
+Route::get('/callbackfb', 'SocialAuthFacebookController@callback');
+
+//politica
+Route::get('policy', function () {
+    return view('policy');
+});
+
+Route::get('terms', function () {
+    return view('terms');
+});
+
 Auth::routes();
 
 Route::get('/home', 'HomeController@index');
@@ -341,11 +354,19 @@ Route::get('/{applicant}/editconyuge', 'HomeController@editconyuge');
 Route::post('/{applicant}/update', 'HomeController@update');
 Route::post('/{applicant}/updateconyuge', 'HomeController@updateconyuge');
 
-
+//Documentos
 Route::get('/documents/create/{id}/{type}', 'HomeController@documentCreate');
 Route::post('/documents/create/{id}/{type}', 'HomeController@storeApplicantDocument');
+Route::get('/getDocuments', 'HomeController@getDocuments');
+//Borrar Documentos
+Route::delete('delete/{document}', 'HomeController@destroy');
+
 Route::get('/transition', 'HomeController@transition');
 Route::get('/transitionsave', 'HomeController@storeTransition');
 
 Route::get('/{id}/hadbenefit', 'Admin\ApplicantsController@hadBenefit');
 Route::get('/{id}/identificaciones', 'Admin\ApplicantsController@getIdentificaciones');
+
+
+//Mail
+Route::get('mail/send', 'MailController@send');

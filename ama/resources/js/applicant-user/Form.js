@@ -2,8 +2,8 @@ import AppForm from '../admin/app-components/Form/AppForm';
 
 Vue.component('applicantuser-form', {
     mixins: [AppForm],
-    props: ['cities', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships',
-            'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl','showrelationships'
+    props: ['cities', 'educationlevels', 'diseases', 'disabilities', 'applicantrelationships',
+            'saveddiseases', 'saveddisabilities', 'phonenumber', 'finddataurl','showrelationships'
     ],
     data: function() {
         return {
@@ -31,7 +31,8 @@ Vue.component('applicantuser-form', {
                 disability: '',
                 contactmethod: '',
                 applicantrelationship: '',
-                contactcomponents: [],
+                phone: '',
+
 
             },
             datePickerConfig: {
@@ -42,18 +43,7 @@ Vue.component('applicantuser-form', {
 
         }
     },
-    created: function () {
 
-        if(typeof this.savedcontactmethods !== 'undefined') {
-            this.$set(this.form, 'contactcomponents', this.savedcontactmethods)
-        }
-
-
-        if(typeof this.form.contactcomponents == 'undefined' || this.form.contactcomponents.length === 0 ){
-            this.$set(this.form, 'contactcomponents', [{ id:''}])
-        }
-
-    },
     methods: {
         addNewContact: function () {
             this.form.contactcomponents.push(Vue.util.extend({}, this.form.contactcomponent))
@@ -87,7 +77,7 @@ Vue.component('applicantuser-form', {
                         var data = response.data.message;
                         this.form.names = data.nombres;
                         this.form.last_names = data.apellido;
-                        this.form.gender = data.sexo;
+                        //this.form.gender = data.sexo;
                         this.form.marital_status = data.estadoCivil.trim()  ;
                         this.form.nationality = data.nacionalidadBean;
                         var date = new Date(data.fechNacim);

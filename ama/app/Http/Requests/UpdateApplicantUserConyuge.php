@@ -30,7 +30,7 @@ class UpdateApplicantUserConyuge extends FormRequest
             'names' => ['required', 'string'],
             'last_names' => ['required', 'string'],
             'birthdate'  => ['required', 'date'],
-            'gender' => ['required', 'string'],
+            //'gender' => ['required', 'string'],
             'nationality' => ['required', 'string'],
             'government_id' => ['required', 'string'],
             'monthly_income' => ['required'],
@@ -60,7 +60,7 @@ class UpdateApplicantUserConyuge extends FormRequest
             'names.required' => 'Debe cargar el nombre de la persona.',
             'last_names.required' => 'Debe cargar el apellido de la persona.',
             'nationality.required' => 'Debe cargar la nacionalidad de la persona.',
-            'gender.required' => 'Debe cargar el genero de la persona.',
+            //'gender.required' => 'Debe cargar el genero de la persona.',
             'birthdate.required' => 'Debe cargar la fecha de nacimiento',
 
 

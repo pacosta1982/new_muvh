@@ -1,5 +1,14 @@
 @if ( $applicant->statuses->status->id == 1 )
-<a href="/transition" class="btn btn-block bg-warning" type="button"> <strong><i class="fa fa-paper-plane"></i> Enviar Postulación</strong></a>
+    @if ( count($techDocuments) > 1 )
+        <a href="/transition" class="btn btn-block bg-warning" type="button"> <strong><i class="fa fa-paper-plane"></i> Enviar Postulación</strong></a>
+    @else
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>Importante!</strong> Tienes documentos pendientes de carga.
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    @endif
 @else
 <div class="alert alert-info alert-dismissible fade show" role="alert">
     La Postulación se encuentra en el estado: <strong> {{ $applicant->statuses->status->name }} </strong>
@@ -74,7 +83,7 @@
 
   <applicant-document-listing
   :data="{{ $techDocuments->toJson() }}"
-  :url="'{{ url('documents/'.$applicant->id.'/'.'S') }}'"
+  :url="'{{ url('getDocuments/') }}'"
   inline-template>
 
   <div class="row">
@@ -152,7 +161,7 @@
                                           </div>
                                       </template>
                                       @if ( $applicant->statuses->status->id == 1 )
-                                      <form class="col" @submit.prevent="deleteItem(item.resource_url)">
+                                      <form class="col" @submit.prevent="deleteDocument(item.id)">
                                           <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
                                       </form>
                                       @endif

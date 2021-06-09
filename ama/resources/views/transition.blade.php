@@ -6,7 +6,7 @@
 
 
 <div class="alert alert-danger alert-dismissible fade show" role="alert">
-    <strong>Importante!</strong> Una vez enviado ya no podras modificar los datos de postulación.
+    <strong>Importante!</strong> Una vez enviado ya no podrás modificar los datos de postulación.
     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
       <span aria-hidden="true">&times;</span>
     </button>

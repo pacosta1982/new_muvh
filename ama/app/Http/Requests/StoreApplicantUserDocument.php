@@ -26,9 +26,11 @@ class StoreApplicantUserDocument extends FormRequest
     public function rules(): array
     {
         return [
-            'applicant_id' => ['required'],
+            //'applicant_id' => ['required'],
             'document' => ['required'],
-            'received_at' => ['required'],
+            'file' => ['required'],
+            //'received_at' => ['required'],
+            //'required|mimes:csv,txt,xlx,xls,pdf|max:2048'
 
         ];
     }
@@ -42,10 +44,10 @@ class StoreApplicantUserDocument extends FormRequest
     }
 
     /**
-    * Modify input data
-    *
-    * @return array
-    */
+     * Modify input data
+     *
+     * @return array
+     */
     public function getSanitized(): array
     {
         $sanitized = $this->validated();
@@ -55,9 +57,13 @@ class StoreApplicantUserDocument extends FormRequest
         return $sanitized;
     }
     public function messages()
-{
-    return [
-        'received_at.required' => 'Es necesario agregar una fecha al subir un documento.'
-    ];
-}
+    {
+        return [
+            //'received_at.required' => 'Es necesario agregar una fecha al subir un documento.'
+            'document.required' => 'Es necesario seleccionar un documento.',
+            'file.required' => 'Seleccione el archivo a adjuntar',
+            'file.mimes' => 'Solo se permite imagenes y archivos PDF'
+
+        ];
+    }
 }

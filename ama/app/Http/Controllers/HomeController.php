@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Applicant;
 use App\Models\City;
+use App\Models\MediaDocument;
 use App\Models\EducationLevel;
 use App\Models\DocumentType;
 use App\Models\ApplicantDocument;
@@ -17,6 +18,10 @@ use App\Http\Requests\StoreApplicantUserDocument;
 use App\Http\Requests\StoreApplicantUserConyuge;
 use App\Http\Requests\UpdateApplicantUserConyuge;
 use App\Http\Requests\UpdateApplicantUser;
+use Illuminate\Support\Facades\Storage;
+
+use App\Mail\DemoEmail;
+use Illuminate\Support\Facades\Mail;
 
 
 use Brackets\AdminListing\Facades\AdminListing;
@@ -41,11 +46,14 @@ class HomeController extends Controller
     public function index(Request $request)
     {
 
-        $applicant = Applicant::where('created_by', Auth::user()->id)->first();
+        $applicant = Applicant::where('created_by', Auth::user()->id)
+            ->where('parent_applicant', null)
+            ->first();
+        //dd($applicant);
         if ($applicant) {
             $applicantID = $applicant->id;
 
-
+            //dd($applicant);
             $conyuge = Applicant::where('parent_applicant', $applicantID)
                 ->where('applicant_relationship', 1)
                 ->first();
@@ -70,29 +78,68 @@ class HomeController extends Controller
         return view('home', compact('applicant', 'techDocuments', 'conyuge'));
     }
 
+    public function getDocuments(Request $request)
+    {
+
+        $applicant = Applicant::where('created_by', Auth::user()->id)
+            ->where('parent_applicant', null)
+            ->first();
+        $applicantID = $applicant->id;
+        $techDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+            $request,
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
+            ['applicant_documents.id', 'document_types.name'],
+            function ($query) use ($applicantID) {
+                $query
+                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                    ->where('applicant_documents.applicant_id', '=', $applicantID);
+                //->where('document_types.type', '=', $documentType);
+            }
+        );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $techDocuments->pluck('id')
+                ];
+            }
+            return ['data' => $techDocuments];
+        }
+    }
+
 
     public function create()
     {
-        $cities = City::all();
+        $cities = City::whereNotIn('id', [160, 176, 163, 164, 165, 170, 175, 177, 178])
+            ->orderBy('name')
+            ->get();
+        //dd($cities);
+        //array_push($used, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24);
         $educationlevels = EducationLevel::all();
-        $contactmethods = ContactMethod::all();
-        return view('create', compact('cities', 'educationlevels', 'contactmethods'));
+        //$contactmethods = ContactMethod::all();
+        return view('create', compact('cities', 'educationlevels'));
     }
 
     public function store(StoreApplicantUser $request)
     {
 
+
         $sanitized = $request->getSanitized();
+
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
         $sanitized['created_by'] = Auth::user()->id;
         $sanitized['state_id'] = 11;
-        $contactmethods = $sanitized['contactcomponents'];
+        $celular = $request['phone'];
+        //$contactmethods = $sanitized['contactcomponents'];
+        //dd($celular);
+
+        //dd($sanitized);
 
         $applicant = Applicant::create($sanitized);
 
         if ($applicant) {
-            try {
+            /*try {
                 foreach ($contactmethods as $contactmethod) {
                     if (!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description']) > 0) {
                         ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
@@ -100,7 +147,13 @@ class HomeController extends Controller
                 }
             } catch (\Exception $exception) {
                 dd($exception->getMessage());
-            }
+            }*/
+
+            ApplicantContactMethod::create([
+                'applicant_id' => $applicant->id,
+                'contact_method_id' => 3,
+                'description' => $celular
+            ]);
 
             ApplicantStatus::create([
                 'applicant_id' => $applicant->id,
@@ -157,9 +210,12 @@ class HomeController extends Controller
 
         //$this->authorize('admin.applicant.edit', $applicant);
 
-        $cities = City::all();
+        $cities = City::whereNotIn('id', [160, 176, 163, 164, 165, 170, 175, 177, 178])
+            ->orderBy('name')
+            ->get();
+        //dd($cities);
         $educationlevels = EducationLevel::all();
-        $contactmethods = ContactMethod::all();
+        //$contactmethods = ContactMethod::all();
 
         $aux = [];
         foreach ($applicant->applicantContactMethods as $key => $method) {
@@ -168,12 +224,13 @@ class HomeController extends Controller
         }
         //dd($aux);
         $savedcontactmethods = $aux;
-
+        //dd($applicant->applicantGetCellphone->description);
+        $applicant['phone'] = $applicant->applicantGetCellphone->description ? $applicant->applicantGetCellphone->description : '';
         return view('edit', [
             'applicant' => $applicant,
             'cities' => $cities,
             'educationlevels' => $educationlevels,
-            'contactmethods' => $contactmethods,
+            //'contactmethods' => $contactmethods,
             'savedcontactmethods' => json_encode($savedcontactmethods),
         ]);
     }
@@ -202,17 +259,27 @@ class HomeController extends Controller
         //dd($sanitized);
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
-        $contactmethods = $sanitized['contactcomponents'];
+        $celular = $request['phone'];
+        //$contactmethods = $sanitized['contactcomponents'];
         //dd($sanitized);
 
-        ApplicantContactMethod::where('applicant_id', $applicant->id)->delete();
+        //ApplicantContactMethod::where('applicant_id', $applicant->id)->delete();
 
         if ($applicant->update($sanitized)) {
-            foreach ($contactmethods as $contactmethod) {
+
+            ApplicantContactMethod::where('applicant_id', $applicant->id)
+                ->where('contact_method_id', 3)
+                ->delete();
+            ApplicantContactMethod::create([
+                'applicant_id' => $applicant->id,
+                'contact_method_id' => 3,
+                'description' => $celular
+            ]);
+            /*foreach ($contactmethods as $contactmethod) {
                 if (!is_null($contactmethod['id']) && !is_null($contactmethod['description']) && strlen($contactmethod['description']) > 0) {
                     ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                 }
-            }
+            }*/
         }
 
 
@@ -252,10 +319,12 @@ class HomeController extends Controller
             ->where('applicant_id', '=', $applicantID)
             ->where('document_types.type', '=', $type)
             ->pluck('document_types.id')->toArray();
-
+        array_push($used, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24);
+        //dd($used);
 
 
         $documents = DocumentType::where('type', '=', $type)
+            //->whereNotIn('id', '5')
             ->whereNotIn('id', $used)->get();
 
         return view('userapplicantdocument.create', compact('applicantID', 'documents', 'type'));
@@ -264,11 +333,48 @@ class HomeController extends Controller
     public function storeApplicantDocument(StoreApplicantUserDocument $request, $id)
     {
 
-        $sanitized = $request->getSanitized();
+        //dd($request->input('document'));
 
+        $fileNameAux = date('Y-m-d h:i:s') . '-' . $id . '-' . $request->input('document'); //. '_' . $request->file->getClientOriginalName();
+        $extension = pathinfo($request->file->getClientOriginalName(), PATHINFO_EXTENSION);
+        $fileName = base64_encode($fileNameAux);
+
+        //dd($fileName . '.' . $extension);
+        $applicantDocument = ApplicantDocument::create([
+            'applicant_id' => $id,
+            'document_id' => $request->input('document'),
+            'received_at' => date('Y-m-d h:i:s')
+        ]);
+        $arr = array(
+            'name' => $request->file->getClientOriginalName(),
+            'file_name' => $request->file->getClientOriginalName(),
+        );
+        $arr_tojson = json_encode($arr);
+        $media = MediaDocument::create([
+            'model_type' => 'App\Models\ApplicantDocument',
+            'model_id' => $applicantDocument->id,
+            'collection_name' => 'supporting-documents',
+            'name' => $fileName,
+            'file_name' => $fileName . '.' . $extension,
+            'mime_type' => $request->file->getMimeType(),
+            'disk' => 'supporting-documents',
+            'size' => $request->file->getSize(),
+            'manipulations' => '[]',
+            'custom_properties' => $arr_tojson,
+            'responsive_images' => '[]',
+            'order_column' => '1',
+        ]);
+        //Storage::disk('supporting-documents')->put($request->file('file'), 'supporting-documents');
+        $filePath = $request->file('file')->storeAs($media->id, $fileName . '.' . $extension, 'supporting-documents');
+        //dd($request);
+        /*$sanitized = $request->getSanitized();
+        //$fileName = time() . '_' . $sanitized->file->getClientOriginalName();
+        //$filePath = $sanitized->file('file')->storeAs('uploads', $fileName, 'public');
+        dd($sanitized);
         $sanitized['document_id'] = $request->getDocumentId();
+        $sanitized['received_at'] = date('Y-m-d h:i:s');
 
-        $applicantDocument = ApplicantDocument::create($sanitized);
+        $applicantDocument = ApplicantDocument::create($sanitized);*/
 
         if ($request->ajax()) {
             return ['redirect' => url('home'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
@@ -297,16 +403,46 @@ class HomeController extends Controller
         return view('transition', compact('applicant', 'conyuge', 'used', 'contact'));
     }
 
+    public function destroy($id)
+    {
+        $doc = ApplicantDocument::find($id);
+        if ($doc->delete()) {
+            return response(['message' => trans('brackets/admin-ui::admin.operation.succeeded')]);
+        } else {
+            return response(['message' => trans('brackets/admin-ui::admin.operation.error')]);
+        }
+    }
+
     public function storeTransition()
     {
 
         $applicant = Applicant::where('created_by', Auth::user()->id)->first();
+        $conyuge = Applicant::where('parent_applicant', $applicant->id)
+            ->where('applicant_relationship', 1)
+            ->first();
 
         ApplicantStatus::create([
             'applicant_id' => $applicant->id,
             'user_id' => Auth::user()->id,
             'status_id' => 3
         ]);
+
+
+
+        try {
+            $objDemo = new \stdClass();
+            $objDemo->demo_one = $applicant->names . ' ' . $applicant->last_names;
+            $objDemo->demo_two = $conyuge->names . ' ' . $conyuge->last_names;
+            $objDemo->sender = 'Equipo AMA';
+            $objDemo->receiver = 'Pedro Acosta';
+
+            //dd($objDemo);
+
+            Mail::to(Auth::user()->email)->send(new DemoEmail($objDemo));
+        } catch (\Throwable $th) {
+            //throw $th;
+            dd($th);
+        }
 
         return redirect('home');
     }
