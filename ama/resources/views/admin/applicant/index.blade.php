@@ -68,7 +68,7 @@
                                         @endif
                                         <th is='sortable' :column="'applicant_status'" style="text-align: center">{{ trans('admin.applicant.columns.applicant_status') }}</th>
                                         <th is='sortable' :column="'created_at'" style="text-align: center">{{ trans('admin.applicant.columns.create_at') }}</th>
-                                        <th is='sortable' :column="'created_at'" style="text-align: center">{{ trans('admin.applicant.columns.dias') }}</th>
+                                      
 
                                         <th></th>
                                     </tr>
@@ -114,6 +114,9 @@
                                                 <form class="col" @submit.prevent="deleteItem(item.resource_url)">
                                                     <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
                                                 </form>
+                                                <div class="col-auto">
+                                                    <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/print'" title="{{ trans('brackets/admin-ui::admin.btn.print') }}" role="button"><i class="fa fa-print"></i></a>
+                                                </div>
                                             </div>
                                         </td>
                                     </tr>
