@@ -130475,7 +130475,58 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
 
 Vue.component('applicant-document-listing', {
-  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['url'],
+  methods: {
+    deleteDocument: function deleteDocument(urldelete) {
+      var _this10 = this;
+
+      this.deleteItemDocument(urldelete); //console.log(urldelete);
+
+      /*const article = { title: "Vue POST Request Example" };
+      axios.post(this.url, article)
+          .then(response => this.articleId = response.data.id)
+          .catch(error => {
+          this.errorMessage = error.message;
+          console.error("There was an error!", error);
+          });*/
+      //.then(response => this.articleId = response.data.id);
+      //location.reload();
+    },
+    deleteItemDocument: function deleteItem(url) {
+      var _this7 = this;
+
+      this.$modal.show('dialog', {
+        title: 'Atención!',
+        text: 'Realmente quieres eliminar este elemento?',
+        buttons: [{
+          title: 'No, cancelar.'
+        }, {
+          title: '<span class="btn-dialog btn-danger">Si, borrar.<span>',
+          handler: function handler() {
+            _this7.$modal.hide('dialog');
+
+            axios["delete"]('delete/' + url).then(function (response) {
+              //console.log(url);
+              _this7.loadData();
+
+              _this7.$notify({
+                type: 'success',
+                title: 'Éxito!',
+                text: response.data.message ? response.data.message : 'Elemento eliminado con éxito.'
+              });
+            }, function (error) {
+              _this7.$notify({
+                type: 'error',
+                title: 'Error!',
+                text: error.response.data.message ? error.response.data.message : 'Un error ha ocurrido.'
+              });
+            });
+          }
+        }]
+      });
+    }
+  }
 });
 
 /***/ }),
@@ -132324,7 +132375,7 @@ __webpack_require__.r(__webpack_exports__);
 
 Vue.component('applicantuser-form', {
   mixins: [_admin_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ['cities', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships', 'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl', 'showrelationships'],
+  props: ['cities', 'educationlevels', 'diseases', 'disabilities', 'applicantrelationships', 'saveddiseases', 'saveddisabilities', 'phonenumber', 'finddataurl', 'showrelationships'],
   data: function data() {
     return {
       form: {
@@ -132351,7 +132402,7 @@ Vue.component('applicantuser-form', {
         disability: '',
         contactmethod: '',
         applicantrelationship: '',
-        contactcomponents: []
+        phone: ''
       },
       datePickerConfig: {
         dateFormat: 'Y-m-d',
@@ -132359,17 +132410,6 @@ Vue.component('applicantuser-form', {
         noCalendar: true
       }
     };
-  },
-  created: function created() {
-    if (typeof this.savedcontactmethods !== 'undefined') {
-      this.$set(this.form, 'contactcomponents', this.savedcontactmethods);
-    }
-
-    if (typeof this.form.contactcomponents == 'undefined' || this.form.contactcomponents.length === 0) {
-      this.$set(this.form, 'contactcomponents', [{
-        id: ''
-      }]);
-    }
   },
   methods: {
     addNewContact: function addNewContact() {
@@ -132407,8 +132447,8 @@ Vue.component('applicantuser-form', {
         if (response.data.error === false) {
           var data = response.data.message;
           _this.form.names = data.nombres;
-          _this.form.last_names = data.apellido;
-          _this.form.gender = data.sexo;
+          _this.form.last_names = data.apellido; //this.form.gender = data.sexo;
+
           _this.form.marital_status = data.estadoCivil.trim();
           _this.form.nationality = data.nacionalidadBean;
           var date = new Date(data.fechNacim);

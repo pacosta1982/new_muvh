@@ -30,7 +30,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             //->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
             whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
             ->whereNull('applicants.parent_applicant')
-            ->whereNotNull('applicants.created_by')
+            //->whereNotNull('applicants.created_by')
             ->get();
     }
 
@@ -55,15 +55,20 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
      */
     public function map($applicant): array
     {
+        
         return [
             $applicant->id,
             $applicant->names,
             $applicant->last_names,
             $applicant->government_id,
             $applicant->city_name,
-            $applicant->phone,
-            $applicant->total_beneficiaries,
-            $applicant->total_monthly_income,
+            $applicant->applicantGetCellphone ? $applicant->applicantGetCellphone->description:'',
+            $applicant->beneficiaries->count()+1 ,
+            intval($applicant->monthly_income) + 
+            ($applicant->conyuge ? 
+            intval($applicant->conyuge->monthly_income):
+            intval($applicant->monthly_income)),
+            // (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0)
         ];
     }
 }

@@ -23,8 +23,12 @@ function imprim2(){
 </head>
 <body>
     <button type="button" onclick="javascript:imprim2();">Imprimir</button>
+   <div id="muestra">
+
+
+    
    
-    <table id="muestra"  style="border: solid 1px  ">
+    <table style="border: solid 1px  ">
         <tbody>
             <tr>
                 <th colspan="3">
@@ -60,7 +64,7 @@ function imprim2(){
         </tr>
         </tbody>
         </table>
-    
+    </div>
     
 </body>
 </html>
