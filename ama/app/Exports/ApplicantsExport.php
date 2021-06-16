@@ -61,7 +61,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             $applicant->names,
             $applicant->last_names,
             $applicant->government_id,
-            $applicant->city_name,
+            $applicant->city->name,
             $applicant->applicantGetCellphone ? $applicant->applicantGetCellphone->description:'',
             $applicant->beneficiaries->count()+1 ,
             intval($applicant->monthly_income) + 
