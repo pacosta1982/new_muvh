@@ -385,7 +385,10 @@ class HomeController extends Controller
 
     public function transition()
     {
-        $applicant = Applicant::where('created_by', Auth::user()->id)->first();
+        $applicant = Applicant::where('created_by', Auth::user()->id)
+            ->where('parent_applicant', null)
+            ->first();
+        //dd($applicant);
         $applicantID = $applicant->id;
         $conyuge = Applicant::where('parent_applicant', $applicantID)
             ->where('applicant_relationship', 1)
@@ -416,7 +419,9 @@ class HomeController extends Controller
     public function storeTransition()
     {
 
-        $applicant = Applicant::where('created_by', Auth::user()->id)->first();
+        $applicant = Applicant::where('created_by', Auth::user()->id)
+            ->where('parent_applicant', null)
+            ->first();
         $conyuge = Applicant::where('parent_applicant', $applicant->id)
             ->where('applicant_relationship', 1)
             ->first();
