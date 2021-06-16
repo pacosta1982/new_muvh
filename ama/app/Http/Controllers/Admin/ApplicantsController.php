@@ -74,14 +74,14 @@ class ApplicantsController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'names', 'last_names', 'government_id', 'city_id', 'monthly_income'],
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
 
             // set columns to searchIn
             ['id', 'names', 'last_names', 'government_id', 'city_id'],
             function ($query) use ($financialEntity, $constructionEntity, $roles) {
                 $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
                     ->whereNull('applicants.parent_applicant')
-                    ->whereNotNull('applicants.created_by');
+                    ->whereNotNull('applicants.created_at');
                 //->with('financial', 'construction');
                 /*$query
                     ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
@@ -1262,4 +1262,141 @@ class ApplicantsController extends Controller
 
         // return view('admin.applicant-document.index', ['data' => $data]);
     }
+    public function print(Applicant $applicant, Request $request)
+    {
+
+        $this->authorize('admin.applicant.edit', $applicant);
+
+        $cities = City::all();
+        $educationlevels = EducationLevel::all();
+        $diseases = Disease::all();
+        $disabilities = Disability::all();
+        $contactmethods = ContactMethod::all();
+        $atcs = ConstructionEntity::all();
+        $coops = FinancialEntity::all();
+        $status_id = ApplicantStatus::where('applicant_id', '=', $applicant->id)->max('status_id');
+        $statu = Status::where('id', '=', $status_id)->pluck('name');
+
+        $aux = [];
+        foreach ($applicant->applicantDiseases as $key => $disease) {
+            $aux[$key]['id'] = $disease->disease->toArray();
+        }
+        $saveddiseases = $aux;
+
+        $aux = [];
+        foreach ($applicant->applicantDisabilities as $key => $disability) {
+            $aux[$key]['id'] = $disability->disability->toArray();
+        }
+        $saveddisabilities = $aux;
+
+        $aux = [];
+        foreach ($applicant->applicantContactMethods as $key => $method) {
+            $aux[$key]['id'] = $method->contactMethod->toArray();
+            $aux[$key]['description'] = $method->toArray()['description'];
+        }
+        $savedcontactmethods = $aux;
+
+        $questionnaireID = 1;
+        $questions = QuestionnaireTemplate::where('id', $questionnaireID)->with('questionnaireTemplateQuestions')->get();
+        $answers = collect([]);
+        if ($questions->count() > 0) {
+            $answers = ApplicantAnswer::where('applicant_id', $applicant->id)->where('questionnaire_template_id', $questionnaireID)->get();
+        }
+
+        $questionnaireID = 2;
+        $questions2 = QuestionnaireTemplate::where('id', $questionnaireID)->with('questionnaireTemplateQuestions')->get();
+        $answers2 = collect([]);
+        if ($questions2->count() > 0) {
+            $answers2 = ApplicantAnswer::where('applicant_id', $applicant->id)->where('questionnaire_template_id', $questionnaireID)->get();
+        }
+
+        $applicantID = $applicant->id;
+        $documentType = 'S';
+
+        $socialDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+            $request,
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
+            ['applicant_documents.id', 'document_types.name'],
+            function ($query) use ($applicantID, $documentType) {
+                $query
+                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                    ->where('applicant_documents.applicant_id', '=', $applicantID)
+                    ->where('document_types.type', '=', $documentType);
+            }
+        );
+
+        $documentType = 'F';
+
+        $finDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+            $request,
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
+            ['applicant_documents.id', 'document_types.name'],
+            function ($query) use ($applicantID, $documentType) {
+                $query
+                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                    ->where('applicant_documents.applicant_id', '=', $applicantID)
+                    ->where('document_types.type', '=', $documentType);
+            }
+        );
+
+        $documentType = 'T';
+
+        $techDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+            $request,
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
+            ['applicant_documents.id', 'document_types.name'],
+            function ($query) use ($applicantID, $documentType) {
+                $query
+                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                    ->where('applicant_documents.applicant_id', '=', $applicantID)
+                    ->where('document_types.type', '=', $documentType);
+            }
+        );
+
+        // create and AdminListing instance for a specific model and
+        $beneficiaries = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+            // set columns to query
+            ['applicants.id', 'names', 'last_names', 'government_id', 'monthly_income', 'applicant_relationship'],
+            // set columns to searchIn
+            ['applicants.id', 'names', 'last_names', 'government_id', 'applicant_relationships.name'],
+            function ($query) use ($applicantID) {
+                $query
+                    ->leftJoin('applicant_relationships', 'applicant_relationship', '=', 'applicant_relationships.id')
+                    ->where('parent_applicant', '=', $applicantID);
+            }
+        );
+        $confirm = new Collection([
+            ['id' => '1', 'descri' => 'Aprobado'],
+            ['id' => '2', 'descri' => 'Pendiente'],
+            ['id' => '3', 'descri' => 'Inactivar']
+
+        ]);
+        //dd($statu);
+        return view('admin.applicant.print', [
+            'applicant' => $applicant,
+            'educationlevels' => $educationlevels,
+            'diseases' => $diseases,
+            'disabilities' => $disabilities,
+            'contactmethods' => $contactmethods,
+            'cities' => $cities,
+            'atcs' => $atcs,
+            'coops' => json_decode($coops),
+            'saveddiseases' => json_encode($saveddiseases),
+            'saveddisabilities' => json_encode($saveddisabilities),
+            'savedcontactmethods' => json_encode($savedcontactmethods),
+            'questions' => $questions,
+            'answers' => $answers,
+            'questions2' => $questions2,
+            'answers2' => $answers2,
+            'socialDocuments' => $socialDocuments,
+            'finDocuments' => $finDocuments,
+            'techDocuments' => $techDocuments,
+            'beneficiaries' => $beneficiaries,
+            'statuse' => $statu,
+            'confirmations' => json_encode($confirm),
+        ]);
+    }
+
 }

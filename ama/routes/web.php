@@ -17,6 +17,7 @@ Route::get('/', function () {
 
 Auth::routes();
 
+
 Route::get('/home', 'HomeController@index')->name('home');
 
 
@@ -209,15 +210,16 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/{applicant}/create-beneficiary',              'ApplicantsController@storeBeneficiary')->name('store-beneficiary');
             Route::get('/{applicant}/edit-beneficiary/{beneficiary}',   'ApplicantsController@editBeneficiary')->name('edit-beneficiary');
             Route::post('/{applicant}/edit-beneficiary/{beneficiary}',  'ApplicantsController@updateBeneficiary')->name('update-beneficiary');
-
+            
             Route::post('/{applicant}/applicants-questionnaire/{template}',        'ApplicantsController@questionnaire');
-
+            
             Route::post('/bulk-destroy',                                'ApplicantsController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{applicant}',                                 'ApplicantsController@update')->name('update');
             Route::delete('/{applicant}',                               'ApplicantsController@destroy')->name('destroy');
             Route::get('/{id}/identificaciones',                        'ApplicantsController@getIdentificaciones')->name('identificaciones');
             Route::get('/{id}/hadbenefit',                              'ApplicantsController@hadBenefit')->name('hadbenefit');
-
+            Route::get('/{applicant}/print',                             'ApplicantsController@print')->name('print');
+            
             Route::post('/{applicant}/confirm-copp',                            'ApplicantsController@confirmCoop');
             Route::post('/{applicant}/confirm-ama',                            'ApplicantsController@confirmAma');
             Route::post('/{applicant}/confirm-atc',                            'ApplicantsController@confirmAtc');
@@ -322,9 +324,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 });
 
 Route::get('/application-tracking', 'TrackingController@index')->name('tracking');
-
-//Gmail Login
-Route::get('auth/google', 'LoginController@redirectToGoogle');
+Route::get('auth/google', 'LoginController@redirectToGoogle')->name('auth.google');
 Route::get('auth/google/callback', 'LoginController@handleGoogleCallback');
 
 //facebook login

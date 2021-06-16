@@ -21,6 +21,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
                     applicants.last_names as last_names,applicants.
                     government_id as government_id,
                     cities.name as city_name,
+                    (select description from applicant_contact_methods a where a.contact_method_id=1 and applicant_id = applicants.id ) as phone,
                     coalesce((select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ),0)::numeric as total_beneficiaries,
                     coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
                     inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
@@ -41,6 +42,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             'Apellidos',
             'Documento',
             'Ciudad',
+            'Telefono',
             'Beneficiarios',
             'Ingreso Familiar',
         ];
@@ -53,14 +55,20 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
      */
     public function map($applicant): array
     {
+        
         return [
             $applicant->id,
             $applicant->names,
             $applicant->last_names,
             $applicant->government_id,
-            $applicant->city->name,
-            $applicant->beneficiaries->count() + 1,
-            $applicant->monthly_income + ($applicant->conyuge ? $applicant->conyuge->monthly_income : 0),
+            $applicant->city_name,
+            $applicant->applicantGetCellphone ? $applicant->applicantGetCellphone->description:'',
+            $applicant->beneficiaries->count()+1 ,
+            intval($applicant->monthly_income) + 
+            ($applicant->conyuge ? 
+            intval($applicant->conyuge->monthly_income):
+            intval($applicant->monthly_income)),
+            // (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0)
         ];
     }
 }
