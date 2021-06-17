@@ -81,8 +81,8 @@ class ApplicantsController extends Controller
             function ($query) use ($financialEntity, $constructionEntity, $roles) {
                 $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
                     ->whereNull('applicants.parent_applicant')
-                    ->whereNotNull('applicants.created_at');
-                //->with('financial', 'construction');
+                    ->whereNotNull('applicants.created_by')->get();
+                //->with('financial', 'construction');            -
                 /*$query
                     ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
                     (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
