@@ -432,6 +432,8 @@ class HomeController extends Controller
             'status_id' => 3
         ]);
 
+        $receiver = Auth::user()->name;
+
 
 
         try {
@@ -439,7 +441,7 @@ class HomeController extends Controller
             $objDemo->demo_one = $applicant->names . ' ' . $applicant->last_names;
             $objDemo->demo_two = $conyuge->names . ' ' . $conyuge->last_names;
             $objDemo->sender = 'Equipo AMA';
-            $objDemo->receiver = 'Pedro Acosta';
+            $objDemo->receiver = $receiver;
 
             //dd($objDemo);
 
