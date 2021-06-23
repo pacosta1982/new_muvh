@@ -130620,7 +130620,7 @@ __webpack_require__.r(__webpack_exports__);
 
 Vue.component('applicant-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ['cities', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships', 'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl', 'showrelationships'],
+  props: ['cities', 'statusName', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships', 'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl', 'showrelationships'],
   data: function data() {
     return {
       form: {
@@ -130920,22 +130920,14 @@ Vue.component('applicant-question-form', {
     }
   }
 });
-Vue.component('confirm-coop-form', {
+Vue.component('form-status', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ['status', 'confirmations'],
   data: function data() {
     return {
-      form: {
-        statu: '',
-        confirmations: '',
-        motive: ''
-      }
+      form: {}
     };
   },
-  mounted: function mounted() {
-    //console.log(this.status[0].status['name']);
-    this.form.statu = this.status[0].status['name']; //this.form.names = data.nombres;
-  },
+  mounted: function mounted() {},
   methods: {
     onSuccess: function onSuccess(data) {
       if (data.notify) {
@@ -130944,11 +130936,11 @@ Vue.component('confirm-coop-form', {
           title: data.notify.title,
           text: data.notify.message
         });
-        $('#btn-coop').css({
+        $('#btn-status').css({
           'pointer-events': 'all'
         });
-        $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
-        $('#btn-coop').removeAttr("disabled");
+        $('#btn-status').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-status').removeAttr("disabled");
       } else if (data.redirect) {
         window.location.replace(data.redirect);
       }

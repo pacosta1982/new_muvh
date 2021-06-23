@@ -356,7 +356,8 @@ class ApplicantsController extends Controller
         $coops = FinancialEntity::all();
         $status_id = ApplicantStatus::where('applicant_id', '=', $applicant->id)->max('status_id');
         $statu = Status::where('id', '=', $status_id)->pluck('name');
-
+        $statuName = Status::all();
+        //dd($statuName);
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
             $aux[$key]['id'] = $disease->disease->toArray();
@@ -475,6 +476,7 @@ class ApplicantsController extends Controller
             'techDocuments' => $techDocuments,
             'beneficiaries' => $beneficiaries,
             'statuse' => $statu,
+            'statusName' => $statuName,
             'confirmations' => json_encode($confirm),
         ]);
     }
@@ -1063,7 +1065,7 @@ class ApplicantsController extends Controller
     public function declineAma(Applicant $applicant, Request $request)
     {
 
-
+        
         ApplicantStatus::create([
             'applicant_id' => $applicant->id,
             'user_id' => Auth::user()->id,
@@ -1077,6 +1079,25 @@ class ApplicantsController extends Controller
         }
 
         return redirect('admin/applicants');
+    }
+    public function formStatus (Applicant $applicant, Request $request)
+    {
+        //return ($request);
+
+        ApplicantStatus::create([
+            'applicant_id' => $applicant->id,
+            'user_id' => Auth::user()->id,
+            'status_id' => $request->status,
+            'description' => $request->obs
+
+        ]);
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+        //return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Estado Actualizado']];
+        return redirect('admin/applicants/'.$applicant->id.'/edit');
+        
     }
 
 

@@ -224,6 +224,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/{applicant}/confirm-ama',                            'ApplicantsController@confirmAma');
             Route::post('/{applicant}/confirm-atc',                            'ApplicantsController@confirmAtc');
             Route::post('/{applicant}/decline-ama',                            'ApplicantsController@declineAma');
+            Route::post('/{applicant}/form-status',                            'ApplicantsController@formStatus');
             Route::post('/{applicant}/assig-coop',                             'ApplicantsController@assigCoop');
         });
     });

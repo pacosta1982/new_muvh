@@ -2,7 +2,7 @@ import AppForm from '../app-components/Form/AppForm';
 
 Vue.component('applicant-form', {
     mixins: [AppForm],
-    props: ['cities', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships',
+    props: ['cities', 'statusName', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships',
             'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl','showrelationships'
     ],
     data: function() {
@@ -123,6 +123,7 @@ Vue.component('applicant-form', {
                 ]
             });
         },
+        
         findData: function () {
 
             let loader = this.$loading.show({
@@ -297,35 +298,28 @@ Vue.component('applicant-question-form', {
 
 });
 
-Vue.component('confirm-coop-form', {
+Vue.component('form-status', {
     mixins: [AppForm],
-    props: ['status', 'confirmations'],
+    
     data: function() {
         return {
             form: {
-                    statu: '',
-                    confirmations:'',
-                    motive:''
+             
             },
             
         }
     },
     mounted: function () {
-        //console.log(this.status[0].status['name']);
-        
-                this.form.statu= this.status[0].status['name'];
-                //this.form.names = data.nombres;
-           
-        
+     
     },
     methods: {
         onSuccess(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
                
-                $('#btn-coop').css({ 'pointer-events': 'all' });
-                $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
-                $('#btn-coop').removeAttr("disabled");
+                $('#btn-status').css({ 'pointer-events': 'all' });
+                $('#btn-status').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-status').removeAttr("disabled");
 
 
             } else if (data.redirect) {

@@ -25,10 +25,9 @@
        
             <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }} </h3>
 
-            <h3>Estado: {{$statename }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalCenter" >Cambiar Estado</button> </h3>
-
-             
-                      
+            <h3>Estado: {{$statename }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h3>
+       
+            
 
 
         </div>
@@ -39,7 +38,9 @@
                     :data = "{{ $applicant->toJson() }}"
 
                     :cities="{{$cities->toJson()}}"
+                    :cities="{{$cities->toJson()}}"
                     :educationlevels="{{$educationlevels->toJson()}}"
+                    :statusName="{{$statusName->toJson()}}"
 
                     :diseases="{{$diseases->toJson()}}"
                     :disabilities="{{$disabilities->toJson()}}"
@@ -913,25 +914,61 @@
     </div>
   </div>
 
-<!-- Modal Center-->
-<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
+
+<!-- modal status -->
+
+  <div class="modal fade" id="exampleModalLg" tabindex="-1" aria-labelledby="exampleModalLgLabel" style="display: none;" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLongTitle">Seleccione un estado y agregue un motivo</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                      <span aria-hidden="true">&times;</span>
+                                    </button>
+                                  </div>
+                            <center>
+                                  <form class="form-horizontal form-create" method="post" action="{{ url('admin/applicants/'.$applicant->id.'/form-status') }}">
+                                    <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
+                                    <div class="modal-body">
+                                            <div class="form-group col-sm-10">
+                                                <input type="hidden" name="applicants" value="{{$applicant->id}}">
+                                
+                                                <div class="form-floating">
+                                                
+                                                    <select  name="status" id="status" class="form-control form-control-success"  placeholder="{{ trans('admin.documents.actions.status')  }}">
+                                                            <option selected value="">Seleccione estados</option>
+                                                        @foreach ($statusName as $sn)
+                                                            <option value="{{$sn->id}}">{{$sn->name}}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    
+                                            </div>
+                                            
+                                        </div>
+                                        <div class="form-group col-sm-10">
+                                            <div class="form-floating">
+                                                <textarea class="form-control form-control-success" name="obs" rows="10" placeholder="Escriba un comentario por el cambio de estaod" id="floatingTextarea"></textarea>
+                                                
+                                            </div>
+                                                
+                                        </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                                    {{-- <button type="submit" class="btn btn-primary" >Guardar</button> --}}
+                                    <button id="btn-status" type="submit" class="btn btn-primary" :disabled="submiting">
+                                        <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                        {{ trans('brackets/admin-ui::admin.btn.save') }}
+                                    </button>
+                                </div>
+                                  </form>
+                                  </center>
+                          
+                            </div>
         </div>
-        <div class="modal-body">
-          ...
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Save changes</button>
-        </div>
-      </div>
     </div>
-  </div>
+            
+  
+
 
   @endsection
