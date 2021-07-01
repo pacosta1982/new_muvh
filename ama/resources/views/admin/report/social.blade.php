@@ -67,38 +67,42 @@
                                     <tr>
                                         <th is='sortable' :column="'id'">Nro</th>
                                         <th is='sortable' :column="'file_number'">Expediente</th>
-                                        <th is='sortable' :column="'admission_data'">Ingreso</th>
-                                        <th is='sortable' :column="'applicant_full_name'">Beneficiario</th>
+                                        <th is='sortable' :column="'created_at'">Ingreso</th>
+                                        <th is='sortable' :column="'names'">Beneficiario</th>
                                         <th is='sortable' :column="'government_id'">CI Nro</th>
                                         <th>Conyuge</th>
                                         <th>CI Nro</th>
                                         <th is='sortable' :column="'marital_status'">Estado Civil</th>
                                         <th is='sortable' :column="'address'">Dirección</th>
                                         <th is='sortable' :column="'neighborhood'">Barrio</th>
-                                        <th is='sortable' :column="'description'">Observacion</th>
-                                        <th is='sortable' :column="'total_monthly_income'">Ingreso</th>
-                                        <th is='sortable' :column="'centityname'">ATC</th>
-                                        <th is='sortable' :column="'fentityname'">Coop.</th>
-                                        <th is='sortable' :column="'city_name'">Ciudad</th>
+                                        <th is='sortable' :column="'status.name'">Status</th>
+                                        <th is='sortable' :column="'monthly_income'">Ingreso</th>
+                                        <th is='sortable' :column="'constuction.name'">ATC</th>
+                                        <th is='sortable' :column="'financial.name'">Coop .</th>
+                                        <th is='sortable' :column="'city.name'">Telefono</th>
+
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
                                         <td>@{{ item.id }}</td>
                                         <td>@{{ item.file_number }}</td>
-                                        <td>@{{ item.admission_data }}</td>
-                                        <td>@{{ item.applicant_full_name }}</td>
+                                        <td style="text-align: center">@{{ item.created_at| formatDate }}</td>
+                                        <td>@{{ item.names}}  @{{item.last_names}}</td>
                                         <td>@{{ item.government_id }}</td>
-                                        <td>@{{ item.spouse_data?(item.spouse_data.split('-'))[0]:'' }}</td>
-                                        <td>@{{ item.spouse_data?(item.spouse_data.split('-'))[1]:'' }}</td>
+                                        <td>@{{ item.conyuge ? item.conyuge.names : '' | limitCharecters(20) }}</td>
+                                        <td>@{{ item.conyuge ? item.conyuge.government_id : '' | limitCharecters(20) }}</td>
                                         <td>@{{ item.marital_status }}</td>
-                                        <td>@{{ item.address }}</td>
-                                        <td>@{{ item.neighborhood }}</td>
-                                        <td>@{{ item.description }}</td>
-                                        <td>@{{ item.total_monthly_income }}</td>
-                                        <td>@{{ item.centityname }}</td>
-                                        <td>@{{ item.fentityname }}</td>
-                                        <td>@{{ item.city_name }}</td>
+                                        <td>@{{ item.address ? item.address : ''  }}</td>
+                                        <td>@{{ item.neighborhood?item.neighborhood:'' }}</td>
+                                        <td style="text-align: center">@{{ item.statuses.status.name }}</td>
+                                        <td style="text-align: right">@{{ (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0) | numberFormat }}</td>
+                                        <td>@{{ item.financial.name }}</td>
+                                        <td>@{{ item.construction.name }}</td>
+                                        <
+                                        <td>@{{ item.applicant_get_cellphone?item.applicant_get_cellphone.description:'' }}</td>
+                                     {{--    <td>@{{ item }}</td> --}}
+
                                     </tr>
                                 </tbody>
                             </table>
