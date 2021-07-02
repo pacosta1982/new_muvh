@@ -35,7 +35,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
     {
         return [
             AfterSheet::class    => function(AfterSheet $event) {
-                $cellRange = 'A6:S6'; // All headers
+                $cellRange = 'A6:T6'; // All headers
                 $event->sheet->getDelegate()->getStyle($cellRange)->getFont()->setSize(12);
 
                 $event->sheet->getDelegate()->getStyle($cellRange)
@@ -53,7 +53,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
 
                 $lastRow = $event->sheet->getHighestRow();
 
-                $event->sheet->getDelegate()->getStyle('J6:S'.$lastRow)
+                $event->sheet->getDelegate()->getStyle('J6:T'.$lastRow)
                     ->getAlignment()->setWrapText(true);
 
                 $styleArray = array(
@@ -62,7 +62,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
                         'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
                     )
                 );
-                $event->sheet->getDelegate()->getStyle('A6:S'.$lastRow)->applyFromArray($styleArray);
+                $event->sheet->getDelegate()->getStyle('A6:T'.$lastRow)->applyFromArray($styleArray);
 
 
             },
@@ -119,6 +119,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
                     applicants.address as address, 
                     applicants.neighborhood as neighborhood,
                     applicants.receiving_file_date as  receiving_file_date,
+                    (select description from applicant_contact_methods WHERE applicant_id= applicants.id  ) as telefono,
                     (select ap.description from applicant_statuses ap where ap.applicant_id= applicants.id and  ap.status_id=1 ) as description,
                     (select  case when aa.answer = '1' then 'SI' else 'NO' end as social_evaluation
                     from applicant_answers aa 
@@ -164,6 +165,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
             'Calific. Social',
             'Fecha de asignacion ATC',
             'Observación',
+            'Telefono',
             'Ingreso',
         ];
 
@@ -194,6 +196,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
             $applicant->social_rating,
             $applicant->assignment_date,
             $applicant->description,
+            $applicant->telefono ? $applicant->telefono:'',
             $applicant->total_monthly_income,
         ];
     }
