@@ -37,6 +37,7 @@ use App\Models\FinancialEntity;
 use App\Models\QuestionnaireTemplate;
 use App\Models\QuestionnaireTemplateQuestion;
 use App\Models\Status;
+use App\Models\User;
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -53,6 +54,8 @@ use GuzzleHttp\Client;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpSpreadsheet\Calculation\Financial;
 use Illuminate\Support\Collection;
+use App\Mail\EmailStatus;
+use Illuminate\Support\Facades\Mail;
 
 
 class ApplicantsController extends Controller
@@ -1082,7 +1085,16 @@ class ApplicantsController extends Controller
     }
     public function formStatus (Applicant $applicant, Request $request)
     {
-        //return ($request);
+
+        $status = Status::where('id', $request->status)
+        ->first();
+        
+        
+        $user = User::where('id', $applicant->created_by)
+        ->first();
+        
+        return ($user);
+        
 
         ApplicantStatus::create([
             'applicant_id' => $applicant->id,
@@ -1091,6 +1103,25 @@ class ApplicantsController extends Controller
             'description' => $request->obs
 
         ]);
+    
+        $receiver = $user->name;
+        try {
+            $objDemo = new \stdClass();
+            $objDemo->name = $applicant->names . ' ' . $applicant->last_names;  
+            $objDemo->status = $status->name;
+            $objDemo->sender = 'Equipo AMA';
+            $objDemo->obs = $request->obs;
+            $objDemo->receiver = $receiver;
+            
+          
+
+            //dd($objDemo);
+
+            Mail::to($user->email)->send(new EmailStatus($objDemo));
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
