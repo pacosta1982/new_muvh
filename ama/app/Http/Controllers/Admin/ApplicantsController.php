@@ -1093,7 +1093,7 @@ class ApplicantsController extends Controller
         $user = User::where('id', $applicant->created_by)
         ->first();
         
-        return ($user);
+        //return ($user);
         
 
         ApplicantStatus::create([
@@ -1103,6 +1103,9 @@ class ApplicantsController extends Controller
             'description' => $request->obs
 
         ]);
+        if(!is_null($user)){
+
+       
     
         $receiver = $user->name;
         try {
@@ -1117,10 +1120,14 @@ class ApplicantsController extends Controller
 
             //dd($objDemo);
 
-            Mail::to($user->email)->send(new EmailStatus($objDemo));
+           Mail::to($user->email)->send(new EmailStatus($objDemo));
+           //return new EmailStatus($objDemo);
         } catch (\Throwable $th) {
-            //throw $th;
+            dd($th);
         }
+    }
+
+
 
 
         if ($request->ajax()) {
