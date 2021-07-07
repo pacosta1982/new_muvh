@@ -1,6 +1,8 @@
 /node_modules
 /public/hot
 /public/storage
+/public/js/admin.js
+composer.lock
 /storage/*.key
 /vendor
 .env

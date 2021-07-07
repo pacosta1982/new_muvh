@@ -165,5 +165,23 @@ return [
         ],
     ],
 
+    'status' => [
+        'title' => 'Statuses',
+
+        'actions' => [
+            'index' => 'Statuses',
+            'create' => 'New Status',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'name' => 'Name',
+            'applicant' => 'Applicant',
+            'prefix' => 'Prefix',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

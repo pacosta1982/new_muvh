@@ -30,7 +30,7 @@
                                     </div>
                                     <div class="col-sm-auto form-group ">
                                         <select class="form-control" v-model="pagination.state.per_page">
-
+                                            
                                             <option value="10">10</option>
                                             <option value="25">25</option>
                                             <option value="100">100</option>
@@ -52,11 +52,12 @@
                                         <th is='sortable' :column="'id'">{{ trans('admin.status.columns.id') }}</th>
                                         <th is='sortable' :column="'name'">{{ trans('admin.status.columns.name') }}</th>
                                         <th is='sortable' :column="'applicant'">{{ trans('admin.status.columns.applicant') }}</th>
+                                        <th is='sortable' :column="'prefix'">{{ trans('admin.status.columns.prefix') }}</th>
 
                                         <th></th>
                                     </tr>
                                     <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
-                                        <td class="bg-bulk-info d-table-cell text-center" colspan="5">
+                                        <td class="bg-bulk-info d-table-cell text-center" colspan="6">
                                             <span class="align-middle font-weight-light text-dark">{{ trans('brackets/admin-ui::admin.listing.selected_items') }} @{{ clickedBulkItemsCount }}.  <a href="#" class="text-primary" @click="onBulkItemsClickedAll('/admin/statuses')" v-if="(clickedBulkItemsCount < pagination.state.total)"> <i class="fa" :class="bulkCheckingAllLoader ? 'fa-spinner' : ''"></i> {{ trans('brackets/admin-ui::admin.listing.check_all_items') }} @{{ pagination.state.total }}</a> <span class="text-primary">|</span> <a
                                                         href="#" class="text-primary" @click="onBulkItemsClickedAllUncheck()">{{ trans('brackets/admin-ui::admin.listing.uncheck_all_items') }}</a>  </span>
 
@@ -83,7 +84,8 @@
                                                 <span class="switch-slider"></span>
                                             </label>
                                         </td>
-
+                                        <td>@{{ item.prefix }}</td>
+                                        
                                         <td>
                                             <div class="row no-gutters">
                                                 <div class="col-auto">

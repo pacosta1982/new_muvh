@@ -17,4 +17,12 @@
     </div>
 </div>
 
+<div class="form-group row align-items-center" :class="{'has-danger': errors.has('prefix'), 'has-success': fields.prefix && fields.prefix.valid }">
+    <label for="prefix" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.status.columns.prefix') }}</label>
+        <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
+        <input type="text" v-model="form.prefix" min="1" max="3" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('prefix'), 'form-control-success': fields.prefix && fields.prefix.valid}" id="prefix" name="prefix" placeholder="{{ trans('admin.status.columns.prefix') }}">
+        <div v-if="errors.has('prefix')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('prefix') }}</div>
+    </div>
+</div>
+
 

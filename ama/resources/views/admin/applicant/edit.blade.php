@@ -938,7 +938,16 @@
                                                     <select  name="status" id="status" class="form-control form-control-success"  placeholder="{{ trans('admin.documents.actions.status')  }}">
                                                             <option selected value="">Seleccione estados</option>
                                                         @foreach ($statusName as $sn)
-                                                            <option value="{{$sn->id}}">{{$sn->name}}</option>
+                                                            <option value="{{$sn->id}}">
+                                                                @isset($sn->prefix)
+                                                                {{$sn->prefix}} -
+
+                                                                @else 
+                                                                {{$sn->prefix}} 
+                                                                
+                                                                @endif
+                                                                    {{$sn->name}} 
+                                                                </option>
                                                         @endforeach
                                                     </select>
                                                     
