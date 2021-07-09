@@ -132081,13 +132081,14 @@ Vue.component('export-button-social', {
 });
 Vue.component('applicant-listing', {
   mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ['dateto', 'datefrom'],
+  props: ['dateto', 'datefrom', 'statuses'],
   data: function data() {
     return {
       form: {
         date_from: '',
         date_to: '',
-        errors: []
+        errors: [],
+        status: ''
       },
       datePickerConfig: {
         dateFormat: 'Y-m-d',
@@ -132313,7 +132314,8 @@ Vue.component('status-form', {
     return {
       form: {
         name: '',
-        applicant: false
+        applicant: false,
+        'prefix': ''
       }
     };
   }

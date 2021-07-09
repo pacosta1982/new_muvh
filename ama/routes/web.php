@@ -311,15 +311,15 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
     Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
         Route::prefix('reports')->name('reports/')->group(static function () {
-            Route::get('/applicants-by-resolution',                                             'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
-            Route::get('/applicants-by-resolution/{resolution}',                                'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
-            Route::get('/applicants-by-resolution/export/{resolution}',                         'ReportsController@applicantsByResolutionExport')->name('applicants-by-resolution');
-            Route::get('/applicants-by-resolution-social',                                      'ReportsController@applicantsByResolutionSocial')->name('applicants-by-resolution-social');
-            Route::get('/applicants-by-resolution-social/{date_to}/{date_from}',                'ReportsController@applicantsByResolutionSocial')->name('applicants-by-resolution-social');
-            Route::get('/applicants-by-resolution-social/export/{date_to}/{date_from}',         'ReportsController@applicantsByResolutionSocialExport')->name('applicants-by-resolution-social-export');
-            Route::get('/applicants-coop-status',                                               'ReportsController@applicantsCoopStatus')->name('applicantsCoopStatus');
-            Route::get('/applicants-coop-status/export/{date_to}/{date_from}',                  'ReportsController@applicantsCoopStatusExport')->name('applicantsCoopStatusExport');
-            Route::get('/applicants-by-coop',                                                   'ReportsController@applicantsByCoop')->name('applicants-by-coop');
+            Route::get('/applicants-by-resolution',                                                 'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
+            Route::get('/applicants-by-resolution/{resolution}',                                    'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
+            Route::get('/applicants-by-resolution/export/{resolution}',                             'ReportsController@applicantsByResolutionExport')->name('applicants-by-resolution');
+            Route::get('/applicants-by-resolution-social',                                          'ReportsController@applicantsByResolutionSocial')->name('applicants-by-resolution-social');
+            Route::get('/applicants-by-resolution-social/{date_to}/{date_from}/{statuses}',                    'ReportsController@applicantsByResolutionSocial')->name('applicants-by-resolution-social');
+            Route::get('/applicants-by-resolution-social/export/{date_to}/{date_from}/{statuses}',  'ReportsController@applicantsByResolutionSocialExport')->name('applicants-by-resolution-social-export');
+            Route::get('/applicants-coop-status',                                                   'ReportsController@applicantsCoopStatus')->name('applicantsCoopStatus');
+            Route::get('/applicants-coop-status/export/{date_to}/{date_from}',                      'ReportsController@applicantsCoopStatusExport')->name('applicantsCoopStatusExport');
+            Route::get('/applicants-by-coop',                                                       'ReportsController@applicantsByCoop')->name('applicants-by-coop');
         });
     });
 });

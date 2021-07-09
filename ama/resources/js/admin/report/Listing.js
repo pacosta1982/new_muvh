@@ -14,13 +14,14 @@ Vue.component('export-button-social', {
 });
 Vue.component('applicant-listing', {
     mixins: [AppListing],
-    props: ['dateto', 'datefrom'],
+    props: ['dateto', 'datefrom', 'statuses'],
     data: function() {
         return {
             form: {
                 date_from: '',
                 date_to: '',
-                errors:[]
+                errors:[],
+                status:''
                 
             },
             datePickerConfig: {

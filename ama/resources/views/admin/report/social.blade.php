@@ -10,6 +10,7 @@
         :export-url = "'{{ url('admin/reports/applicants-by-resolution-social/export/') }}'"
         :dateto="{{$dateto}}"
         :datefrom="{{$datefrom}}"
+        :statuses="{{$statuses->toJson()}}"
         inline-template>
 
         <div class="row">
@@ -41,7 +42,19 @@
                                                         <datetime  v-model="form.date_from" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('date_from'), 'form-control-success': fields.date_from && fields.date_from.valid}" id="date_from" name="date_from" placeholder="Fecha hasta"></datetime>
                                                     <div v-if="errors.has('date_from')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('date_from') }}</div>
                                         
-                                        </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <multiselect
+                                                    v-model="form.status"
+                                                    :options="statuses"
+                                                    :multiple="false"
+                                                    track-by="id"
+                                                    label="name"
+                                                    :taggable="true"
+                                                    tag-placeholder=""
+                                                    placeholder="{{ trans('admin.applicant.actions.search')  }}">
+                                                </multiselect>
+                                                </div>
                                         <div class="form-group">
                                            {{--  <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-resolution') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" /> --}}
                                             <span class="input-group-append">

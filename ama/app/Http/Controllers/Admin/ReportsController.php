@@ -12,6 +12,7 @@ use App\Http\Requests\Admin\Report\CoopReport;
 use App\Models\Applicant;
 use App\Models\FinancialEntity;
 use App\Models\Status;
+use App\Models\ApplicantStatus;
 use App\Models\ConstructionEntity;
 use Brackets\AdminListing\Facades\AdminListing;
 use Maatwebsite\Excel\Facades\Excel;
@@ -195,7 +196,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
     {
 
         $data = $request->all();
-        // return date('Y-m-d');
+        //return $data;
         if ($request->ajax()) {
             return $request;
         }
@@ -203,6 +204,8 @@ GROUP BY financial_entities."name", applicants.financial_entity
         //$resolution = $data['search'] ?? 0;
         $dateto = $data['date_to'] ?? date('Y-m') . '-01';
         $datefrom = $data['date_from'] ?? date('Y-m-d');
+        $status = $data['status'] ?? '';
+        $statuses = Status::all();
         //$date_from = $data['date_from'] ?? '';
         //if()
         // create and AdminListing instance for a specific model and
@@ -213,7 +216,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
             ['id', 'file_number', 'neighborhood', 'address', 'names','last_names', 'government_id',  'marital_status', 'construction_entity', 'financial_entity',   'resolution_number', 'created_at'],
             ['resolution_number'],
 
-            function ($query) use ($dateto, $datefrom) {
+            function ($query) use ($dateto, $datefrom, $status) {
                 //return Applicant::
                 /*$query
                     ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
@@ -232,10 +235,14 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')*/
-                    $query->whereNull('applicants.parent_applicant')
-                    ->with('applicantGetCellphone','city')
-                    ->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59'])
-                    ->get();
+                    $query->whereNull('applicants.parent_applicant');
+                    if(!empty($status)){
+                        $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
+
+                    }
+                    $query->with('applicantGetCellphone','city');
+                    $query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
+                    $query->get();
             }
 
         );
@@ -246,7 +253,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     'bulkItems' => $data->pluck('id')
                 ];
             }
-            return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom];
+            return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statuses'=>$statuses];
         }
 
       /*   if ($request->ajax()) {
@@ -254,7 +261,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
             return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom];
         } */
 
-        return view('admin.report.social', ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom]);
+        return view('admin.report.social', ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statuses'=>$statuses]);
     }
     public function applicantsCoopStatus(SocialReport $request)
     {
