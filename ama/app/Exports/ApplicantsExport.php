@@ -7,6 +7,7 @@ use App\Models\ApplicantStatus;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use Carbon\Carbon;
 
 class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
 {
@@ -45,6 +46,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             'Telefono',
             'Beneficiarios',
             'Ingreso Familiar',
+            'Fecha de Inscripción',
         ];
     }
 
@@ -55,7 +57,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
      */
     public function map($applicant): array
     {
-        
+        $date = Carbon::parse($applicant->created_at);
         return [
             $applicant->id,
             $applicant->names,
@@ -68,6 +70,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             ($applicant->conyuge ? 
             intval($applicant->conyuge->monthly_income):
             intval($applicant->monthly_income)),
+            $date->format('d/m/Y'),
             // (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0)
         ];
     }

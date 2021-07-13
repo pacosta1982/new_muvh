@@ -196,7 +196,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
     {
 
         $data = $request->all();
-        //return $data;
+        //return $request;
         if ($request->ajax()) {
             return $request;
         }

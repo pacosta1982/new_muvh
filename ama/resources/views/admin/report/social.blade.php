@@ -32,14 +32,14 @@
                                     <div class="col col-lg-7 col-xl-3 form-group">
                                         <div class="form-group">
                                            
-                                                        <datetime  v-model="form.date_to" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('date_to'), 'form-control-success': fields.date_from && fields.date_to.valid}" id="date_to" name="date_to" placeholder="Fecha desde"></datetime>
+                                                        <datetime  v-model="form.date_to" :config="datePickerConfig"  class="flatpickr" :class="{'form-control-danger': errors.has('date_to'), 'form-control-success': fields.date_from && fields.date_to.valid}" id="date_to" name="date_to" placeholder="Fecha desde"></datetime>
                                                     <div v-if="errors.has('date_to')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('date_from') }}</div>
                                              
                                           
                                         </div>
                                         <div class="form-group">
                                               
-                                                        <datetime  v-model="form.date_from" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('date_from'), 'form-control-success': fields.date_from && fields.date_from.valid}" id="date_from" name="date_from" placeholder="Fecha hasta"></datetime>
+                                                        <datetime  v-model="form.date_from" :config="datePickerConfig" class="flatpickr" :class="{'form-control-danger': errors.has('date_from'), 'form-control-success': fields.date_from && fields.date_from.valid}" id="date_from" name="date_from" placeholder="Fecha hasta"></datetime>
                                                     <div v-if="errors.has('date_from')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('date_from') }}</div>
                                         
                                                 </div>

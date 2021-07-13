@@ -25,8 +25,8 @@ Vue.component('applicant-listing', {
                 
             },
             datePickerConfig: {
-                dateFormat: 'Y-m-d',
-                altFormat: 'd/m/Y',
+                dateFormat: 'd/m/Y',
+                altFormat: 'Y/m/d',
             },
         }
     },
@@ -178,3 +178,12 @@ Vue.component('line-chart-summary', {
       }, this.options)
     }
   });
+
+
+  import moment from 'moment';
+  Vue.filter('formatDate', function(value) {
+    if (value) {
+        return moment(String(value)).format('DD/MM/YYYY hh:mm')
+    }
+});
+ 
