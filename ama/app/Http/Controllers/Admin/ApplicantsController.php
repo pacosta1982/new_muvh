@@ -1087,15 +1087,10 @@ class ApplicantsController extends Controller
     {
 
         $status = Status::where('id', $request->status)
-        ->first();
+        ->first(); 
+      
+        //return ($request);
         
-        
-        $user = User::where('id', $applicant->created_by)
-        ->first();
-        
-        //return ($user);
-        
-
         ApplicantStatus::create([
             'applicant_id' => $applicant->id,
             'user_id' => Auth::user()->id,
@@ -1103,20 +1098,23 @@ class ApplicantsController extends Controller
             'description' => $request->obs
 
         ]);
-        if(!is_null($user)){
 
-       
-    
-        $receiver = $user->name;
-        try {
+        if($applicant->created_by){
+            //return $request->user_notify;
+            $user = User::where('id', $applicant->created_by)
+            ->first();
+            
+            if($request->user_notify){
+
+            try {
+            $receiver = $user->name;
             $objDemo = new \stdClass();
             $objDemo->name = $applicant->names . ' ' . $applicant->last_names;  
             $objDemo->status = $status->name;
             $objDemo->sender = 'Equipo AMA';
             $objDemo->obs = $request->obs;
             $objDemo->receiver = $receiver;
-            
-          
+                  
 
             //dd($objDemo);
 
@@ -1125,6 +1123,7 @@ class ApplicantsController extends Controller
         } catch (\Throwable $th) {
             dd($th);
         }
+    }
     }
 
 

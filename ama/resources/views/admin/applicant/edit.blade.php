@@ -961,6 +961,14 @@
                                             </div>
                                                 
                                         </div>
+                                        @if($applicant->created_by)
+                                        <div class="form-check">
+                                            <input class="form-check-input" name="user_notify" type="checkbox" value="true" id="defaultCheck1">
+                                            <label class="form-check-label" for="defaultCheck1">
+                                              <b>Notificar al Postulante<b>
+                                            </label>
+                                          </div>
+                                        @endif
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
