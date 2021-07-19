@@ -20,8 +20,7 @@ Vue.component('applicant-listing', {
             form: {
                 date_from: '',
                 date_to: '',
-                errors:[],
-                status:''
+                status:'',
                 
             },
             datePickerConfig: {
@@ -38,13 +37,13 @@ Vue.component('applicant-listing', {
         
     },
     methods:{
-        onSuccess(data) {
+        onSubmit(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
                
-                $('#btn-coop').css({ 'pointer-events': 'all' });
-                $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
-                $('#btn-coop').removeAttr("disabled");
+                $('#btn-reportsocial').css({ 'pointer-events': 'all' });
+                $('#btn-reportsocial').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-reportsocial').removeAttr("disabled");
 
 
             } else if (data.redirect) {

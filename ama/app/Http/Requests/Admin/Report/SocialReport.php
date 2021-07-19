@@ -26,12 +26,12 @@ class SocialReport extends FormRequest
     public function rules(): array
     {
         return [
-            'orderBy' => 'in:id,file_number,admission_data,applicant_full_name,government_id,marital_status,total_monthly_income,centityname,fentityname,city_name|nullable',
+            'orderBy' => 'in:id',
             'orderDirection' => 'in:asc,desc|nullable',
             'search' => 'string|nullable',
             'page' => 'integer|nullable',
             'per_page' => 'integer|nullable', 
-            'statuses' => ['sometimes', 'array'],
+            'status' => ['sometimes'],
       
 
         ];

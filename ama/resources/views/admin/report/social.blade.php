@@ -10,7 +10,7 @@
         :export-url = "'{{ url('admin/reports/applicants-by-resolution-social/export/') }}'"
         :dateto="{{$dateto}}"
         :datefrom="{{$datefrom}}"
-        :statuses="{{$statuses->toJson()}}"
+
         inline-template>
 
         <div class="row">
@@ -44,17 +44,24 @@
                                         
                                                 </div>
                                                 <div class="form-group">
-                                                    <multiselect
-                                                    v-model="form.status"
-                                                    :options="statuses"
-                                                    :multiple="false"
-                                                    track-by="id"
-                                                    label="name"
-                                                    :taggable="true"
-                                                    tag-placeholder=""
-                                                    placeholder="{{ trans('admin.applicant.actions.search')  }}">
-                                                </multiselect>
-                                                </div>
+                                                
+                                                    <select  name="status" id="status" class="form-control form-control-success"  placeholder="{{ trans('admin.documents.actions.status')  }}">
+                                                            <option selected value="">Seleccione estados</option>
+                                                        @foreach ($statusName as $sn)
+                                                            <option value="{{$sn->id}}">
+                                                                @isset($sn->prefix)
+                                                                {{$sn->prefix}} -
+
+                                                                @else 
+                                                                {{$sn->prefix}} 
+                                                                
+                                                                @endif
+                                                                    {{$sn->name}} 
+                                                                </option>
+                                                        @endforeach
+                                                    </select>
+                                                    
+                                            </div>
                                         <div class="form-group">
                                            {{--  <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-resolution') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" /> --}}
                                             <span class="input-group-append">
@@ -74,7 +81,7 @@
                                 </div>
                             </form>
                         </div>
-
+                      
                             <table class="table table-hover table-listing">
                                 <thead>
                                     <tr>
@@ -112,7 +119,7 @@
                                         <td style="text-align: right">@{{ (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0) | numberFormat }}</td>
                                         <td>@{{ item.financial.name }}</td>
                                         <td>@{{ item.construction.name }}</td>
-                                        <
+                                        
                                         <td>@{{ item.applicant_get_cellphone?item.applicant_get_cellphone.description:'' }}</td>
                                      {{--    <td>@{{ item }}</td> --}}
 
