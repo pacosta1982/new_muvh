@@ -645,9 +645,8 @@
                             <div class="card-footer">
                                     <a class="btn btn-primary btn-sm pull-left m-b-0" href="#doc-tecnicos" role="button"><i class="fa fa-arrow-left"></i>&nbsp; Anterior</a>
                                     <a class="btn btn-primary btn-sm pull-right m-b-0" href="#confirmar" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
-                                </div>
                             </div>
-                            <br>
+                           
 
                         </form>
 
@@ -655,7 +654,7 @@
             </tab>
             @endif
   
-            @if($roles->contains('ama') && isset($applicant->file_number))
+            @if($roles->contains('ama') && !isset($applicant->file_number))
             <tab name="Confirmar">
                     <confirm-ama-form
                     :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-ama') }}'"
