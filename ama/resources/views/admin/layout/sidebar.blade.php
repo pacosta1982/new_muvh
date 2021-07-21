@@ -9,12 +9,40 @@
         <ul class="nav">
             <li class="nav-title">{{ trans('brackets/admin-ui::admin.sidebar.content') }}</li>
 
-            <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant.title') }}</a></li>
             @if($roles->contains('coop') || $roles->contains('atc'))
+            <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant.title') }}</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/processed') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant-processed.title') }}</a></li>
             @endif
             @if($roles->contains('ama'))
-            <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/processed') }}"><i class="nav-icon fa fa-plus-circle"></i>{{ trans('admin.applicant.qualified') }}</a></li>
+                    
+            
+            
+            <li class="nav-item nav-dropdown">
+                <a class="nav-link nav-dropdown-toggle" href="#">
+                    <i class="nav-icon fa fa-cogs"></i> {{ trans('admin.sidebar.settings.applicants') }}
+                </a>
+                <ul class="nav-dropdown-items">
+
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants') }}"><i class="nav-icon fa fa-globe"></i> {{ trans('admin.applicants.online') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/assignedcoop') }}"><i class="nav-icon fa fa-money"></i> {{ trans('admin.applicants.assignedcoop') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/assignedatc') }}"><i class="nav-icon fa fa-globe"></i> {{ trans('admin.applicants.assignedatc') }}</a></li >
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/migrated') }}"><i class="nav-icon fa fa-globe"></i> {{ trans('admin.applicants.migrated') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/processed') }}"><i class="nav-icon fa fa-window-close"></i>{{ trans('admin.applicant.qualified') }}</a></li>
+                </ul>
+            </li>
+            <li class="nav-item nav-dropdown">
+                <a class="nav-link nav-dropdown-toggle" href="#">
+                    <i class="nav-icon fa fa-cogs"></i> {{ trans('admin.sidebar.settings.record') }}
+                </a>
+                <ul class="nav-dropdown-items">
+
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/recordnumber') }}"><i class="nav-icon fa fa-list"></i> {{ trans('admin.applicants.recordnumber') }}</a></li>
+      
+                </ul>
+            </li>
+            
+            
+            
             @endif
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
 

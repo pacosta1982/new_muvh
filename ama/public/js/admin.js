@@ -131162,7 +131162,7 @@ Vue.component('line-chart-atc', {
 
 Vue.filter('formatDate', function (value) {
   if (value) {
-    return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('MM/DD/YYYY hh:mm');
+    return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('DD/MM/YYYY hh:mm');
   }
 });
 
@@ -132067,6 +132067,8 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
 /* harmony import */ var vue_chartjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue-chartjs */ "./node_modules/vue-chartjs/es/index.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_2__);
 
 Vue.component('reoprt-listing', {
   mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
@@ -132087,29 +132089,28 @@ Vue.component('applicant-listing', {
       form: {
         date_from: '',
         date_to: '',
-        errors: [],
         status: ''
       },
       datePickerConfig: {
-        dateFormat: 'Y-m-d',
-        altFormat: 'd/m/Y'
+        dateFormat: 'd/m/Y',
+        altFormat: 'Y/m/d'
       }
     };
   },
   mounted: function mounted() {},
   methods: {
-    onSuccess: function onSuccess(data) {
+    onSubmit: function onSubmit(data) {
       if (data.notify) {
         this.$notify({
           type: data.notify.type,
           title: data.notify.title,
           text: data.notify.message
         });
-        $('#btn-coop').css({
+        $('#btn-reportsocial').css({
           'pointer-events': 'all'
         });
-        $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
-        $('#btn-coop').removeAttr("disabled");
+        $('#btn-reportsocial').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-reportsocial').removeAttr("disabled");
       } else if (data.redirect) {
         window.location.replace(data.redirect);
       }
@@ -132221,6 +132222,12 @@ Vue.component('line-chart-summary', {
         data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11]
       }]
     }, this.options);
+  }
+});
+
+Vue.filter('formatDate', function (value) {
+  if (value) {
+    return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('DD/MM/YYYY hh:mm');
   }
 });
 

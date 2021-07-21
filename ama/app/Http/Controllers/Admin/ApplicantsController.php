@@ -208,6 +208,169 @@ class ApplicantsController extends Controller
 
         return view('admin.applicant.processed', ['data' => $data]);
     }
+    public function assignedcoop(IndexApplicant $request)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+
+        $roles = Auth::user()->getRoleNames();
+
+        $data = AdminListing::create(Applicant::class)
+            ->processRequestAndGet(
+                // pass the request with params
+                $request,
+
+                // set columns to query
+                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entity', 'financial_entity', 'monthly_income'],
+
+                // set columns to searchIn
+                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entities.name', 'financial_entities.name'],
+                function ($query) use ($financialEntity, $constructionEntity, $roles) {
+                    $query->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 14)->pluck('applicant_id')->toArray())
+                        ->whereNull('applicants.parent_applicant')
+                        ->with('financial', 'construction');
+               
+                        $query->whereNotNull('applicants.financial_entity');
+                        $query->where('applicants.financial_entity_eval', true);
+                        $query->where('applicants.construction_entity_eval', false);
+                        $query->whereNull('applicants.construction_entity');
+                     
+                    
+                    
+                }
+            );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.assigcoop', ['data' => $data]);
+    }
+    public function migrated(IndexApplicant $request)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+
+        $roles = Auth::user()->getRoleNames();
+
+        $data = AdminListing::create(Applicant::class)
+            ->processRequestAndGet(
+                // pass the request with params
+                $request,
+
+                // set columns to query
+                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entity', 'financial_entity', 'monthly_income'],
+
+                // set columns to searchIn
+                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entities.name', 'financial_entities.name'],
+                function ($query) use ($financialEntity, $constructionEntity, $roles) {
+                    $query->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 14)->pluck('applicant_id')->toArray())
+                        ->whereNull('applicants.parent_applicant')
+                        ->with('financial', 'construction');
+        
+                        $query->whereNull('applicants.created_by');
+                     
+                    
+                    
+                }
+            );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.migrated', ['data' => $data]);
+    }
+    public function assignedatc(IndexApplicant $request)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+
+        $roles = Auth::user()->getRoleNames();
+
+        $data = AdminListing::create(Applicant::class)
+            ->processRequestAndGet(
+                // pass the request with params
+                $request,
+
+                // set columns to query
+                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entity', 'financial_entity', 'monthly_income'],
+
+                // set columns to searchIn
+                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entities.name', 'financial_entities.name'],
+                function ($query) use ($financialEntity, $constructionEntity, $roles) {
+                    $query->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 14)->pluck('applicant_id')->toArray())
+                        ->whereNull('applicants.parent_applicant')
+                        ->with('financial', 'construction');
+        
+                        $query->whereNotNull('applicants.construction_entity');
+                        $query->where('applicants.construction_entity_eval', true);
+                }
+            );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.migrated', ['data' => $data]);
+    }
+    public function recordnumber(IndexApplicant $request)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+
+        $roles = Auth::user()->getRoleNames();
+
+        $data = AdminListing::create(Applicant::class)
+            ->processRequestAndGet(
+                // pass the request with params
+                $request,
+
+                // set columns to query
+                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entity', 'financial_entity', 'monthly_income'],
+
+                // set columns to searchIn
+                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entities.name', 'financial_entities.name'],
+                function ($query) use ($financialEntity, $constructionEntity, $roles) {
+                    $query->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 14)->pluck('applicant_id')->toArray())
+                        ->whereNull('applicants.parent_applicant')
+                        ->with('financial', 'construction');
+        
+                        $query->whereNotNull('applicants.resolution_number');
+                        
+                }
+            );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.recordnumber', ['data' => $data]);
+    }
     public function disqualified(IndexApplicant $request)
     {
 
@@ -955,52 +1118,6 @@ class ApplicantsController extends Controller
         }
     }
 
-    public function confirmCoop(Applicant $applicant, Request $request)
-    {
-        $data = $request->all();
-        // print_r($data);
-
-        $typefinancial = 'S';
-        //validate principal
-        $val = new ValidateDocuments($typefinancial, $applicant->id, 1);
-        $reply = $val->validateRegular();
-        $ResponseValidate = array();
-        $ResponseValidate['message'] = '';
-        $ResponseValidate['error'] = $reply['error'];
-        $ResponseValidate['message'] .= $reply['message'];
-
-        // end validate principal
-        //opcional document
-
-        $val = new ValidateDocuments($typefinancial, $applicant->id, 3);
-        $reply = $val->validateRegular();
-        $ResponseValidate['error'] = $reply['error'];
-        $ResponseValidate['message'] .= $reply['message'];
-
-        //financial document
-        $typefinancial = 'F';
-        $val = new ValidateDocuments($typefinancial, $applicant->id, 2);
-        $reply = $val->validateRegular();
-        $ResponseValidate['error'] = $reply['error'];
-        $ResponseValidate['message'] .= $reply['message'];
-
-        //end financial document
-        if ($request->ajax() && $ResponseValidate['error'] == 1) {
-            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $ResponseValidate['message']]];
-        }
-        $ResponseValidate = array();
-        //end opcional document
-
-        $applicant->financial_entity_eval = true;
-        $applicant->save();
-
-        if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-        }
-
-        return redirect('admin/applicants');
-    }
-
     public function confirmAtc(Applicant $applicant, Request $request)
     {
         $typefinancial = 'T';
@@ -1039,12 +1156,7 @@ class ApplicantsController extends Controller
                 'user_id' => Auth::user()->id,
             ]);
         }
-        ApplicantStatus::create([
-            'applicant_id' => $applicant->id,
-            'user_id' => Auth::user()->id,
-            'status_id' => 12 //Reasignacion ATC
 
-        ]);
 
         if ($request->ajax()) {
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
@@ -1056,6 +1168,8 @@ class ApplicantsController extends Controller
     {
 
         $applicant->financial_entity = $request->coop;
+        $applicant->financial_entity_eval = true;
+
         if ($applicant->save()) {
             if ($request->ajax()) {
                 return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
@@ -1065,24 +1179,7 @@ class ApplicantsController extends Controller
             return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.error')];
         }
     }
-    public function declineAma(Applicant $applicant, Request $request)
-    {
 
-        
-        ApplicantStatus::create([
-            'applicant_id' => $applicant->id,
-            'user_id' => Auth::user()->id,
-            'status_id' => 11, // Solicitud Rechazada
-            'description' => $request->observations
-
-        ]);
-
-        if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-        }
-
-        return redirect('admin/applicants');
-    }
     public function formStatus (Applicant $applicant, Request $request)
     {
 

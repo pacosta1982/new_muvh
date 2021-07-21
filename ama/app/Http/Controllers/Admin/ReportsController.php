@@ -57,7 +57,7 @@ class ReportsController extends Controller
             function ($query) use ($resolution) {
 
                 $query
-                    ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
+                    ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id, applicants.id as applicantsid, applicants.file_number as file_number,applicants.created_at as admission_data,
                     applicants.names||' '||applicants.last_names as applicant_full_name, applicants.government_id as government_id,
                     (select b.names||' '||b.last_names||'-'||b.government_id from applicants b where b.parent_applicant = applicants.id and b.applicant_relationship = 1 ) as spouse_data, applicants.marital_status as marital_status,
                     coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
@@ -238,7 +238,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')*/
                     $query->whereNull('applicants.parent_applicant');
-                    if(isset($status)){
+                    if($status!==''){
                         $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
 
                     }
