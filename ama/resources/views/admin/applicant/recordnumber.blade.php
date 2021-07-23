@@ -8,7 +8,7 @@
 
     <applicant-listing
         :data="{{ $data->toJson() }}"
-        :url="'{{ url('admin/applicants/processed') }}'"
+        :url="'{{ url('admin/applicants/recordnumber') }}'"
         inline-template>
 
         <div class="row">

@@ -28,6 +28,7 @@
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/assignedatc') }}"><i class="nav-icon fa fa-globe"></i> {{ trans('admin.applicants.assignedatc') }}</a></li >
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/migrated') }}"><i class="nav-icon fa fa-globe"></i> {{ trans('admin.applicants.migrated') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/processed') }}"><i class="nav-icon fa fa-window-close"></i>{{ trans('admin.applicant.qualified') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('trace') }}"><i class="nav-icon fa fa-window-close"></i>{{ trans('admin.applicant.qualified') }}</a></li>
                 </ul>
             </li>
             <li class="nav-item nav-dropdown">

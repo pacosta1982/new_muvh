@@ -153,7 +153,7 @@ class ApplicantsController extends Controller
                 ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entity', 'financial_entity', 'monthly_income'],
 
                 // set columns to searchIn
-                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entities.name', 'financial_entities.name'],
+                ['id', 'names', 'last_names', 'government_id', 'city_id'],
                 function ($query) use ($financialEntity, $constructionEntity, $roles) {
                     $query->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 14)->pluck('applicant_id')->toArray())
                         ->whereNull('applicants.parent_applicant')
@@ -225,7 +225,7 @@ class ApplicantsController extends Controller
                 ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entity', 'financial_entity', 'monthly_income'],
 
                 // set columns to searchIn
-                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entities.name', 'financial_entities.name'],
+                ['id', 'names', 'last_names', 'government_id', 'city_id'],
                 function ($query) use ($financialEntity, $constructionEntity, $roles) {
                     $query->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 14)->pluck('applicant_id')->toArray())
                         ->whereNull('applicants.parent_applicant')
@@ -269,7 +269,7 @@ class ApplicantsController extends Controller
                 ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entity', 'financial_entity', 'monthly_income'],
 
                 // set columns to searchIn
-                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entities.name', 'financial_entities.name'],
+                ['id', 'names', 'last_names', 'government_id', 'city_id'],
                 function ($query) use ($financialEntity, $constructionEntity, $roles) {
                     $query->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 14)->pluck('applicant_id')->toArray())
                         ->whereNull('applicants.parent_applicant')
@@ -310,14 +310,14 @@ class ApplicantsController extends Controller
                 ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entity', 'financial_entity', 'monthly_income'],
 
                 // set columns to searchIn
-                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entities.name', 'financial_entities.name'],
+                ['id', 'names', 'last_names', 'government_id', 'city_id'],
                 function ($query) use ($financialEntity, $constructionEntity, $roles) {
                     $query->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 14)->pluck('applicant_id')->toArray())
                         ->whereNull('applicants.parent_applicant')
                         ->with('financial', 'construction');
         
                         $query->whereNotNull('applicants.construction_entity');
-                        $query->where('applicants.construction_entity_eval', true);
+                        //$query->orwhere('applicants.construction_entity_eval', true);
                 }
             );
 
@@ -349,7 +349,7 @@ class ApplicantsController extends Controller
                 ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entity', 'financial_entity', 'monthly_income'],
 
                 // set columns to searchIn
-                ['id', 'names', 'last_names', 'government_id', 'city_id', 'construction_entities.name', 'financial_entities.name'],
+                ['id', 'names', 'last_names', 'government_id', 'city_id'],
                 function ($query) use ($financialEntity, $constructionEntity, $roles) {
                     $query->whereNotIn('applicants.id', ApplicantStatus::where('status_id', '=', 14)->pluck('applicant_id')->toArray())
                         ->whereNull('applicants.parent_applicant')
