@@ -101,8 +101,8 @@
                                         <td v-tooltip="item.financial.name">@{{ item.financial ? item.financial.name : '' | limitCharecters(10) }}</td>
                                         <td v-tooltip="item.construction.name">@{{ item.construction.name ? item.construction.name : '' | limitCharecters(10) }}</td>
                                         @endif
-                                        <td  v-if="item.applicant_status_id==14" class="bg-danger font-weight-bold" style="text-align: center">@{{ item.applicant_status }}</td>
-                                        <td  v-else-if="item.applicant_status_id!=11"  style="text-align: center">@{{ item.applicant_status }}</td>
+                                        <td  v-if="item.applicant_status_id==14" class="bg-danger font-weight-bold" style="text-align: center">@{{item.statuses.status.name }}</td>
+                                        <td  v-else-if="item.applicant_status_id!=11"  style="text-align: center">@{{ item.statuses.status.name }}</td>
                                         <td>
                                             <div class="row no-gutters">
                                                 <div class="col-auto">

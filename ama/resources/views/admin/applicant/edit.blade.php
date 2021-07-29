@@ -13,20 +13,30 @@
 <div class="container-fluid">
     <tabs>
         <div class="alert alert-primary" role="alert">
-            @if($applicant->financial->name)
-            <h3>IF/CAC: {{$applicant->financial->name}}</h3>
-            @else
+            <div class="row">
+                <div class="col-sm-6">
+                    @if($applicant->financial->name)
+                    <h3>IF/CAC: {{$applicant->financial->name}}</h3>
+                    @else
+                    
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                            <i class="fa fa-plus"></i>&nbsp; Agregar Cooperativa
+                        </button>
+
+                    @endif
             
-                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-                    <i class="fa fa-plus"></i>&nbsp; Agregar Cooperativa
-                </button>
+                    <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }} </h3>
 
-            @endif
-       
-            <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }} </h3>
+                    <h3>Estado: {{$statename }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h3>
+                </div>
+                <div class="col-sm-6">
+                    <h3>Nro de Expediente: {{$applicant->file_number}}</h3>
+                    <h3>Nro de Resolucion: {{$applicant->resolution_number}}</h3>
+                    <h3>ATC Asignado: {{$applicant->construction->name}}</h3>
+                </div>
+            
 
-            <h3>Estado: {{$statename }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h3>
-       
+            </div>
             
 
 
@@ -203,7 +213,8 @@
                                             <i class="icon-magnifier"></i>
                                             <h3>{{ trans('brackets/admin-ui::admin.index.no_items') }}</h3>
                                             <p>{{ trans('brackets/admin-ui::admin.index.try_changing_items') }}</p>
-                                            <a class="btn btn-primary btn-spinner" href="{{ url('admin/applicant-documents/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
+                                            <a class="btn btn-primary btn-spinner"  href="{{ url('admin/applicants/documents/create/'.$applicant->id.'/'.'S') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant-document.actions.create') }}</a>
+                                        
                                         </div>
                                     </div>
                                 </div>
@@ -314,7 +325,7 @@
                                             <i class="icon-magnifier"></i>
                                             <h3>{{ trans('brackets/admin-ui::admin.index.no_items') }}</h3>
                                             <p>{{ trans('brackets/admin-ui::admin.index.try_changing_items') }}</p>
-                                            <a class="btn btn-primary btn-spinner" href="{{ url('admin/applicants/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.beneficiary.actions.create') }}</a>
+                                            <a class="btn btn-primary btn-spinner" href="{{ url('admin/applicants/'.$applicant->id.'/create-beneficiary/' ) }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.beneficiary.actions.create') }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -822,6 +833,38 @@
                         </assig-ama-form>
                     </tab>
                     @endif
+                    <tab name="Informaciones">
+        
+                        <table class="table table-hover">
+                            <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Estados</th>
+                                <th>Usuario</th>
+                                <th>Descripción</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($statuslist as $list)
+                            <tr>
+                                <td>{{$list->created_at }}</td>
+                                <td>{{$list->status->name }}</td>
+                                <td>{{$list->user->first_name }}</td>
+                                <td>{{$list->description?$list->description:'No hay observaciones' }}</td>
+                    
+                            </tr>
+                            @endforeach 
+                            </tbody>
+                        </table>
+                        
+                   
+                
+ 
+                    
+                        
+                    
+
+                    </tab>
 
         </tabs>
     </div>

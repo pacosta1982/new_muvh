@@ -521,6 +521,8 @@ class ApplicantsController extends Controller
         $atcs = ConstructionEntity::all();
         $coops = FinancialEntity::all();
         $status_id = ApplicantStatus::where('applicant_id', '=', $applicant->id)->max('status_id');
+        $statuslist = ApplicantStatus::where('applicant_id', '=', $applicant->id)->get();
+        
         $statu = Status::where('id', '=', $status_id)->pluck('name');
         $statuName = Status::all();
         //dd($statuName);
@@ -643,6 +645,7 @@ class ApplicantsController extends Controller
             'beneficiaries' => $beneficiaries,
             'statuse' => $statu,
             'statusName' => $statuName,
+            'statuslist' => json_decode($statuslist),
             'confirmations' => json_encode($confirm),
         ]);
     }
@@ -1239,7 +1242,7 @@ class ApplicantsController extends Controller
     public function confirmAma(Applicant $applicant, Request $request)
     {
 
-        //dd($request->all());
+        /* //dd($request->all());
         $typefinancial = 'S';
         //validate principal
         $val = new ValidateDocuments($typefinancial, $applicant->id, 1);
@@ -1270,7 +1273,7 @@ class ApplicantsController extends Controller
         }
         $ResponseValidate = array();
         //end opcional document
-
+ */
 
 
 

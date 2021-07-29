@@ -3,7 +3,9 @@
 @section('title', trans('admin.applicant.actions.social'))
 
 @section('body')
-
+<div class="container-fluid">
+    <tabs>
+        <tab name="Filtros">
     <applicant-listing
         :data="{{ $data->toJson() }}"
         :url="'{{ url('admin/reports/applicants-by-resolution-social') }}'"
@@ -147,5 +149,11 @@
             </div>
         </div>
     </applicant-listing>
+        </tab> 
+        <tab name="Buscar Por CI:">
+               
+        <tab name="Filtros">   
+    </tab>    
+</div>
 
 @endsection
