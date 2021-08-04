@@ -30,9 +30,9 @@ class ReportsController extends Controller
     {
         return Excel::download(new ApplicantsByResolution($resolution_number), 'applicants.xlsx');
     }
-    public function applicantsByResolutionSocialExport($dateto, $datefrom)
+    public function applicantsByResolutionSocialExport($dateto, $datefrom, $status)
     {
-        return Excel::download(new ApplicantsByResolutionSocial($dateto, $datefrom), date("Ymd") . '_report_social.xlsx');
+        return Excel::download(new ApplicantsByResolutionSocial($dateto, $datefrom, $status), date("Ymd") . '_report_social.xlsx');
     }
     public function applicantsCoopStatusExport($dateto, $datefrom, $dispatched)
     {
@@ -204,7 +204,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
         //$resolution = $data['search'] ?? 0;
         $dateto = $data['date_to'] ?? date('Y-m') . '-01';
         $datefrom = $data['date_from'] ?? date('Y-m-d');
-        $status = $data['status'] ?? '';
+        $status = $data['status'] ?? 0;
         //$statuses = Status::all();
         $statuName = Status::all();
         //return $status;
@@ -238,7 +238,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')*/
                     $query->whereNull('applicants.parent_applicant');
-                    if($status!==''){
+                    if($status!==0){
                         $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
 
                     }
@@ -255,7 +255,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     'bulkItems' => $data->pluck('id')
                 ];
             }
-            return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statusName' => $statuName];
+            return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statusName' => $statuName, 'status'=>$status];
         }
 
       /*   if ($request->ajax()) {
@@ -263,7 +263,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
             return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom];
         } */
 
-        return view('admin.report.social', ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statusName' => $statuName]);
+        return view('admin.report.social', ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statusName' => $statuName, 'status'=>$status]);
     }
     public function applicantsCoopStatus(SocialReport $request)
     {

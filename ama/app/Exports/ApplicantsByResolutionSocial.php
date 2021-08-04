@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Models\Applicant;
+use App\Models\ApplicantStatus;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
@@ -20,10 +21,12 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
 
     private $dateto;
     private $datefrom;
+    private $status;
 
-    function __construct($dateto, $datefrom) {
+    function __construct($dateto, $datefrom, $status) {
         $this->dateto = $dateto;
         $this->datefrom = $datefrom;
+        $this->status = $status;
     }
 
     public function startCell(): string
@@ -99,6 +102,23 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
     public function collection()
     {
 
+        if($this->status!=0){
+            return Applicant::whereNull('applicants.parent_applicant')
+                ->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $this->status)->pluck('applicant_id')->toArray())
+                ->with('applicantGetCellphone','city', 'conyuge', 'financial', 'construction')
+                ->whereBetween('applicants.created_at', [$this->dateto . ' 00:00:00', $this->datefrom . ' 23:59:59'])
+                ->get();
+            }else{
+            return Applicant::whereNull('applicants.parent_applicant')
+               
+                ->with('applicantGetCellphone','city', 'conyuge', 'financial', 'construction')
+                ->whereBetween('applicants.created_at', [$this->dateto . ' 00:00:00', $this->datefrom . ' 23:59:59'])
+                ->get();
+
+        }
+
+
+/*
         return Applicant::
 /*         selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at::timestamp as admission_data,
                     applicants.names||' '||applicants.last_names as applicant_full_name, applicants.government_id as government_id,
@@ -112,7 +132,7 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
             ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
             ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
             ->whereNull('applicants.parent_applicant')->where('resolution_number','=', $this->resolution_number)->get(); */
-
+/*
             selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
                     applicants.names||' '||applicants.last_names as applicant_full_name, applicants.government_id as government_id,
                     (select b.names||' '||b.last_names||'-'||b.government_id from applicants b where b.parent_applicant = applicants.id and b.applicant_relationship = 1 ) as spouse_data, applicants.marital_status as marital_status, 
@@ -141,7 +161,8 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
                     ->whereNull('applicants.parent_applicant')
                     ->whereBetween('applicants.created_at',[$this->dateto.' 00:00:00', $this->datefrom.' 23:59:59'])->get();
 
-    }
+    */
+                }
 
     public function headings(): array
     {
@@ -173,31 +194,34 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
 
     public function map($applicant): array
     {
-        $date = Carbon::parse($applicant->admission_data);
+        $date = Carbon::parse($applicant->created_at);
         $date2 = Carbon::parse($applicant->receiving_file_date);
         $date3 = Carbon::parse($applicant->assignment_date);
-
+        //print_r($applicant);
         return [
             $applicant->id,
-            $applicant->fentityname,
+            $applicant->financial->name,
             $date->format('d-m-Y'),
-            $applicant->applicant_full_name,
+            $applicant->names .' '.$applicant->last_names,
             $applicant->government_id,
-            $applicant->spouse_data ? (explode('-',$applicant->spouse_data))[0] : '',
-            $applicant->spouse_data ? (explode('-',$applicant->spouse_data))[1] : '',
+            $applicant->conyuge?$applicant->conyuge->names:'',
+            $applicant->conyuge?$applicant->conyuge->government_id:'',
             $applicant->marital_status,
             $applicant->address,
             $applicant->neighborhood,
-            $applicant->city_name,
-            $applicant->centityname,
+            $applicant->city?$applicant->city->name:'',
+            $applicant->construction?$applicant->construction->name:'',
             $applicant->file_number,
             $applicant->receiving_file_date, //Fecha ingreso Expediente
             $applicant->social_evaluation,
             $applicant->social_rating,
             $applicant->assignment_date,
             $applicant->description,
-            $applicant->telefono ? $applicant->telefono:'',
-            $applicant->total_monthly_income,
+            $applicant->applicantGetCellphone ? $applicant->applicantGetCellphone->description:'',
+            intval($applicant->monthly_income) + 
+            ($applicant->conyuge ? 
+            intval($applicant->conyuge->monthly_income):
+            intval($applicant->monthly_income)),
         ];
     }
 

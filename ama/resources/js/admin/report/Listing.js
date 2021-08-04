@@ -14,7 +14,7 @@ Vue.component('export-button-social', {
 });
 Vue.component('applicant-listing', {
     mixins: [AppListing],
-    props: ['dateto', 'datefrom', 'statuses'],
+    props: ['dateto', 'datefrom', 'status'],
     data: function() {
         return {
             form: {
@@ -24,8 +24,8 @@ Vue.component('applicant-listing', {
                 
             },
             datePickerConfig: {
-                dateFormat: 'd/m/Y',
-                altFormat: 'Y/m/d',
+                dateFormat: 'd-m-Y',
+                altFormat: 'Y-m-d',
             },
         }
     },

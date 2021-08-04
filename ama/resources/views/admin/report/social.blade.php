@@ -12,6 +12,7 @@
         :export-url = "'{{ url('admin/reports/applicants-by-resolution-social/export/') }}'"
         :dateto="{{$dateto}}"
         :datefrom="{{$datefrom}}"
+        :status="{{$status}}"
 
         inline-template>
 
@@ -22,7 +23,7 @@
 
                         <i class="fa fa-align-justify"></i>{{ trans('admin.reports.actions.applicants-by-resolution-social') }}
                         <template v-if="collection.length>0">
-                            <export-button-social  url="{{ url('admin/reports/applicants-by-resolution-social/export/'.$dateto.'/'.$datefrom.'/') }}" text-button="{{ trans('admin.applicant.actions.export') }}"></export-button-social>
+                            <export-button-social  url="{{ url('admin/reports/applicants-by-resolution-social/export/'.$dateto.'/'.$datefrom.'/'.$status.'/') }}" text-button="{{ trans('admin.applicant.actions.export') }}"></export-button-social>
                         </template>
 
                     </div>
