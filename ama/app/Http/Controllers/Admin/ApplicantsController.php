@@ -1188,8 +1188,9 @@ class ApplicantsController extends Controller
 
         $status = Status::where('id', $request->status)
         ->first(); 
-      
-        //return ($request);
+        if (!isset($request->status)){
+            return redirect('admin/applicants/' . $applicant->id . '/edit')->with('message','ERROR: Debe seleccionar un estado para cambiar');
+        }
         
         ApplicantStatus::create([
             'applicant_id' => $applicant->id,

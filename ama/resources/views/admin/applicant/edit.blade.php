@@ -27,15 +27,20 @@
             
                     <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }} </h3>
 
-                    <h3>Estado: {{$statename }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h3>
+                    <h3>Estado: {{$applicant->statuses->status->name }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h3>
                 </div>
                 <div class="col-sm-6">
                     <h3>Nro de Expediente: {{$applicant->file_number}}</h3>
                     <h3>Nro de Resolucion: {{$applicant->resolution_number}}</h3>
                     <h3>ATC Asignado: {{$applicant->construction->name}}</h3>
+                   
                 </div>
             
-
+                @if(session('message'))
+                <div class="alert alert-danger" role="alert">
+                    {{ session('message') }}
+                  </div>
+                @endif
             </div>
             
 
@@ -947,7 +952,7 @@
                                         </div>
                                         <div class="form-group col-sm-10">
                                             <div class="form-floating">
-                                                <textarea class="form-control form-control-success" name="obs" rows="10" placeholder="Escriba un comentario por el cambio de estaod" id="floatingTextarea"></textarea>
+                                                <textarea required class="form-control form-control-success" name="obs" rows="10" placeholder="Escriba un comentario por el cambio de estaod" id="floatingTextarea"></textarea>
                                                 
                                             </div>
                                                 
