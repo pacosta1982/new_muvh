@@ -8,7 +8,7 @@
         <tab name="Filtros">
     <applicant-listing
         :data="{{ $data->toJson() }}"
-        :url="'{{ url('admin/reports/applicants-by-resolution-social') }}'"
+        :url="'{{ url('admin/reports/applicants-by-resolution-social-report') }}'"
         :export-url = "'{{ url('admin/reports/applicants-by-resolution-social/export/') }}'"
         :dateto="{{$dateto}}"
         :datefrom="{{$datefrom}}"
@@ -125,7 +125,17 @@
                                         
                                         <td>@{{ item.applicant_get_cellphone?item.applicant_get_cellphone.description:'' }}</td>
                                      {{--    <td>@{{ item }}</td> --}}
+                                     <td>
+                                        <div class="row no-gutters">
+                                            <div class="col-auto">
+                                                <a class="btn btn-sm btn-spinner btn-info" :href="'../applicants/'+item.id + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-pencil"></i></a>
+                                            </div>
 
+                                        {{--     <div class="col-auto">
+                                                <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/print'" title="{{ trans('brackets/admin-ui::admin.btn.print') }}" role="button"><i class="fa fa-print"></i></a>
+                                            </div> --}}
+                                        </div>
+                                    </td>
                                     </tr>
                                 </tbody>
                             </table>

@@ -1286,19 +1286,13 @@ class ApplicantsController extends Controller
         $applicant->construction_entity = $data['atc']['id'] ? $data['atc']['id'] :  null;
         $applicant->save();
 
-        AssignmentHistory::create([
-            'applicant_id' => $request->id,
-            'entity_id' => $request->atc['id'],
-            'assignment_date' => date('Y-m-d'),
-            'observations' => 'Primera asignacion',
-            'user_id' => Auth::user()->id,
-        ]);
+    
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/applicants');
+        return redirect('admin/applicants/'.$applicant->id.'/edit');
     }
 
     public function  graphic(IndexApplicant $request)
