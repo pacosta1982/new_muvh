@@ -195,23 +195,34 @@ GROUP BY financial_entities."name", applicants.financial_entity
     public function applicantsByResolutionSocial(SocialReport $request, Status $Status)
     {
 
-        $data = $request->all();
+        $data1 = $request->all();
         //return $data;
         if ($request->ajax()) {
             return $request;
         }
 
         //$resolution = $data['search'] ?? 0;
-        $dateto = $data['date_to'] ?? date('Y-m') . '-01';
-        $datefrom = $data['date_from'] ?? date('Y-m-d');
-        $status = $data['status'] ?? 0;
+        $dateto = $data1['date_to'] ?? date('Y-m') . '-01';
+        $datefrom = $data1['date_from'] ?? date('Y-m-d');
+        $status = $data1['status'] ?? 0;
         //$statuses = Status::all();
         $statuName = Status::all();
         //return $status;
         //$date_from = $data['date_from'] ?? '';
         //if()
         // create and AdminListing instance for a specific model and
-        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+        $data = AdminListing::create(Applicant::class)
+        ->attachSearch($request->queryString,
+            // specify an array of columns to search in
+            ['id', 'name', 'body']
+        )
+        ->get();
+
+
+        $data = AdminListing::create(Applicant::class)
+        ->attachPagination($request->currentPage)
+    
+        ->processRequestAndGet(
 
             $request,
 
@@ -248,6 +259,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
             }
 
         );
+        //return $data;
 
         if ($request->ajax()) {
             if ($request->has('bulk')) {

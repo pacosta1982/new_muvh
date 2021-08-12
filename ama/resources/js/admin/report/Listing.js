@@ -182,7 +182,7 @@ Vue.component('line-chart-summary', {
   import moment from 'moment';
   Vue.filter('formatDate', function(value) {
     if (value) {
-        return moment(String(value)).format('DD/MM/YYYY hh:mm')
+        return moment(String(value)).format('DD-MM-YYYY hh:mm')
     }
 });
  
