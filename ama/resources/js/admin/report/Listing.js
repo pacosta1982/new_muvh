@@ -18,8 +18,8 @@ Vue.component('applicant-listing', {
     data: function() {
         return {
             form: {
-                date_from: '-',
-                date_to: '-',
+                date_from: new Date(),
+                date_to: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
                 status:'-',
                 txtci: '-',
                 
