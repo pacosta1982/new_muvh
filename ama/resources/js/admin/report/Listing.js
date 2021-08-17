@@ -18,9 +18,10 @@ Vue.component('applicant-listing', {
     data: function() {
         return {
             form: {
-                date_from: '',
-                date_to: '',
-                status:'',
+                date_from: '-',
+                date_to: '-',
+                status:'-',
+                txtci: '-',
                 
             },
             datePickerConfig: {
@@ -29,29 +30,55 @@ Vue.component('applicant-listing', {
             },
         }
     },
-    mounted: function () {
- 
- 
-     
-        
-        
+    mounted: function () {       
     },
     methods:{
         onSubmit(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-               
                 $('#btn-reportsocial').css({ 'pointer-events': 'all' });
                 $('#btn-reportsocial').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-reportsocial').removeAttr("disabled");
-
-
             } else if (data.redirect) {
                 window.location.replace(data.redirect);
             }
         }
+    }
+});
+Vue.component('listing-search-ci', {
+    mixins: [AppListing],
+    props: ['finddataurl'],
+    data: function() {
+        return {
+            form: {
+                txtci: '',
+                
+                
+            },
+            datePickerConfig: {
+                dateFormat: 'd-m-Y',
+                altFormat: 'Y-m-d',
+            },
+            applicants:[],
+            txtci1:'',
+        }
+    },
+  
+    mounted : function() {
+       
+        },
+    methods:{
+        onSubmit(data) {
 
-
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+                $('#btn-buscar').css({ 'pointer-events': 'all' });
+                $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-buscar').removeAttr("disabled");
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
+        }
     }
 });
 Vue.component('applicant-listing-coop', {

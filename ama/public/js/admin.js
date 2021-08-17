@@ -132083,17 +132083,18 @@ Vue.component('export-button-social', {
 });
 Vue.component('applicant-listing', {
   mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ['dateto', 'datefrom', 'statuses'],
+  props: ['dateto', 'datefrom', 'status'],
   data: function data() {
     return {
       form: {
-        date_from: '',
-        date_to: '',
-        status: ''
+        date_from: '-',
+        date_to: '-',
+        status: '-',
+        txtci: '-'
       },
       datePickerConfig: {
-        dateFormat: 'd/m/Y',
-        altFormat: 'Y/m/d'
+        dateFormat: 'd-m-Y',
+        altFormat: 'Y-m-d'
       }
     };
   },
@@ -132111,6 +132112,42 @@ Vue.component('applicant-listing', {
         });
         $('#btn-reportsocial').find('i').removeClass().addClass('fa fa-download');
         $('#btn-reportsocial').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
+Vue.component('listing-search-ci', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['finddataurl'],
+  data: function data() {
+    return {
+      form: {
+        txtci: ''
+      },
+      datePickerConfig: {
+        dateFormat: 'd-m-Y',
+        altFormat: 'Y-m-d'
+      },
+      applicants: [],
+      txtci1: ''
+    };
+  },
+  mounted: function mounted() {},
+  methods: {
+    onSubmit: function onSubmit(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-buscar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-buscar').removeAttr("disabled");
       } else if (data.redirect) {
         window.location.replace(data.redirect);
       }
@@ -132227,7 +132264,7 @@ Vue.component('line-chart-summary', {
 
 Vue.filter('formatDate', function (value) {
   if (value) {
-    return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('DD/MM/YYYY hh:mm');
+    return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('DD-MM-YYYY hh:mm');
   }
 });
 

@@ -20,6 +20,9 @@ use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use App\Charts\AmaChart;
 use App\Charts\AmaChartStatus;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+use App\Http\Requests\Admin\Applicant\IndexApplicant;
 
 
 
@@ -196,7 +199,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
     {
 
         $data1 = $request->all();
-        //return $data;
+        //return $data1;
         if ($request->ajax()) {
             return $request;
         }
@@ -205,31 +208,24 @@ GROUP BY financial_entities."name", applicants.financial_entity
         $dateto = $data1['date_to'] ?? date('Y-m') . '-01';
         $datefrom = $data1['date_from'] ?? date('Y-m-d');
         $status = $data1['status'] ?? 0;
+        $txtci = $data1['txtci'] ?? 0;
         //$statuses = Status::all();
         $statuName = Status::all();
         //return $status;
         //$date_from = $data['date_from'] ?? '';
         //if()
         // create and AdminListing instance for a specific model and
-        $data = AdminListing::create(Applicant::class)
-        ->attachSearch($request->queryString,
-            // specify an array of columns to search in
-            ['id', 'name', 'body']
-        )
-        ->get();
-
+      
 
         $data = AdminListing::create(Applicant::class)
         ->attachPagination($request->currentPage)
-    
         ->processRequestAndGet(
-
             $request,
 
             ['id', 'file_number', 'neighborhood', 'address', 'names','last_names', 'government_id',  'marital_status', 'construction_entity', 'financial_entity',   'resolution_number', 'created_at'],
             ['resolution_number'],
 
-            function ($query) use ($dateto, $datefrom, $status) {
+            function ($query) use ($dateto, $datefrom, $status, $txtci) {
                 //return Applicant::
                 /*$query
                     ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
@@ -248,6 +244,11 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')*/
+                    if($txtci!==0){
+                        $query->where('government_id','=', $txtci);
+                    }else{
+
+                 
                     $query->whereNull('applicants.parent_applicant');
                     if($status!==0){
                         $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
@@ -256,6 +257,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     $query->with('applicantGetCellphone','city');
                     $query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
                     $query->get();
+                }
             }
 
         );
@@ -276,6 +278,36 @@ GROUP BY financial_entities."name", applicants.financial_entity
         } */
 
         return view('admin.report.social', ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statusName' => $statuName, 'status'=>$status]);
+    }
+    
+    public function searchci($government_id)
+    {
+        return $request->all();
+    $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'city_id'],
+            function ($query) use ($government_id) {
+
+                $query->where('government_id', $government_id);
+            }
+        );
+return $data;
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.social', ['data' => $data]);
     }
     public function applicantsCoopStatus(SocialReport $request)
     {

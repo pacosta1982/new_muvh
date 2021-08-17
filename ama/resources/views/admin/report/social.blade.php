@@ -162,38 +162,40 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                
             </applicant-listing>
             </tab> 
         <tab name="Buscar">
-            <listing-search-ci>
+            <listing-search-ci
+            :url="'{{ url('admin/reports/applicants-by-resolution-social') }}'"
+            :action="'{{ url('admin/reports/applicants-by-resolution-social') }}'"
+            :finddataurl = "'{{ url('admin/reports') }}'"
+            :data="{{$data->toJson()}}"
+            v-cloak
+            inline-template>
             <div class="row">
                 <div class="col">
                     <div class="card">
                         <div class="card-header">
-    
                             <i class="fa fa-align-justify"></i>{{ trans('admin.reports.actions.applicants-by-resolution-social') }}
-                       
-    
                         </div>
                         <div class="card-body" v-cloak>
                             <div class="card-block">
                                 
                                 <form class="form-horizontal form-edit"  v-on:sumit.prevent="">
+                                   {{--  <form class="form-horizontal form-edit"  @submit.prevent="onSubmit" > --}}
                                     <div class="row justify-content-md-between">
                                         <div class="col col-lg-7 col-xl-3 form-group">
                                           
                                             <div class="form-group">
-                                                  
-                                                        
-                                                        
-                                            
-                                                    </div>
+                                                                  
+                                                <input type="text" v-model="form.txtci" class="form-control" v-model="form.txtci" name="txtci" > 
+                                            </div>
                                         
                                             <div class="form-group">
                                                {{--  <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-resolution') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" /> --}}
                                                 <span class="input-group-append">
-                                                    <button id="btn-reportsocial" type="submit" class="btn btn-primary" >
+                                                    <button id="btn-buscar" type="submit" class="btn btn-primary" >
                                                         <i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
                                                 </span>
                                             </div>
@@ -205,7 +207,7 @@
                                     </div>
                                 </form>
                             </div>
-                          
+                           
                                 <table class="table table-hover table-listing">
                                     <thead>
                                         <tr>
@@ -224,24 +226,49 @@
                                             <th is='sortable' :column="'constuction.name'">ATC</th>
                                             <th is='sortable' :column="'financial.name'">Coop .</th>
                                             <th is='sortable' :column="'city.name'">Telefono</th>
-    
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        
+                                        <tr v-for="(item, items) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
+                                            <td>@{{ item.id }}</td>
+                                            <td>@{{ item.file_number }}</td>
+                                            <td style="text-align: center">@{{ item.created_at| formatDate }}</td>
+                                            <td>@{{ item.names}}  @{{item.last_names}}</td>
+                                            <td>@{{ item.government_id }}</td>
+                                            <td>@{{ item.conyuge ? item.conyuge.names : '' | limitCharecters(20) }}</td>
+                                            <td>@{{ item.conyuge ? item.conyuge.government_id : '' | limitCharecters(20) }}</td>
+                                            <td>@{{ item.marital_status }}</td>
+                                            <td>@{{ item.address ? item.address : ''  }}</td>
+                                            <td>@{{ item.neighborhood?item.neighborhood:'' }}</td>
+                                            <td style="text-align: center">@{{ item.statuses.status.name }}</td>
+                                            <td style="text-align: right">@{{ (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0) | numberFormat }}</td>
+                                            <td>@{{ item.financial.name }}</td>
+                                            <td>@{{ item.construction.name }}</td>
+                                            
+                                            <td>@{{ item.item_get_cellphone?item.applicant_get_cellphone.description:'' }}</td>
+                                        {{--    <td>@{{ item }}</td> --}}
+                                        <td>
+                                            <div class="row no-gutters">
+                                                <div class="col-auto">
+                                                    <a class="btn btn-sm btn-spinner btn-info" :href="'../applicants/'+item.id + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-pencil"></i></a>
+                                                </div>
+
+                                            {{--     <div class="col-auto">
+                                                    <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/print'" title="{{ trans('brackets/admin-ui::admin.btn.print') }}" role="button"><i class="fa fa-print"></i></a>
+                                                </div> --}}
+                                            </div>
+                                        </td>
+                                        </tr>
                                     </tbody>
                                 </table>
     
                              
     
                         
-                            </div>
-                        </div>
-                    </div>
-                </div>    
- 
-            
-            
+                            </div>{{-- endcard-body --}}
+                        </div> {{-- endCARD --}}
+                    </div> {{-- endCOL --}}
+                </div>    {{-- endrow --}}
             </listing-search-ci>
          </tab> 
                
