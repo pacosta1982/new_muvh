@@ -103,29 +103,20 @@ Vue.component('applicant-listing-coop', {
     },
     mounted: function () {
         console.log(this.date_from);
-        //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
         this.form.date_to=this.date_to;
-        this.form.date_from=this.date_from
-       // $('#btn-reportsocial').prop("disabled", true);
-            
-        
+        this.form.date_from=this.date_from          
     },
     methods:{
         onSuccess(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-               
                 $('#btn-coop').css({ 'pointer-events': 'all' });
                 $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-coop').removeAttr("disabled");
-
-
             } else if (data.redirect) {
                 window.location.replace(data.redirect);
             }
         }
-
-
     }
 });
 Vue.component('applicant-by-coop', {
@@ -153,20 +144,15 @@ Vue.component('applicant-by-coop', {
         //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
         this.form.date_to=this.date_to;
         this.form.date_from=this.date_from
-       // $('#btn-reportsocial').prop("disabled", true);
-            
-        
+       // $('#btn-reportsocial').prop("disabled", true);      
     },
     methods:{
         onSuccess(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-               
                 $('#btn-coop').css({ 'pointer-events': 'all' });
                 $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-coop').removeAttr("disabled");
-
-
             } else if (data.redirect) {
                 window.location.replace(data.redirect);
             }

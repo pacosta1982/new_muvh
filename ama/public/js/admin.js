@@ -130713,6 +130713,9 @@ Vue.component('applicant-form', {
     }
   },
   methods: {
+    mouseOver: function mouseOver() {
+      console.log($("#txtSearch").val());
+    },
     addNewDisease: function addNewDisease() {
       this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
     },
@@ -131163,6 +131166,12 @@ Vue.component('line-chart-atc', {
 Vue.filter('formatDate', function (value) {
   if (value) {
     return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('DD/MM/YYYY hh:mm');
+  }
+});
+Vue.filter("currency", {
+  "if": function _if(value) {
+    var number = +value.replace(/[^\d.]/g, "");
+    return isNaN(number) ? 0 : number;
   }
 });
 
@@ -132087,8 +132096,8 @@ Vue.component('applicant-listing', {
   data: function data() {
     return {
       form: {
-        date_from: '-',
-        date_to: '-',
+        date_from: new Date(),
+        date_to: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
         status: '-',
         txtci: '-'
       },
@@ -132172,10 +132181,9 @@ Vue.component('applicant-listing-coop', {
     };
   },
   mounted: function mounted() {
-    console.log(this.date_from); //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
-
+    console.log(this.date_from);
     this.form.date_to = this.date_to;
-    this.form.date_from = this.date_from; // $('#btn-reportsocial').prop("disabled", true);
+    this.form.date_from = this.date_from;
   },
   methods: {
     onSuccess: function onSuccess(data) {
@@ -132217,7 +132225,7 @@ Vue.component('applicant-by-coop', {
     console.log(this.date_from); //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
 
     this.form.date_to = this.date_to;
-    this.form.date_from = this.date_from; // $('#btn-reportsocial').prop("disabled", true);
+    this.form.date_from = this.date_from; // $('#btn-reportsocial').prop("disabled", true);      
   },
   methods: {
     onSuccess: function onSuccess(data) {

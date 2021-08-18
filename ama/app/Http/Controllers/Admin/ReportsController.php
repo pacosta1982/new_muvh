@@ -209,14 +209,9 @@ GROUP BY financial_entities."name", applicants.financial_entity
         $datefrom = $data1['date_from'] ?? date('Y-m-d');
         $status = $data1['status'] ?? 0;
         $txtci = $data1['txtci'] ?? 0;
-        //$statuses = Status::all();
+        $strtxtci = str_replace(".", "", $txtci);
         $statuName = Status::all();
-        //return $status;
-        //$date_from = $data['date_from'] ?? '';
-        //if()
         // create and AdminListing instance for a specific model and
-      
-
         $data = AdminListing::create(Applicant::class)
         ->attachPagination($request->currentPage)
         ->processRequestAndGet(
@@ -225,7 +220,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
             ['id', 'file_number', 'neighborhood', 'address', 'names','last_names', 'government_id',  'marital_status', 'construction_entity', 'financial_entity',   'resolution_number', 'created_at'],
             ['resolution_number'],
 
-            function ($query) use ($dateto, $datefrom, $status, $txtci) {
+            function ($query) use ($dateto, $datefrom, $status, $strtxtci) {
                 //return Applicant::
                 /*$query
                     ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
@@ -244,8 +239,8 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')*/
-                    if($txtci!==0){
-                        $query->where('government_id','=', $txtci);
+                    if($strtxtci!==0){
+                        $query->where('government_id','=', $strtxtci);
                     }else{
 
                  

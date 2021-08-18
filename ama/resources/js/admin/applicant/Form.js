@@ -94,7 +94,11 @@ Vue.component('applicant-form', {
 
     },
     methods: {
-
+        mouseOver: function(){
+               
+            console.log($("#txtSearch").val());
+            
+        },    
         addNewDisease: function () {
             this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
         },
@@ -567,7 +571,14 @@ Vue.component('line-chart-atc', {
         return moment(String(value)).format('DD/MM/YYYY hh:mm')
     }
 });
- 
+
+Vue.filter("currency", {
+    
+    if(value) {
+      var number = +value.replace(/[^\d.]/g, "");
+      return isNaN(number) ? 0 : number;
+    }
+  });
 
 
 
