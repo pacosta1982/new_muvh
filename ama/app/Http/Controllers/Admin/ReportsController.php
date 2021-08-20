@@ -205,22 +205,24 @@ GROUP BY financial_entities."name", applicants.financial_entity
         }
 
         //$resolution = $data['search'] ?? 0;
-        $dateto = $data1['date_to'] ?? date('Y-m') . '-01';
-        $datefrom = $data1['date_from'] ?? date('Y-m-d');
+        $date_start = $data1['date_start'] ?? date('Y-m') . '-01';
+        $date_end = $data1['date_end'] ?? date('Y-m-d');
         $status = $data1['status'] ?? 0;
         $txtci = $data1['txtci'] ?? 0;
-        $strtxtci = str_replace(".", "", $txtci);
+       
+        //return $date_end;
         $statuName = Status::all();
         // create and AdminListing instance for a specific model and
         $data = AdminListing::create(Applicant::class)
-        ->attachPagination($request->currentPage)
         ->processRequestAndGet(
             $request,
 
             ['id', 'file_number', 'neighborhood', 'address', 'names','last_names', 'government_id',  'marital_status', 'construction_entity', 'financial_entity',   'resolution_number', 'created_at'],
-            ['resolution_number'],
+            ['government_id'],
 
-            function ($query) use ($dateto, $datefrom, $status, $strtxtci) {
+            function ($query) use ($date_start, $date_end, $status, $txtci) {
+                $start = Carbon::parse($date_start);
+                $end = Carbon::parse($date_end);
                 //return Applicant::
                 /*$query
                     ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
@@ -239,7 +241,8 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')*/
-                    if($strtxtci!==0){
+                    if($txtci !='0' || $txtci!=0){
+                        $strtxtci = str_replace(".", "", $txtci);
                         $query->where('government_id','=', $strtxtci);
                     }else{
 
@@ -250,7 +253,8 @@ GROUP BY financial_entities."name", applicants.financial_entity
 
                     }
                     $query->with('applicantGetCellphone','city');
-                    $query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
+                    $query->whereBetween('applicants.created_at', [$date_start . ' 00:00:00',  $date_end. ' 23:59:59']);
+                   // $query->whereBetween('applicants.created_at', [$start->format('Y-m-d') . ' 00:00:00', $end->format('Y-m-d') . ' 23:59:59']);
                     $query->get();
                 }
             }
@@ -264,7 +268,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     'bulkItems' => $data->pluck('id')
                 ];
             }
-            return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statusName' => $statuName, 'status'=>$status];
+            return ['data' => $data, 'date_start' => $date_start, 'date_end' => $date_end, 'statusName' => $statuName, 'status'=>$status];
         }
 
       /*   if ($request->ajax()) {
@@ -272,7 +276,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
             return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom];
         } */
 
-        return view('admin.report.social', ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statusName' => $statuName, 'status'=>$status]);
+        return view('admin.report.social', ['data' => $data, 'date_start' => $date_start, 'date_end' => $date_end, 'statusName' => $statuName, 'status'=>$status]);
     }
     
     public function searchci($government_id)

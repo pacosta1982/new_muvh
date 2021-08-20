@@ -14,14 +14,14 @@ Vue.component('export-button-social', {
 });
 Vue.component('applicant-listing', {
     mixins: [AppListing],
-    props: ['dateto', 'datefrom', 'status'],
+    props: ['date_start', 'date_end', 'status'],
     data: function() {
         return {
             form: {
-                date_from: (new Date().getDate(),-1)+'-'+(new Date().getMonth()+1)+'-'+ new Date().getFullYear (),
-                date_to: new Date().getDate()+'-'+(new Date().getMonth()+1)+'-'+ new Date().getFullYear (),
-                status:'-',
-                txtci: '-',
+                date_start: (new Date().getDate(),-1)+'-'+(new Date().getMonth()+1)+'-'+ new Date().getFullYear (),
+                date_end: new Date().getDate()+'-'+(new Date().getMonth()+1)+'-'+ new Date().getFullYear (),
+                status:'0',
+                txtci: '0',
                 
             },
             datePickerConfig: {
@@ -59,8 +59,6 @@ Vue.component('listing-search-ci', {
                 dateFormat: 'd-m-Y',
                 altFormat: 'Y-m-d',
             },
-            applicants:[],
-            txtci1:'',
         }
     },
   

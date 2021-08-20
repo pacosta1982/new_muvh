@@ -94,11 +94,6 @@ Vue.component('applicant-form', {
 
     },
     methods: {
-        mouseOver: function(){
-               
-            console.log($("#txtSearch").val());
-            
-        },    
         addNewDisease: function () {
             this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
         },
