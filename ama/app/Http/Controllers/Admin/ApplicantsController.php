@@ -250,7 +250,7 @@ class ApplicantsController extends Controller
             return ['data' => $data];
         }
 
-        return view('admin.applicant.assigcoop', ['data' => $data]);
+        return view('admin.applicant.assignedcoop', ['data' => $data]);
     }
     public function migrated(IndexApplicant $request)
     {
@@ -330,7 +330,7 @@ class ApplicantsController extends Controller
             return ['data' => $data];
         }
 
-        return view('admin.applicant.migrated', ['data' => $data]);
+        return view('admin.applicant.assignedatc', ['data' => $data]);
     }
     public function recordnumber(IndexApplicant $request)
     {
