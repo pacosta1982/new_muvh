@@ -11,11 +11,12 @@
             <tab name="Filtros">
             <applicant-listing
                 :data="{{ $data->toJson() }}"
-                :url="'{{ url('admin/reports/applicants-by-resolution-social?date_start='.$date_start.'&date_end='.$date_end.'&status='.$status.'') }}'"
+                :url="'{{ url('admin/reports/applicants-by-resolution-social?date_start='.$date_start.'&date_end='.$date_end) }}'"
                 :export-url = "'{{ url('admin/reports/applicants-by-resolution-social/export/') }}'"
                 :date_start="{{$date_start}}"
                 :date_end="{{$date_end}}"
-                :status="{{$status}}"
+                :statusCod="{{$statusCod}}"
+                
 
                 inline-template>
 
@@ -26,7 +27,7 @@
 
                                 <i class="fa fa-align-justify"></i>{{ trans('admin.reports.actions.applicants-by-resolution-social') }}
                                 <template v-if="collection.length>0">
-                                    <export-button-social  url="{{ url('admin/reports/applicants-by-resolution-social/export/'.$date_start.'/'.$date_end.'/'.$status.'/') }}" text-button="{{ trans('admin.applicant.actions.export') }}"></export-button-social>
+                                    <export-button-social  url="{{ url('admin/reports/applicants-by-resolution-social/export/'.$date_start.'/'.$date_end.'/') }}" text-button="{{ trans('admin.applicant.actions.export') }}"></export-button-social>
                                 </template>
 
                             </div>
@@ -39,27 +40,20 @@
                                                 <div class="form-group">
                                                     <datetime  v-model="form.date_start" :config="datePickerConfig" class="flatpickr" :class="{'form-control-danger': errors.has('date_start'), 'form-control-success': fields.date_from && fields.date_start.valid}" id="date_start" name="date_start" placeholder="Fecha desde"></datetime>
                                                     <div v-if="errors.has('date_start')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('date_start') }}</div>
-                                        
-                                                    
                                                 
                                                 </div>
                                                 <div class="form-group">
-                                                                
                                                     <datetime  v-model="form.date_end" :config="datePickerConfig"  class="flatpickr" :class="{'form-control-danger': errors.has('date_end'), 'form-control-success': fields.date_from && fields.date_end.valid}" id="date_end" name="date_end" placeholder="Fecha hasta"></datetime>
                                                             <div v-if="errors.has('date_end')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('date_end') }}</div>
-                                                    
                                                                 
                                                         </div>
                                                         <div class="form-group">
-                                                                  
                                                             <input type="hidden" v-model="form.txtci" placeholder="Buscar por Numero de Cedula" class="form-control" v-model="form.txtci" name="txtci" > 
-                                                            <input type="hidden" v-model="form.status" placeholder="Buscar por Numero de Cedula" class="form-control" v-model="form.status" name="status" > 
-                                                           
                                                         </div>
                                                     
                                                         <div class="form-group">
                                                         
-                                                            <select  name="status" id="status" class="form-control form-control-success"  placeholder="{{ trans('admin.documents.actions.status')  }}">
+                                                            <select  name="status2" id="status2" class="form-control form-control-success"  placeholder="{{ trans('admin.documents.actions.status')  }}">
                                                                     <option selected value="">Seleccione estados</option>
                                                                 @foreach ($statusName as $sn)
                                                                     <option value="{{$sn->id}}">
@@ -174,18 +168,19 @@
             </applicant-listing>
             </tab> 
         <tab name="Buscar">
+   
             <listing-search-ci
-            :url="'{{ url('admin/reports/applicants-by-resolution-social') }}'"
-            :action="'{{ url('admin/reports/applicants-by-resolution-social') }}'"
-            :finddataurl = "'{{ url('admin/reports') }}'"
+            :url="'{{ url('admin/reports/searchci') }}'"
+            :action="'{{ url('admin/reports/searchci') }}'"
             :data="{{$data->toJson()}}"
+
             v-cloak
             inline-template>
             <div class="row">
                 <div class="col">
                     <div class="card">
                         <div class="card-header">
-                            <i class="fa fa-align-justify"></i>{{ trans('admin.reports.actions.applicants-by-resolution-social') }}
+                            <i class="fa fa-align-justify"></i>{{ trans('admin.reports.actions.searchci') }}
                         </div>
                         <div class="card-body" v-cloak>
                             <div class="card-block">
@@ -197,8 +192,8 @@
                                           
                                             <div class="form-group">
                                                                   
-                                                <input type="text" v-model="form.txtci" class="form-control" v-model="form.txtci" name="txtci" > 
-                                                <input type="hidden" value="0" class="form-control" v-model="form.status" name="status" > 
+                                                <input type="text" placeholder="Buscar por Cédula" class="form-control"  name="txtci" > 
+                                                
                                             </div>
                                         
                                             <div class="form-group">
@@ -280,8 +275,6 @@
                 </div>    {{-- endrow --}}
             </listing-search-ci>
          </tab> 
-               
-        
     </tabs> 
     
     

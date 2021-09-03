@@ -210,7 +210,8 @@ GROUP BY financial_entities."name", applicants.financial_entity
         $status = $data1['status'] ?? 0;
         $txtci = $data1['txtci'] ?? 0;
        
-        //return $date_end;
+
+     
         $statuName = Status::all();
         // create and AdminListing instance for a specific model and
         $data = AdminListing::create(Applicant::class)
@@ -244,17 +245,19 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     if($txtci !='0' || $txtci!=0){
                         $strtxtci = str_replace(".", "", $txtci);
                         $query->where('government_id','=', $strtxtci);
+                       
                     }else{
 
                  
                     $query->whereNull('applicants.parent_applicant');
-                    if($status!==0){
+                    if($status!=0){
                         $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
 
                     }
+                    
                     $query->with('applicantGetCellphone','city');
                     $query->whereBetween('applicants.created_at', [$date_start . ' 00:00:00',  $date_end. ' 23:59:59']);
-                   // $query->whereBetween('applicants.created_at', [$start->format('Y-m-d') . ' 00:00:00', $end->format('Y-m-d') . ' 23:59:59']);
+                    // $query->whereBetween('applicants.created_at', [$start->format('Y-m-d') . ' 00:00:00', $end->format('Y-m-d') . ' 23:59:59']);
                     $query->get();
                 }
             }
@@ -268,7 +271,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     'bulkItems' => $data->pluck('id')
                 ];
             }
-            return ['data' => $data, 'date_start' => $date_start, 'date_end' => $date_end, 'statusName' => $statuName, 'status'=>$status];
+            return ['data' => $data, 'date_start' => $date_start, 'date_end' => $date_end, 'statusName' => $statuName, 'statusCod'=>$status];
         }
 
       /*   if ($request->ajax()) {
@@ -276,7 +279,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
             return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom];
         } */
 
-        return view('admin.report.social', ['data' => $data, 'date_start' => $date_start, 'date_end' => $date_end, 'statusName' => $statuName, 'status'=>$status]);
+        return view('admin.report.social', ['data' => $data, 'date_start' => $date_start, 'date_end' => $date_end, 'statusName' => $statuName, 'statusCod'=>$status]);
     }
     
     public function searchci($government_id)
@@ -294,6 +297,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
             function ($query) use ($government_id) {
 
                 $query->where('government_id', $government_id);
+                $query->whereNull('applicants.parent_applicant');
             }
         );
 return $data;

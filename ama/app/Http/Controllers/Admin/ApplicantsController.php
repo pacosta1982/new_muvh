@@ -56,6 +56,8 @@ use PhpOffice\PhpSpreadsheet\Calculation\Financial;
 use Illuminate\Support\Collection;
 use App\Mail\EmailStatus;
 use Illuminate\Support\Facades\Mail;
+use App\Imports\ApplicantsImport;
+
 
 
 class ApplicantsController extends Controller
@@ -1551,5 +1553,15 @@ class ApplicantsController extends Controller
             'confirmations' => json_encode($confirm),
         ]);
     }
+    public function importdata(Applicant $applicant, Request $request){
+        return view('admin.applicant.importdata');
+    }
+    public function storedata (Request $request){
 
+        $file=$request->file('file');
+        Excel::import(new ApplicantsImport, $file);
+        return "Registros se ha importado correctamente!!";
+
+    }
 }
+        

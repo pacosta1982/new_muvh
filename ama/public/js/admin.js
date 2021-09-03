@@ -130713,9 +130713,6 @@ Vue.component('applicant-form', {
     }
   },
   methods: {
-    mouseOver: function mouseOver() {
-      console.log($("#txtSearch").val());
-    },
     addNewDisease: function addNewDisease() {
       this.form.diseasecomponents.push(Vue.util.extend({}, this.form.diseasecomponent));
     },
@@ -132092,14 +132089,14 @@ Vue.component('export-button-social', {
 });
 Vue.component('applicant-listing', {
   mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ['dateto', 'datefrom', 'status'],
+  props: ['date_start', 'date_end', 'statusCod'],
   data: function data() {
     return {
       form: {
-        date_from: (new Date().getDate(), -1) + '-' + (new Date().getMonth() + 1) + '-' + new Date().getFullYear(),
-        date_to: new Date().getDate() + '-' + (new Date().getMonth() + 1) + '-' + new Date().getFullYear(),
-        status: '-',
-        txtci: '-'
+        date_start: (new Date().getDate(), -1) + '-' + (new Date().getMonth() + 1) + '-' + new Date().getFullYear(),
+        date_end: new Date().getDate() + '-' + (new Date().getMonth() + 1) + '-' + new Date().getFullYear(),
+        txtci: '0',
+        statusCod: null
       },
       datePickerConfig: {
         dateFormat: 'd-m-Y',
@@ -132138,9 +132135,7 @@ Vue.component('listing-search-ci', {
       datePickerConfig: {
         dateFormat: 'd-m-Y',
         altFormat: 'Y-m-d'
-      },
-      applicants: [],
-      txtci1: ''
+      }
     };
   },
   mounted: function mounted() {},
