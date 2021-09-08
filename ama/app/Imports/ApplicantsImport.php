@@ -35,12 +35,12 @@ class ApplicantsImport implements OnEachRow
         if ($row->getIndex() == 1) {
         } else {
 
-            //dd($row[38]);
+            //dd($row[5]);
             $Applicantdata=Applicant::where('government_id', $row[5])
             ->whereNull('applicants.parent_applicant')->pluck('id');
-            //dd($Applicantdata[0]);
-            if(strlen($Applicantdata[0])>1){
-                
+            //dd(strlen($Applicantdata[0]));
+            if(!empty($Applicantdata[0])){
+                $descrip=(substr($row[25], 0, 200));
                 ApplicantStatus::create([
                     'applicant_id' => $Applicantdata[0],
                     'user_id' => Auth::user()->id,
