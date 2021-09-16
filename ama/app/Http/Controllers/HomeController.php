@@ -439,7 +439,7 @@ class HomeController extends Controller
         try {
             $objDemo = new \stdClass();
             $objDemo->demo_one = $applicant->names . ' ' . $applicant->last_names;
-            $objDemo->demo_two = $conyuge->names . ' ' . $conyuge->last_names;
+            $objDemo->demo_two = $conyuge ? ($conyuge->names . ' ' . $conyuge->last_names) : '';
             $objDemo->sender = 'Equipo AMA';
             $objDemo->receiver = $receiver;
 
