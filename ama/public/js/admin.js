@@ -131165,6 +131165,12 @@ Vue.filter('formatDate', function (value) {
     return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('DD/MM/YYYY hh:mm');
   }
 });
+Vue.filter("currency", {
+  "if": function _if(value) {
+    var number = +value.replace(/[^\d.]/g, "");
+    return isNaN(number) ? 0 : number;
+  }
+});
 
 /***/ }),
 
@@ -132083,17 +132089,18 @@ Vue.component('export-button-social', {
 });
 Vue.component('applicant-listing', {
   mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ['dateto', 'datefrom', 'statuses'],
+  props: ['date_start', 'date_end', 'statusCod'],
   data: function data() {
     return {
       form: {
-        date_from: '',
-        date_to: '',
-        status: ''
+        date_start: (new Date().getDate(), -1) + '-' + (new Date().getMonth() + 1) + '-' + new Date().getFullYear(),
+        date_end: new Date().getDate() + '-' + (new Date().getMonth() + 1) + '-' + new Date().getFullYear(),
+        txtci: '0',
+        statusCod: null
       },
       datePickerConfig: {
-        dateFormat: 'd/m/Y',
-        altFormat: 'Y/m/d'
+        dateFormat: 'd-m-Y',
+        altFormat: 'Y-m-d'
       }
     };
   },
@@ -132111,6 +132118,40 @@ Vue.component('applicant-listing', {
         });
         $('#btn-reportsocial').find('i').removeClass().addClass('fa fa-download');
         $('#btn-reportsocial').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
+Vue.component('listing-search-ci', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['finddataurl'],
+  data: function data() {
+    return {
+      form: {
+        txtci: ''
+      },
+      datePickerConfig: {
+        dateFormat: 'd-m-Y',
+        altFormat: 'Y-m-d'
+      }
+    };
+  },
+  mounted: function mounted() {},
+  methods: {
+    onSubmit: function onSubmit(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-buscar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-buscar').removeAttr("disabled");
       } else if (data.redirect) {
         window.location.replace(data.redirect);
       }
@@ -132135,10 +132176,9 @@ Vue.component('applicant-listing-coop', {
     };
   },
   mounted: function mounted() {
-    console.log(this.date_from); //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
-
+    console.log(this.date_from);
     this.form.date_to = this.date_to;
-    this.form.date_from = this.date_from; // $('#btn-reportsocial').prop("disabled", true);
+    this.form.date_from = this.date_from;
   },
   methods: {
     onSuccess: function onSuccess(data) {
@@ -132180,7 +132220,7 @@ Vue.component('applicant-by-coop', {
     console.log(this.date_from); //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
 
     this.form.date_to = this.date_to;
-    this.form.date_from = this.date_from; // $('#btn-reportsocial').prop("disabled", true);
+    this.form.date_from = this.date_from; // $('#btn-reportsocial').prop("disabled", true);      
   },
   methods: {
     onSuccess: function onSuccess(data) {
@@ -132227,7 +132267,7 @@ Vue.component('line-chart-summary', {
 
 Vue.filter('formatDate', function (value) {
   if (value) {
-    return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('DD/MM/YYYY hh:mm');
+    return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('DD-MM-YYYY hh:mm');
   }
 });
 

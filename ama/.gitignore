@@ -1,7 +1,7 @@
 /node_modules
 /public/hot
 /public/storage
-/public/js/admin.js
+/public/js
 composer.lock
 /storage/*.key
 /vendor
