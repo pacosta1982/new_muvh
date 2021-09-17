@@ -56,8 +56,12 @@ use PhpOffice\PhpSpreadsheet\Calculation\Financial;
 use Illuminate\Support\Collection;
 use App\Mail\EmailStatus;
 use Illuminate\Support\Facades\Mail;
+<<<<<<< HEAD
 use App\Imports\ApplicantsImport;
 use App\Imports\ApplicantsNewImport;
+=======
+
+>>>>>>> 1021cc51e1a775eea35ed17ac22ebeed26e82479
 
 class ApplicantsController extends Controller
 {
@@ -251,7 +255,7 @@ class ApplicantsController extends Controller
             return ['data' => $data];
         }
 
-        return view('admin.applicant.assignedcoop', ['data' => $data]);
+        return view('admin.applicant.assigcoop', ['data' => $data]);
     }
     public function migrated(IndexApplicant $request)
     {
@@ -331,7 +335,7 @@ class ApplicantsController extends Controller
             return ['data' => $data];
         }
 
-        return view('admin.applicant.assignedatc', ['data' => $data]);
+        return view('admin.applicant.migrated', ['data' => $data]);
     }
     public function recordnumber(IndexApplicant $request)
     {
@@ -1287,13 +1291,19 @@ class ApplicantsController extends Controller
         $applicant->construction_entity = $data['atc']['id'] ? $data['atc']['id'] :  null;
         $applicant->save();
 
-    
+        AssignmentHistory::create([
+            'applicant_id' => $request->id,
+            'entity_id' => $request->atc['id'],
+            'assignment_date' => date('Y-m-d'),
+            'observations' => 'Primera asignacion',
+            'user_id' => Auth::user()->id,
+        ]);
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/applicants/'.$applicant->id.'/edit');
+        return redirect('admin/applicants');
     }
 
     public function  graphic(IndexApplicant $request)
@@ -1552,14 +1562,6 @@ class ApplicantsController extends Controller
             'confirmations' => json_encode($confirm),
         ]);
     }
-    public function importdata(Applicant $applicant, Request $request){
-        return view('admin.applicant.importdata');
-    }
-    public function storedata (Request $request){
-
-        $file=$request->file('file');
-        Excel::import(new ApplicantsImport, $file);
-        return "Registros se ha importado correctamente!!";
 
     }
     public function newimportdata(Applicant $applicant, Request $request){
@@ -1573,4 +1575,3 @@ class ApplicantsController extends Controller
 
     }
 }
-        

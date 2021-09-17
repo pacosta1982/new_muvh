@@ -14,14 +14,13 @@ Vue.component('export-button-social', {
 });
 Vue.component('applicant-listing', {
     mixins: [AppListing],
-    props: ['date_start', 'date_end', 'statusCod'],
+    props: ['dateto', 'datefrom', 'status'],
     data: function() {
         return {
             form: {
-                date_start: (new Date().getDate(),-1)+'-'+(new Date().getMonth()+1)+'-'+ new Date().getFullYear (),
-                date_end: new Date().getDate()+'-'+(new Date().getMonth()+1)+'-'+ new Date().getFullYear (),
-                txtci: '0',
-                statusCod:null,
+                date_from: '',
+                date_to: '',
+                status:'',
                 
             },
             datePickerConfig: {
@@ -30,53 +29,29 @@ Vue.component('applicant-listing', {
             },
         }
     },
-    mounted: function () {       
+    mounted: function () {
+ 
+ 
+     
+        
+        
     },
     methods:{
         onSubmit(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+               
                 $('#btn-reportsocial').css({ 'pointer-events': 'all' });
                 $('#btn-reportsocial').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-reportsocial').removeAttr("disabled");
-            } else if (data.redirect) {
-                window.location.replace(data.redirect);
-            }
-        }
-    }
-});
-Vue.component('listing-search-ci', {
-    mixins: [AppListing],
-    props: ['finddataurl'],
-    data: function() {
-        return {
-            form: {
-                txtci: '',
-                
-                
-            },
-            datePickerConfig: {
-                dateFormat: 'd-m-Y',
-                altFormat: 'Y-m-d',
-            },
-        }
-    },
-  
-    mounted : function() {
-       
-        },
-    methods:{
-        onSubmit(data) {
 
-            if(data.notify) {
-                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-                $('#btn-buscar').css({ 'pointer-events': 'all' });
-                $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
-                $('#btn-buscar').removeAttr("disabled");
+
             } else if (data.redirect) {
                 window.location.replace(data.redirect);
             }
         }
+
+
     }
 });
 Vue.component('applicant-listing-coop', {
@@ -101,20 +76,29 @@ Vue.component('applicant-listing-coop', {
     },
     mounted: function () {
         console.log(this.date_from);
+        //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
         this.form.date_to=this.date_to;
-        this.form.date_from=this.date_from          
+        this.form.date_from=this.date_from
+       // $('#btn-reportsocial').prop("disabled", true);
+            
+        
     },
     methods:{
         onSuccess(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+               
                 $('#btn-coop').css({ 'pointer-events': 'all' });
                 $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-coop').removeAttr("disabled");
+
+
             } else if (data.redirect) {
                 window.location.replace(data.redirect);
             }
         }
+
+
     }
 });
 Vue.component('applicant-by-coop', {
@@ -142,15 +126,20 @@ Vue.component('applicant-by-coop', {
         //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
         this.form.date_to=this.date_to;
         this.form.date_from=this.date_from
-       // $('#btn-reportsocial').prop("disabled", true);      
+       // $('#btn-reportsocial').prop("disabled", true);
+            
+        
     },
     methods:{
         onSuccess(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+               
                 $('#btn-coop').css({ 'pointer-events': 'all' });
                 $('#btn-coop').find('i').removeClass().addClass('fa fa-download');
                 $('#btn-coop').removeAttr("disabled");
+
+
             } else if (data.redirect) {
                 window.location.replace(data.redirect);
             }
@@ -193,7 +182,7 @@ Vue.component('line-chart-summary', {
   import moment from 'moment';
   Vue.filter('formatDate', function(value) {
     if (value) {
-        return moment(String(value)).format('DD-MM-YYYY hh:mm')
+        return moment(String(value)).format('DD/MM/YYYY hh:mm')
     }
 });
  
