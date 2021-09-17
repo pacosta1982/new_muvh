@@ -57,8 +57,7 @@ use Illuminate\Support\Collection;
 use App\Mail\EmailStatus;
 use Illuminate\Support\Facades\Mail;
 use App\Imports\ApplicantsImport;
-
-
+use App\Imports\ApplicantsNewImport;
 
 class ApplicantsController extends Controller
 {
@@ -1560,6 +1559,16 @@ class ApplicantsController extends Controller
 
         $file=$request->file('file');
         Excel::import(new ApplicantsImport, $file);
+        return "Registros se ha importado correctamente!!";
+
+    }
+    public function newimportdata(Applicant $applicant, Request $request){
+        return view('admin.applicant.newimportdata');
+    }
+    public function newstoredata (Request $request){
+
+        $file=$request->file('file');
+        Excel::import(new ApplicantsNewImport, $file);
         return "Registros se ha importado correctamente!!";
 
     }
