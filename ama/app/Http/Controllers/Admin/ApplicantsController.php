@@ -56,12 +56,8 @@ use PhpOffice\PhpSpreadsheet\Calculation\Financial;
 use Illuminate\Support\Collection;
 use App\Mail\EmailStatus;
 use Illuminate\Support\Facades\Mail;
-<<<<<<< HEAD
 use App\Imports\ApplicantsImport;
 use App\Imports\ApplicantsNewImport;
-=======
-
->>>>>>> 1021cc51e1a775eea35ed17ac22ebeed26e82479
 
 class ApplicantsController extends Controller
 {
@@ -1561,7 +1557,7 @@ class ApplicantsController extends Controller
             'statuse' => $statu,
             'confirmations' => json_encode($confirm),
         ]);
-    }
+    
 
     }
     public function newimportdata(Applicant $applicant, Request $request){

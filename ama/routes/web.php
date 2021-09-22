@@ -206,14 +206,14 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/documents/create/{id}/{type}',                'ApplicantsController@storeApplicantDocument')->name('document-store');
             Route::get('/create',                                       'ApplicantsController@create')->name('create');
             Route::get('/export',                                       'ApplicantsController@export')->name('export');
-            Route::get('/graphic',                                       'ApplicantsController@graphic')->name('graphic');
+            Route::get('/graphic',                                      'ApplicantsController@graphic')->name('graphic');
             Route::post('/',                                            'ApplicantsController@store')->name('store');
             Route::get('/{applicant}/edit',                             'ApplicantsController@edit')->name('edit');
             Route::get('/import',                                       'ApplicantsController@import')->name('import');
             Route::get('/importdata',                                   'ApplicantsController@importdata')->name('importdata');
-            Route::post('/importdata',                                   'ApplicantsController@storedata')->name('importdata');
-            Route::get('/newimportdata',                                   'ApplicantsController@newimportdata')->name('newimportdata');
-            Route::post('/newstoredata',                                   'ApplicantsController@newstoredata')->name('newstoredata');
+            Route::post('/importdata',                                  'ApplicantsController@storedata')->name('importdata');
+            Route::get('/newimportdata',                                'ApplicantsController@newimportdata')->name('newimportdata');
+            Route::post('/newstoredata',                                'ApplicantsController@newstoredata')->name('newstoredata');
             Route::get('/{applicant}/create-beneficiary',               'ApplicantsController@createBeneficiary')->name('create-beneficiary');
             Route::post('/{applicant}/create-beneficiary',              'ApplicantsController@storeBeneficiary')->name('store-beneficiary');
             Route::get('/{applicant}/edit-beneficiary/{beneficiary}',   'ApplicantsController@editBeneficiary')->name('edit-beneficiary');
@@ -226,9 +226,9 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::delete('/{applicant}',                               'ApplicantsController@destroy')->name('destroy');
             Route::get('/{id}/identificaciones',                        'ApplicantsController@getIdentificaciones')->name('identificaciones');
             Route::get('/{id}/hadbenefit',                              'ApplicantsController@hadBenefit')->name('hadbenefit');
-            Route::get('/{applicant}/print',                             'ApplicantsController@print')->name('print');
+            Route::get('/{applicant}/print',                            'ApplicantsController@print')->name('print');
             
-            Route::post('/{applicant}/confirm-coop',                            'ApplicantsController@confirmCoop');
+            Route::post('/{applicant}/confirm-coop',                           'ApplicantsController@confirmCoop');
             Route::post('/{applicant}/confirm-ama',                            'ApplicantsController@confirmAma');
             Route::post('/{applicant}/confirm-atc',                            'ApplicantsController@confirmAtc');
 
