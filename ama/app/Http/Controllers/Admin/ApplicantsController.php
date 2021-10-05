@@ -523,7 +523,7 @@ class ApplicantsController extends Controller
         $coops = FinancialEntity::all();
         $status_id = ApplicantStatus::where('applicant_id', '=', $applicant->id)->max('status_id');
         $statuslist = ApplicantStatus::where('applicant_id', '=', $applicant->id)->get();
-        
+        //dd(json_encode($statuslist));
         $statu = Status::where('id', '=', $status_id)->pluck('name');
         $statuName = Status::all();
         //dd($statuName);
@@ -1569,5 +1569,13 @@ class ApplicantsController extends Controller
         Excel::import(new ApplicantsNewImport, $file);
         return "Registros se ha importado correctamente!!";
 
+    }
+    public function importdata(Applicant $applicant, Request $request){
+        return view('admin.applicant.importdata');
+    }
+    public function storedata (Request $request){
+        $file=$request->file('file');
+        Excel::import(new ApplicantsImport, $file);
+        return "Registros se ha importado correctamente!!";
     }
 }

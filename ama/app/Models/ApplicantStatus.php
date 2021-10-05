@@ -29,7 +29,7 @@ class ApplicantStatus extends Model
      */
     protected $fillable = ['applicant_id', 'status_id', 'user_id', 'created_at', 'updated_at', 'description'];
 
-    protected $with = ['status', 'user'];
+    protected $with = ['status', 'user', 'admin_user'];
 
     //protected $dates = ['created_at'];
 
@@ -51,6 +51,11 @@ class ApplicantStatus extends Model
 
     public function user()
     {
+        return $this->belongsTo('App\Models\AdminUser', 'user_id', 'id');
+    }
+    public function admin_user()
+    {
+        return $this->hasOne(AdminUser::class, 'id', 'user_id');
         return $this->belongsTo('App\Models\AdminUser', 'user_id', 'id');
     }
 }
