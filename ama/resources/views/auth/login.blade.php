@@ -88,7 +88,22 @@
 	        </div>
 	    </div>
 	</div>
-
+    <div class="modal fade" id="exampleModalLg" tabindex="-1" aria-labelledby="exampleModalLgLabel" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                  <span aria-hidden="true">&times;</span>
+                                </button>
+                              </div>
+                                    <center>
+                                     <img src="/images/Banner-AMA-BID-800x400.jpg" class="img-fluid rounded mx-auto d-block img-thumbnail" alt="">
+                                    </center>
+                      
+                        </div>
+    </div>
+</div>
 @endsection
 
 
@@ -96,6 +111,9 @@
 <script type="text/javascript">
     // fix chrome password autofill
     // https://github.com/vuejs/vue/issues/1331
-    document.getElementById('password').dispatchEvent(new Event('input'));
+    //document.getElementById('exampleModalLg').modal('show'); // abrir
+    //document.getElementById('password').dispatchEvent(new Event('input'));
+ 
+$('#exampleModalLg').modal('show'); // abrir
 </script>
 @endsection
