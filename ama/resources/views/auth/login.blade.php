@@ -91,14 +91,12 @@
     <div class="modal fade" id="exampleModalLg" tabindex="-1" aria-labelledby="exampleModalLgLabel" style="display: none;" aria-hidden="true">
         <div class="modal-dialog modal-lg">
                         <div class="modal-content">
-                            <div class="modal-header">
-                                
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                  <span aria-hidden="true">&times;</span>
-                                </button>
-                              </div>
+                            
+                            <button  type="button" class="close text-right" data-dismiss="modal" aria-label="Close">
+                              <span style="font-size: 30px" aria-hidden="true">&times;</span>
+                            </button>
                                     <center>
-                                     <img src="/images/Banner-AMA-BID-1000.png" class="img-fluid rounded mx-auto d-block img-thumbnail" alt="">
+                                     <img src="/images/Banner-AMA-BID-1000.png" class="img-fluid rounded mx-auto d-block" alt="">
                                     </center>
                       
                         </div>
