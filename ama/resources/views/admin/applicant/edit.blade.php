@@ -839,7 +839,7 @@
                     </tab>
                     @endif
                     <tab name="Informaciones">
-        
+
                         <table class="table table-hover">
                             <thead>
                             <tr>
@@ -854,7 +854,7 @@
                             <tr>
                                 <td>{{$list->created_at }}</td>
                                 <td>{{$list->status->name }}</td>
-                                <td>{{$list->user ? $list->user->name : ($list->admin_user ? $list->admin_user->first_name : 'N/A') }}</td>
+                                <td>{{$list->user ? $list->user->first_name : ($list->admin_user ? $list->admin_user->first_name : 'N/A') }}</td>
                                 <td>{{$list->description?$list->description:'No hay observaciones' }}</td>
                     
                             </tr>
@@ -862,7 +862,7 @@
                             </tbody>
                         </table>
                         
-                   
+
                 
  
                     

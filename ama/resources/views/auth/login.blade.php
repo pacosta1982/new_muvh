@@ -98,7 +98,7 @@
                                 </button>
                               </div>
                                     <center>
-                                     <img src="/images/Banner-AMA-BID-800x400.jpg" class="img-fluid rounded mx-auto d-block img-thumbnail" alt="">
+                                     <img src="/images/Banner-AMA-BID-1000.png" class="img-fluid rounded mx-auto d-block img-thumbnail" alt="">
                                     </center>
                       
                         </div>
