@@ -164,7 +164,6 @@
         <tab name="Buscar Por CI">
             <listing-search-ci
             :url="'{{ url('admin/reports/applicants-by-resolution-social') }}'"
-          
             :data="{{$data->toJson()}}"
 
             v-cloak
