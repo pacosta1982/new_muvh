@@ -55,6 +55,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpSpreadsheet\Calculation\Financial;
 use Illuminate\Support\Collection;
 use App\Mail\EmailStatus;
+use App\Mail\MassiveNotify;
 use Illuminate\Support\Facades\Mail;
 use App\Imports\ApplicantsImport;
 use App\Imports\ApplicantsNewImport;
@@ -1577,5 +1578,53 @@ class ApplicantsController extends Controller
         $file=$request->file('file');
         Excel::import(new ApplicantsImport, $file);
         return "Registros se ha importado correctamente!!";
+    }
+    public function reminderpn(){
+        $datedesde = '2021-08-01';//date('Y-m-d');
+        $datehasta = date('2021-10-20');
+
+        $applicants=Applicant::whereBetween('applicants.created_at', [$datedesde . ' 00:00:00', $datehasta . ' 23:59:59'])
+        ->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
+        ->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 1)->pluck('applicant_id')->toArray())
+        ->whereNotNull('applicants.created_by')
+        ->get();
+  /*       $applicants=Applicant::where('applicants.government_id', 3448843)
+        ->whereNotNull('applicants.created_by')
+        ->get(); */
+        //dd($applicants);
+        foreach ($applicants as $app) {
+
+            if($app->created_by){
+                //echo $app->created_by;
+                $user = User::where('id', $app->created_by)->first();
+               
+                try {
+                    $receiver = $user->name;
+                    $objDemo = new \stdClass();
+                    $objDemo->name = $app->names . ' ' . $app->last_names;  
+                    $objDemo->sender = 'Equipo AMA';
+                    $objDemo->receiver = $receiver;
+        
+                    //dd($objDemo);
+        
+                   Mail::to($user->email)->send(new MassiveNotify($objDemo));
+                   //return new EmailStatus($objDemo);
+                } catch (\Throwable $th) {
+                    dd($th);
+                }
+                
+                ApplicantStatus::create([
+                   'applicant_id' => $app->id,
+                   'user_id' => Auth::user()->id,
+                   'status_id' => 33, //status Notificacion por correo
+                   'description' => 'Se ha notificado al usuario por coreo electronico para presentar sus documnetos respaldatorios en fecha: '.date('d-m-Y') 
+       
+               ]);
+
+              
+
+            }
+            
+            }
     }
 }

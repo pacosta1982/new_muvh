@@ -132083,7 +132083,7 @@ Vue.component('export-button-social', {
 });
 Vue.component('applicant-listing', {
   mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ['dateto', 'datefrom', 'statuses'],
+  props: ['dateto', 'datefrom', 'status'],
   data: function data() {
     return {
       form: {
@@ -132092,8 +132092,8 @@ Vue.component('applicant-listing', {
         status: ''
       },
       datePickerConfig: {
-        dateFormat: 'd/m/Y',
-        altFormat: 'Y/m/d'
+        dateFormat: 'd-m-Y',
+        altFormat: 'Y-m-d'
       }
     };
   },
@@ -132222,6 +132222,40 @@ Vue.component('line-chart-summary', {
         data: [40, 20, 12, 39, 10, 40, 39, 80, 40, 20, 12, 11]
       }]
     }, this.options);
+  }
+});
+Vue.component('listing-search-ci', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['finddataurl'],
+  data: function data() {
+    return {
+      form: {
+        txtci: ''
+      },
+      datePickerConfig: {
+        dateFormat: 'd-m-Y',
+        altFormat: 'Y-m-d'
+      }
+    };
+  },
+  mounted: function mounted() {},
+  methods: {
+    onSubmit: function onSubmit(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-buscar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-buscar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
   }
 });
 

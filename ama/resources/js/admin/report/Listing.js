@@ -177,7 +177,40 @@ Vue.component('line-chart-summary', {
       }, this.options)
     }
   });
+  Vue.component('listing-search-ci', {
+    mixins: [AppListing],
+    props: ['finddataurl'],
+    data: function() {
+        return {
+            form: {
+                txtci: '',
+                
+                
+            },
+            datePickerConfig: {
+                dateFormat: 'd-m-Y',
+                altFormat: 'Y-m-d',
+            },
+        }
+    },
+  
+    mounted : function() {
+       
+        },
+    methods:{
+        onSubmit(data) {
 
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+                $('#btn-buscar').css({ 'pointer-events': 'all' });
+                $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-buscar').removeAttr("disabled");
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
+        }
+    }
+});
 
   import moment from 'moment';
   Vue.filter('formatDate', function(value) {

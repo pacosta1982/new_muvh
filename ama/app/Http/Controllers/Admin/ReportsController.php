@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use App\Charts\AmaChart;
 use App\Charts\AmaChartStatus;
+use Illuminate\Http\Request;
 
 
 
@@ -205,7 +206,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
         $dateto = $data['date_to'] ?? date('Y-m') . '-01';
         $datefrom = $data['date_from'] ?? date('Y-m-d');
         $status = $data['status'] ?? 0;
-        //$statuses = Status::all();
+        $txtci = $data['txtci'] ?? 0;
         $statuName = Status::all();
         //return $status;
         //$date_from = $data['date_from'] ?? '';
@@ -218,7 +219,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
             ['id', 'file_number', 'neighborhood', 'address', 'names','last_names', 'government_id',  'marital_status', 'construction_entity', 'financial_entity',   'resolution_number', 'created_at'],
             ['resolution_number'],
 
-            function ($query) use ($dateto, $datefrom, $status) {
+            function ($query) use ($dateto, $datefrom, $status, $txtci) {
                 //return Applicant::
                 /*$query
                     ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
@@ -238,13 +239,21 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
                     ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')*/
                     $query->whereNull('applicants.parent_applicant');
-                    if($status!==0){
-                        $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
+                
+                    if($txtci!==0){
+                        $query->where('government_id', $txtci);
+                        $query->get();
+                    }else{
 
+                        if($status!==0){
+                            $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
+                            
+                        }
+                        $query->with('applicantGetCellphone','city');
+                        $query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
+                        $query->get();
                     }
-                    $query->with('applicantGetCellphone','city');
-                    $query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
-                    $query->get();
+                        
             }
 
         );
@@ -369,5 +378,36 @@ GROUP BY financial_entities."name", applicants.financial_entity
 
 
         return view('admin.report.coop-status', ['data' => $data, 'date_to' => Carbon::parse($dateto)->format('d-m-Y'), 'date_from' => Carbon::parse($datefrom)->format('d-m-Y')]);
+    }
+    public function searchci($government_id, $request)
+    {
+        $data = $request->all();
+        $txtci = $data['txtci'] ?? 0;
+    $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'city_id'],
+            function ($query) use ($government_id) {
+
+                $query->where('government_id', $government_id);
+                $query->whereNull('applicants.parent_applicant');
+            }
+        );
+//return $data;
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.social', ['data' => $data]);
     }
 }

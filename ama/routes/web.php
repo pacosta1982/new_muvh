@@ -210,6 +210,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/',                                            'ApplicantsController@store')->name('store');
             Route::get('/{applicant}/edit',                             'ApplicantsController@edit')->name('edit');
             Route::get('/import',                                       'ApplicantsController@import')->name('import');
+            Route::get('/reminderpn',                                   'ApplicantsController@reminderpn')->name('reminderpn');
             Route::get('/importdata',                                   'ApplicantsController@importdata')->name('importdata');
             Route::post('/importdata',                                  'ApplicantsController@storedata')->name('importdata');
             Route::get('/newimportdata',                                'ApplicantsController@newimportdata')->name('newimportdata');
@@ -323,7 +324,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/applicants-by-resolution/{resolution}',                                    'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
             Route::get('/applicants-by-resolution/export/{resolution}',                             'ReportsController@applicantsByResolutionExport')->name('applicants-by-resolution');
             Route::get('/applicants-by-resolution-social',                                          'ReportsController@applicantsByResolutionSocial')->name('applicants-by-resolution-social');
-            
+            Route::get('/searchci',                                                                 'ReportsController@searchci')->name('searchci-by-resolution-social');
             Route::get('/applicants-by-resolution-social/{date_to}/{date_from}/{status}',          'ReportsController@applicantsByResolutionSocial')->name('applicants-by-resolution-social-report');
             Route::get('/applicants-by-resolution-social/export/{date_to}/{date_from}/{Status}',    'ReportsController@applicantsByResolutionSocialExport')->name('applicants-by-resolution-social-export');
             Route::get('/applicants-coop-status',                                                   'ReportsController@applicantsCoopStatus')->name('applicantsCoopStatus');
