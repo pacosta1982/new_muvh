@@ -1581,7 +1581,7 @@ class ApplicantsController extends Controller
     }
     public function reminderpn(){
         $datedesde = '2021-08-01';//date('Y-m-d');
-        $datehasta = date('2021-10-20');
+        $datehasta = date('2021-10-21');
 
         $applicants=Applicant::whereBetween('applicants.created_at', [$datedesde . ' 00:00:00', $datehasta . ' 23:59:59'])
         ->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
