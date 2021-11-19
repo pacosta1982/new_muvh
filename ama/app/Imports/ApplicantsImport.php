@@ -32,30 +32,35 @@ class ApplicantsImport implements OnEachRow
     public function onRow(Row $row)
     {
         
-        if ($row->getIndex() == 1) {
+        if ($row->getIndex() == 1  || $row->getIndex() == 2) {
         } else {
-
-            //dd($row[5]);
+            //var_dump($row[7]);
+           // if(!empty($row[7])){
+            if ($row[7] !== NULL){
             $Applicantdata=Applicant::where('government_id', $row[5])
-            ->whereNull('applicants.parent_applicant')->pluck('id');
-            //dd(strlen($Applicantdata[0]));
-            if(!empty($Applicantdata[0])){
-                $descrip=(substr($row[25], 0, 200));
-                ApplicantStatus::create([
-                    'applicant_id' => $Applicantdata[0],
-                    'user_id' => Auth::user()->id,
-                    'status_id' => $row[38],
-                    'description' => $row[25],
-                    //'created_at' => $this->transformDateTime($row[2]) //Date::excelToDateTimeObject($row[2])->format('Y-m-d'),
-                    //'updated_at' => $timestamp1,
-                    
-                ]); 
-                
-                Applicant::where('parent_applicant', '=',$Applicantdata[0])->update(array('government_id' => $row[7]));
-            }else{
-                
+                ->get();
+            $CIApplicantBD=0;
+            if($Applicantdata->count() > 0){    
+                //dd($row[7]);
+            //dd($Applicantdata[0]['government_id']);
+         
+                //$applicant = Applicant::find($Applicantdata[0]['id']);
+                //$applicant->government_id = trim($row[7]);
+                //$applicant->save();
+                $CIConyugueEX=$row[7];
+                $IDApplicant=$Applicantdata[0]['id'];
+                $CIApplicantBD=$Applicantdata[0]['government_id'];
 
+                Applicant::where('parent_applicant',$IDApplicant)->update(['government_id' => $CIConyugueEX ]);
+                echo "Se ha actualizado el CI.:".$CIApplicantBD;
+                echo "<br/>";
+            }else{
+                echo "No hay Conyugue con CI.:".$CIApplicantBD;
+                echo "<br/>";
             }
+            }
+
+           
             //$datos = $this->getData($row[4]);
 
             //dd($datos);

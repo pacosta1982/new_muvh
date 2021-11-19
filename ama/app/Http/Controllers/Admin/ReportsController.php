@@ -115,10 +115,8 @@ class ReportsController extends Controller
 								LEFT JOIN statuses on statuses.id=applicant_statuses.status_id
 						WHERE
 						applicant_statuses.status_id=14
-
 									--and applicant_statuses.applicant_id in(select applicants.id from applicants WHERE applicants.financial_entity=2)
 GROUP BY financial_entities."name", applicants.financial_entity
-
        */
 
         $chart = new AmaChart;
@@ -133,10 +131,11 @@ GROUP BY financial_entities."name", applicants.financial_entity
 
         //Status data
         $statusData = Status::selectRaw('distinct (statuses.name),
-       (select COUNT(applicant_statuses.status_id) from applicant_statuses where applicant_statuses.status_id = statuses.id) as sum')
-            ->leftJoin('applicant_statuses', 'applicant_statuses.status_id', '=', 'statuses.id')->pluck('sum', 'statuses.name');
-
-        //return $statusData;
+        (select COUNT(applicant_statuses.status_id) from applicant_statuses where applicant_statuses.status_id = statuses.id) as sum')
+        ->leftJoin('applicant_statuses', 'applicant_statuses.status_id', '=', 'statuses.id')->pluck('sum', 'statuses.name');
+        
+        $statusData = ApplicantStatus::distinct()->count('status_id');
+        return $statusData;
 
         $statusChart = new AmaChartStatus;
         $statusChart->labels($statusData->keys());
@@ -246,7 +245,8 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     }else{
 
                         if($status!==0){
-                            $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
+                            $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->latest()->pluck('applicant_id')->toArray());
+                            //$query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
                             
                         }
                         $query->with('applicantGetCellphone','city');

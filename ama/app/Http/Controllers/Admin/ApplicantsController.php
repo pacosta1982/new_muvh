@@ -1577,25 +1577,36 @@ class ApplicantsController extends Controller
     public function storedata (Request $request){
         $file=$request->file('file');
         Excel::import(new ApplicantsImport, $file);
-        return "Registros se ha importado correctamente!!";
+        return "Registros se ha importado correctamente ApplicantsImport !!";
     }
     public function reminderpn(){
         $datedesde = '2021-08-01';//date('Y-m-d');
-        $datehasta = date('2021-10-21');
+        $datehasta = date('2021-10-22');
 
-        $applicants=Applicant::whereBetween('applicants.created_at', [$datedesde . ' 00:00:00', $datehasta . ' 23:59:59'])
-        ->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
-        ->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 1)->pluck('applicant_id')->toArray())
+        $applicants=Applicant::whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 1)->pluck('applicant_id')->toArray())
+        //->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 1)->pluck('applicant_id')->toArray())0
+        ->with('financial', 'construction', 'statuses')
         ->whereNotNull('applicants.created_by')
-        ->get();
-  /*       $applicants=Applicant::where('applicants.government_id', 3448843)
+        ->whereBetween('applicants.created_at', [$datedesde . ' 00:00:00', $datehasta . ' 23:59:59'])
+        ->get();  
+      /*        $applicants=Applicant::where('applicants.government_id', 4955789)
         ->whereNotNull('applicants.created_by')
-        ->get(); */
-        //dd($applicants);
+        ->get(); 
+         */
         foreach ($applicants as $app) {
+            
+            //echo $app->statuses->status->id;
+      /*       echo json_encode($app);
+            
+            exit(); */
+
 
             if($app->created_by){
-                //echo $app->created_by;
+
+                if($app->statuses->status->id ==3 || $app->statuses->status->id ==1){
+                  
+                    
+              
                 $user = User::where('id', $app->created_by)->first();
                
                 try {
@@ -1619,10 +1630,13 @@ class ApplicantsController extends Controller
                    'status_id' => 33, //status Notificacion por correo
                    'description' => 'Se ha notificado al usuario por coreo electronico para presentar sus documnetos respaldatorios en fecha: '.date('d-m-Y') 
        
-               ]);
-
+               ]); 
               
-
+               echo 'Se notifico  a:'.$app->government_id.'<br/>';
+              
+                }else{
+                    echo 'NO se ha notificado porque tiene estado:'.$app->statuses->status->id.' CI:'.$app->government_id.'<br/>';
+                }
             }
             
             }

@@ -16,7 +16,7 @@ Importar datos
         <div class="card-body">
 
         
-        <form action="/admin/applicants/importdata" method="POST" enctype="multipart/form-data">
+        <form action="/admin/applicants/storedata" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="form-group">
                 <input type="file" name="file" />
@@ -24,7 +24,7 @@ Importar datos
             </div>
         </form>
         <div class="alert-success text-center">
-            Actualiza los estados de solicitantes comparando con el excel actual
+            Solo Actualiza el CI del Conyugue si el CI es igual al Postulante
         </div>
     </div>
     </div>
