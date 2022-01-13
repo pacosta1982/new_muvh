@@ -456,7 +456,12 @@ class ApplicantsController extends Controller
     public function store(StoreApplicant $request)
     {
 
-        //dd($request);
+        print_r($request->government_id);
+        exit;
+      /*   return response()->json([
+            'error' => true,
+            'message' => 'Error de comunicación'
+        ]); */
         // Sanitize input
         $sanitized = $request->getSanitized();
         //dd($sanitized);
@@ -1562,19 +1567,23 @@ class ApplicantsController extends Controller
 
     }
     public function newimportdata(Applicant $applicant, Request $request){
+       //nuevos registros
         return view('admin.applicant.newimportdata');
     }
     public function newstoredata (Request $request){
-
+        //nuevos registros
         $file=$request->file('file');
         Excel::import(new ApplicantsNewImport, $file);
         return "Registros se ha importado correctamente!!";
 
     }
+    
     public function importdata(Applicant $applicant, Request $request){
+        //actualiza CI de Conyugue
         return view('admin.applicant.importdata');
     }
     public function storedata (Request $request){
+        //actualiza CI de Conyugue
         $file=$request->file('file');
         Excel::import(new ApplicantsImport, $file);
         return "Registros se ha importado correctamente ApplicantsImport !!";
@@ -1611,7 +1620,7 @@ class ApplicantsController extends Controller
                
                 try {
                     $receiver = $user->name;
-                    $objDemo = new \stdClass();
+                    $objDemxo = new \stdClass();
                     $objDemo->name = $app->names . ' ' . $app->last_names;  
                     $objDemo->sender = 'Equipo AMA';
                     $objDemo->receiver = $receiver;

@@ -36,28 +36,42 @@ class ApplicantsImport implements OnEachRow
         } else {
             //var_dump($row[7]);
            // if(!empty($row[7])){
-            if ($row[7] !== NULL){
-            $Applicantdata=Applicant::where('government_id', $row[5])
-                ->get();
-            $CIApplicantBD=0;
-            if($Applicantdata->count() > 0){    
-                //dd($row[7]);
-            //dd($Applicantdata[0]['government_id']);
-         
-                //$applicant = Applicant::find($Applicantdata[0]['id']);
-                //$applicant->government_id = trim($row[7]);
-                //$applicant->save();
-                $CIConyugueEX=$row[7];
-                $IDApplicant=$Applicantdata[0]['id'];
-                $CIApplicantBD=$Applicantdata[0]['government_id'];
+            if ($row[7] !== NULL){ // si no esta vacio en el EXCEL 
+                //dd($row[5]);
+                $Applicantdata=Applicant::where('government_id', $row[5])->whereNull('created_by')->get();
+                //$Applicantdata=Applicant::where('government_id', '2081414')->whereNull('created_by')->get();
+                //dd($Applicantdata->count());
+                if( $Applicantdata->count()==0){ 
+                    echo "<hr/>";
+                    echo "No se actualizo Solicitante: ".$row[5];
+                    echo "<br/>";
+                    echo "<hr/>";
+                }else{
 
-                Applicant::where('parent_applicant',$IDApplicant)->update(['government_id' => $CIConyugueEX ]);
-                echo "Se ha actualizado el CI.:".$CIApplicantBD;
-                echo "<br/>";
-            }else{
-                echo "No hay Conyugue con CI.:".$CIApplicantBD;
-                echo "<br/>";
-            }
+                        $CIApplicantBD=$Applicantdata[0]['government_id']; //CI del soliciante
+                        //dd($row[7]);
+                        $IDApplicant=$Applicantdata[0]['id']; //id del solicitante del BD
+                        $CIConyugueEX=$row[7]; // CI del conyugue del EXCEL
+                        //dd($CIApplicantBD);
+                        
+                                $result=Applicant::where('parent_applicant',$IDApplicant)
+                                ->update(['government_id' => "$CIConyugueEX" ]);
+                                
+                                if($result==1){
+                                    echo "Se ha actualizado el CI.:".$CIApplicantBD;
+                                    echo "<br/>";
+                                    echo "Solicitante: ".$CIApplicantBD." Conyugue con CI BD.:".$CIConyugueEX;
+                                    echo "<br/>";
+                                    echo "Result: ".$result;
+                                    echo "<hr/>";
+                                }else{
+                                    echo "<hr/>";
+                                    echo "No se actualizo Solicitante: ".$CIApplicantBD." Conyugue ".$row[7];
+                                    echo "<br/>";
+                                    echo "<hr/>";
+                                }
+                            
+                }
             }
 
            
