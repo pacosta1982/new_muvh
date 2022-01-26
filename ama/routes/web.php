@@ -194,6 +194,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::prefix('applicants')->name('applicants/')->group(static function () {
             Route::get('/',                                             'ApplicantsController@index')->name('index');
             Route::get('/processed',                                    'ApplicantsController@processed')->name('processed');
+            Route::get('/estados/{status}',                            'ApplicantsController@estados')->name('estados');
             Route::get('/migrated',                                     'ApplicantsController@migrated')->name('migrated');
             Route::get('/assignedatc',                                   'ApplicantsController@assignedatc')->name('assignedatc');
             Route::get('/assignedcoop',                                  'ApplicantsController@assignedcoop')->name('assignedcoop');

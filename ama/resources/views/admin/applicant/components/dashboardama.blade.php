@@ -7,16 +7,16 @@
         <footer>
             <div class="row align-items-center">
                 <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
-                    <a href="/admin/applicants"><button  class="btn btn-lg btn-block btn-square btn-secondary" type="button">Postulantes</button></a>
+                    <a href="/admin/applicants"><button  class="btn btn-lg btn-block btn-square btn-secondary" type="button">Inscripciones</button></a>
                 </div>
                 <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
-                <a href="/admin/reports/applicants-by-resolution-social"><button class="btn btn-lg btn-block btn-square btn-lg btn-success" type="button">Reportes</button></a>
+                <a href="/admin/reports/applicants-by-resolution-social"><button class="btn btn-lg btn-block btn-square btn-lg btn-success" type="button">Postulaciones</button></a>
                 </div>
                 <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
-                <a href="/admin/applicants/processed"><button class="btn btn-lg btn-block btn-square btn-warning" type="button">{{ trans('admin.applicant.processed') }}</button></a>
+                <a href="/admin/applicants/processed"><button class="btn btn-lg btn-block btn-square btn-warning" type="button">Adjudicaciones</button></a>
                 </div>
                 <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
-                    <a href="/admin/applicants/disqualified"><button  class="btn btn-lg btn-block btn-square btn-danger" type="button">{{ trans('admin.applicant.disqualified') }}</button></a>
+                    <a href="/admin/applicants/disqualified"><button  class="btn btn-lg btn-block btn-square btn-danger" type="button">Inhabilitaciones</button></a>
                 </div>
                 </div>
         </footer>

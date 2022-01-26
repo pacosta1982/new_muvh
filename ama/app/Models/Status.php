@@ -28,4 +28,12 @@ class Status extends Model
     {
         return url('/admin/statuses/'.$this->getKey());
     }
+
+    public function getmenu(){
+        
+        return $this->orderby('prefix', 'ASC')
+        ->get()
+        ->toArray();
+    }
+
 }

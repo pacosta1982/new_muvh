@@ -839,7 +839,9 @@
                     </tab>
                     @endif
                     <tab name="Informaciones">
-
+                        <div class="row">
+                    <div class="col-sm-6">
+                        <h1 class="text-center">Historial de Estados</h1>
                         <table class="table table-hover">
                             <thead>
                             <tr>
@@ -861,8 +863,12 @@
                             @endforeach 
                             </tbody>
                         </table>
+                    </div>
+                        <div class="col-sm-6">
+                            <h1 class="text-center">Datos del Sistema Central</h1>
                         
-
+                        </div>
+                    </div>
                 
  
                     

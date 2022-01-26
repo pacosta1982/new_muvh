@@ -45,11 +45,16 @@ class Applicant extends Model
      * @var string
      */
     protected $keyType = 'integer';
+    protected $guarded = [];
 
     /**
      * @var array
      */
-    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at'];
+    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 
+    'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 
+    'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 
+    'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 
+    'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'date_register'];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
     protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc', 'statuses', 'beneficiaries', 'conyuge'];
@@ -223,5 +228,9 @@ class Applicant extends Model
     public function getResourceUrlAttribute()
     {
         return url('/admin/applicants/' . $this->getKey());
+    }
+    public function getDateRegistertAttribute()
+    {
+        return isset($this->attributes['date_register']) ? (new Carbon($this->attributes['date_register']))->format('Y-m-d') : null;
     }
 }

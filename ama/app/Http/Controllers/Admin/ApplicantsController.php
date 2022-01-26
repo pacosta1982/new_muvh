@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Applicant\BulkDestroyApplicant;
 use App\Http\Requests\Admin\Applicant\DestroyApplicant;
 use App\Http\Requests\Admin\Applicant\IndexApplicant;
+use App\Http\Requests\Admin\Applicant\IndexEstados;
 use App\Http\Requests\Admin\Applicant\IndexBeneficiary;
 use App\Http\Requests\Admin\Applicant\StoreApplicant;
 use App\Http\Requests\Admin\Applicant\StoreBeneficiary;
@@ -137,7 +138,85 @@ class ApplicantsController extends Controller
 
         return view('admin.applicant.index', ['data' => $data]);
     }
+    public function estados(IndexEstados $request, $status)
+    {
 
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+        //$status = $request->input('status');
+        //dd ($status);
+
+        $roles = Auth::user()->getRoleNames();
+        //$estados=ApplicantStatus::join('applicants', 'applicants.id','=','applicant_statuses.applicant_id')->where('status_id',1)->get();//->pluck('status_id');
+       //return $estados;
+      
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+            
+            // set columns to query
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'city_id'],
+            function ($query) use ($financialEntity, $constructionEntity, $roles, $status) {
+                
+                $query
+                ->whereIn('applicants.id', ApplicantStatus::orderBy('created_at', 'DESC')->first()->where('status_id',$status)->pluck('applicant_id')->toArray())
+                    ->whereNull('applicants.parent_applicant')
+                   // ->with('statuses')
+                   //->where('applicant_statuses.status_id','=',$status)
+                    ->get();
+                /*$query
+                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
+                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
+                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
+                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
+                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
+                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname,
+                    (select statuses."name" as applicant_status from statuses WHERE id= (SELECT status_id from applicant_statuses where applicants."id"= applicant_statuses.applicant_id ORDER BY created_at desc limit 1))
+
+                    ')
+
+                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
+                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
+                    ->whereNotIn('applicants.id', ApplicantStatus::where('status_id','=',14)->pluck('applicant_id')->toArray())
+                    ->whereNull('applicants.parent_applicant')
+                    ->with('financial', 'construction');
+
+                if (isset($constructionEntity)) {
+                    $query
+                        ->where('applicants.construction_entity', '=', $constructionEntity)
+                        ->where('applicants.construction_entity_eval', 0)
+                        ->orWhereNotNull('applicants.file_number')
+                        ->orWhereNotNull('applicants.resolution_number');
+                }
+
+                if (isset($financialEntity)) {
+                    $query
+                        ->where('applicants.financial_entity', '=', $financialEntity)
+                        ->where('applicants.financial_entity_eval', 0);
+                }
+
+                if (!isset($financialEntity) && !isset($constructionEntity)) {
+                    $query
+                        ->where('applicants.financial_entity_eval', true);
+                }*/
+            }
+        );
+//return $data;
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.applicant.estados', ['data' => $data]);
+    }
+    
     public function processed(IndexApplicant $request)
     {
 
@@ -1589,20 +1668,23 @@ class ApplicantsController extends Controller
         return "Registros se ha importado correctamente ApplicantsImport !!";
     }
     public function reminderpn(){
-        $datedesde = '2021-08-01';//date('Y-m-d');
-        $datehasta = date('2021-10-22');
-
-        $applicants=Applicant::whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 1)->pluck('applicant_id')->toArray())
+        $datedesde = '2021-10-30';//date('Y-m-d');
+        $datehasta = date('2022-01-20');
+        
+        $applicant=Applicant::whereNull('applicants.parent_applicant')
         //->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 1)->pluck('applicant_id')->toArray())0
         ->with('financial', 'construction', 'statuses')
         ->whereNotNull('applicants.created_by')
         ->whereBetween('applicants.created_at', [$datedesde . ' 00:00:00', $datehasta . ' 23:59:59'])
+        
         ->get();  
       /*        $applicants=Applicant::where('applicants.government_id', 4955789)
         ->whereNotNull('applicants.created_by')
         ->get(); 
          */
-        foreach ($applicants as $app) {
+        //return $applicant ;
+         
+        foreach ($applicant as $app) {
             
             //echo $app->statuses->status->id;
       /*       echo json_encode($app);
@@ -1611,8 +1693,17 @@ class ApplicantsController extends Controller
 
 
             if($app->created_by){
-
-                if($app->statuses->status->id ==3 || $app->statuses->status->id ==1){
+          /*      //return $app;
+                if($app->statuses->status_id==1){
+                    
+                    //echo '<pre>';
+                    echo($app->statuses->applicant_id);
+                    //echo($app->govermen);
+                    //echo '<pre/>';
+                    echo ',<br/>';
+                }
+                //break; */
+                if($app->statuses->status->id ==3 ){
                   
                     
               
@@ -1630,7 +1721,7 @@ class ApplicantsController extends Controller
                    Mail::to($user->email)->send(new MassiveNotify($objDemo));
                    //return new EmailStatus($objDemo);
                 } catch (\Throwable $th) {
-                    dd($th);
+                    //dd($th);
                 }
                 
                 ApplicantStatus::create([
@@ -1648,6 +1739,6 @@ class ApplicantsController extends Controller
                 }
             }
             
-            }
+            } //end foreach
     }
 }

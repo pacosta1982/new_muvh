@@ -31,6 +31,7 @@ class ApplicantStatus extends Model
 
     protected $with = ['status', 'user', 'admin_user'];
 
+    protected $guarded = [];
     //protected $dates = ['created_at'];
 
     /**
@@ -58,4 +59,5 @@ class ApplicantStatus extends Model
         return $this->hasOne(AdminUser::class, 'id', 'user_id');
         return $this->belongsTo('App\Models\AdminUser', 'user_id', 'id');
     }
+
 }

@@ -19,6 +19,23 @@ class ApplicantsNewImport implements OnEachRow
     *
     * @return \Illuminate\Database\Eloquent\Model|null
     */
+    private function transformDateTime(string $value, string $format = 'Y-m-d')
+    {
+        try {
+            //$var = preg_split("#/#", $value);
+            return Carbon::instance(Date::excelToDateTimeObject($value))->format($format);
+        } catch (ErrorException $e) {
+            return Carbon::createFromFormat($format, $value);
+        }
+    }
+
+    protected function formatDateExcel($date)
+    { if (gettype($date) === 'double') 
+        { 
+            $birthday = \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($date); return $birthday->format('n/j/Y'); 
+        } 
+        return $date; 
+    }
     public function onRow(Row $row)
     {
         //$Applicantdata2=Array();
@@ -42,57 +59,61 @@ class ApplicantsNewImport implements OnEachRow
                 echo "<br/>";
                 echo "Fila :". $row->getIndex();
                 echo "<br/>";
-
-                echo "<hr/>";
-             
-                // insert Applicant
-                $CISoli=trim($row[5]);
+                $test = Date::excelToDateTimeObject($row[2])->format('Y-m-d');
+                //dd($test);
+                // insert Applicant                
                 $applicant = Applicant::create([
-                    'names' => $row[4],
-                    'government_id' => "$CISoli", 
-                    'state_id' => '11',
-                    'financial_entity_eval' => true,
-                    'city_id' => $row[40],
-                    'financial_entity' => $row[39],
-                    'construction_entity' => $row[41],
-                    'address' => $row[10],
-                    'neighborhood' => $row[11],
-                    'resolution_number' => $row[26],
-                    'file_number' => $row[20],
-                    'origin' => $row[42],
-    
-                ]); 
-               
-                $Applicantdata2=Applicant::where('government_id', $row[5])
-                ->whereNull('applicants.parent_applicant')->get();
+                    'names' => ($row[4] !== NULL) ? $row[4] : NULL,
+                    'government_id' => ($row[5] !== NULL) ? $row[5] : NULL, 
+                    'state_id' => intval(11),
+                    'financial_entity_eval' => ($row[41] !== NULL) ? true: false,
+                    'city_id' => intval(($row[40] !== NULL) ? $row[40] : NULL),
+                    'financial_entity' => intval(($row[39] !== NULL) ? $row[39] : NULL),
+                    'construction_entity' => intval(($row[41] !== NULL) ? $row[41] : NULL),
+                    'address' => ($row[10] !== NULL) ? $row[10] : NULL,
+                    'neighborhood' => ($row[11] !== NULL) ? $row[11] : NULL,
+                    'resolution_number' => ($row[26] !== NULL) ? $row[26] : NULL,
+                    'file_number' => ($row[20] !== NULL) ? $row[20] : NULL,
+                    'origin' => ($row[42] !== NULL) ? $row[42] : NULL//,
+                    //'date_register' => ($row[2] !== NULL) ? $row[2] : NULL
+                ]);
+
+             
+
+                if ($row[7] !== NULL){
                 //dd($Applicantdata2[0]);
                        // insert Applicant
-                        $CIConyu=trim($row[6]);
-                       Applicant::create([
-                        'names' => "$CIConyu",
-                        'government_id' => trim($row[7]),
-                        'parent_applicant' => $Applicantdata2[0]['id'],
-                        'state_id' => '11',
-                        'city_id' => $row[40],
+                       
+                       $createConyugue= Applicant::create([
+                        'names' => ($row[6] !== NULL) ? $row[6] : NULL ,
+                        'government_id' => ($row[7] !== NULL) ? $row[7] : NULL,
+                        'parent_applicant' => intval($applicant->id),
+                        'state_id' => 11,
+                        'city_id' => ($row[40] !== NULL) ? $row[40] : NULL,
                         'applicant_relationship' => 1
                     ]);
-               
+                }
 
 
+/*                 $Applicantdata=Applicant::where('government_id', $row[5])->whereNull('created_by')->get();
 
+                print_r($Applicantdata);
+                exit; */
                 //$descrip=(substr($row[25], 0, 200));
-                ApplicantStatus::create([
-                    'applicant_id' => $Applicantdata2[0]['id'],
+               $createAppStatus= ApplicantStatus::create([
+                    'applicant_id' => $applicant->id,
                     'user_id' => Auth::user()->id,
-                    'status_id' => $row[38],
-                    'description' => $row[25],
-                    //'created_at' => $this->transformDateTime($row[2]) //Date::excelToDateTimeObject($row[2])->format('Y-m-d'),
+                    'status_id' => ($row[38] !== NULL) ? $row[38] : NULL,
+                    'description' => ($row[25] !== NULL) ? $row[25] : NULL,
+                    //'created_at' => $row[2] //Date::excelToDateTimeObject($row[2])->format('Y-m-d'),
                     //'updated_at' => $timestamp1,
                     
                 ]);
                echo 'Nuevo Registro CI.: '.$row[5];
                echo '<br/>';
-                
+               echo 'Registro:'.$applicant->id;
+               echo "<hr/>";
+               
                 
             }else{
                // echo 'Ya existe en DB: '.$Applicantdata[0]['government_id'];
