@@ -130740,11 +130740,39 @@ Vue.component('applicant-form', {
         }]
       });
     },
+    showModalPostulante: function showModalPostulante() {
+      this.$modal.show('dialog', {
+        title: 'Atención!',
+        text: 'Este solicitante ya se encuentra en la base de datos del proyecto AMA!',
+        buttons: [{
+          title: 'Ok'
+        }]
+      });
+    },
     findData: function findData() {
       var _this = this;
 
       var loader = this.$loading.show({
         canCancel: false
+      });
+      axios.get(this.finddataurl + '/' + this.form.government_id + '/findapplicant').then(function (response) {
+        if (response.data.error === false) {
+          if (parseInt(response.data.cod) === 1) {
+            loader.hide();
+
+            _this.showModalPostulante();
+
+            _this.form.government_id = '';
+          }
+        } else {
+          _this.$notify({
+            type: 'error',
+            title: 'Error #25 buscando beneficios',
+            text: response.data.message
+          });
+
+          loader.hide();
+        }
       });
       axios.get(this.finddataurl + '/' + this.form.government_id + '/hadbenefit').then(function (response) {
         if (response.data.error === false) {

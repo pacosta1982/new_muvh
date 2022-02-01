@@ -207,6 +207,19 @@ GROUP BY financial_entities."name", applicants.financial_entity
         $status = $data['status'] ?? 0;
         $txtci = $data['txtci'] ?? 0;
         $statuName = Status::all();
+
+
+   
+        $estados=Applicant::whereNull('applicants.parent_applicant')
+ 
+     ->get();  
+     $idApplicant=[];
+ foreach ($estados as $value) {
+ 
+     if($value->statuses->status_id==$status){
+         $idApplicant[]= $value->statuses->applicant_id;
+     }
+ }
         //return $status;
         //$date_from = $data['date_from'] ?? '';
         //if()
@@ -218,25 +231,8 @@ GROUP BY financial_entities."name", applicants.financial_entity
             ['id', 'file_number', 'neighborhood', 'address', 'names','last_names', 'government_id',  'marital_status', 'construction_entity', 'financial_entity',   'resolution_number', 'created_at'],
             ['resolution_number'],
 
-            function ($query) use ($dateto, $datefrom, $status, $txtci) {
-                //return Applicant::
-                /*$query
-                    ->selectRaw("ROW_NUMBER () OVER (ORDER BY applicants.id) as id,applicants.file_number as file_number,applicants.created_at as admission_data,
-                    applicants.names||' '||applicants.last_names as applicant_full_name, applicants.government_id as government_id,
-                    (select b.names||' '||b.last_names||'-'||b.government_id from applicants b where b.parent_applicant = applicants.id and b.applicant_relationship = 1 ) as spouse_data, applicants.marital_status as marital_status,
-                    applicants.address as address,
-                    applicants.neighborhood as neighborhood,
-
-                    (select ap.description from applicant_statuses ap where ap.applicant_id= applicants.id and  ap.status_id=1 ) as description,
-                    coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
-                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
-                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
-                    construction_entity, financial_entity, construction_entities.name as centityname, 
-                    financial_entities.name as fentityname, cities.name as city_name, applicants.resolution_number
-                    ")
-                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
-                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
-                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')*/
+            function ($query) use ($dateto, $datefrom, $status, $txtci, $idApplicant) {
+          
                     $query->whereNull('applicants.parent_applicant');
                 
                     if($txtci!==0){
@@ -245,7 +241,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     }else{
 
                         if($status!==0){
-                            $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->latest()->pluck('applicant_id')->toArray());
+                            $query->whereIn('applicants.id', $idApplicant);
                             //$query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
                             
                         }

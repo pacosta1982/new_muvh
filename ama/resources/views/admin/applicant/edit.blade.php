@@ -352,48 +352,7 @@
                 </applicant-listing>
             </tab>
             @endif
-            @if($roles->contains('coop') || $roles->contains('ama'))
-            <tab name="Cuestionario">
-                <applicant-question-form
-                    :action="'{{ url('admin/applicants/'.$applicant->id.'/applicants-questionnaire/1') }}'"
-                    :questions="{{$questions->toJson()}}"
-                    :answers="{{ $answers }}"
-                    v-cloak
-                    inline-template>
-
-                    <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
-
-                        <div class="row">
-                            <div class="col">
-                                <div class="card">
-                                    <div class="card-header">
-                                        <i class="fa fa-plus"></i> {{ trans('admin.applicant.actions.questions') }}
-                                    </div>
-                                    <div class="card-body">
-                                        @include('admin.applicant.components.form-questions')
-                                    </div>
-                                    <div class="card-footer">
-                                        <button id="questionButton" type="submit" class="btn btn-primary" :disabled="submiting">
-                                            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-                                            {{ trans('brackets/admin-ui::admin.btn.save') }}
-                                        </button>
-                                    </div>
-                                    <div class="card-footer">
-                                        <a class="btn btn-primary btn-sm pull-left m-b-0" href="#grupo-familiar" role="button"><i class="fa fa-arrow-left"></i>&nbsp; Anterior</a>
-                                        <a class="btn btn-primary btn-sm pull-right m-b-0" href="#doc-financieros" role="button"><i class="fa fa-arrow-right"></i>&nbsp; Siguiente</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div
-
-                        <br>
-
-                    </form>
-
-                </applicant-question-form>
-            </tab>
-            @endif
-            
+                    
             @if($roles->contains('coop') || $roles->contains('ama'))
             <tab name="Doc Financieros">
                 <applicant-document-listing

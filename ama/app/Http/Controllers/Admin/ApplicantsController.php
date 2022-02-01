@@ -60,6 +60,7 @@ use App\Mail\MassiveNotify;
 use Illuminate\Support\Facades\Mail;
 use App\Imports\ApplicantsImport;
 use App\Imports\ApplicantsNewImport;
+use Illuminate\Support\Arr;
 
 class ApplicantsController extends Controller
 {
@@ -147,8 +148,25 @@ class ApplicantsController extends Controller
         //dd ($status);
 
         $roles = Auth::user()->getRoleNames();
-        //$estados=ApplicantStatus::join('applicants', 'applicants.id','=','applicant_statuses.applicant_id')->where('status_id',1)->get();//->pluck('status_id');
-       //return $estados;
+           $estados=Applicant::whereNull('applicants.parent_applicant')
+    
+        ->get();  
+        $idApplicant=[];
+    foreach ($estados as $value) {
+    
+        if($value->statuses->status_id==$status){
+            $idApplicant[]= $value->statuses->applicant_id;
+        }
+    }
+    //return $idApplicant;
+  
+         //->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 1)->pluck('applicant_id')->toArray())0
+         //->with('statuses')
+         //->pluck('id')
+         //->toArray();
+                //->pluck('applicant_id')
+                //->toArray();
+       //return $estados; 
       
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             // pass the request with params
@@ -159,14 +177,15 @@ class ApplicantsController extends Controller
 
             // set columns to searchIn
             ['id', 'names', 'last_names', 'government_id', 'city_id'],
-            function ($query) use ($financialEntity, $constructionEntity, $roles, $status) {
+            function ($query) use ($financialEntity, $constructionEntity, $roles, $status, $idApplicant) {
                 
                 $query
-                ->whereIn('applicants.id', ApplicantStatus::orderBy('created_at', 'DESC')->first()->where('status_id',$status)->pluck('applicant_id')->toArray())
+                ->whereIn('applicants.id', $idApplicant)
+                
                     ->whereNull('applicants.parent_applicant')
-                   // ->with('statuses')
-                   //->where('applicant_statuses.status_id','=',$status)
-                    ->get();
+                   ->with('statuses')->get();
+               /*  ->where('statuses.status_id','=',$status)
+                    ->get() */;
                 /*$query
                     ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
                     (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
@@ -211,7 +230,7 @@ class ApplicantsController extends Controller
                     'bulkItems' => $data->pluck('id')
                 ];
             }
-            return ['data' => $data];
+            return ['data' => $data, 'status'=>$status];
         }
 
         return view('admin.applicant.estados', ['data' => $data]);
@@ -535,7 +554,16 @@ class ApplicantsController extends Controller
     public function store(StoreApplicant $request)
     {
 
-        print_r($request->government_id);
+    // $request->government_id;
+        $applicants=Applicant::where('government_id','=', $request->government_id)->get();
+        if($applicants->count() > 0){
+            if ($request->ajax()) {
+                return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciantes ya se encuentra en la base de datos']];
+                exit;
+            }
+
+        }
+
         exit;
       /*   return response()->json([
             'error' => true,
@@ -1117,6 +1145,9 @@ class ApplicantsController extends Controller
     public function getIdentificaciones($id)
     {
 
+        
+  
+
         $client = new Client();
 
         try {
@@ -1205,6 +1236,32 @@ class ApplicantsController extends Controller
                 'message' => 'Error de comunicación'
             ]);
         }
+    }
+
+    public function findapplicant($id)
+    {
+        
+       
+        try {
+        $rest=Applicant::whereNull('applicants.parent_applicant')->where('government_id','=',"$id")->get();
+        
+        //return($rest);
+            if($rest->count()>0){ //lala
+                return response()->json([
+                    'cod' => 1,
+                    'error' => false,
+                    'message' => 'El Postulante ya se encuentra en los registros del Proyecto AMA'
+                ]);
+
+            }
+        }
+        catch (\Exception $exception) {
+            return response()->json([
+                'error' => true,
+                'message' => 'Error de comunicación'
+            ]);
+        }
+        
     }
 
     public function confirmAtc(Applicant $applicant, Request $request)
@@ -1389,120 +1446,488 @@ class ApplicantsController extends Controller
 
     public function  graphic(IndexApplicant $request)
     {
-        $constructionEntity = Auth::user()->construction_entity;
-        $financialEntity = Auth::user()->financial_entity;
-        $applicantEntity = Applicant::where('construction_entity', '=', $constructionEntity);
-        $aeCount = $applicantEntity->count();
-        $aepending = Applicant::where('construction_entity', '=', $constructionEntity)->where('construction_entity_eval', '=', true);
-        $afpending = Applicant::where('financial_entity', '=', $financialEntity)->where('financial_entity_eval', '=', true);
-        $afpendingCount = $afpending->count();
-        $aependingCount = $aepending->count();
-        $financial = FinancialEntity::count('id');
-        $construction = ConstructionEntity::count('id');
-        $applicant = Applicant::count('id');
-        $label = 'Postulantes';
         $roles = Auth::user()->getRoleNames();
-        $user = Auth::user();
-        //$croles = Auth::user()->getRoleNames();
-        //$croles = $user->getRoleNames();
-        //dd($aeCount);
+       $inscipciones=Applicant::whereNull('applicants.parent_applicant')
+        //->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 1)->pluck('applicant_id')->toArray())0
+        ->with('statuses')
+        
+        ->get();
 
-        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
-            // pass the request with params
-            $request,
+        //return $inscipciones;
+        //->unique('statuses.status_id');
+        $datos_a_Insrpciones =[];
+        $id=1;
+        $contador=0;
+        $contadorname='Solicitud de Inscripcion';
+  
+        $id2=2;
+        $contador2=0;
+        $contadorname2='Pre Aprobacion de Cooperativa';
+        
+        $id3=3;
+        $contador3=0;
+        $contadorname3='Pre Evaluacion AMA';
+        
+        $id4=4;
+        $contador4=0;
+        $contadorname4='Diagnostico Aprobado';
+        
+        
+        $id5=5;
+        $contador5=0;
+        $contadorname5='Solicitud de Postulacion (con expe)';
+        
+        $id6=6;
+        $contador6=0;
+        $contadorname6='Solicitud de Postulacion (con expe)';
+        
+        $id7=7;
+        $contador7=0;
+        $contadorname7='Evaluacion Social';
+        
+        $id8=8;
+        $contador8=0;
+        $contadorname8='Solicitud Aprobado';
 
-            // set columns to query
-            ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
+        $id9=9;
+        $contador9=0;
+        $contadorname9='Adjudicacion con Resolución';
 
-            // set columns to searchIn
-            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
-            function ($query) use ($financialEntity, $constructionEntity, $roles) {
+        $id10=10;
+        $contador10=0;
+        $contadorname10='Análisis ATC';
+      
+        $id11=11;
+        $contador11=0;
+        $contadorname11='Solicitud Rechazada';
+      
+        $id12=12;
+        $contador12=0;
+        $contadorname12='Reasignacion ATC';
+            
+        $id13=13;
+        $contador13=0;
+        $contadorname13='Parado';
+            
+        $id14=14;
+        $contador14=0;
+        $contadorname14='Descalificado';
+      
+        $id15=15;
+        $contador15=0;
+        $contadorname15='Cancelado';
+      
+        $id17=17;
+        $contador17=0;
+        $contadorname17='1.1 A distribuir';
+      
+        $id18=18;
+        $contador18=0;
+        $contadorname18='1.2 Pendiente Proyecto ATC';
 
-                $query
-                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
-                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
-                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
-                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
-                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
-                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname
-                    ')
-                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
-                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
-                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
-                    ->whereNull('applicants.parent_applicant')
-                    ->with('financial', 'construction');
+        $id19=19;
+        $contador19=0;
+        $contadorname19='1.3 Corrección de Proyecto CT';
 
-                if (isset($constructionEntity)) {
-                    $query
-                        ->where('applicants.construction_entity', '=', $constructionEntity)
-                        ->where('applicants.construction_entity_eval', 0)
-                        ->orWhereNotNull('applicants.file_number')
-                        ->orWhereNotNull('applicants.resolution_number');
-                }
+        
+        $id20=20;
+        $contador20=0;
+        $contadorname20='1.4 Proyecto Aprobado para Mesa de Entrada';
+        
+        $id21=21;
+        $contador21=0;
+        $contadorname21='2.1 En proceso de Calificación Técnica';
 
-                if (isset($financialEntity)) {
-                    $query
-                        ->where('applicants.financial_entity', '=', $financialEntity)
-                        ->where('applicants.financial_entity_eval', 0);
-                }
+        $id22=22;
+        $contador22=0;
+        $contadorname22='2.2 En proceso de Calificación Social';
 
-                if (!isset($financialEntity) && !isset($constructionEntity)) {
-                    $query
-                        ->where('applicants.financial_entity_eval', true);
-                }
+        $id23=23;
+        $contador23=0;
+        $contadorname23='2.3 Pendiente Resolución';
+ 
+        $id24=24;
+        $contador24=0;
+        $contadorname24='3.1 A iniciar';
+     
+        $id25=25;
+        $contador25=0;
+        $contadorname25='3.2 En ejecución';
+     
+        $id26=26;
+        $contador26=0;
+        $contadorname26='3.3 Culminado';
+
+        $id26=26;
+        $contador26=0;
+        $contadorname26='3.3 Culminado';
+        
+        $id27=27;
+        $contador27=0;
+        $contadorname27='3.4 Paralizado';
+        
+        $id28=28;
+        $contador28=0;
+        $contadorname28='3.5 Rescindido';
+        
+        $id29=29;
+        $contador29=0;
+        $contadorname29='4.1 Inhabilitado en inscripción';
+        
+        $id30=30;
+        $contador30=0;
+        $contadorname30='4.2 Inhabilitado en postulación';
+        
+        $id31=31;
+        $contador31=0;
+        $contadorname31='4.3 Inhabilitado por ATC';
+
+        $id32=32;
+        $contador32=0;
+        $contadorname32='4.4 Renuncia';
+
+        $id33=0;
+        $contador33=0;
+        $contadorname33=0;
+
+        $dataStatus = [];
+        foreach ($inscipciones as $app) {
+    
+
+            if($app->statuses->status->id==1){
+                $contador=$contador + 1;
+                $contadorname=$app->statuses->status->name;
+                $id=$app->statuses->status->id;
             }
-        );
 
-        $dataprocessed = AdminListing::create(Applicant::class)->processRequestAndGet(
-            // pass the request with params
-            $request,
-
-            // set columns to query
-            ['id', 'names', 'last_names', 'government_id', 'city_name', 'total_beneficiaries', 'total_monthly_income', 'construction_entity', 'financial_entity', 'centityname', 'fentityname'],
-
-            // set columns to searchIn
-            ['id', 'names', 'last_names', 'government_id', 'cities.name', 'construction_entities.name', 'financial_entities.name'],
-            function ($query) use ($financialEntity, $constructionEntity, $roles) {
-
-                $query
-                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
-                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
-                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
-                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
-                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
-                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname
-                    ')
-                    ->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
-                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
-                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
-                    ->whereNull('applicants.parent_applicant')
-                    ->with('financial', 'construction');
-
-                if (isset($constructionEntity)) {
-                    $query
-                        ->where('applicants.construction_entity', '=', $constructionEntity);
-                }
-
-                if (isset($financialEntity)) {
-                    $query
-                        ->where('applicants.financial_entity', '=', $financialEntity);
-                }
+            if($app->statuses->status->id==2){
+                $contador2=$contador2 + 1;
+                $contadorname2=$app->statuses->status->name;
+                $id2=$app->statuses->status->id;
             }
-        );
 
+            if($app->statuses->status->id==3){
+                $contador3=$contador3 + 1;
+                $contadorname3=$app->statuses->status->name;
+                $id3=$app->statuses->status->id;
+            }
+
+            if($app->statuses->status->id==4){
+                $contador4=$contador4 + 1;
+                $contadorname4=$app->statuses->status->name;
+                $id4=$app->statuses->status->id;
+            }
+
+            if($app->statuses->status->id==5){
+                $contador5=$contador5 + 1;
+                $contadorname5=$app->statuses->status->name;
+                $id5=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==6){
+                $contador6=$contador6 + 1;
+                $contadorname6=$app->statuses->status->name;
+                $id6=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==7){
+                $contador7=$contador7 + 1;
+                $contadorname7=$app->statuses->status->name;
+                $id7=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==8){
+                $contador8=$contador8 + 1;
+                $contadorname8=$app->statuses->status->name;
+                $id8=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==9){
+                $contador9=$contador9 + 1;
+                $contadorname9=$app->statuses->status->name;
+                $id9=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==10){
+                $contador10=$contador10 + 1;
+                $contadorname10=$app->statuses->status->name;
+                $id10=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==11){
+                $contador11=$contador11 + 1;
+                $contadorname11=$app->statuses->status->name;
+                $id11=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==12){
+                $contador12=$contador12 + 1;
+                $contadorname12=$app->statuses->status->name;
+                $id12=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==13){
+                $contador13=$contador13 + 1;
+                $contadorname13=$app->statuses->status->name;
+                $id13=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==14){
+                $contador14=$contador14 + 1;
+                $contadorname14=$app->statuses->status->name;
+                $id14=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==15){
+                $contador15=$contador15 + 1;
+                $contadorname15=$app->statuses->status->name;
+                $id15=$app->statuses->status->id;
+            }
+
+            if($app->statuses->status->id==17){
+                $contador17=$contador17 + 1;
+                $contadorname17=$app->statuses->status->name;
+                $id17=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==18){
+                $contador18=$contador18 + 1;
+                $contadorname18=$app->statuses->status->name;
+                $id18=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==19){
+                $contador19=$contador19 + 1;
+                $contadorname19=$app->statuses->status->name;
+                $id19=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==20){
+                $contador20=$contador20 + 1;
+                $contadorname20=$app->statuses->status->name;
+                $id20=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==21){
+                $contador21=$contador21 + 1;
+                $contadorname21=$app->statuses->status->name;
+                $id21=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==22){
+                $contador22=$contador22 + 1;
+                $contadorname22=$app->statuses->status->name;
+                $id22=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==23){
+                $contador23=$contador23 + 1;
+                $contadorname23=$app->statuses->status->name;
+                $id23=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==24){
+                $contador24=$contador24 + 1;
+                $contadorname24=$app->statuses->status->name;
+                $id24=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==25){
+                $contador25=$contador25 + 1;
+                $contadorname25=$app->statuses->status->name;
+                $id25=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==26){
+                $contador26=$contador26 + 1;
+                $contadorname26=$app->statuses->status->name;
+                $id26=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==27){
+                $contador27=$contador27 + 1;
+                $contadorname27=$app->statuses->status->name;
+                $id27=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==28){
+                $contador28=$contador28 + 1;
+                $contadorname28=$app->statuses->status->name;
+                $id28=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==29){
+                $contador29=$contador29 + 1;
+                $contadorname29=$app->statuses->status->name;
+                $id29=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==30){
+                $contador30=$contador30 + 1;
+                $contadorname30=$app->statuses->status->name;
+                $id30=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==31){
+                $contador31=$contador31 + 1;
+                $contadorname31=$app->statuses->status->name;
+                $id31=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==32){
+                $contador32=$contador32 + 1;
+                $contadorname32=$app->statuses->status->name;
+                $id32=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==33){
+                $contador33=$contador33 + 1;
+                $contadorname33=$app->statuses->status->name;
+                $id33=$app->statuses->status->id;
+            }
+        
+        }
+  
+        $dataStatus[] = [
+            'name'=>$contadorname,
+            'cont'=>$contador,
+            'id'=>$id
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname2,
+            'cont'=>$contador2,
+            'id'=>$id2
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname3,
+            'cont'=>$contador3,
+            'id'=>$id3
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname4,
+            'cont'=>$contador4,
+            'id'=>$id4
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname5,
+            'cont'=>$contador5,
+            'id'=>$id5
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname6,
+            'cont'=>$contador6,
+            'id'=>$id6
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname7,
+            'cont'=>$contador7,
+            'id'=>$id7
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname8,
+            'cont'=>$contador8,
+            'id'=>$id8
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname9,
+            'cont'=>$contador9,
+            'id'=>$id9
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname10,
+            'cont'=>$contador10,
+            'id'=>$id10
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname11,
+            'cont'=>$contador11,
+            'id'=>$id11
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname12,
+            'cont'=>$contador12,
+            'id'=>$id12
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname13,
+            'cont'=>$contador13,
+            'id'=>$id13
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname14,
+            'cont'=>$contador14,
+            'id'=>$id14
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname15,
+            'cont'=>$contador15,
+            'id'=>$id15
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname17,
+            'cont'=>$contador17,
+            'id'=>$id17
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname18,
+            'cont'=>$contador18,
+            'id'=>$id18
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname19,
+            'cont'=>$contador19,
+            'id'=>$id19
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname20,
+            'cont'=>$contador20,
+            'id'=>$id20
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname21,
+            'cont'=>$contador21,
+            'id'=>$id21
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname22,
+            'cont'=>$contador22,
+            'id'=>$id22
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname23,
+            'cont'=>$contador23,
+            'id'=>$id23
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname24,
+            'cont'=>$contador24,
+            'id'=>$id24
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname25,
+            'cont'=>$contador25,
+            'id'=>$id25
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname26,
+            'cont'=>$contador26,
+            'id'=>$id26
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname27,
+            'cont'=>$contador27,
+            'id'=>$id27
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname28,
+            'cont'=>$contador28,
+            'id'=>$id28
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname29,
+            'cont'=>$contador29,
+            'id'=>$id29
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname30,
+            'cont'=>$contador30,
+            'id'=>$id30
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname31,
+            'cont'=>$contador31,
+            'id'=>$id31
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname32,
+            'cont'=>$contador32,
+            'id'=>$id32
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname33,
+            'cont'=>$contador33,
+            'id'=>$id33
+        ];
+
+//dd($dataStatus);
         return view('admin.applicant.dashboard', [
-
-            'applicant' => json_encode($applicant),
-            'labels' => json_encode($label),
-            'aeCount' => json_encode($aeCount),
-            'aependingCount' => json_encode($aependingCount),
-            'afpendingCount' => json_encode($afpendingCount),
-            'construction' => json_encode($construction),
-            'financial' => json_encode($financial),
-            'roles' => $roles,
-            'user' => $user,
-            'data' => $data,
-            'dataprocessed' => $dataprocessed
+    
+            'dataStatus' => $dataStatus,
+            'roles' => $roles
         ]);
 
         // return view('admin.applicant-document.index', ['data' => $data]);

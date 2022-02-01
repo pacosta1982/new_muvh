@@ -229,6 +229,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::delete('/{applicant}',                               'ApplicantsController@destroy')->name('destroy');
             Route::get('/{id}/identificaciones',                        'ApplicantsController@getIdentificaciones')->name('identificaciones');
             Route::get('/{id}/hadbenefit',                              'ApplicantsController@hadBenefit')->name('hadbenefit');
+            Route::get('/{id}/findapplicant',                              'ApplicantsController@findapplicant')->name('findapplicant');
             Route::get('/{applicant}/print',                            'ApplicantsController@print')->name('print');
             
             Route::post('/{applicant}/confirm-coop',                           'ApplicantsController@confirmCoop');
@@ -378,6 +379,7 @@ Route::delete('delete/{document}', 'HomeController@destroy');
 Route::get('/transition', 'HomeController@transition');
 Route::get('/transitionsave', 'HomeController@storeTransition');
 
+Route::get('/{id}/findapplicant', 'Admin\ApplicantsController@findapplicant');
 Route::get('/{id}/hadbenefit', 'Admin\ApplicantsController@hadBenefit');
 Route::get('/{id}/identificaciones', 'Admin\ApplicantsController@getIdentificaciones');
 
