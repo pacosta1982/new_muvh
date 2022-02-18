@@ -10,8 +10,9 @@ use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Carbon\Carbon;
 use GuzzleHttp\Client;
+use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
-class ApplicantsImport implements OnEachRow
+class ApplicantsImport implements OnEachRow, WithHeadingRow
 {
     /** 
     * @param array $row
@@ -205,5 +206,9 @@ class ApplicantsImport implements OnEachRow
                 ]);
             }*/
         }
+    }
+    public function headingRow(): int
+    {
+        return 1;
     }
 }

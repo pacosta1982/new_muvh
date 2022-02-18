@@ -39,6 +39,12 @@ use App\Models\QuestionnaireTemplate;
 use App\Models\QuestionnaireTemplateQuestion;
 use App\Models\Status;
 use App\Models\User;
+
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xls;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+
+
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -60,6 +66,7 @@ use App\Mail\MassiveNotify;
 use Illuminate\Support\Facades\Mail;
 use App\Imports\ApplicantsImport;
 use App\Imports\ApplicantsNewImport;
+use App\Imports\ApplicantStatusesImport;
 use Illuminate\Support\Arr;
 
 class ApplicantsController extends Controller
@@ -158,15 +165,7 @@ class ApplicantsController extends Controller
             $idApplicant[]= $value->statuses->applicant_id;
         }
     }
-    //return $idApplicant;
-  
-         //->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 1)->pluck('applicant_id')->toArray())0
-         //->with('statuses')
-         //->pluck('id')
-         //->toArray();
-                //->pluck('applicant_id')
-                //->toArray();
-       //return $estados; 
+
       
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             // pass the request with params
@@ -183,7 +182,7 @@ class ApplicantsController extends Controller
                 ->whereIn('applicants.id', $idApplicant)
                 
                     ->whereNull('applicants.parent_applicant')
-                   ->with('statuses')->get();
+                   ->get();
                /*  ->where('statuses.status_id','=',$status)
                     ->get() */;
                 /*$query
@@ -639,7 +638,27 @@ class ApplicantsController extends Controller
         //dd(json_encode($statuslist));
         $statu = Status::where('id', '=', $status_id)->pluck('name');
         $statuName = Status::all();
-        //dd($statuName);
+        
+        $client = new Client();
+        $vinSoli = [];
+        
+            //$url = "http://192.168.98.192:8000/api/getexpe/" . $id;
+            $url = "http://192.168.98.192:8000/api/getdataexpe/" . $applicant->government_id;
+            $res = $client->request('GET', $url, [
+                'connect_timeout' => 10,
+                'http_errors' => true,
+                'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
+            ]);
+            //return $res;
+
+            if ($res->getStatusCode() == 200) {
+                $json = json_decode($res->getBody(), true);
+            //return $json;
+                    $vinSoli['postulante'] =$json;
+            
+            }
+            //return $vinSoli;
+            //lala
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
             $aux[$key]['id'] = $disease->disease->toArray();
@@ -736,7 +755,7 @@ class ApplicantsController extends Controller
             ['id' => '3', 'descri' => 'Inactivar']
 
         ]);
-        //dd($statu);
+        //dd($vinSoli);
         return view('admin.applicant.edit', [
             'applicant' => $applicant,
             'educationlevels' => $educationlevels,
@@ -761,6 +780,7 @@ class ApplicantsController extends Controller
             'statusName' => $statuName,
             'statuslist' => json_decode($statuslist),
             'confirmations' => json_encode($confirm),
+            'vinSoli' => $vinSoli,
         ]);
     }
 
@@ -1246,7 +1266,7 @@ class ApplicantsController extends Controller
         $rest=Applicant::whereNull('applicants.parent_applicant')->where('government_id','=',"$id")->get();
         
         //return($rest);
-            if($rest->count()>0){ //lala
+            if($rest->count()>0){ 
                 return response()->json([
                     'cod' => 1,
                     'error' => false,
@@ -2166,4 +2186,16 @@ class ApplicantsController extends Controller
             
             } //end foreach
     }
+
+    public function importestados(Applicant $applicant, Request $request){
+        //nuevos registros
+         return view('admin.applicant.importstatuses');
+     }
+     public function storeestados (Request $request){
+         //nuevos registros
+         $file=$request->file('file');
+         Excel::import(new ApplicantStatusesImport, $file);
+         return "Registros se ha importado correctamente!!";
+ 
+     }
 }

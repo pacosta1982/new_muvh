@@ -73,12 +73,18 @@
             @foreach ($dataStatus as $item)
             @if($item['id']>15 && $item['id']<21 )
                 
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    {{$item['name']}}
-                    <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
-                  </li>
-          
-            @endif
+            @php
+            $id=$item['id'];
+        @endphp
+           
+               <li class="list-group-item d-flex justify-content-between align-items-center">
+                   <a class="nav-link"   
+                   href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
+                   {{$item['name']}}
+                   <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
+               </a>
+                 </li>
+           @endif
             @endforeach
         </ul>
         </div>
@@ -96,11 +102,18 @@
             @foreach ($dataStatus as $item)
             @if($item['id']>20 && $item['id']<24 )
                 
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    {{$item['name']}}
-                    <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
-                  </li>
-            @endif
+            @php
+            $id=$item['id'];
+        @endphp
+           
+               <li class="list-group-item d-flex justify-content-between align-items-center">
+                   <a class="nav-link"   
+                   href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
+                   {{$item['name']}}
+                   <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
+               </a>
+                 </li>
+           @endif
             @endforeach
         </ul>
         </div>
@@ -116,11 +129,18 @@
             @foreach ($dataStatus as $item)
                 @if($item['id']>23 && $item['id']<29 )     
                 
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    {{$item['name']}}
-                    <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
-                  </li>
-            @endif
+                @php
+                $id=$item['id'];
+            @endphp
+               
+                   <li class="list-group-item d-flex justify-content-between align-items-center">
+                       <a class="nav-link"   
+                       href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
+                       {{$item['name']}}
+                       <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
+                   </a>
+                     </li>
+               @endif
             @endforeach
         </ul>
         </div>
@@ -136,11 +156,18 @@
             @foreach ($dataStatus as $item)
             @if($item['id']>28 && $item['id']<33 )       
                 
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    {{$item['name']}}
-                    <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
-                  </li>
-            @endif
+            @php
+            $id=$item['id'];
+        @endphp
+           
+               <li class="list-group-item d-flex justify-content-between align-items-center">
+                   <a class="nav-link"   
+                   href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
+                   {{$item['name']}}
+                   <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
+               </a>
+                 </li>
+           @endif
             @endforeach
         </ul>
         </div>

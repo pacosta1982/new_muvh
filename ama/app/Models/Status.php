@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+/**
+ * @property integer $id
+ * */
 class Status extends Model
 {
     protected $fillable = [
@@ -15,7 +17,7 @@ class Status extends Model
         'created_at',
         'updated_at',
     ];
-
+    protected $keyType = 'integer';
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */

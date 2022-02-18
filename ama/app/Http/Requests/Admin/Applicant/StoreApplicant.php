@@ -15,7 +15,8 @@ class StoreApplicant extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.applicant.create');
+        //return Gate::allows('admin.applicant.create');
+        return true;
     }
 
     /**

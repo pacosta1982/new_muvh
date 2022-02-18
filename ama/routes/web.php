@@ -154,6 +154,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'StatusesController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{status}',                                    'StatusesController@update')->name('update');
             Route::delete('/{status}',                                  'StatusesController@destroy')->name('destroy');
+
         });
     });
 });
@@ -238,6 +239,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
             Route::post('/{applicant}/form-status',                            'ApplicantsController@formStatus');
             Route::post('/{applicant}/assig-coop',                             'ApplicantsController@assigCoop');
+            Route::get('/importestados',                                'ApplicantsController@importestados')->name('importestados');
+            Route::post('/storeestados',                                'ApplicantsController@storeestados')->name('storeestados');
         });
     });
 });

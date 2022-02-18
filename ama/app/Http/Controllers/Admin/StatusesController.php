@@ -8,6 +8,8 @@ use App\Http\Requests\Admin\Status\DestroyStatus;
 use App\Http\Requests\Admin\Status\IndexStatus;
 use App\Http\Requests\Admin\Status\StoreStatus;
 use App\Http\Requests\Admin\Status\UpdateStatus;
+use App\Imports\ApplicantStatusesImport;
+use App\Models\ApplicantStatus;
 use App\Models\Status;
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
@@ -19,6 +21,8 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Http\Request;
 
 class StatusesController extends Controller
 {
@@ -185,4 +189,15 @@ class StatusesController extends Controller
 
         return response(['message' => trans('brackets/admin-ui::admin.operation.succeeded')]);
     }
+    public function importstatuses(){
+        //nuevos registros
+         return view('admin.status.importstatuses');
+     }
+     public function storestatuses (Request $request){
+         //nuevos registros
+         $file=$request->file('file');
+         Excel::import(new ApplicantStatusesImport, $file);
+         return "Registros se ha importado correctamente!!";
+ 
+     }
 }

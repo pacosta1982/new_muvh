@@ -130,12 +130,18 @@ GROUP BY financial_entities."name", applicants.financial_entity
             ->backgroundColor('#28730E');
 
         //Status data
+        $groups = Applicant::select('statuses.name', Applicant::raw('count(*) as total'))
+        ->groupBy('statuses.name')
+        ->pluck('total', 'statuses.name')->all();
+        return  $groups;
+
+
         $statusData = Status::selectRaw('distinct (statuses.name),
         (select COUNT(applicant_statuses.status_id) from applicant_statuses where applicant_statuses.status_id = statuses.id) as sum')
         ->leftJoin('applicant_statuses', 'applicant_statuses.status_id', '=', 'statuses.id')->pluck('sum', 'statuses.name');
         
-        $statusData = ApplicantStatus::distinct()->count('status_id');
-        return $statusData;
+        //$statusData = ApplicantStatus::distinct()->count('status_id');
+        //return $statusData;
 
         $statusChart = new AmaChartStatus;
         $statusChart->labels($statusData->keys());

@@ -823,9 +823,47 @@
                             </tbody>
                         </table>
                     </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-6 border border-info rounded" style="background-color: #F0F1F7" >
                             <h1 class="text-center">Datos del Sistema Central</h1>
+{{-- {{dd($vinSoli)}} --}}
+
+@foreach ($vinSoli as $item)
+{{-- {{dd($item)}} --}}
+            
+                        @if($item['cod']==0)
+                        <h2 class="p-3 mb-2 bg-danger text-white rounded">El solicitante todavia no registra datos en la base de datos Central del MUVH</h2>
+                        @else
                         
+                                    <p><b> Solicitante: </b>{{$item['name']}}   </p>
+                                    <p><b> Conyugue:</b> {{$item['conyugue']}} </p>
+                                    <p><b> Nro de Resolucion:</b> {{$item['nroresolucion']}} </p>
+                                    <p><b> Fecha de Resolucion:</b> {{$item['fecresolucion']}} </p>
+                                    <p><b> Nombre Postulante del Certificado:</b> {{$item['CerPosNombre']}} </p>
+                                    <h3>Grupo Familiar</h3>
+                                   
+                                    <table class="table">
+                                        <thead class="thead-dark">
+
+                                            <tr>
+                                                <th scope="col">CI</th>
+                                                <th scope="col">Nombres y Apellidos</th>
+                                                <th scope="col">Edad</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($item['grouplist'] as $flia)
+                                            <tr>
+                                                <td scope="row">{{$flia['ci']}}</td>
+                                                <td>{{$flia['name']}}</td>
+                                                <td>{{$flia['edad']}}</td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                        @endif
+            @endforeach
+
+            
                         </div>
                     </div>
                 

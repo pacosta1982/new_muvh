@@ -15,7 +15,7 @@ use Carbon\Carbon;
  * @property integer $applicant_relationship
  * @property string $names
  * @property string $last_names
- * @property string $birthdate
+ * @property date $birthdate
  * @property string $gender
  * @property string $government_id
  * @property string $marital_status
@@ -45,7 +45,7 @@ class Applicant extends Model
      * @var string
      */
     protected $keyType = 'integer';
-    protected $guarded = [];
+    //protected $guarded = [];
 
     /**
      * @var array
