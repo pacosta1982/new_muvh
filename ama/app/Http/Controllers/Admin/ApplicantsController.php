@@ -640,7 +640,7 @@ class ApplicantsController extends Controller
         $statuName = Status::all();
         
         $client = new Client();
-        $vinSoli = [];
+/*         $vinSoli = [];
         
             //$url = "http://192.168.98.192:8000/api/getexpe/" . $id;
             $url = "http://192.168.98.192:8000/api/getdataexpe/" . $applicant->government_id;
@@ -656,9 +656,8 @@ class ApplicantsController extends Controller
             //return $json;
                     $vinSoli['postulante'] =$json;
             
-            }
-            //return $vinSoli;
-            //lala
+            } */
+       
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
             $aux[$key]['id'] = $disease->disease->toArray();
@@ -780,7 +779,7 @@ class ApplicantsController extends Controller
             'statusName' => $statuName,
             'statuslist' => json_decode($statuslist),
             'confirmations' => json_encode($confirm),
-            'vinSoli' => $vinSoli,
+         /*    'vinSoli' => $vinSoli, */
         ]);
     }
 
@@ -2191,7 +2190,7 @@ class ApplicantsController extends Controller
         //nuevos registros
          return view('admin.applicant.importstatuses');
      }
-     public function storeestados (Request $request){
+     public function estadosstore (Request $request){
          //nuevos registros
          $file=$request->file('file');
          Excel::import(new ApplicantStatusesImport, $file);

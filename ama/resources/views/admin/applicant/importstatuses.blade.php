@@ -16,7 +16,7 @@ Importar datos
         <div class="card-body">
 
         
-        <form action="/admin/applicants/storeestados" method="POST" enctype="multipart/form-data">
+        <form action="/admin/applicants/estadosstore" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="form-group">
                 <input type="file" name="file" />

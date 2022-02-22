@@ -11,7 +11,7 @@
           $totalInscri=$totalInscri+$item['cont'];
       @endphp
 @endif
-@if($item['id']>23 && $item['id']<24 )           
+@if($item['id']>20 && $item['id']<24 )           
     @php
         $totalPost=$totalPost+$item['cont'];
     @endphp
@@ -65,7 +65,7 @@
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
            
-            <button  class="btn btn-lg btn-block btn-square btn-dark" type="button">Inscripciones
+            <button  class="btn btn-lg btn-block btn-square btn-secondary" type="button">Inscripciones
                 <span class="badge badge-primary badge-pill">{{$totalInscri}}</span>    
             </button>
             <br>
@@ -93,7 +93,7 @@
         <div class="col-lg-2">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
-           <button  class="btn btn-lg btn-block btn-square btn-primary" type="button">Inscripciones
+           <button  class="btn btn-lg btn-block btn-square btn-success" type="button">Postulaciones
             <span class="badge badge-primary badge-pill">{{$totalPost}}</span>    
         </button>
         <br>

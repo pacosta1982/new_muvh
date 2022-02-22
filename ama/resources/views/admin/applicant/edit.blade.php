@@ -827,8 +827,8 @@
                             <h1 class="text-center">Datos del Sistema Central</h1>
 {{-- {{dd($vinSoli)}} --}}
 
-@foreach ($vinSoli as $item)
-{{-- {{dd($item)}} --}}
+{{-- @foreach ($vinSoli as $item)
+
             
                         @if($item['cod']==0)
                         <h2 class="p-3 mb-2 bg-danger text-white rounded">El solicitante todavia no registra datos en la base de datos Central del MUVH</h2>
@@ -861,7 +861,7 @@
                                         </tbody>
                                     </table>
                         @endif
-            @endforeach
+            @endforeach --}}
 
             
                         </div>

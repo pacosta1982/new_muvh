@@ -2,12 +2,13 @@
 
 namespace App\Imports;
 
-use App\Models\ApplicantStatus;
+
 use App\Models\Applicant;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Row;
 use Maatwebsite\Excel\Concerns\OnEachRow;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Carbon\Carbon;
 
 class ApplicantStatusesImport implements OnEachRow, WithHeadingRow
