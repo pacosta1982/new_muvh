@@ -827,7 +827,7 @@
                             <h1 class="text-center">Datos del Sistema Central</h1>
 {{-- {{dd($vinSoli)}} --}}
 
-{{-- @foreach ($vinSoli as $item)
+ @foreach ($vinSoli as $item)
 
             
                         @if($item['cod']==0)
@@ -861,7 +861,7 @@
                                         </tbody>
                                     </table>
                         @endif
-            @endforeach --}}
+            @endforeach 
 
             
                         </div>

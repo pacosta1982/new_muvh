@@ -640,7 +640,7 @@ class ApplicantsController extends Controller
         $statuName = Status::all();
         
         $client = new Client();
-/*         $vinSoli = [];
+        $vinSoli = [];
         
             //$url = "http://192.168.98.192:8000/api/getexpe/" . $id;
             $url = "http://192.168.98.192:8000/api/getdataexpe/" . $applicant->government_id;
@@ -656,7 +656,7 @@ class ApplicantsController extends Controller
             //return $json;
                     $vinSoli['postulante'] =$json;
             
-            } */
+            }
        
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
@@ -779,7 +779,7 @@ class ApplicantsController extends Controller
             'statusName' => $statuName,
             'statuslist' => json_decode($statuslist),
             'confirmations' => json_encode($confirm),
-         /*    'vinSoli' => $vinSoli, */
+            'vinSoli' => $vinSoli,
         ]);
     }
 
