@@ -132390,7 +132390,7 @@ Vue.component('report-ejecucion', {
       }); // if tid is updated, this will trigger... I Think :-D
 
       if (value == '') {
-        axios.get('http://127.0.0.1:8000/admin/reports/listado-ejecuciones/').then(function (response) {
+        axios.get('/admin/reports/listado-ejecuciones/').then(function (response) {
           _this3.lists = response.data.data;
           loader.hide();
           _this3.totalAdj = response.data.totalAdj;
@@ -132410,7 +132410,7 @@ Vue.component('report-ejecucion', {
           };
         })["catch"](function (error) {});
       } else {
-        axios.post('http://127.0.0.1:8000/admin/reports/listado-ejecuciones/' + value).then(function (response) {
+        axios.post('/admin/reports/listado-ejecuciones/' + value).then(function (response) {
           _this3.lists = response.data.data;
           _this3.yy = value;
           _this3.totalAdj = response.data.totalAdj;

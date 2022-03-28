@@ -300,7 +300,7 @@ Vue.component('report-ejecucion', {
                 // if tid is updated, this will trigger... I Think :-D
               if(value==''){
                   
-                  axios.get('http://127.0.0.1:8000/admin/reports/listado-ejecuciones/')
+                  axios.get('/admin/reports/listado-ejecuciones/')
                   .then(response => {this.lists = response.data.data;
                     loader.hide();
                     this.totalAdj=response.data.totalAdj
@@ -324,7 +324,7 @@ Vue.component('report-ejecucion', {
                 })
                   .catch(error => {});
                 }else{
-                  axios.post('http://127.0.0.1:8000/admin/reports/listado-ejecuciones/'+value)
+                  axios.post('/admin/reports/listado-ejecuciones/'+value)
                   .then(response => {this.lists = response.data.data ;
                     this.yy=value;
                     this.totalAdj=response.data.totalAdj
