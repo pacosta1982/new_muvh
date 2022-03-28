@@ -132403,7 +132403,7 @@ Vue.component('report-ejecucion', {
               backgroundColor: ['#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482'],
               data: response.data.dataset
             }, {
-              label: 'Objetivos por Mes - ' + _this3.yy,
+              label: 'Metas por Mes - ' + _this3.yy,
               backgroundColor: ['#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56'],
               data: response.data.dataObj
             }]
@@ -132425,7 +132425,7 @@ Vue.component('report-ejecucion', {
               backgroundColor: ['#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482'],
               data: response.data.dataset
             }, {
-              label: 'Objetivos por Mes - ' + _this3.yy,
+              label: 'Metas por Mes - ' + _this3.yy,
               backgroundColor: ['#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56'],
               data: response.data.dataObj
             }]

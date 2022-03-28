@@ -22,7 +22,7 @@
                         <thead>
                             <tr>
                                 <th>Meses del @{{yy}}</th>
-                                <th>Objetivos</th>
+                                <th>Metas</th>
                                 <th>Total por MES</th>
                             </tr>
                         </thead>

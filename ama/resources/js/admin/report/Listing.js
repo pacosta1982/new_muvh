@@ -315,7 +315,7 @@ Vue.component('report-ejecucion', {
                             data: response.data.dataset
                           }   ,
                           {              
-                            label: 'Objetivos por Mes - '+this.yy,
+                            label: 'Metas por Mes - '+this.yy,
                             backgroundColor: [ '#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56'],
                             data: response.data.dataObj
                           }
@@ -343,7 +343,7 @@ Vue.component('report-ejecucion', {
                           }
                        ,
                           {              
-                            label: 'Objetivos por Mes - '+this.yy,
+                            label: 'Metas por Mes - '+this.yy,
                             backgroundColor: [ '#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56','#FFCE56'],
                             data: response.data.dataObj
                           }
