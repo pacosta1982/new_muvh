@@ -760,7 +760,7 @@
                         <assig-ama-form
                             :action="'{{ url('admin/applicants/'.$applicant->id.'/assig-atc') }}'"
                             :data = "{{ $applicant->toJson() }}"
-                            :atcs="{{$atcs->toJson()}}"
+                            :atcs ="{{$atcs->toJson()}}"
                           
 
                             :showrelationships = false
@@ -836,6 +836,7 @@
                         
                                     <p><b> Solicitante: </b>{{$item['name']}}   </p>
                                     <p><b> Conyugue:</b> {{$item['conyugue']}} </p>
+                                    <p><b> Nro de Expediente:</b> {{$item['NroExpe']}} </p>
                                     <p><b> Nro de Resolucion:</b> {{$item['nroresolucion']}} </p>
                                     <p><b> Fecha de Resolucion:</b> {{$item['fecresolucion']}} </p>
                                     <p><b> Nombre Postulante del Certificado:</b> {{$item['CerPosNombre']}} </p>
@@ -848,6 +849,7 @@
                                                 <th scope="col">CI</th>
                                                 <th scope="col">Nombres y Apellidos</th>
                                                 <th scope="col">Edad</th>
+                                                <th scope="col">Discapacidad</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -856,6 +858,7 @@
                                                 <td scope="row">{{$flia['ci']}}</td>
                                                 <td>{{$flia['name']}}</td>
                                                 <td>{{$flia['edad']}}</td>
+                                                <td>{{$flia['discapacidad']}}</td>
                                             </tr>
                                             @endforeach
                                         </tbody>

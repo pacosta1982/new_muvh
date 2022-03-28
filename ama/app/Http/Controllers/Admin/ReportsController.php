@@ -3,24 +3,26 @@
 namespace App\Http\Controllers\Admin;
 
 use DB;
+use Carbon\Carbon;
+use App\Models\Status;
+use App\Charts\MyChart;
+use App\Charts\AmaChart;
+use App\Models\Applicant;
+use Illuminate\Http\Request;
+use App\Charts\AmaChartStatus;
+use App\Models\ApplicantStatus;
+use App\Models\FinancialEntity;
+use App\Models\ConstructionEntity;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\ApplicantsByResolution;
 use App\Exports\ApplicantsByResolutionSocial;
-use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\Report\IndexReport;
-use App\Http\Requests\Admin\Report\SocialReport;
 use App\Http\Requests\Admin\Report\CoopReport;
-use App\Models\Applicant;
-use App\Models\FinancialEntity;
-use App\Models\Status;
-use App\Models\ApplicantStatus;
-use App\Models\ConstructionEntity;
+use App\Http\Requests\Admin\Report\IndexReport;
 use Brackets\AdminListing\Facades\AdminListing;
-use Maatwebsite\Excel\Facades\Excel;
-use Illuminate\Support\Facades\Auth;
-use Carbon\Carbon;
-use App\Charts\AmaChart;
-use App\Charts\AmaChartStatus;
-use Illuminate\Http\Request;
+use App\Http\Requests\Admin\Report\SocialReport;
+
 
 
 
@@ -91,56 +93,10 @@ class ReportsController extends Controller
         //print_r($coops->name);
         $labels = FinancialEntity::all()->pluck('name'); // coop label chart
 
-        $statisticsCoop = Applicant::groupBy('financial_entities.name', 'applicants.financial_entity')
-            ->selectRaw('COUNT(applicant_statuses.status_id) sum, financial_entities."name"')
-            ->leftJoin('applicant_statuses', 'applicant_statuses.applicant_id', '=', 'applicants.id')
-            ->leftJoin('financial_entities', 'financial_entities.id', '=', 'applicants.financial_entity')
-            ->leftJoin('statuses', 'statuses.id', '=', 'applicant_statuses.status_id')
-            ->pluck('sum', 'financial_entities.name');
-        $statisticsCoop2 = Applicant::groupBy('financial_entities.name', 'applicants.financial_entity')
-            ->selectRaw('COUNT(applicant_statuses.status_id) sum, financial_entities."name"')
-            ->leftJoin('applicant_statuses', 'applicant_statuses.applicant_id', '=', 'applicants.id')
-            ->leftJoin('financial_entities', 'financial_entities.id', '=', 'applicants.financial_entity')
-            ->leftJoin('statuses', 'statuses.id', '=', 'applicant_statuses.status_id')
-            //->where('applicant_statuses.status_id','=',14)
-            ->pluck('sum', 'financial_entities.name');
-
-        /*
-       $CoopDesc = Applicant::FinaStatus(14, 2)->get();
-        return $CoopDesc;
-       select COUNT(applicant_statuses.status_id) aprobadoLuque, financial_entities."name"
-									from applicants
-								LEFT JOIN applicant_statuses on applicant_statuses.applicant_id=applicants.id
-								LEFT JOIN financial_entities on financial_entities.id = applicants.financial_entity
-								LEFT JOIN statuses on statuses.id=applicant_statuses.status_id
-						WHERE
-						applicant_statuses.status_id=14
-									--and applicant_statuses.applicant_id in(select applicants.id from applicants WHERE applicants.financial_entity=2)
-GROUP BY financial_entities."name", applicants.financial_entity
-       */
-
-        $chart = new AmaChart;
-        $chart->labels($statisticsCoop->keys());
-        for ($i = 0; $i <= count($statisticsCoop); $i++) {
-            $coloursOne[] = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-        }
-        $chart->dataset('Solicitantes por Cooperativa', 'line', $statisticsCoop->values())
-            ->backgroundColor('#0ABDF9');
-        $chart->dataset('Descalificados por Cooperativa', 'line', $statisticsCoop2->values())
-            ->backgroundColor('#28730E');
-
-        //Status data
-        $groups = Applicant::select('statuses.name', Applicant::raw('count(*) as total'))
-        ->groupBy('statuses.name')
-        ->pluck('total', 'statuses.name')->all();
-        return  $groups;
-
-
         $statusData = Status::selectRaw('distinct (statuses.name),
-        (select COUNT(applicant_statuses.status_id) from applicant_statuses where applicant_statuses.status_id = statuses.id) as sum')
-        ->leftJoin('applicant_statuses', 'applicant_statuses.status_id', '=', 'statuses.id')->pluck('sum', 'statuses.name');
-        
-        //$statusData = ApplicantStatus::distinct()->count('status_id');
+       (select COUNT(applicant_statuses.status_id) from applicant_statuses where applicant_statuses.status_id = statuses.id) as sum')
+            ->leftJoin('applicant_statuses', 'applicant_statuses.status_id', '=', 'statuses.id')->pluck('sum', 'statuses.name');
+
         //return $statusData;
 
         $statusChart = new AmaChartStatus;
@@ -151,19 +107,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
         $statusChart->dataset('Solicitantes por Cooperativa', 'pie', $statusData->values())
             ->backgroundColor($colours2);
 
-        //ATC count
-        $atcCount = ConstructionEntity::groupBy('construction_entities.name')
-            ->selectRaw('construction_entities.name, COUNT(*) as total')
-            ->leftJoin('applicants', 'applicants.construction_entity', '=', 'construction_entities.id')->pluck('total', 'construction_entities.name');
-
-        $atcCountChart = new AmaChartStatus;
-        $atcCountChart->labels($atcCount->keys());
-        for ($i = 0; $i <= count($atcCount); $i++) {
-            $colours[] = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
-        }
-        $atcCountChart->dataset('Atc Asignados', 'bar', $atcCount->values())
-            ->backgroundColor($colours);
-        //return $atcCount;
+        
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             $request,
 
@@ -196,22 +140,20 @@ GROUP BY financial_entities."name", applicants.financial_entity
             return ['data' => $data, 'codCoop' => $codCoop,  'coops' => json_decode($coops)];
         }
 
-        return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'chart' => $chart, 'statusChart' => $statusChart, 'atcCountChart' => $atcCountChart, 'labels' => $labels, 'coops' => json_decode($coops)]);
+        return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'statusChart' => $statusChart, 'labels' => $labels, 'coops' => json_decode($coops)]);
     }
-    public function applicantsByResolutionSocial(SocialReport $request, Status $Status)
+    public function applicantsByResolutionSocial(SocialReport $request)
     {
 
         $data = $request->all();
         //return $data;
-        if ($request->ajax()) {
-            return $request;
-        }
+        //return $data['params']['dateto'];
+      
 
         //$resolution = $data['search'] ?? 0;
-        $dateto = $data['date_to'] ?? date('Y-m') . '-01';
-        $datefrom = $data['date_from'] ?? date('Y-m-d');
+        $dateto = $data['dateto'] ?? date('Y-m') . '-01';
+        $datefrom = $data['datefrom'] ?? date('Y-m-d');
         $status = $data['status'] ?? 0;
-        $txtci = $data['txtci'] ?? 0;
         $statuName = Status::all();
 
 
@@ -237,30 +179,25 @@ GROUP BY financial_entities."name", applicants.financial_entity
             ['id', 'file_number', 'neighborhood', 'address', 'names','last_names', 'government_id',  'marital_status', 'construction_entity', 'financial_entity',   'resolution_number', 'created_at'],
             ['resolution_number'],
 
-            function ($query) use ($dateto, $datefrom, $status, $txtci, $idApplicant) {
+            function ($query) use ($dateto, $datefrom, $status, $idApplicant) {
           
                     $query->whereNull('applicants.parent_applicant');
-                
-                    if($txtci!==0){
-                        $query->where('government_id', $txtci);
-                        $query->get();
-                    }else{
-
-                        if($status!==0){
-                            $query->whereIn('applicants.id', $idApplicant);
-                            //$query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->pluck('applicant_id')->toArray());
+                        if($status!=0){
+                            $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->latest()->pluck('applicant_id')->toArray());
                             
                         }
                         $query->with('applicantGetCellphone','city');
                         $query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
+                        
                         $query->get();
-                    }
+                    
                         
             }
 
         );
 
         if ($request->ajax()) {
+            return $data;
             if ($request->has('bulk')) {
                 return [
                     'bulkItems' => $data->pluck('id')
@@ -268,11 +205,6 @@ GROUP BY financial_entities."name", applicants.financial_entity
             }
             return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statusName' => $statuName, 'status'=>$status];
         }
-
-      /*   if ($request->ajax()) {
-            //return $request->all();
-            return ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom];
-        } */
 
         return view('admin.report.social', ['data' => $data, 'dateto' => $dateto, 'datefrom' => $datefrom, 'statusName' => $statuName, 'status'=>$status]);
     }
@@ -381,10 +313,10 @@ GROUP BY financial_entities."name", applicants.financial_entity
 
         return view('admin.report.coop-status', ['data' => $data, 'date_to' => Carbon::parse($dateto)->format('d-m-Y'), 'date_from' => Carbon::parse($datefrom)->format('d-m-Y')]);
     }
-    public function searchci($government_id, $request)
+    public function searchci($government_id='', SocialReport $request, $statuName='')
     {
         $data = $request->all();
-        $txtci = $data['txtci'] ?? 0;
+        //$txtci = $government_id ?? 0;
     $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             // pass the request with params
             $request,
@@ -398,6 +330,7 @@ GROUP BY financial_entities."name", applicants.financial_entity
 
                 $query->where('government_id', $government_id);
                 $query->whereNull('applicants.parent_applicant');
+                $query->paginate(24);
             }
         );
 //return $data;
@@ -407,9 +340,169 @@ GROUP BY financial_entities."name", applicants.financial_entity
                     'bulkItems' => $data->pluck('id')
                 ];
             }
-            return ['data' => $data];
+            return ['items' => $data];
         }
 
-        return view('admin.applicant.social', ['data' => $data]);
+        return view('admin.report.searchci', ['items' => $data]);
+    }
+
+
+
+    public function listejec(Request $request, $year='')
+    {
+ 
+   // $data = Applicant::whereMonth('file_date', 9)->count()->get();
+   $YY=($year=='')?2019:$year;
+  
+
+ 
+   $var[2019]['09'] = "12";
+   $var[2019]['10'] = "12";
+   $var[2019]['11'] = "12";
+   $var[2019]['12'] = "12";
+   //160 total
+
+   $var[2020]['01']  = "24";
+   $var[2020]['02']  = "24";
+   $var[2020]['03']  = "24";
+   $var[2020]['04']  = "24";
+   $var[2020]['05']  = "24";
+   $var[2020]['06']  = "24";
+   $var[2020]['07']  = "24";
+   $var[2020]['08']  = "24";
+   $var[2020]['09']  = "24";
+   $var[2020]['10']  = "24";
+   $var[2020]['11']  = "24";
+   $var[2020]['12']  = "27";
+   //
+
+   $var[2021]['01']  = "30";
+   $var[2021]['02']  = "30";
+   $var[2021]['03']  = "30";
+   $var[2021]['04']  = "30";
+   $var[2021]['05']  = "30";
+   $var[2021]['06']  = "30";
+   $var[2021]['07']  = "30";
+   $var[2021]['08']  = "30";
+   $var[2021]['09']  = "30";
+   $var[2021]['10']  = "30";
+   $var[2021]['11']  = "30";
+   $var[2021]['12']  = "32";
+
+   $var[2022]['01']  = "0";
+   $var[2022]['02']  = "30";
+   $var[2022]['03']  = "45";
+   $var[2022]['04']  = "45";
+   $var[2022]['05']  = "55";
+   $var[2022]['06']  = "65";
+   $var[2022]['07']  = "75";
+   $var[2022]['08']  = "75";
+   $var[2022]['09']  = "75";
+   $var[2022]['10']  = "75";
+   $var[2022]['11']  = "85";
+   $var[2022]['12']  = "85";
+
+   $var[2023]['01']  = "60";
+   $var[2023]['02']  = "65";
+   $var[2023]['03']  = "80";
+   $var[2023]['04']  = "80";
+   $var[2023]['05']  = "85";
+   $var[2023]['06']  = "85";
+   $var[2023]['07']  = "85";
+
+
+
+
+    $data= Applicant::select(
+        DB::raw('count(*) as total'),
+        DB::raw("to_char(resolution_date::date,'MM' ) as months"),
+        //DB::raw("to_char(file_date::date,'Month' ) as linetime"),
+        DB::raw("CASE 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'January' then 'ENERO' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'February' then 'FEBRERO' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'March' then 'MARZO' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'April' then 'ABRIL' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'May' then 'MAYO' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'June' then 'JUNIO' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'July' then 'JULIO' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'August' then 'AGOSTO' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'September' then 'SETIEMBRE' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'October' then 'OCTUBRE' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'November' then 'NOVIEMBRE' 
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'December' then 'DICIEMBRE' 
+        END AS  linetime")
+    )
+
+    ->whereYear('resolution_date',$YY)
+        ->groupBy('months','linetime')
+        ->orderBy('months', 'ASC')
+        ->get();
+        $arrayData=[];
+        $i=1;
+      // return $var['2019'];
+        foreach($data->toArray() as $item){
+          
+            $itemsMonths=$item['months'];
+             $arrayData[]=[
+                'total'=>$item['total'],
+                'obj'=>$var[$YY]["$itemsMonths"],
+                'linetime'=>$item['linetime']
+
+            ]; 
+            $i++;
+
+     
+        }
+$dataset= $data->pluck('total');
+$labels=$data->pluck('linetime');
+
+$collection = collect($var[$YY]);
+$totalProyeccion=$collection->values()->sum() ;
+
+$totalAdj=$dataset->sum();
+//return $totalAdj;
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $arrayData, 'labels'=>$labels, 'dataset'=>$dataset, 'dataObj'=>$collection->values(), 'totalAdj'=>$totalAdj, 'totalProyeccion'=>$totalProyeccion];
+        }
+
+        return view('admin.report.list-ejecucion', ['data' => $arrayData, 'yy'=>$YY,  'dataObj'=>$collection->values(), 'totalAdj'=>$totalAdj]);
+    }
+    
+    public function asignacionesAtc(Request $request){
+        
+           //ATC count
+           $atcCount = ConstructionEntity::groupBy('construction_entities.name')
+           ->selectRaw('construction_entities.name, COUNT(*) as total')
+           ->leftJoin('applicants', 'applicants.construction_entity', '=', 'construction_entities.id')->pluck('total', 'construction_entities.name');
+
+        $atcCountChart = new AmaChartStatus;
+        $atcCountChart->labels($atcCount->keys());
+        for ($i = 0; $i <= count($atcCount); $i++) {
+            $colours[] = '#' . substr(str_shuffle('ABCDEF0123456789'), 0, 6);
+        }
+        $atcCountChart->dataset('Atc Asignados', 'bar', $atcCount->values())
+            ->backgroundColor($colours);
+        //return $atcCount;
+
+    
+        if ($request->ajax()) { 
+            /*  if ($request->has('bulk')) {
+                 return [
+                     'bulkItems' => $data->pluck('id')
+                 ];
+             } */
+             /* return [   'coops' => json_decode($coops)]; */
+         }
+ 
+         return view('admin.report.asignaciones_atc', [  'atcCountChart' => $atcCountChart,]);
+
+
+
     }
 }

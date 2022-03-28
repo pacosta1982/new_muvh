@@ -138,9 +138,22 @@
                 </a>
                 <ul class="nav-dropdown-items">
 
-                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-by-resolution') }}">{{ trans('admin.reports.actions.applicants-by-resolution') }}</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-by-resolution') }}">{{ trans('admin.reports.actions.applicants-by-resolution') }}</a></li>
                   <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-by-resolution-social') }}">{{ trans('admin.reports.actions.applicants-by-resolution-social') }}</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/searchci') }}">Buscar</a></li>
+
+                </ul>
+            </li>
+           
+            <li class="nav-item nav-dropdown">
+                <a class="nav-link nav-dropdown-toggle" href="#">
+                    <i class="nav-icon fa fa-plus-circle"></i> Graficos
+                </a>
+                <ul class="nav-dropdown-items">
+
                   <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/applicants-by-coop') }}">{{ trans('admin.reports.actions.applicants-by-coop') }}</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/listado-ejecuciones') }}">Listado de ejecuciones</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/asignaciones_atc') }}">Asignaciones de ATC</a></li>
 
                 </ul>
             </li>

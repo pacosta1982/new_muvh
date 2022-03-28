@@ -104,7 +104,9 @@ class ApplicantsByResolutionSocial implements FromCollection, WithMapping, WithH
 
         if($this->status!=0){
             return Applicant::whereNull('applicants.parent_applicant')
-                ->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $this->status)->pluck('applicant_id')->toArray())
+            ->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $this->status)->latest()->pluck('applicant_id')->toArray())
+                
+            //->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $this->status)->pluck('applicant_id')->toArray())
                 ->with('applicantGetCellphone','city', 'conyuge', 'financial', 'construction')
                 ->whereBetween('applicants.created_at', [$this->dateto . ' 00:00:00', $this->datefrom . ' 23:59:59'])
                 ->get();

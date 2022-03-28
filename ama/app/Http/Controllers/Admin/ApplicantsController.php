@@ -96,42 +96,7 @@ class ApplicantsController extends Controller
                 $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
                     ->whereNull('applicants.parent_applicant')
                     ->whereNotNull('applicants.created_by')->get();
-                //->with('financial', 'construction');            -
-                /*$query
-                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
-                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
-                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
-                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
-                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
-                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname,
-                    (select statuses."name" as applicant_status from statuses WHERE id= (SELECT status_id from applicant_statuses where applicants."id"= applicant_statuses.applicant_id ORDER BY created_at desc limit 1))
-
-                    ')
-
-                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
-                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
-                    ->whereNotIn('applicants.id', ApplicantStatus::where('status_id','=',14)->pluck('applicant_id')->toArray())
-                    ->whereNull('applicants.parent_applicant')
-                    ->with('financial', 'construction');
-
-                if (isset($constructionEntity)) {
-                    $query
-                        ->where('applicants.construction_entity', '=', $constructionEntity)
-                        ->where('applicants.construction_entity_eval', 0)
-                        ->orWhereNotNull('applicants.file_number')
-                        ->orWhereNotNull('applicants.resolution_number');
-                }
-
-                if (isset($financialEntity)) {
-                    $query
-                        ->where('applicants.financial_entity', '=', $financialEntity)
-                        ->where('applicants.financial_entity_eval', 0);
-                }
-
-                if (!isset($financialEntity) && !isset($constructionEntity)) {
-                    $query
-                        ->where('applicants.financial_entity_eval', true);
-                }*/
+              
             }
         );
 
@@ -183,43 +148,7 @@ class ApplicantsController extends Controller
                 
                     ->whereNull('applicants.parent_applicant')
                    ->get();
-               /*  ->where('statuses.status_id','=',$status)
-                    ->get() */;
-                /*$query
-                    ->selectRaw('applicants.id as id,applicants.names as names,applicants.last_names as last_names,applicants.government_id as government_id,cities.name as city_name,
-                    (select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ) as total_beneficiaries,
-                    coalesce(coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
-                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
-                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ),0) + coalesce(applicants.monthly_income,0),0) as total_monthly_income,
-                    construction_entity, financial_entity, construction_entities.name as centityname, financial_entities.name as fentityname,
-                    (select statuses."name" as applicant_status from statuses WHERE id= (SELECT status_id from applicant_statuses where applicants."id"= applicant_statuses.applicant_id ORDER BY created_at desc limit 1))
-
-                    ')
-
-                    ->leftJoin('construction_entities', 'applicants.construction_entity', '=', 'construction_entities.id')
-                    ->leftJoin('financial_entities', 'applicants.financial_entity', '=', 'financial_entities.id')
-                    ->whereNotIn('applicants.id', ApplicantStatus::where('status_id','=',14)->pluck('applicant_id')->toArray())
-                    ->whereNull('applicants.parent_applicant')
-                    ->with('financial', 'construction');
-
-                if (isset($constructionEntity)) {
-                    $query
-                        ->where('applicants.construction_entity', '=', $constructionEntity)
-                        ->where('applicants.construction_entity_eval', 0)
-                        ->orWhereNotNull('applicants.file_number')
-                        ->orWhereNotNull('applicants.resolution_number');
-                }
-
-                if (isset($financialEntity)) {
-                    $query
-                        ->where('applicants.financial_entity', '=', $financialEntity)
-                        ->where('applicants.financial_entity_eval', 0);
-                }
-
-                if (!isset($financialEntity) && !isset($constructionEntity)) {
-                    $query
-                        ->where('applicants.financial_entity_eval', true);
-                }*/
+               
             }
         );
 //return $data;
@@ -232,7 +161,7 @@ class ApplicantsController extends Controller
             return ['data' => $data, 'status'=>$status];
         }
 
-        return view('admin.applicant.estados', ['data' => $data]);
+        return view('admin.applicant.estados', ['data' => $data, 'status'=>$status]);
     }
     
     public function processed(IndexApplicant $request)

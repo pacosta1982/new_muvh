@@ -8,7 +8,7 @@
 
     <applicant-listing
         :data="{{ $data->toJson() }}"
-        :url="'{{ url('admin/applicants/estados') }}'"
+        :url="'{{ url('admin/applicants/estados/'.$status.'') }}'"
         inline-template>
 
         <div class="row">
