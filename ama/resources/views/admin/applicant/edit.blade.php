@@ -131,6 +131,7 @@
                     :data="{{ $socialDocuments->toJson() }}"
                     :url="'{{ url('admin/applicants/documents/'.$applicant->id.'/'.'S') }}'"
                     inline-template>
+                    
                     <div class="row">
                         <div class="col">
                             <div class="card">
@@ -160,6 +161,7 @@
                                                 </div>
                                             </div>
                                         </form>
+                                        @{{collection.id}}
                                         <table class="table table-hover table-listing">
                                             <thead>
                                             <tr>

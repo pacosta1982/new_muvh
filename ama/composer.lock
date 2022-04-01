@@ -130,27 +130,27 @@
         },
         {
             "name": "brackets/admin-listing",
-            "version": "3.3.0",
+            "version": "3.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/BRACKETS-by-TRIAD/admin-listing.git",
-                "reference": "0162ed97b0567f5fdd79d8b5610e4bcfe2f99e1b"
+                "reference": "be3447ac0bd1aade90642b71e599a9a6821468db"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/BRACKETS-by-TRIAD/admin-listing/zipball/0162ed97b0567f5fdd79d8b5610e4bcfe2f99e1b",
-                "reference": "0162ed97b0567f5fdd79d8b5610e4bcfe2f99e1b",
+                "url": "https://api.github.com/repos/BRACKETS-by-TRIAD/admin-listing/zipball/be3447ac0bd1aade90642b71e599a9a6821468db",
+                "reference": "be3447ac0bd1aade90642b71e599a9a6821468db",
                 "shasum": ""
             },
             "require": {
-                "illuminate/support": "^6.0|^7.0|^8.0",
+                "illuminate/support": "^6.0|^7.0|^8.0|^9.0",
                 "php": "^7.2.5|^7.3.0|^8.0"
             },
             "require-dev": {
                 "brackets/translatable": "^2.0",
-                "fzaninotto/faker": "~1.4",
+                "fakerphp/faker": "^1.19",
                 "mockery/mockery": "0.9.*|^1.0",
-                "orchestra/testbench": "~4.0|~5.0|~6.0",
+                "orchestra/testbench": "~4.0|~5.0|~6.0|~7.0",
                 "phpunit/phpunit": "^8.5|^9.0"
             },
             "type": "project",
@@ -204,39 +204,39 @@
                 "listing"
             ],
             "support": {
-                "source": "https://github.com/BRACKETS-by-TRIAD/admin-listing/tree/3.3.0"
+                "source": "https://github.com/BRACKETS-by-TRIAD/admin-listing/tree/3.4.0"
             },
-            "time": "2020-12-20T13:52:04+00:00"
+            "time": "2022-03-17T15:48:04+00:00"
         },
         {
             "name": "brackets/admin-translations",
-            "version": "4.3.0",
+            "version": "4.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/BRACKETS-by-TRIAD/admin-translations.git",
-                "reference": "51ac21082204c28b3faa66e77d64ac7629454a04"
+                "reference": "4e103839255cf8881431264f01e2f80b8667fc8d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/BRACKETS-by-TRIAD/admin-translations/zipball/51ac21082204c28b3faa66e77d64ac7629454a04",
-                "reference": "51ac21082204c28b3faa66e77d64ac7629454a04",
+                "url": "https://api.github.com/repos/BRACKETS-by-TRIAD/admin-translations/zipball/4e103839255cf8881431264f01e2f80b8667fc8d",
+                "reference": "4e103839255cf8881431264f01e2f80b8667fc8d",
                 "shasum": ""
             },
             "require": {
                 "brackets/admin-listing": "^3.0",
                 "brackets/admin-ui": "^4.0",
                 "brackets/translatable": "^2.0",
-                "illuminate/console": "^6.0|^7.0|^8.0",
-                "illuminate/container": "^6.0|^7.0|^8.0",
-                "illuminate/contracts": "^6.0|^7.0|^8.0",
-                "illuminate/database": "^6.0|^7.0|^8.0",
-                "illuminate/support": "^6.0|^7.0|^8.0",
+                "illuminate/console": "^6.0|^7.0|^8.0|^9.0",
+                "illuminate/container": "^6.0|^7.0|^8.0|^9.0",
+                "illuminate/contracts": "^6.0|^7.0|^8.0|^9.0",
+                "illuminate/database": "^6.0|^7.0|^8.0|^9.0",
+                "illuminate/support": "^6.0|^7.0|^8.0|^9.0",
                 "php": "^7.2.5|^7.3.0|^8.0"
             },
             "require-dev": {
                 "doctrine/dbal": "~2.5.13|^2.6",
                 "mockery/mockery": "^1.0",
-                "orchestra/testbench": "~4.0|~5.0|~6.0",
+                "orchestra/testbench": "~4.0|~5.0|~6.0|~7.0",
                 "phpunit/phpunit": "^8.5|^9.0"
             },
             "type": "project",
@@ -290,31 +290,31 @@
                 "translations"
             ],
             "support": {
-                "source": "https://github.com/BRACKETS-by-TRIAD/admin-translations/tree/4.3.0"
+                "source": "https://github.com/BRACKETS-by-TRIAD/admin-translations/tree/4.4.0"
             },
-            "time": "2020-12-20T13:52:49+00:00"
+            "time": "2022-03-17T15:49:10+00:00"
         },
         {
             "name": "brackets/admin-ui",
-            "version": "v4.3.2",
+            "version": "v4.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/BRACKETS-by-TRIAD/admin-ui.git",
-                "reference": "a2856bdc10e64bef3567fa998a7ca60ec3231987"
+                "reference": "63803fc260ddeff69a8b0fff79fcf6fc0c3fc38b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/BRACKETS-by-TRIAD/admin-ui/zipball/a2856bdc10e64bef3567fa998a7ca60ec3231987",
-                "reference": "a2856bdc10e64bef3567fa998a7ca60ec3231987",
+                "url": "https://api.github.com/repos/BRACKETS-by-TRIAD/admin-ui/zipball/63803fc260ddeff69a8b0fff79fcf6fc0c3fc38b",
+                "reference": "63803fc260ddeff69a8b0fff79fcf6fc0c3fc38b",
                 "shasum": ""
             },
             "require": {
-                "illuminate/support": "^6.0|^7.0|^8.0",
+                "illuminate/support": "^6.0|^7.0|^8.0|^9.0",
                 "php": "^7.2.5|^7.3.0|^8.0"
             },
             "require-dev": {
                 "mockery/mockery": "0.9.*|^1.0",
-                "orchestra/testbench-browser-kit": "~4.0|~5.0|~6.0",
+                "orchestra/testbench-browser-kit": "~4.0|~5.0|~6.0|~7.0",
                 "phpunit/phpunit": "^8.5|^9.0"
             },
             "type": "project",
@@ -368,9 +368,9 @@
                 "template"
             ],
             "support": {
-                "source": "https://github.com/BRACKETS-by-TRIAD/admin-ui/tree/v4.3.2"
+                "source": "https://github.com/BRACKETS-by-TRIAD/admin-ui/tree/v4.4.0"
             },
-            "time": "2021-08-23T09:40:31+00:00"
+            "time": "2022-03-17T15:48:50+00:00"
         },
         {
             "name": "brackets/advanced-logger",
@@ -605,26 +605,26 @@
         },
         {
             "name": "brackets/translatable",
-            "version": "2.3.0",
+            "version": "2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/BRACKETS-by-TRIAD/translatable.git",
-                "reference": "c21796cf2bde625f842806483885c56c1745b8b3"
+                "reference": "07cd9b6242e79924ba0a061e5d72ca864627c81e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/BRACKETS-by-TRIAD/translatable/zipball/c21796cf2bde625f842806483885c56c1745b8b3",
-                "reference": "c21796cf2bde625f842806483885c56c1745b8b3",
+                "url": "https://api.github.com/repos/BRACKETS-by-TRIAD/translatable/zipball/07cd9b6242e79924ba0a061e5d72ca864627c81e",
+                "reference": "07cd9b6242e79924ba0a061e5d72ca864627c81e",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "laravel/framework": "6.*|7.*|8.*",
+                "laravel/framework": "6.*|7.*|8.*|9.*",
                 "php": "^7.2.5|^7.3.0|^8.0",
-                "spatie/laravel-translatable": "^4.2"
+                "spatie/laravel-translatable": "^4.0|^5.0|^6.0"
             },
             "require-dev": {
-                "orchestra/testbench": "~4.0|~5.0|~6.0",
+                "orchestra/testbench": "~4.0|~5.0|~6.0|~7.0",
                 "phpunit/phpunit": "^8.5|^9.0"
             },
             "type": "project",
@@ -676,9 +676,9 @@
             ],
             "support": {
                 "issues": "https://github.com/BRACKETS-by-TRIAD/translatable/issues",
-                "source": "https://github.com/BRACKETS-by-TRIAD/translatable/tree/2.3.0"
+                "source": "https://github.com/BRACKETS-by-TRIAD/translatable/tree/2.4.0"
             },
-            "time": "2020-12-20T13:54:21+00:00"
+            "time": "2022-03-17T15:49:26+00:00"
         },
         {
             "name": "consoletvs/charts",
@@ -1305,16 +1305,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "1.8.3",
+            "version": "1.8.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "1afdd860a2566ed3c2b0b4a3de6e23434a79ec85"
+                "reference": "337e3ad8e5716c15f9657bd214d16cc5e69df268"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/1afdd860a2566ed3c2b0b4a3de6e23434a79ec85",
-                "reference": "1afdd860a2566ed3c2b0b4a3de6e23434a79ec85",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/337e3ad8e5716c15f9657bd214d16cc5e69df268",
+                "reference": "337e3ad8e5716c15f9657bd214d16cc5e69df268",
                 "shasum": ""
             },
             "require": {
@@ -1395,7 +1395,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/1.8.3"
+                "source": "https://github.com/guzzle/psr7/tree/1.8.5"
             },
             "funding": [
                 {
@@ -1411,7 +1411,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2021-10-05T13:56:00+00:00"
+            "time": "2022-03-20T21:51:18+00:00"
         },
         {
             "name": "intervention/image",
@@ -1652,16 +1652,16 @@
         },
         {
             "name": "laravel/socialite",
-            "version": "v5.5.1",
+            "version": "v5.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/socialite.git",
-                "reference": "9b96dfd69e9c1de69c23205cb390550bc71c357e"
+                "reference": "68afb03259b82d898c68196cbcacd48596a9dd72"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/socialite/zipball/9b96dfd69e9c1de69c23205cb390550bc71c357e",
-                "reference": "9b96dfd69e9c1de69c23205cb390550bc71c357e",
+                "url": "https://api.github.com/repos/laravel/socialite/zipball/68afb03259b82d898c68196cbcacd48596a9dd72",
+                "reference": "68afb03259b82d898c68196cbcacd48596a9dd72",
                 "shasum": ""
             },
             "require": {
@@ -1717,20 +1717,20 @@
                 "issues": "https://github.com/laravel/socialite/issues",
                 "source": "https://github.com/laravel/socialite"
             },
-            "time": "2022-02-07T16:08:19+00:00"
+            "time": "2022-03-10T15:26:19+00:00"
         },
         {
             "name": "laravel/tinker",
-            "version": "v2.7.0",
+            "version": "v2.7.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/tinker.git",
-                "reference": "5f2f9815b7631b9f586a3de7933c25f9327d4073"
+                "reference": "dff39b661e827dae6e092412f976658df82dbac5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/tinker/zipball/5f2f9815b7631b9f586a3de7933c25f9327d4073",
-                "reference": "5f2f9815b7631b9f586a3de7933c25f9327d4073",
+                "url": "https://api.github.com/repos/laravel/tinker/zipball/dff39b661e827dae6e092412f976658df82dbac5",
+                "reference": "dff39b661e827dae6e092412f976658df82dbac5",
                 "shasum": ""
             },
             "require": {
@@ -1783,9 +1783,9 @@
             ],
             "support": {
                 "issues": "https://github.com/laravel/tinker/issues",
-                "source": "https://github.com/laravel/tinker/tree/v2.7.0"
+                "source": "https://github.com/laravel/tinker/tree/v2.7.2"
             },
-            "time": "2022-01-10T08:52:49+00:00"
+            "time": "2022-03-23T12:38:24+00:00"
         },
         {
             "name": "league/commonmark",
@@ -2173,16 +2173,16 @@
         },
         {
             "name": "maatwebsite/excel",
-            "version": "3.1.37",
+            "version": "3.1.38",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SpartnerNL/Laravel-Excel.git",
-                "reference": "49ccd4142d3d7bce492d6bfb9dd9a27b12935408"
+                "reference": "dff132ce4d30b19863f4e84de1613fca99604992"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SpartnerNL/Laravel-Excel/zipball/49ccd4142d3d7bce492d6bfb9dd9a27b12935408",
-                "reference": "49ccd4142d3d7bce492d6bfb9dd9a27b12935408",
+                "url": "https://api.github.com/repos/SpartnerNL/Laravel-Excel/zipball/dff132ce4d30b19863f4e84de1613fca99604992",
+                "reference": "dff132ce4d30b19863f4e84de1613fca99604992",
                 "shasum": ""
             },
             "require": {
@@ -2235,7 +2235,7 @@
             ],
             "support": {
                 "issues": "https://github.com/SpartnerNL/Laravel-Excel/issues",
-                "source": "https://github.com/SpartnerNL/Laravel-Excel/tree/3.1.37"
+                "source": "https://github.com/SpartnerNL/Laravel-Excel/tree/3.1.38"
             },
             "funding": [
                 {
@@ -2247,7 +2247,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-02-28T10:20:04+00:00"
+            "time": "2022-03-24T16:00:29+00:00"
         },
         {
             "name": "maennchen/zipstream-php",
@@ -2429,16 +2429,16 @@
         },
         {
             "name": "monolog/monolog",
-            "version": "2.3.5",
+            "version": "2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Seldaek/monolog.git",
-                "reference": "fd4380d6fc37626e2f799f29d91195040137eba9"
+                "reference": "d7fd7450628561ba697b7097d86db72662f54aef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Seldaek/monolog/zipball/fd4380d6fc37626e2f799f29d91195040137eba9",
-                "reference": "fd4380d6fc37626e2f799f29d91195040137eba9",
+                "url": "https://api.github.com/repos/Seldaek/monolog/zipball/d7fd7450628561ba697b7097d86db72662f54aef",
+                "reference": "d7fd7450628561ba697b7097d86db72662f54aef",
                 "shasum": ""
             },
             "require": {
@@ -2460,7 +2460,7 @@
                 "phpstan/phpstan": "^0.12.91",
                 "phpunit/phpunit": "^8.5",
                 "predis/predis": "^1.1",
-                "rollbar/rollbar": "^1.3",
+                "rollbar/rollbar": "^1.3 || ^2 || ^3",
                 "ruflin/elastica": ">=0.90@dev",
                 "swiftmailer/swiftmailer": "^5.3|^6.0"
             },
@@ -2512,7 +2512,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Seldaek/monolog/issues",
-                "source": "https://github.com/Seldaek/monolog/tree/2.3.5"
+                "source": "https://github.com/Seldaek/monolog/tree/2.4.0"
             },
             "funding": [
                 {
@@ -2524,7 +2524,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2021-10-01T21:08:31+00:00"
+            "time": "2022-03-14T12:44:37+00:00"
         },
         {
             "name": "myclabs/php-enum",
@@ -8271,16 +8271,16 @@
         },
         {
             "name": "phpdocumentor/type-resolver",
-            "version": "1.6.0",
+            "version": "1.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpDocumentor/TypeResolver.git",
-                "reference": "93ebd0014cab80c4ea9f5e297ea48672f1b87706"
+                "reference": "77a32518733312af16a44300404e945338981de3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/93ebd0014cab80c4ea9f5e297ea48672f1b87706",
-                "reference": "93ebd0014cab80c4ea9f5e297ea48672f1b87706",
+                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/77a32518733312af16a44300404e945338981de3",
+                "reference": "77a32518733312af16a44300404e945338981de3",
                 "shasum": ""
             },
             "require": {
@@ -8315,9 +8315,9 @@
             "description": "A PSR-5 based resolver of Class names, Types and Structural Element Names",
             "support": {
                 "issues": "https://github.com/phpDocumentor/TypeResolver/issues",
-                "source": "https://github.com/phpDocumentor/TypeResolver/tree/1.6.0"
+                "source": "https://github.com/phpDocumentor/TypeResolver/tree/1.6.1"
             },
-            "time": "2022-01-04T19:58:01+00:00"
+            "time": "2022-03-15T21:29:03+00:00"
         },
         {
             "name": "phpspec/prophecy",
@@ -8685,16 +8685,16 @@
         },
         {
             "name": "phpunit/phpunit",
-            "version": "8.5.24",
+            "version": "8.5.26",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/phpunit.git",
-                "reference": "293cb0099d75407d971a73f41e51f35b664667ed"
+                "reference": "ef117c59fc4c54a979021b26d08a3373e386606d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/293cb0099d75407d971a73f41e51f35b664667ed",
-                "reference": "293cb0099d75407d971a73f41e51f35b664667ed",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/ef117c59fc4c54a979021b26d08a3373e386606d",
+                "reference": "ef117c59fc4c54a979021b26d08a3373e386606d",
                 "shasum": ""
             },
             "require": {
@@ -8766,7 +8766,7 @@
             ],
             "support": {
                 "issues": "https://github.com/sebastianbergmann/phpunit/issues",
-                "source": "https://github.com/sebastianbergmann/phpunit/tree/8.5.24"
+                "source": "https://github.com/sebastianbergmann/phpunit/tree/8.5.26"
             },
             "funding": [
                 {
@@ -8778,7 +8778,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-03-05T16:52:36+00:00"
+            "time": "2022-04-01T12:34:39+00:00"
         },
         {
             "name": "scrivo/highlight.php",

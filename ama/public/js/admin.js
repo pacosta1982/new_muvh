@@ -130777,62 +130777,49 @@ Vue.component('applicant-form', {
       var loader = this.$loading.show({
         canCancel: false
       });
+      var control = 0; //busca si existe en la BD de postgres
+
       axios.get(this.finddataurl + '/' + this.form.government_id + '/findapplicant').then(function (response) {
+        console.log(response.data);
+
         if (response.data.error === false) {
           if (parseInt(response.data.cod) === 1) {
-            loader.hide();
-
             _this.showModalPostulante();
 
             _this.form.government_id = '';
           }
         } else {
-          _this.$notify({
-            type: 'error',
-            title: 'Error #25 buscando beneficios',
-            text: response.data.message
-          });
+          axios.get(_this.finddataurl + '/' + _this.form.government_id + '/hadbenefit').then(function (response) {
+            if (response.data.error === false) {
+              if (parseInt(response.data.message.cod) === 1) {
+                _this.showModal();
+              }
+            }
+          }); //busca en identificaciones 
 
-          loader.hide();
-        }
-      });
-      axios.get(this.finddataurl + '/' + this.form.government_id + '/hadbenefit').then(function (response) {
-        if (response.data.error === false) {
-          if (parseInt(response.data.message.cod) === 1) {
-            loader.hide();
+          axios.get(_this.finddataurl + '/' + _this.form.government_id + '/identificaciones').then(function (response) {
+            console.log(response.data);
 
-            _this.showModal();
-          }
-        } else {
-          _this.$notify({
-            type: 'error',
-            title: 'Error buscando beneficios',
-            text: response.data.message
-          });
-
-          loader.hide();
-        }
-      });
-      axios.get(this.finddataurl + '/' + this.form.government_id + '/identificaciones').then(function (response) {
-        loader.hide();
-
-        if (response.data.error === false) {
-          var data = response.data.message;
-          _this.form.names = data.nombres;
-          _this.form.last_names = data.apellido;
-          _this.form.gender = data.sexo;
-          _this.form.marital_status = data.estadoCivil.trim();
-          _this.form.nationality = data.nacionalidadBean;
-          var date = new Date(data.fechNacim);
-          _this.form.birthdate = date.toISOString().split('T')[0];
-        } else {
-          _this.$notify({
-            type: 'error',
-            title: 'Error buscando datos',
-            text: response.data.message
+            if (response.data.error === false) {
+              var data = response.data.message;
+              _this.form.names = data.nombres;
+              _this.form.last_names = data.apellido;
+              _this.form.gender = data.sexo;
+              _this.form.marital_status = data.estadoCivil.trim();
+              _this.form.nationality = data.nacionalidadBean;
+              var date = new Date(data.fechNacim);
+              _this.form.birthdate = date.toISOString().split('T')[0];
+            } else {
+              _this.$notify({
+                type: 'error',
+                title: 'Error buscando datos',
+                text: response.data.message
+              });
+            }
           });
         }
       });
+      loader.hide();
     },
     onCancel: function onCancel() {
       console.log('User cancelled the loader.');
@@ -132213,7 +132200,7 @@ Vue.component('applicant-listing-coop', {
   methods: {
     onSuccess: function onSuccess(data) {
       if (data.notify) {
-        alert('hola');
+        //alert('hola')
         this.$notify({
           type: data.notify.type,
           title: data.notify.title,

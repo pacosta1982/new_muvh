@@ -109,7 +109,7 @@ Vue.component('applicant-listing-coop', {
     methods:{
         onSuccess(data) {
             if(data.notify) {
-                alert('hola')
+               //alert('hola')
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
                
                 $('#btn-coop').css({ 'pointer-events': 'all' });

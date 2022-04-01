@@ -38,7 +38,7 @@
         <blockquote class="card-bodyquote">
         <h2>Bienvenido</h2>
         <p>Seleccione una de las siguientes opciones para continuar</p>
-        <footer>
+        {{-- <footer>
             <div class="row align-items-center">
                 <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
                     <a href="/admin/applicants"><button  class="btn btn-lg btn-block btn-square btn-secondary" type="button">Inscripciones
@@ -56,7 +56,7 @@
                     <a href="/admin/applicants/disqualified"><button  class="btn btn-lg btn-block btn-square btn-danger" type="button">Inhabilitaciones</button></a>
                 </div>
                 </div>
-        </footer>
+        </footer> --}}
         </blockquote>
         </div>
     </div>

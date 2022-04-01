@@ -38,7 +38,7 @@
                                     </div>
                                 </div>
                             </form>
-
+                            @{{index}}
                             <table class="table table-hover table-listing">
                                 <thead>
                                     <tr>

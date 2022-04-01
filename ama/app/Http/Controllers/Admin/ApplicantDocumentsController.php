@@ -35,7 +35,7 @@ class ApplicantDocumentsController extends Controller
 
         $applicantID = 1;
         $documentType = 'S';
-
+        //return $applicantID;
         // create and AdminListing instance for a specific model and
         $data = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
         $request,

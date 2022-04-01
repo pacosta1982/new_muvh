@@ -1404,58 +1404,14 @@ class ApplicantsController extends Controller
         //return $inscipciones;
         //->unique('statuses.status_id');
         $datos_a_Insrpciones =[];
+        
         $id=1;
         $contador=0;
         $contadorname='Solicitud de Inscripcion';
-  
-        $id2=2;
-        $contador2=0;
-        $contadorname2='Pre Aprobacion de Cooperativa';
-        
+       
         $id3=3;
         $contador3=0;
         $contadorname3='Pre Evaluacion AMA';
-        
-        $id4=4;
-        $contador4=0;
-        $contadorname4='Diagnostico Aprobado';
-        
-        
-        $id5=5;
-        $contador5=0;
-        $contadorname5='Solicitud de Postulacion (con expe)';
-        
-        $id6=6;
-        $contador6=0;
-        $contadorname6='Solicitud de Postulacion (con expe)';
-        
-        $id7=7;
-        $contador7=0;
-        $contadorname7='Evaluacion Social';
-        
-        $id8=8;
-        $contador8=0;
-        $contadorname8='Solicitud Aprobado';
-
-        $id9=9;
-        $contador9=0;
-        $contadorname9='Adjudicacion con Resolución';
-
-        $id10=10;
-        $contador10=0;
-        $contadorname10='Análisis ATC';
-      
-        $id11=11;
-        $contador11=0;
-        $contadorname11='Solicitud Rechazada';
-      
-        $id12=12;
-        $contador12=0;
-        $contadorname12='Reasignacion ATC';
-            
-        $id13=13;
-        $contador13=0;
-        $contadorname13='Parado';
             
         $id14=14;
         $contador14=0;
@@ -1477,7 +1433,6 @@ class ApplicantsController extends Controller
         $contador19=0;
         $contadorname19='1.3 Corrección de Proyecto CT';
 
-        
         $id20=20;
         $contador20=0;
         $contadorname20='1.4 Proyecto Aprobado para Mesa de Entrada';
@@ -1547,70 +1502,13 @@ class ApplicantsController extends Controller
                 $contadorname=$app->statuses->status->name;
                 $id=$app->statuses->status->id;
             }
-
-            if($app->statuses->status->id==2){
-                $contador2=$contador2 + 1;
-                $contadorname2=$app->statuses->status->name;
-                $id2=$app->statuses->status->id;
-            }
-
+      
             if($app->statuses->status->id==3){
                 $contador3=$contador3 + 1;
                 $contadorname3=$app->statuses->status->name;
                 $id3=$app->statuses->status->id;
             }
-
-            if($app->statuses->status->id==4){
-                $contador4=$contador4 + 1;
-                $contadorname4=$app->statuses->status->name;
-                $id4=$app->statuses->status->id;
-            }
-
-            if($app->statuses->status->id==5){
-                $contador5=$contador5 + 1;
-                $contadorname5=$app->statuses->status->name;
-                $id5=$app->statuses->status->id;
-            }
-            if($app->statuses->status->id==6){
-                $contador6=$contador6 + 1;
-                $contadorname6=$app->statuses->status->name;
-                $id6=$app->statuses->status->id;
-            }
-            if($app->statuses->status->id==7){
-                $contador7=$contador7 + 1;
-                $contadorname7=$app->statuses->status->name;
-                $id7=$app->statuses->status->id;
-            }
-            if($app->statuses->status->id==8){
-                $contador8=$contador8 + 1;
-                $contadorname8=$app->statuses->status->name;
-                $id8=$app->statuses->status->id;
-            }
-            if($app->statuses->status->id==9){
-                $contador9=$contador9 + 1;
-                $contadorname9=$app->statuses->status->name;
-                $id9=$app->statuses->status->id;
-            }
-            if($app->statuses->status->id==10){
-                $contador10=$contador10 + 1;
-                $contadorname10=$app->statuses->status->name;
-                $id10=$app->statuses->status->id;
-            }
-            if($app->statuses->status->id==11){
-                $contador11=$contador11 + 1;
-                $contadorname11=$app->statuses->status->name;
-                $id11=$app->statuses->status->id;
-            }
-            if($app->statuses->status->id==12){
-                $contador12=$contador12 + 1;
-                $contadorname12=$app->statuses->status->name;
-                $id12=$app->statuses->status->id;
-            }
-            if($app->statuses->status->id==13){
-                $contador13=$contador13 + 1;
-                $contadorname13=$app->statuses->status->name;
-                $id13=$app->statuses->status->id;
-            }
+          
             if($app->statuses->status->id==14){
                 $contador14=$contador14 + 1;
                 $contadorname14=$app->statuses->status->name;
@@ -1715,66 +1613,13 @@ class ApplicantsController extends Controller
             'cont'=>$contador,
             'id'=>$id
         ];
-        $dataStatus[] = [
-            'name'=>$contadorname2,
-            'cont'=>$contador2,
-            'id'=>$id2
-        ];
+
         $dataStatus[] = [
             'name'=>$contadorname3,
             'cont'=>$contador3,
             'id'=>$id3
         ];
-        $dataStatus[] = [
-            'name'=>$contadorname4,
-            'cont'=>$contador4,
-            'id'=>$id4
-        ];
-        $dataStatus[] = [
-            'name'=>$contadorname5,
-            'cont'=>$contador5,
-            'id'=>$id5
-        ];
-        $dataStatus[] = [
-            'name'=>$contadorname6,
-            'cont'=>$contador6,
-            'id'=>$id6
-        ];
-        $dataStatus[] = [
-            'name'=>$contadorname7,
-            'cont'=>$contador7,
-            'id'=>$id7
-        ];
-        $dataStatus[] = [
-            'name'=>$contadorname8,
-            'cont'=>$contador8,
-            'id'=>$id8
-        ];
-        $dataStatus[] = [
-            'name'=>$contadorname9,
-            'cont'=>$contador9,
-            'id'=>$id9
-        ];
-        $dataStatus[] = [
-            'name'=>$contadorname10,
-            'cont'=>$contador10,
-            'id'=>$id10
-        ];
-        $dataStatus[] = [
-            'name'=>$contadorname11,
-            'cont'=>$contador11,
-            'id'=>$id11
-        ];
-        $dataStatus[] = [
-            'name'=>$contadorname12,
-            'cont'=>$contador12,
-            'id'=>$id12
-        ];
-        $dataStatus[] = [
-            'name'=>$contadorname13,
-            'cont'=>$contador13,
-            'id'=>$id13
-        ];
+
         $dataStatus[] = [
             'name'=>$contadorname14,
             'cont'=>$contador14,
@@ -1870,8 +1715,8 @@ class ApplicantsController extends Controller
             'cont'=>$contador33,
             'id'=>$id33
         ];
-
-//dd($dataStatus);
+        //View::share('site_settings', $dataStatus);
+        //dd($dataStatus);
         return view('admin.applicant.dashboard', [
     
             'dataStatus' => $dataStatus,

@@ -99,7 +99,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-@{{pagination}}
+
                             <div class="row" v-if="pagination.state.total > 0">
                                 <div class="col-sm">
                                     <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
