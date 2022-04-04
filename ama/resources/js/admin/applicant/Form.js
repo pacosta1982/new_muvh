@@ -203,6 +203,7 @@ Vue.component('applicant-form', {
                               
                         //busca en identificaciones 
                         axios.get(this.finddataurl+'/'+this.form.government_id+'/identificaciones').then(
+                       
                             (response) => {
                                 console.log(response.data);
                                 if(response.data.error===false){
