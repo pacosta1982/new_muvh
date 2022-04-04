@@ -130821,6 +130821,36 @@ Vue.component('applicant-form', {
       });
       loader.hide();
     },
+    findDataIdentifi: function findDataIdentifi() {
+      var _this2 = this;
+
+      var loader = this.$loading.show({
+        canCancel: false
+      });
+      var control = 0; //busca en identificaciones 
+
+      axios.get(this.finddataurl + '/' + this.form.government_id + '/identificaciones').then(function (response) {
+        console.log(response.data);
+
+        if (response.data.error === false) {
+          var data = response.data.message;
+          _this2.form.names = data.nombres;
+          _this2.form.last_names = data.apellido;
+          _this2.form.gender = data.sexo;
+          _this2.form.marital_status = data.estadoCivil.trim();
+          _this2.form.nationality = data.nacionalidadBean;
+          var date = new Date(data.fechNacim);
+          _this2.form.birthdate = date.toISOString().split('T')[0];
+        } else {
+          _this2.$notify({
+            type: 'error',
+            title: 'Error buscando datos',
+            text: response.data.message
+          });
+        }
+      });
+      loader.hide();
+    },
     onCancel: function onCancel() {
       console.log('User cancelled the loader.');
     }

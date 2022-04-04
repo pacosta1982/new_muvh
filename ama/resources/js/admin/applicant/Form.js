@@ -192,6 +192,37 @@ Vue.component('applicant-form', {
                    
                 loader.hide();
             },
+
+            findDataIdentifi: function () {
+
+                let loader = this.$loading.show({
+                    canCancel: false,
+                });
+                let control= 0;
+                
+                              
+                        //busca en identificaciones 
+                        axios.get(this.finddataurl+'/'+this.form.government_id+'/identificaciones').then(
+                            (response) => {
+                                console.log(response.data);
+                                if(response.data.error===false){
+                                    var data = response.data.message;
+                                    this.form.names = data.nombres;
+                                    this.form.last_names = data.apellido;
+                                    this.form.gender = data.sexo;
+                                    this.form.marital_status = data.estadoCivil.trim()  ;
+                                    this.form.nationality = data.nacionalidadBean;
+                                    var date = new Date(data.fechNacim);
+                                    this.form.birthdate = date.toISOString().split('T')[0];
+                                }else{
+                                    this.$notify({ type: 'error', title: 'Error buscando datos', text: response.data.message});
+                                }
+                            });
+                        
+    
+                           
+                            loader.hide();
+                        },
             onCancel: function() {
             console.log('User cancelled the loader.')
         }

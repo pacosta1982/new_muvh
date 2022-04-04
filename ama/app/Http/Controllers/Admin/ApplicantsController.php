@@ -487,12 +487,12 @@ class ApplicantsController extends Controller
         if($applicants->count() > 0){
             if ($request->ajax()) {
                 return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciantes ya se encuentra en la base de datos']];
-                exit;
+                //exit;
             }
 
         }
 
-        exit;
+       // exit;
       /*   return response()->json([
             'error' => true,
             'message' => 'Error de comunicación'
