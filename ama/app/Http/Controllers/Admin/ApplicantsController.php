@@ -481,7 +481,6 @@ class ApplicantsController extends Controller
 
     public function store(StoreApplicant $request)
     {
-
     // $request->government_id;
         $applicants=Applicant::where('government_id','=', $request->government_id)->get();
         if($applicants->count() > 0){
@@ -499,7 +498,8 @@ class ApplicantsController extends Controller
         ]); */
         // Sanitize input
         $sanitized = $request->getSanitized();
-        //dd($sanitized);
+        dd($sanitized);
+        exit;
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
         $sanitized['financial_entity'] = Auth::user()->financial_entity;
@@ -507,14 +507,12 @@ class ApplicantsController extends Controller
         $diseases = $sanitized['diseasecomponents'];
         $disabilities = $sanitized['disabilitycomponents'];
         $contactmethods = $sanitized['contactcomponents'];
-
+        //dd($sanitized);
         // Store the Applicant
         $applicant = Applicant::create($sanitized);
 
         if ($applicant) {
             try {
-
-
                 foreach ($diseases as $disease) {
                     if (!is_null($disease['id'])) {
                         ApplicantDisease::create(['applicant_id' => $applicant->id, 'disease_id' => $disease['id']['id']]);
@@ -723,7 +721,7 @@ class ApplicantsController extends Controller
         $diseases = $sanitized['diseasecomponents'];
         $disabilities = $sanitized['disabilitycomponents'];
         $contactmethods = $sanitized['contactcomponents'];
-
+        //dd($sanitized);
         ApplicantDisease::where('applicant_id', $applicant->id)->delete();
         ApplicantDisability::where('applicant_id', $applicant->id)->delete();
         ApplicantContactMethod::where('applicant_id', $applicant->id)->delete();
@@ -929,10 +927,11 @@ class ApplicantsController extends Controller
     {
 
         $sanitized = $request->getSanitized();
-
+       
         $sanitized['applicant_relationship'] = $request->getApplicantRelationshipId();
         $sanitized['education_level'] = $request->getEducationLevelId();
         $sanitized['parent_applicant'] = $applicant->id;
+        
 
         $diseases = $sanitized['diseasecomponents'];
         $disabilities = $sanitized['disabilitycomponents'];

@@ -130642,13 +130642,14 @@ __webpack_require__.r(__webpack_exports__);
 
 Vue.component('applicant-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ['cities', 'statusName', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships', 'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl', 'showrelationships'],
+  props: ['cities', 'statusname', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships', 'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl', 'showrelationships'],
   data: function data() {
     return {
       form: {
         names: '',
         last_names: '',
         birthdate: '',
+        registration_date: '',
         gender: '',
         nationality: '',
         government_id: '',
@@ -130698,8 +130699,7 @@ Vue.component('applicant-form', {
       }],
       datePickerConfig: {
         dateFormat: 'Y-m-d',
-        altFormat: 'd-m-Y',
-        noCalendar: true
+        altFormat: 'd-m-Y'
       }
     };
   },
@@ -131849,6 +131849,65 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/admin/financial-summary/Form.js":
+/*!******************************************************!*\
+  !*** ./resources/js/admin/financial-summary/Form.js ***!
+  \******************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('financial-summary-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        applicant_id: '',
+        desembolso: '',
+        date: ''
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/financial-summary/Listing.js":
+/*!*********************************************************!*\
+  !*** ./resources/js/admin/financial-summary/Listing.js ***!
+  \*********************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('financial-summary-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/financial-summary/index.js":
+/*!*******************************************************!*\
+  !*** ./resources/js/admin/financial-summary/index.js ***!
+  \*******************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/financial-summary/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/financial-summary/Form.js");
+
+
+
+/***/ }),
+
 /***/ "./resources/js/admin/index.js":
 /*!*************************************!*\
   !*** ./resources/js/admin/index.js ***!
@@ -131880,6 +131939,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _report__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./report */ "./resources/js/admin/report/index.js");
 /* harmony import */ var _tracking__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../tracking */ "./resources/js/tracking/index.js");
 /* harmony import */ var _applicant_user__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../applicant-user */ "./resources/js/applicant-user/index.js");
+/* harmony import */ var _financial_summary__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./financial-summary */ "./resources/js/admin/financial-summary/index.js");
+
 
 
 

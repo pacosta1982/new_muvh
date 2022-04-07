@@ -34,10 +34,11 @@ class StoreBeneficiary extends FormRequest
             'nationality' => ['required', 'string'],
             'government_id' => ['required', 'string'],
             'marital_status' => ['required', 'string'],
-            'pregnant' => ['required', 'bool'],
+           
             'pregnancy_due_date' => ['nullable', 'int'],
             'parent_applicant' => ['nullable', 'int'],
             'ruc' => ['nullable', 'string'],
+            'registration_date'  => ['nullable', 'date'],
             'educationlevel' => ['required'],
             'applicantrelationship' => ['sometimes'],
             'diseasecomponents' => ['sometimes', 'array'],
@@ -56,6 +57,8 @@ class StoreBeneficiary extends FormRequest
         'nationality.required' => 'Debe cargar la nacionalidad de la persona.',
         'gender.required' => 'Debe cargar el genero de la persona.',
         'birthdate.required' => 'Debe cargar la fecha de nacimiento',
+        'educationlevel' => 'Debe cargar la fecha de nacimiento',
+        'registration_date' => 'Cargar Fecha',
      
         
     ];

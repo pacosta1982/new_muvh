@@ -475,7 +475,7 @@ $totalAdj=$dataset->sum();
     }
     
     public function asignacionesAtc(Request $request){
-        
+            //dd(phpinfo());
            //ATC count
            $atcCount = ConstructionEntity::groupBy('construction_entities.name')
            ->selectRaw('construction_entities.name, COUNT(*) as total')

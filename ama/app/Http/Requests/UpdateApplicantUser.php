@@ -40,7 +40,7 @@ class UpdateApplicantUser extends FormRequest
             'neighborhood' => ['required', 'string'],
             'city' => ['required'],
             'phone' => ['required'],
-            //'pregnant' => ['required', 'bool'],
+            'pregnant' => ['nullable', 'bool'],
             //'pregnancy_due_date' => ['nullable', 'int'],
             //'parent_applicant' => ['nullable', 'int'],
             //'ruc' => ['nullable', 'string'],

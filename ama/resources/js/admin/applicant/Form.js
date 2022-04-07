@@ -2,7 +2,7 @@ import AppForm from '../app-components/Form/AppForm';
 
 Vue.component('applicant-form', {
     mixins: [AppForm],
-    props: ['cities', 'statusName', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships',
+    props: ['cities', 'statusname', 'educationlevels', 'diseases', 'disabilities', 'contactmethods', 'applicantrelationships',
             'saveddiseases', 'saveddisabilities', 'savedcontactmethods', 'finddataurl','showrelationships'
     ],
     data: function() {
@@ -11,6 +11,7 @@ Vue.component('applicant-form', {
                 names:  '',
                 last_names:  '',
                 birthdate:  '',
+                registration_date:  '',
                 gender:  '',
                 nationality: '',
                 government_id:  '',
@@ -44,8 +45,8 @@ Vue.component('applicant-form', {
                 },
 
                 datePickerConfig: {
-                    dateFormat: 'd-m-Y',
-                    altInput: false,
+                    dateFormat: 'd-m-Y',    
+                    altInput: false, 
                     noCalendar: true,
                     altFormat: 'd.m.Y',
                     locale: null,
@@ -64,7 +65,7 @@ Vue.component('applicant-form', {
             datePickerConfig: {
                 dateFormat: 'Y-m-d',
                 altFormat: 'd-m-Y',
-                noCalendar: true
+            
             },
         }
     },
@@ -80,7 +81,7 @@ Vue.component('applicant-form', {
 
         if(typeof this.savedcontactmethods !== 'undefined') {
             this.$set(this.form, 'contactcomponents', this.savedcontactmethods)
-        }
+        } 
 
         if(typeof this.form.diseasecomponents == 'undefined' || this.form.diseasecomponents.length === 0 ){
             this.$set(this.form, 'diseasecomponents', [{ id:''}])
@@ -226,6 +227,19 @@ Vue.component('applicant-form', {
                         },
             onCancel: function() {
             console.log('User cancelled the loader.')
+        },
+        
+        onSubmit(data) {
+            alert('HOLA');
+            console.log(data);
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.errors});
+                $('#btn-buscar').css({ 'pointer-events': 'all' });
+                $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-buscar').removeAttr("disabled");
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
         }
     }
 });

@@ -30,10 +30,11 @@ class UpdateApplicant extends FormRequest
             'names' => ['required', 'string'],
             'last_names' => ['required', 'string'],
             'birthdate'  => ['required', 'date'],
+            'registration_date'  => ['nullable', 'date'],
             'gender' => ['required', 'string'],
             'nationality' => ['required', 'string'],
             'government_id' => ['required', 'string'],
-            'pregnant' => ['required', 'bool'],
+            'pregnant' => ['nullable', 'bool'],
             'pregnancy_due_date' => ['nullable', 'int'],
             'parent_applicant' => ['nullable', 'int'],
             'ruc' => ['nullable', 'string'],
@@ -41,6 +42,7 @@ class UpdateApplicant extends FormRequest
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],
             'contactcomponents' => ['sometimes', 'array'],
+            'educationlevel' => ['sometimes', 'array'],
 
         ];
     }
@@ -59,6 +61,8 @@ class UpdateApplicant extends FormRequest
             'nationality.required' => 'Debe cargar la nacionalidad de la persona.',
             'gender.required' => 'Debe cargar el genero de la persona.',
             'birthdate.required' => 'Debe cargar la fecha de nacimiento',
+            'educationlevel' => 'Debe cargar la fecha de nacimiento',
+            'registration_date' => 'Debe cargar la fecha de nacimiento',
          
             
         ];

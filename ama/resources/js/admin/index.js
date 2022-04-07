@@ -21,3 +21,4 @@ import './report';
 import '../tracking';
 import '../applicant-user';
 
+import './financial-summary';

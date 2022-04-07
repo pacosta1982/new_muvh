@@ -55,7 +55,7 @@
                     :cities="{{$cities->toJson()}}"
                     :cities="{{$cities->toJson()}}"
                     :educationlevels="{{$educationlevels->toJson()}}"
-                    :statusName="{{$statusName->toJson()}}"
+                    :statusname="{{$statusName->toJson()}}"
 
                     :diseases="{{$diseases->toJson()}}"
                     :disabilities="{{$disabilities->toJson()}}"

@@ -31,10 +31,10 @@ class StoreApplicant extends FormRequest
             'names' => ['nullable', 'string'],
             'last_names' => ['nullable', 'string'],
             'birthdate'  => ['nullable', 'date'],
+            'registration_date'  => ['nullable', 'date'],
             'gender' => ['nullable', 'string'],
             'nationality' => ['nullable', 'string'],
             'government_id' => ['required', 'string'],
-            'pregnant' => ['required', 'bool'],
             'pregnancy_due_date' => ['nullable', 'int'],
             'parent_applicant' => ['nullable', 'int'],
             'address' => ['nullable', 'string'],
@@ -62,6 +62,7 @@ class StoreApplicant extends FormRequest
         'city.required' => 'Debe cargar la ciudad',
         'neighborhood.required' => 'Debe cargar el Barrio',
         'ruc' => 'Cargue RUC',
+        'registration_date' => 'Cargar Fecha',
     ];
 }
     /**

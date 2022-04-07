@@ -393,3 +393,19 @@ Route::get('/{id}/identificaciones', 'Admin\ApplicantsController@getIdentificaci
 
 //Mail
 Route::get('mail/send', 'MailController@send');
+
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('financial-summaries')->name('financial-summaries/')->group(static function() {
+            Route::get('/',                                             'FinancialSummariesController@index')->name('index');
+            Route::get('/create',                                       'FinancialSummariesController@create')->name('create');
+            Route::post('/',                                            'FinancialSummariesController@store')->name('store');
+            Route::get('/{financialSummary}/edit',                      'FinancialSummariesController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'FinancialSummariesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{financialSummary}',                          'FinancialSummariesController@update')->name('update');
+            Route::delete('/{financialSummary}',                        'FinancialSummariesController@destroy')->name('destroy');
+        });
+    });
+});

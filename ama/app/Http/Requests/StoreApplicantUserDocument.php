@@ -28,7 +28,7 @@ class StoreApplicantUserDocument extends FormRequest
         return [
             //'applicant_id' => ['required'],
             'document' => ['required'],
-            'file' => ['required'],
+            'file' => ['required|max:4048'],
             //'received_at' => ['required'],
             //'required|mimes:csv,txt,xlx,xls,pdf|max:2048'
 

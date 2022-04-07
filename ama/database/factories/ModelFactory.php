@@ -197,3 +197,15 @@ $factory->define(App\Models\Status::class, static function (Faker\Generator $fak
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\FinancialSummary::class, static function (Faker\Generator $faker) {
+    return [
+        'applicant_id' => $faker->sentence,
+        'desembolso' => $faker->sentence,
+        'date' => $faker->date(),
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});

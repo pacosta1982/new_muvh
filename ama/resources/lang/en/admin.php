@@ -183,5 +183,23 @@ return [
         ],
     ],
 
+    'financial-summary' => [
+        'title' => 'Financial Summaries',
+
+        'actions' => [
+            'index' => 'Financial Summaries',
+            'create' => 'New Financial Summary',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'applicant_id' => 'Applicant',
+            'desembolso' => 'Desembolso',
+            'date' => 'Date',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

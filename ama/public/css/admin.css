@@ -24038,3 +24038,8 @@ select.form-control {
   font-size: 14px;
 }
 
+.form-text {
+  color: red;
+  font-weight: bold;
+}
+

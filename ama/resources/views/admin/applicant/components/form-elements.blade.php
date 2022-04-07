@@ -20,7 +20,7 @@
 </template>
 
 <div class="row">
-    <div class="form-group col-sm-2">
+    <div class="form-group col-sm-3">
         <label for="government_id" >{{ trans('admin.applicant.columns.government_id') }}</label>
         <div class="input-group mb-3">
         <input  type="text" v-model="form.government_id" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="{{ trans('admin.applicant.columns.government_id') }}">
@@ -125,7 +125,9 @@
         <input type="text" v-model="form.ruc" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('ruc'), 'form-control-success': fields.ruc && fields.ruc.valid}" id="ruc" name="ruc" placeholder="{{ trans('admin.applicant.columns.ruc') }}">
         <div v-if="errors.has('ruc')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('ruc') }}</div>
     </div>
+  
 </div>
+
 
 <template v-if="form.gender === 'F'">
 <div class="row">
@@ -172,4 +174,29 @@
         <div v-if="errors.has('monthly_income')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('monthly_income') }}</div>
     </div>
 </div>
+<div class="row">
+    <div class="form-group col-sm-4">
+        <label for="registration_date">{{ trans('admin.applicant.labels.registration_date') }}</label>
+  
+    <div v-if="errors.has('registration_date')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('registration_date') }}</div>
+    
+   {{--  <input type="date" v-model="form.registration_date" class="form-control" /> --}}
+    
+  <datetime v-model="form.registration_date" 
+        :config="datePickerConfig"
+        class="flatpickr" 
+        :class="{'form-control-danger': errors.has('registration_date'), 
+        'form-control-success': fields.registration_date && fields.registration_date.valid}" 
+        id="registration_date" 
+        name="registration_date" 
+        placeholder="">
+    </datetime> 
+
+
+
+</div>
+</div>
+
+
+
 

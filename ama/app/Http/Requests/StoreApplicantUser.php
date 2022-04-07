@@ -34,9 +34,7 @@ class StoreApplicantUser extends FormRequest
             'nationality' => ['required', 'string'],
             'government_id' => ['required', 'string', 'unique:applicants'],
             'occupation' => ['required'],
-            //'pregnant' => ['required', 'bool'],
-            //'pregnancy_due_date' => ['nullable', 'int'],
-            //'parent_applicant' => ['nullable', 'int'],
+    
             'address' => ['required', 'string'],
             'neighborhood' => ['required', 'string'],
             'city' => ['required'],

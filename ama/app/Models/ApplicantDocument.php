@@ -30,7 +30,7 @@ class ApplicantDocument extends Model implements HasMedia
     public function registerMediaCollections() {
         $this->addMediaCollection('supporting-documents')
             ->maxNumberOfFiles(10)
-            
+           
             ->accepts('application/pdf');
 
    
