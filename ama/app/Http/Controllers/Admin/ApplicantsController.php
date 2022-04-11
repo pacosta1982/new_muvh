@@ -498,8 +498,8 @@ class ApplicantsController extends Controller
         ]); */
         // Sanitize input
         $sanitized = $request->getSanitized();
-        dd($sanitized);
-        exit;
+        //dd($sanitized);
+        //exit;
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
         $sanitized['financial_entity'] = Auth::user()->financial_entity;
