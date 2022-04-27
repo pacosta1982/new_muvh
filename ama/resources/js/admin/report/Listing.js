@@ -10,8 +10,9 @@ Vue.component('export-button', {
 });
 Vue.component('export-button-social', {
     props: ['url','textButton'],
-    template: '<a style="margin: 0px 20px 0px 20px" class="btn btn-primary btn-sm pull-right m-b-0" v-bind:href="url" role="button"><i class="fa fa-download"></i>&nbsp;{{ textButton }}</a>'
+    template: '<a style="margin: 0mpx 20px 0px 20px" class="btn btn-primary btn-sm pull-right m-b-0" v-bind:href="url" role="button"><i class="fa fa-download"></i>&nbsp;{{ textButton }}</a>'
 });
+
 Vue.component('applicant-listing', {
     mixins: [AppListing],
     data: function() {
@@ -71,6 +72,164 @@ Vue.component('applicant-listing', {
 
         updateResource(data){
             this.socialLists = data
+          }
+    }
+   
+});
+Vue.component('selection', {
+    props: ['value'],
+    template: '<select v-model="post"><option v-for="post in posts" v-bind:value="post">{{post.title}}<option></select>',
+    data: function() {
+        return {
+          posts: [{ 
+            title: "lorem ipsum 1", val: '1' }, {
+            title: "lorem ipsum 2", val: '2' }, {
+            title: "lorem ipsum 3", val: '3' }
+          ],
+          post: null
+        }
+      },
+      watch: {
+        post: function() {
+          this.$emit('input', this.post);
+      }
+    },
+    props: ['value']
+});
+
+Vue.component('atc-status', {
+    mixins: [AppListing],
+    data: function() {
+        return {
+            form: {
+                entity: '',
+                status: '',
+                post: false,
+                atc:false,
+                coop:false,
+                municipio:false,
+                radio:'',
+                actualPage:1
+            },
+            
+      
+            socialLists:[],
+            post: null
+        }
+    },
+    methods:{
+        updatePage(url, current){
+            setTimeout(this.ListsPage(url,  current), 100);
+        },
+        ListsPage(url){
+            //this.currentPage=current;
+            console.log('Click '+this.form.actualPage)
+            axios.get(url+'?page='+this.form.actualPage)
+         .then(response => {this.socialLists = response.data.data;
+            
+            });
+        },
+        onSearchforParams() {
+             let loader = this.$loading.show({
+                canCancel: false,
+            }); 
+            
+            //console.log(this.form.radio);
+            if(this.form.radio==1){
+            var statusVar= (this.form.status.id=='undefined') ? 0 : this.form.status.id;
+            var entityVar= (this.form.entity.id=='undefined') ? 0 : this.form.entity.id;
+            if(entityVar==undefined || statusVar==undefined ){
+                loader.hide();
+                this.showModalPostulante();
+            }
+                axios.get('/admin/reports/atc-by-status/'+statusVar+'/'+entityVar+'/'+this.form.radio)
+                .then(response => {this.socialLists = response.data.data;
+                    console.log(response);
+                    this.pagination.state.total=response.data.data.total
+
+                    this.pagination.state.per_page=response.data.data.per_page
+                    this.pagination.state.current_page=response.data.data.current_page
+                    this.pagination.state.last_page=response.data.data.last_page
+                    this.pagination.state.from=response.data.data.from
+                    this.pagination.state.to=response.data.data.to
+                    this.pagination.state.last_page_url=response.data.data.last_page_url
+                    this.pagination.state.next_page_url=response.data.data.next_page_url
+                    this.pagination.state.path=response.data.data.path
+                    this.pagination.state.first_page_url=response.data.data.first_page_url
+                loader.hide();
+            }).catch(error => {});
+        }
+        if(this.form.radio==2){
+            var statusVar= (this.form.status.id=='undefined') ? 0 : this.form.status.id;
+            var entityVar= (this.form.coop.id=='undefined') ? 0 : this.form.coop.id;
+            if(entityVar==undefined || statusVar==undefined ){
+                loader.hide();
+                this.showModalPostulante();
+            }
+                axios.get('/admin/reports/atc-by-status/'+statusVar+'/'+entityVar+'/'+this.form.radio)
+                .then(response => {this.socialLists = response.data.data;
+                    console.log(response.data);
+            
+                loader.hide();
+            }).catch(error => {});
+        }
+        if(this.form.radio==3){
+            var statusVar= (this.form.status.id=='undefined') ? 0 : this.form.status.id;
+            var entityVar= (this.form.municio.id=='undefined') ? 0 : this.form.municio.id;
+            if(entityVar==undefined || statusVar==undefined ){
+                loader.hide();
+                this.showModalPostulante();
+            }
+                axios.get('/admin/reports/atc-by-status/'+statusVar+'/'+entityVar+'/'+this.form.radio)
+                .then(response => {this.socialLists = response.data.data.data;
+                    
+                    this.pagination.state.total=response.data.total
+                    this.pagination.state.per_page=response.data.per_page
+                    this.pagination.state.current_page=response.data.current_page
+                    this.pagination.state.last_page=response.data.last_page
+                    this.pagination.state.from=response.data.from
+                    this.pagination.state.to=response.data.to
+                    this.pagination.state.last_page_url=response.data.last_page_url
+                    this.pagination.state.next_page_url=response.data.next_page_url
+                    this.pagination.state.path=response.data.path
+                    this.pagination.state.first_page_url=response.data.first_page_url
+                loader.hide();
+            }).catch(error => {});
+        }
+
+          
+        },
+        showModalPostulante () {
+            this.$modal.show('dialog', {
+                title: 'Atención!',
+                text: 'Algunos campos del filtro se encuentran vacio',
+                buttons: [
+                    { title: 'Ok' }
+                ]
+            });
+        },
+        updateResource(data){
+            this.socialLists = data
+          },
+          showtemplate(id){
+              
+                if(id==1){
+                    this.form.atc= true;
+                    this.form.coop= false;
+                    this.form.municipio= false;
+                }
+                if(id==2){
+                    this.form.atc= false;
+                    this.form.coop= true;
+                    this.form.municipio= false;
+                }
+                if(id==3){
+                    this.form.atc= false;
+                    this.form.coop= false;
+                    this.form.municipio= true;
+                }
+          
+
           }
     }
    
@@ -373,18 +532,5 @@ Vue.component('line-chart-adj', {
       }
 
   });
-Vue.component('v-paginator', {
-   /*  props:[  'chartData'],  */
-      data(){
-        return{
-            socialLists: [],
-            resource_url: '/admin/reports/applicants-by-resolution-social/'
-        }
-      },
-    
-      methods: {
-        updateResource(data){
-          this.socialLists = data
-        }
-      }
-  });
+
+

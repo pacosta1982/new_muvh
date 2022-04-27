@@ -220,9 +220,6 @@ Vue.component('applicant-form', {
                                     this.$notify({ type: 'error', title: 'Error buscando datos', text: response.data.message});
                                 }
                             });
-                        
-    
-                           
                             loader.hide();
                         },
             onCancel: function() {
@@ -230,7 +227,7 @@ Vue.component('applicant-form', {
         },
         
         onSubmit(data) {
-            alert('HOLA');
+            //alert('HOLA');
             console.log(data);
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.errors});

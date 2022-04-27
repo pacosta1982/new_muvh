@@ -328,6 +328,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::prefix('reports')->name('reports/')->group(static function () {
             Route::get('/applicants-by-resolution',                                                 'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
             Route::get('/applicants-by-resolution/{resolution}',                                    'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
+            Route::get('/search-names',                                                             'ReportsController@applicantsSearchNames')->name('applicantsSearchNames');
             Route::get('/applicants-by-resolution/export/{resolution}',                             'ReportsController@applicantsByResolutionExport')->name('applicants-by-resolution');
             Route::get('/searchci',                                                                 'ReportsController@searchci')->name('searchci');
             Route::get('/searchci/{governmentid}',                                                  'ReportsController@searchci')->name('searchci');
@@ -340,6 +341,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/listado-ejecuciones/{year}',                                              'ReportsController@listejec')->name('listejec');
             Route::get('/listado-ejecuciones',                                                      'ReportsController@listejec')->name('listejec');
             Route::get('/asignaciones_atc',                                                         'ReportsController@asignacionesAtc')->name('asignacionesatc');
+            Route::get('/atc-by-status',                                                         'ReportsController@atcByStatus')->name('atcByStatus');
+            Route::get('/atc-by-status/{status}/{entity}/{radio}',                                                         'ReportsController@atcByStatus')->name('atcByStatus');
         });
     });
 });

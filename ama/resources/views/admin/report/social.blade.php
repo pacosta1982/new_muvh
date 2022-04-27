@@ -132,7 +132,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-@{{pagination}}
+
 {{-- <pagination :data="socialLists">
     <template #prev-nav>
         <span>&lt; Previous</span>

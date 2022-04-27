@@ -26,8 +26,9 @@
         <input  type="text" v-model="form.government_id" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="{{ trans('admin.applicant.columns.government_id') }}">
         <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
         <div class="input-group-append">
-            <button @click="findData" class="btn btn-primary" type="button"><i class="fa fa-random" aria-hidden="true"></i></button>
-            <button @click="findDataIdentifi" class="btn btn-info" type="button"><i class="fa fa-plus" aria-hidden="true"></i></button>
+            <button v-if="!form.government_id" @click="findData" class="btn btn-primary" type="button"><i class="fa fa-random" aria-hidden="true"></i></button>
+            <button v-if="form.government_id" @click="findDataIdentifi" class="btn btn-info" type="button"><i class="fa fa-plus" aria-hidden="true"></i></button>
+            
         </div>
           </div>
     </div>

@@ -21,3 +21,14 @@ select.form-control {
     color:red;
     font-weight: bold;
 }
+
+.fade-enter-active, .fade-leave-active {
+    transition: opacity .5s
+  }
+  .fade-enter, .fade-leave-to /* .fade-leave-active below version 2.1.8 */ {
+    opacity: 0
+  }
+
+  .o-pag__link--current{
+     background-color:#001C54 !important;
+  }

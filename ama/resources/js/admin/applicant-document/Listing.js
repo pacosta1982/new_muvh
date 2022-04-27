@@ -3,6 +3,13 @@ import AppListing from '../app-components/Listing/AppListing';
 Vue.component('applicant-document-listing', {
     mixins: [AppListing],
     props: ['url'],
+    data: function() {
+        return {
+            listdoc:'',
+            doc:''
+    
+    }
+    },
     methods: {
         deleteDocument: function deleteDocument(urldelete) {
             var _this10 = this;
@@ -40,6 +47,23 @@ Vue.component('applicant-document-listing', {
                 }]
             });
         },
+        showlisting:function(modelid){
+            //console.log('Hola mundo'+modelid)
+             axios.get('http://127.0.0.1:8000/admin/applicants/'+modelid+'/showlisting').then(
+                (response) => {
+                        console.log(response.data)
+                        this.listdoc=response.data;
+                        this.doc=response.data;
+
+
+                    if(response.data.error===false){
+                        if(parseInt(response.data.message.cod)===1){
+                            
+                            this.showModal();
+                        }
+                    }
+                }); 
+        }
 
     }
 });

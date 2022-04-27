@@ -130,6 +130,7 @@
                 <applicant-document-listing
                     :data="{{ $socialDocuments->toJson() }}"
                     :url="'{{ url('admin/applicants/documents/'.$applicant->id.'/'.'S') }}'"
+                    :finddataurl = "'{{ url('admin/applicants') }}'"
                     inline-template>
                     
                     <div class="row">
@@ -172,10 +173,14 @@
                                             </tr>
                                             <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
                                                 <td class="bg-bulk-info d-table-cell text-center" colspan="5">
-                                            <span class="align-middle font-weight-light text-dark">{{ trans('brackets/admin-ui::admin.listing.selected_items') }} @{{ clickedBulkItemsCount }}.  <a href="#" class="text-primary" @click="onBulkItemsClickedAll('/admin/applicant-documents')" v-if="(clickedBulkItemsCount < pagination.state.total)"> <i class="fa" :class="bulkCheckingAllLoader ? 'fa-spinner' : ''"></i> {{ trans('brackets/admin-ui::admin.listing.check_all_items') }} @{{ pagination.state.total }}</a> <span class="text-primary">|</span> <a
+                                                    <span class="align-middle font-weight-light text-dark">{{ trans('brackets/admin-ui::admin.listing.selected_items') }} @{{ clickedBulkItemsCount }}.  <a href="#" class="text-primary" @click="onBulkItemsClickedAll('/admin/applicant-documents')" v-if="(clickedBulkItemsCount < pagination.state.total)"> <i class="fa" :class="bulkCheckingAllLoader ? 'fa-spinner' : ''"></i> {{ trans('brackets/admin-ui::admin.listing.check_all_items') }} @{{ pagination.state.total }}</a> <span class="text-primary">|</span> <a
                                                     href="#" class="text-primary" @click="onBulkItemsClickedAllUncheck()">{{ trans('brackets/admin-ui::admin.listing.uncheck_all_items') }}</a>  </span>
                                                     <span class="pull-right pr-2">
-                                                <button class="btn btn-sm btn-danger pr-3 pl-3" @click="bulkDelete('/admin/applicant-documents/bulk-destroy')">{{ trans('brackets/admin-ui::admin.btn.delete') }}</button>
+                                                <button 
+                                                    class="btn btn-sm btn-danger pr-3 pl-3" 
+                                                    @click="bulkDelete('/admin/applicant-documents/bulk-destroy')">
+                                                    {{ trans('brackets/admin-ui::admin.btn.delete') }}
+                                                </button>
                                             </span>
 
                                                 </td>
@@ -183,7 +188,7 @@
                                             </thead>
                                             <tbody>
                                             <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
-
+                                            {{-- lala --}}
                                                 <td>@{{ item.id }}</td>
                                                 <td>@{{ item.name }}</td>
                                                 <td>@{{ new Date(item.received_at) | dateFormat('DD-MM-YYYY')  }}</td>
@@ -192,7 +197,10 @@
                                                     <div class="row no-gutters">
                                                         <template v-if="item.document_url.length>0">
                                                         <div class="col-auto">
-                                                            <a class="btn btn-sm btn-info" target="_blank" :href="item.document_url" title="{{ trans('brackets/admin-ui::admin.btn.document-view') }}" role="button"><i class="fa fa-eye"></i></a>
+                                                      
+                                                        </div>
+                                                        <div class="col-auto">
+                                                            <a class="btn btn-sm btn-info" target="_blank"  title="{{ trans('brackets/admin-ui::admin.btn.document-view') }}" role="button"><i class="fa fa-eye"></i></a>
                                                         </div>
                                                         </template>
                                                         <div class="col-auto">
@@ -206,6 +214,41 @@
                                             </tr>
                                             </tbody>
                                         </table>
+                                    <!-- Modal show documents -->
+                                    <div class="modal fade" id="ListDocuments" tabindex="-1" role="dialog" aria-labelledby="ListDocumentslLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalLabel">Seleccionar cooperativa</h5>     
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                                </div>
+                                                {{-- listing  --}}
+                                                <h3 class="text-center">Listado de Documentos</h3>
+                                                @{{item}}
+                                                <table>
+                                                    <head>
+                                                        <tr>
+                                                            
+                                                            <th>
+                                                                Nombre
+                                                            </th>
+                                                        </tr>
+                                                    </head>
+                                                    <tbody>
+                                                          <tr v-for="list in listdoc">
+                                                            <td>
+                                                                @{{list.custom_properties}}
+                                                            </td>
+                                                        </tr> 
+                                                    </tbody>
+
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {{-- fin show documents --}}
 
                                         <div class="row" v-if="pagination.state.total > 0">
                                             <div class="col-sm">

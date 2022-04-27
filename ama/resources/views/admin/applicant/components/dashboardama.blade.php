@@ -61,11 +61,11 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-lg-2">
+        <div class="col-lg-3">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
            
-            <button  class="btn btn-lg btn-block btn-square btn-secondary" type="button">Inscripciones
+            <button  class="btn btn-lg btn-block btn-square btn-secondary" type="button">Pre - Inscripciones
                 <span class="badge badge-primary badge-pill">{{$totalInscri}}</span>    
             </button>
             <br>
@@ -90,7 +90,7 @@
         </div>
 
    
-        <div class="col-lg-2">
+        <div class="col-lg-3">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
            <button  class="btn btn-lg btn-block btn-square btn-success" type="button">Postulaciones
@@ -117,7 +117,7 @@
             @endforeach
         </ul>
         </div>
-        <div class="col-lg-2">
+        <div class="col-lg-3">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
            <button  class="btn btn-lg btn-block btn-square btn-warning" type="button">Adjudicaciones
@@ -144,7 +144,7 @@
             @endforeach
         </ul>
         </div>
-        <div class="col-lg-2">
+        <div class="col-lg-3">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
            <button  class="btn btn-lg btn-block btn-square btn-danger" type="button">Inhabilitaciones
@@ -171,33 +171,7 @@
             @endforeach
         </ul>
         </div>
-        <div class="col-lg-3">
-           {{-- bloque 1 --}}
-           {{-- {{dd($dataStatus)}} --}}
-           <button  class="btn btn-lg btn-block btn-square btn-danger" type="button">Otros Estados
-            <span class="badge badge-primary badge-pill">{{$totalOtros}}</span>    
-        </button>
-        <br>
-
-           <ul class="list-group">
-            @foreach ($dataStatus as $item)
-            @if($item['id']>0 && $item['id']<17 ||  $item['id']==33)       
-                
-         @php
-             $id=$item['id'];
-         @endphp
-            
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <a class="nav-link"   
-                    href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
-                    {{$item['name']}}
-                    <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
-                </a>
-                  </li>
-            @endif
-            @endforeach
-        </ul>
-        </div>
+        
         </div>
 
 

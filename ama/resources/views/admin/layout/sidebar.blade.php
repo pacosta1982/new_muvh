@@ -145,6 +145,18 @@
 
                 </ul>
             </li>
+            <li class="nav-item nav-dropdown">
+                <a class="nav-link nav-dropdown-toggle" href="#">
+                    <i class="nav-icon fa fa-file-text"></i> Filtros
+                </a>
+                <ul class="nav-dropdown-items">
+
+                  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/atc-by-status') }}">Filtrados por Selección</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/search-names') }}">Filtros por Nombres</a></li>
+      
+
+                </ul>
+            </li>
            
             <li class="nav-item nav-dropdown">
                 <a class="nav-link nav-dropdown-toggle" href="#">

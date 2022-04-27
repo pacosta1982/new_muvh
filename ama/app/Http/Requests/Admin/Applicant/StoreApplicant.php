@@ -45,6 +45,7 @@ class StoreApplicant extends FormRequest
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],
             'contactcomponents' => ['sometimes', 'array'],
+            'educationlevel' => ['required'],
 
         ];
 
@@ -63,6 +64,7 @@ class StoreApplicant extends FormRequest
         'neighborhood.required' => 'Debe cargar el Barrio',
         'ruc' => 'Cargue RUC',
         'registration_date' => 'Cargar Fecha',
+        'educationlevel' => 'Debe cargar la Nivel Educacion',
     ];
 }
     /**

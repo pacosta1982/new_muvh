@@ -47,6 +47,12 @@ return [
             'driver' => 'local',
             'root' => storage_path('app'),
         ],
+        'media' => [
+            'driver' => 'local',
+            'root' => public_path('storage/media'),
+            'url' => env('APP_URL').'/media',
+            'visibility' => 'public',
+        ],
 
         'public' => [
             'driver' => 'local',

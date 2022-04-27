@@ -45,7 +45,7 @@
                                     </div>
                                 </div>
                             </form>
-
+@{{data}}
                             <table class="table table-hover table-listing">
                                 <thead>
                                     <tr>

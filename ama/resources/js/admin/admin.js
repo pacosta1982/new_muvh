@@ -14,6 +14,7 @@ import VModal from 'vue-js-modal'
 import Vue from 'vue';
 import {Tabs, Tab} from 'vue-tabs-component';
 import VueFilterDateFormat from 'vue-filter-date-format';
+import VuePaginator from 'vuejs-paginator'
 
 import './app-components/bootstrap';
 import './index';
@@ -24,6 +25,12 @@ import 'vue-tabs-component/docs/resources/tabs-component.css';
 
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
+
+
+import Oruga from '@oruga-ui/oruga';
+import '@oruga-ui/oruga/dist/oruga.css';
+import '@oruga-ui/oruga/dist/oruga-full.css';
+Vue.use(Oruga);
 
 Vue.component('multiselect', Multiselect);
 

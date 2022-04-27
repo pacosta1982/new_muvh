@@ -22,9 +22,7 @@ use App\Http\Requests\Admin\Report\CoopReport;
 use App\Http\Requests\Admin\Report\IndexReport;
 use Brackets\AdminListing\Facades\AdminListing;
 use App\Http\Requests\Admin\Report\SocialReport;
-
-
-
+use App\Models\City;
 
 class ReportsController extends Controller
 {
@@ -82,6 +80,43 @@ class ReportsController extends Controller
 
 
         return view('admin.report.index', ['data' => $data, 'resolution' => $resolution]);
+    }
+    public function applicantsSearchNames(IndexReport $request)
+    {
+
+        $data = $request->all();
+
+        $names = $data['search'] ?? '0';
+        $names=strtoupper($names);
+
+        // create and AdminListing instance for a specific model and
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+
+            $request,
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'city_id'],
+
+            function ($query) use ($names) {
+
+                $query->whereNull('applicants.parent_applicant')
+               
+                    ->where("names", "like", "$names%")
+                    ->orwhere("last_names", "like", "$names%")
+                    ;//->with('status');
+                    //->whereNull('applicants.parent_applicant')->where('resolution_number', '=', $resolution);
+            }
+
+        );
+
+        if ($request->ajax()) {
+            return ['data' => $data, 'names' => $names];
+            
+        }
+
+
+        return view('admin.report.search-names', ['data' => $data, 'names' => $names]);
     }
     public function applicantsByCoop(CoopReport $request)
     {
@@ -141,6 +176,62 @@ class ReportsController extends Controller
         }
 
         return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'statusChart' => $statusChart, 'labels' => $labels, 'coops' => json_decode($coops)]);
+    }
+    public function atcByStatus(CoopReport $request, $status=0, $entity=0, $radio=0)
+    {
+          //return $entity;
+        $ConsEntity = ConstructionEntity::all();
+        $statusName = Status::all();
+        $estados=Applicant::whereNull('applicants.parent_applicant')->get();  
+        $coops=FinancialEntity::all(); 
+        $municipios=City::all(); 
+        
+        $idApplicant=[];
+    foreach ($estados as $value) {
+    
+        if($value->statuses->status_id==$status){
+            $idApplicant[]= $value->statuses->applicant_id;
+        }
+    }
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+
+            $request,
+
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
+            ['resolution_number'],
+
+            function ($query) use ($idApplicant, $entity, $radio) {
+          
+                    $query->whereNull('applicants.parent_applicant');
+                    $query->whereIn('applicants.id', $idApplicant);
+                            
+                        
+                        $query->with('applicantGetCellphone','city');
+                        //$query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
+                        if($radio==1){ //por ATCs
+                            $query->where('construction_entity',$entity);
+                        }
+                        if($radio==2){ //por Coops
+                            $query->where('financial_entity',$entity);
+                        }
+                        if($radio==3){ //por municipios
+                            $query->where('city_id',$entity);
+                        }
+                        
+                        $query->paginate(10);                        
+            }
+        );
+        //return $data;
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data, 'paginator'=>''];
+        }
+
+        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios]);
     }
     public function applicantsByResolutionSocial(SocialReport $request)
     {

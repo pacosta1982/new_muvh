@@ -26,6 +26,12 @@ Vue.component('applicant-document-form', {
                 date = moment(date[0], "YYYY-MM-DD").format('YYYY-MM-DD')
                 this.form.received_at = date;
             }
+            
         }
+    },
+    methods: {
+    
+       
     }
+        
 });

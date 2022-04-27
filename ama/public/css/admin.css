@@ -24043,3 +24043,18 @@ select.form-control {
   font-weight: bold;
 }
 
+.fade-enter-active,
+.fade-leave-active {
+  -webkit-transition: opacity 0.5s;
+  transition: opacity 0.5s;
+}
+
+.fade-enter,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.o-pag__link--current {
+  background-color: #001C54 !important;
+}
+

@@ -27,11 +27,14 @@
         "vue-template-compiler": "^2.6.10"
     },
     "dependencies": {
+        "@oruga-ui/oruga": "^0.5.5",
+        "@oruga-ui/oruga-next": "^0.5.5",
         "jw-vue-pagination": "^1.0.3",
         "vue-chartjs": "^3.5.1",
         "vue-directive-tooltip": "^1.6.3",
         "vue-filter-date-format": "^1.3.1",
         "vue-loading-overlay": "^3.3.2",
+        "vue-pagination-2": "^3.0.91",
         "vue-plain-pagination": "^0.3.0",
         "vue-tabs-component": "^1.5.0",
         "vuejs-paginator": "^2.0.2"
