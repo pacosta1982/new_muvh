@@ -28,19 +28,19 @@
                                 <div class="col-sm-2">
                                      {{-- @{{data}}  --}}
                                     <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="radio"  v-model="form.radio" @click="showtemplate(1)" value="1"   name="flexRadioDefault" id="flexRadioDefault1">
+                                        <input class="form-check-input" type="radio"  v-model="form.radio" @click="showtemplate(1)" value="1"   name="flexRadioDefault1" id="flexRadioDefault1">
                                         <label class="form-check-label" for="flexRadioDefault1">
                                           Por ATCs
                                         </label>
                                       </div>
                                       <div class="form-check">
-                                        <input class="form-check-input" type="radio" v-model="form.radio" value="2"   @click="showtemplate(2)" name="flexRadioDefault" id="flexRadioDefault2">
+                                        <input class="form-check-input" type="radio" v-model="form.radio" value="2"   @click="showtemplate(2)" name="flexRadioDefault2" id="flexRadioDefault2">
                                         <label class="form-check-label" for="flexRadioDefault2">
                                           Por Cooperativas
                                         </label>
                                       </div>
                                       <div class="form-check">
-                                        <input class="form-check-input" type="radio" v-model="form.radio" value="3"  @click="showtemplate(3)" name="flexRadioDefault" id="flexRadioDefault2">
+                                        <input class="form-check-input" type="radio" v-model="form.radio" value="3"  @click="showtemplate(3)" name="flexRadioDefault3" id="flexRadioDefault3">
                                         <label class="form-check-label" for="flexRadioDefault2">
                                           Por Municipios
                                         </label>
