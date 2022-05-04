@@ -45,7 +45,7 @@ class StoreApplicant extends FormRequest
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],
             'contactcomponents' => ['sometimes', 'array'],
-            'educationlevel' => ['required'],
+	  'educationlevel' => ['required'],
 
         ];
 

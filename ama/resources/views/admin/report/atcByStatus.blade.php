@@ -296,6 +296,9 @@
                                 </tr>
                             </tbody>
                         </table>
+
+                        <div class="alert alert-danger" role="alert" v-else-if="socialLists.total<1" style=" text-align: center">No se han encontrado registros</div>
+
                         {{-- @{{form}} --}}
                         {{--  @{{socialLists}}  --}}
                         <div v-if="socialLists.total" class="row">
@@ -303,15 +306,22 @@
                                 <span class="pagination-caption">Registros desde @{{socialLists.from}}  a @{{socialLists.to}}  de un total de @{{socialLists.total}}  registros.</span>
                             </div>
                         </div>
-
+                        <div class="row" v-if="pagination.state.total > 0">
+                            <div class="col-sm">
+                                <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
+                            </div>
+                            <div class="col-sm-auto">
+                                <pagination></pagination>
+                            </div>
+                        </div>
+                        <hr>
+                        
                         <o-pagination
                         v-if="socialLists.total > 0"
                         @change="ListsPage(socialLists.path)"
                         :total="socialLists.total"
-                        :current.sync="form.actualPage"
-                        :range-before="2"
-                        :range-after="2"
-                        :simple="true"
+                        :current.sync="socialLists.actualPage"
+                       
                         :per-page="socialLists.per_page">
                             </o-pagination>
 

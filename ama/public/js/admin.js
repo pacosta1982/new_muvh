@@ -149550,7 +149550,7 @@ Vue.component('atc-status', {
       var _this2 = this;
 
       //this.currentPage=current;
-      console.log('Click ' + this.form.actualPage);
+      // console.log('Click '+this.form.actualPage)
       axios.get(url + '?page=' + this.form.actualPage).then(function (response) {
         _this2.socialLists = response.data.data;
       });
@@ -149572,18 +149572,8 @@ Vue.component('atc-status', {
         }
 
         axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio).then(function (response) {
-          _this3.socialLists = response.data.data;
-          console.log(response);
-          _this3.pagination.state.total = response.data.data.total;
-          _this3.pagination.state.per_page = response.data.data.per_page;
-          _this3.pagination.state.current_page = response.data.data.current_page;
-          _this3.pagination.state.last_page = response.data.data.last_page;
-          _this3.pagination.state.from = response.data.data.from;
-          _this3.pagination.state.to = response.data.data.to;
-          _this3.pagination.state.last_page_url = response.data.data.last_page_url;
-          _this3.pagination.state.next_page_url = response.data.data.next_page_url;
-          _this3.pagination.state.path = response.data.data.path;
-          _this3.pagination.state.first_page_url = response.data.data.first_page_url;
+          _this3.socialLists = response.data.data; // console.log(response);
+
           loader.hide();
         })["catch"](function (error) {});
       }
@@ -149598,8 +149588,8 @@ Vue.component('atc-status', {
         }
 
         axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio).then(function (response) {
-          _this3.socialLists = response.data.data;
-          console.log(response.data);
+          _this3.socialLists = response.data.data; //console.log(response.data);
+
           loader.hide();
         })["catch"](function (error) {});
       }
@@ -149615,16 +149605,6 @@ Vue.component('atc-status', {
 
         axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio).then(function (response) {
           _this3.socialLists = response.data.data.data;
-          _this3.pagination.state.total = response.data.total;
-          _this3.pagination.state.per_page = response.data.per_page;
-          _this3.pagination.state.current_page = response.data.current_page;
-          _this3.pagination.state.last_page = response.data.last_page;
-          _this3.pagination.state.from = response.data.from;
-          _this3.pagination.state.to = response.data.to;
-          _this3.pagination.state.last_page_url = response.data.last_page_url;
-          _this3.pagination.state.next_page_url = response.data.next_page_url;
-          _this3.pagination.state.path = response.data.path;
-          _this3.pagination.state.first_page_url = response.data.first_page_url;
           loader.hide();
         })["catch"](function (error) {});
       }

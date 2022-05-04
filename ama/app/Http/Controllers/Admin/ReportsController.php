@@ -218,7 +218,7 @@ class ReportsController extends Controller
                             $query->where('city_id',$entity);
                         }
                         
-                        $query->paginate(10);                        
+                        $query->paginate(20);                        
             }
         );
         //return $data;
