@@ -147898,7 +147898,7 @@ Vue.component('applicant-form', {
           dateFormat: 'd-m-Y',
           altInput: false,
           noCalendar: true,
-          altFormat: 'd.m.Y',
+          altFormat: 'd-m-Y',
           locale: null
         },
         diseasecomponents: [],
@@ -147914,7 +147914,7 @@ Vue.component('applicant-form', {
       }],
       datePickerConfig: {
         dateFormat: 'd-m-Y',
-        altFormat: 'd.m.Y'
+        altFormat: 'd-m-Y'
       }
     };
   },

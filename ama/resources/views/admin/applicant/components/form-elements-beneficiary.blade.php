@@ -73,7 +73,15 @@
         <label for="birthdate">{{ trans('admin.applicant.columns.birthdate') }}</label>
         <div class="input-group input-group--custom">
             <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
-            <datetime  v-model="form.birthdate" :config="datePickerConfig" v-validate="'date_format:yyyy-MM-dd'" class="flatpickr" :class="{'form-control-danger': errors.has('birthdate'), 'form-control-success': fields.birthdate && fields.birthdate.valid}" id="birthdate" name="birthdate" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
+            <datetime  
+            v-model="form.birthdate" 
+            :config="datePickerConfig" 
+            
+            class="flatpickr" 
+            :class="{'form-control-danger': errors.has('birthdate'), 'form-control-success': fields.birthdate && fields.birthdate.valid}"
+             id="birthdate" 
+             name="birthdate" 
+             placeholder="{{ trans('brackets/admin-ui::admin.forms.select_date_and_time') }}"></datetime>
         </div>
         <div v-if="errors.has('birthdate')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('birthdate') }}</div>
     </div>

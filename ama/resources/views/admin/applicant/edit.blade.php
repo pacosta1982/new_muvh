@@ -16,7 +16,11 @@
             <div class="row">
                 <div class="col-sm-6">
                     @if($applicant->financial->name)
-                    <h3>IF/CAC: {{$applicant->financial->name}}</h3>
+                    <h3>IF/CAC: {{$applicant->financial->name}}
+                     
+                        <a class="btn btn-sm btn-info"  title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" data-toggle="modal" data-target="#exampleModal" role="button"><i class="fa fa-edit"></i></a>
+                    </h3> 
+
                     @else
                     
                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
@@ -33,7 +37,9 @@
                     <h3>Nro de Expediente: {{$applicant->file_number}}</h3>
                     <h3>Nro de Resolucion: {{$applicant->resolution_number}}</h3>
                    @if($applicant->construction->name)
-                    <h3>ATC Asignado: {{$applicant->construction->name}}</h3>
+                    <h3>ATC Asignado: {{$applicant->construction->name}} 
+                        <a class="btn btn-sm btn-info"  title="{{ trans('brackets/admin-ui::admin.btn.edit') }}"  data-toggle="modal" data-target="#exampleModal2" role="button"><i class="fa fa-edit"></i></a>
+                    </h3>
                     @else
                     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal2">
                         <i class="fa fa-plus"></i>&nbsp; Agregar ATCS
