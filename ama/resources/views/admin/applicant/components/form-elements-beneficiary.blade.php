@@ -20,23 +20,26 @@
 </template>
 
 <div class="row">
-    <div class="form-group col-sm-2">
+    <div class="form-group col-sm-3">
         <label for="government_id" >{{ trans('admin.applicant.columns.government_id') }}</label>
         <div class="input-group mb-3">
         <input type="text" v-model="form.government_id" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="{{ trans('admin.applicant.columns.government_id') }}">
         <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
         <div class="input-group-append">
-            <button @click="findData" class="btn btn-primary" type="button"><i class="fa fa-random" aria-hidden="true"></i></button>
+            @if(Request::path()=='admin/applicants/create')
+            <button  @click="findData" class="btn btn-primary" type="button"><i class="fa fa-random" aria-hidden="true"></i></button>
+            @else
             <button @click="findDataIdentifi" class="btn btn-info" type="button"><i class="fa fa-plus" aria-hidden="true"></i></button>
+            @endif
           </div>
           </div>
     </div>
-    <div class="form-group col-sm-5">
+    <div class="form-group col-sm-4">
         <label for="names">{{ trans('admin.applicant.columns.names') }}</label>
         <input  type="text" v-model="form.names" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('names'), 'form-control-success': fields.names && fields.names.valid}" id="names" name="names" placeholder="{{ trans('admin.applicant.columns.names') }}">
         <div v-if="errors.has('names')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('names') }}</div>
     </div>
-    <div class="form-group col-sm-5">
+    <div class="form-group col-sm-4">
         <label for="last_names" >{{ trans('admin.applicant.columns.last_names') }}</label>
         <input  type="text" v-model="form.last_names" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('last_names'), 'form-control-success': fields.last_names && fields.last_names.valid}" id="last_names" name="last_names" placeholder="{{ trans('admin.applicant.columns.last_names') }}">
         <div v-if="errors.has('last_names')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('last_names') }}</div>
@@ -54,10 +57,10 @@
         <select class="form-control" v-model="form.marital_status" name="marital_status" id="">
             <option value="SO">SOLTERO/A</option>
             <option value="CA">CASADO/A</option>
-            <option value="VI">VIUDO/A</option>
             <option value="SE">SEPARADO/A</option>
+            <option value="DI">DIVORCIADO/A</option>
             <option value="CU">CONCUBINADO/A</option>
-
+            <option value="VI">VIUDO/A</option>
         </select>
         <div v-if="errors.has('marital_status')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('marital_status') }}</div>
     </div>

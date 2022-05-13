@@ -569,7 +569,7 @@ class ApplicantsController extends Controller
         $client = new Client();
         $vinSoli = [];
         
-             //$url = "http://192.168.98.192:8000/api/getexpe/" . $id;
+/*              //$url = "http://192.168.98.192:8000/api/getexpe/" . $id;
             $url = "http://192.168.98.192:8000/api/getdataexpe/" . $applicant->government_id;
             $res = $client->request('GET', $url, [
                 'connect_timeout' => 10,
@@ -583,7 +583,7 @@ class ApplicantsController extends Controller
             //return $json;
                     $vinSoli['postulante'] =$json;
             
-            } 
+            } */ 
        
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
