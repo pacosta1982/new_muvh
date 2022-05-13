@@ -28,9 +28,9 @@
         <div class="input-group-append">
           
             @if(Request::path()=='admin/applicants/create')
-            <button v-if="!form.government_id" @click="findData" class="btn btn-primary" type="button"><i class="fa fa-random" aria-hidden="true"></i></button>
+            <button  @click="findData" class="btn btn-primary" type="button"><i class="fa fa-random" aria-hidden="true"></i></button>
             @else
-            <button v-if="form.government_id" @click="findDataIdentifi" class="btn btn-info" type="button"><i class="fa fa-plus" aria-hidden="true"></i></button>
+            <button @click="findDataIdentifi" class="btn btn-info" type="button"><i class="fa fa-plus" aria-hidden="true"></i></button>
             @endif
         </div>
           </div>
