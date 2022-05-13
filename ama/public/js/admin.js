@@ -147895,7 +147895,7 @@ Vue.component('applicant-form', {
           id: ''
         },
         datePickerConfig: {
-          dateFormat: 'd-m-Y',
+          dateFormat: 'Y-m-d',
           altInput: false,
           noCalendar: true,
           altFormat: 'd-m-Y',
@@ -147913,7 +147913,7 @@ Vue.component('applicant-form', {
         value: false
       }],
       datePickerConfig: {
-        dateFormat: 'd-m-Y',
+        dateFormat: 'Y-m-d',
         altFormat: 'd-m-Y'
       }
     };
