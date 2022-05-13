@@ -59,6 +59,7 @@ class StoreBeneficiary extends FormRequest
         'birthdate.required' => 'Debe cargar la fecha de nacimiento',
         'educationlevel' => 'Debe cargar la fecha de nacimiento',
         'registration_date' => 'Cargar Fecha',
+        'marital_status' => 'Cargar Estado Civil',
      
         
     ];

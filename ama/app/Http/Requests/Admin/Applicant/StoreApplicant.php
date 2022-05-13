@@ -32,7 +32,10 @@ class StoreApplicant extends FormRequest
             'last_names' => ['nullable', 'string'],
             'birthdate'  => ['nullable', 'date'],
             'registration_date'  => ['nullable', 'date'],
+            'atc_fec_asig'  => ['nullable', 'date'],
             'gender' => ['nullable', 'string'],
+            'file_date' => ['nullable', 'string'],
+            'resolution_date' => ['nullable', 'string'],
             'nationality' => ['nullable', 'string'],
             'government_id' => ['required', 'string'],
             'pregnancy_due_date' => ['nullable', 'int'],
@@ -42,10 +45,11 @@ class StoreApplicant extends FormRequest
             'city' => ['required'],
             'applicantrelationship' => ['sometimes'],
             'ruc' => ['nullable', 'string'],
+            'padron' => ['nullable', 'string'],
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],
             'contactcomponents' => ['sometimes', 'array'],
-	  'educationlevel' => ['required'],
+	        'educationlevel' => ['required'],
 
         ];
 

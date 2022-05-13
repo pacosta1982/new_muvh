@@ -32,8 +32,13 @@
                 <div class="col-sm-6">
                     <h3>Nro de Expediente: {{$applicant->file_number}}</h3>
                     <h3>Nro de Resolucion: {{$applicant->resolution_number}}</h3>
+                   @if($applicant->construction->name)
                     <h3>ATC Asignado: {{$applicant->construction->name}}</h3>
-                   
+                    @else
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal2">
+                        <i class="fa fa-plus"></i>&nbsp; Agregar ATCS
+                    </button>
+                    @endif
                 </div>
             
                 @if(session('message'))
@@ -162,7 +167,7 @@
                                                 </div>
                                             </div>
                                         </form>
-                                        @{{collection.id}}
+                                       
                                         <table class="table table-hover table-listing">
                                             <thead>
                                             <tr>
@@ -674,7 +679,7 @@
             </tab>
             @endif
   
-            @if($roles->contains('ama') && !isset($applicant->file_number))
+            @if($roles->contains('ama'))
             <tab name="Confirmar">
                     <confirm-ama-form
                     :action="'{{ url('admin/applicants/'.$applicant->id.'/confirm-ama') }}'"
@@ -803,7 +808,7 @@
                 
                     <tab name="Reasignaciones">
                         <assig-ama-form
-                            :action="'{{ url('admin/applicants/'.$applicant->id.'/assig-atc') }}'"
+                            :action="'{{ url('admin/applicants/'.$applicant->id.'/reassig-atc') }}'"
                             :data = "{{ $applicant->toJson() }}"
                             :atcs ="{{$atcs->toJson()}}"
                           
@@ -948,6 +953,53 @@
                             <option value="{{$coop->id}}">{{$coop->name}}</option>
                             @endforeach
                         </select>
+                    </div>
+                </div>
+        
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+        </form>
+  
+      </div>
+    </div>
+  </div>
+     
+  <!-- Modal 2 -->
+  <div class="modal fade" id="exampleModal2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Seleccionar ATC</h5>     
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+  
+        <form class="form-horizontal form-create" method="post"  action='../{{$applicant->id}}/assig-atc-edit'>
+            <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
+                <div class="modal-body">                 
+                    <div class="form-group col-sm-6">
+            
+                        <label for="atc" >Seleccionar</label>
+                        <select class="form-control form-control-sm" name="atc">
+                            @foreach($atcs as $atc)
+                            <option value="{{$atc->id}}">{{$atc->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="form-group col-sm-6">
+                        <label for="fec_atc" >Seleccionar Fecha de Asignacion de ATCS</label>
+                        <datetime name="fec_atc" 
+                        :config="datePickerConfig" 
+                       
+                        class="flatpickr" 
+                      
+                        id="fec_atc" 
+                        
+                        placeholder="">
+                    </datetime> 
                     </div>
                 </div>
         

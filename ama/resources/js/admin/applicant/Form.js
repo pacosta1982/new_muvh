@@ -11,6 +11,7 @@ Vue.component('applicant-form', {
                 names:  '',
                 last_names:  '',
                 birthdate:  '',
+                padron:'',
                 registration_date:  '',
                 gender:  '',
                 nationality: '',
@@ -56,18 +57,18 @@ Vue.component('applicant-form', {
                 contactcomponents: [],
 
             },
-
+           
             pregnantOption: [
                 { text: 'Si', value: true },
                 { text: 'No', value: false },
             ],
 
             datePickerConfig: {
-                dateFormat: 'Y-m-d',
-                altFormat: 'd-m-Y',
+                dateFormat: 'd-m-Y',   
+                altFormat: 'd.m.Y',
             
             },
-        }
+        }   
     },
     created: function () {
 
@@ -226,18 +227,7 @@ Vue.component('applicant-form', {
             console.log('User cancelled the loader.')
         },
         
-        onSubmit(data) {
-            //alert('HOLA');
-            console.log(data);
-            if(data.notify) {
-                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.errors});
-                $('#btn-buscar').css({ 'pointer-events': 'all' });
-                $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
-                $('#btn-buscar').removeAttr("disabled");
-            } else if (data.redirect) {
-                window.location.replace(data.redirect);
-            }
-        }
+
     }
 });
 
@@ -269,6 +259,7 @@ Vue.component('applicant-question-form', {
                 dateFormat: 'Y-m-d',
                 altFormat: 'd/m/Y',
             },
+            
         }
     },
     mounted: function () {

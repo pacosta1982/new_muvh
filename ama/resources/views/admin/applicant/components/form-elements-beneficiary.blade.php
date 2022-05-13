@@ -51,7 +51,14 @@
     </div>
     <div class="form-group col-sm-3">
         <label for="marital_status" >{{ trans('admin.applicant.columns.marital_status') }}</label>
-        <input  type="text" v-model="form.marital_status" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('marital_status'), 'form-control-success': fields.marital_status && fields.marital_status.valid}" id="marital_status" name="marital_status" placeholder="{{ trans('admin.applicant.columns.marital_status') }}">
+        <select class="form-control" v-model="form.marital_status" name="marital_status" id="">
+            <option value="SO">SOLTERO/A</option>
+            <option value="CA">CASADO/A</option>
+            <option value="VI">VIUDO/A</option>
+            <option value="SE">SEPARADO/A</option>
+            <option value="CU">CONCUBINADO/A</option>
+
+        </select>
         <div v-if="errors.has('marital_status')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('marital_status') }}</div>
     </div>
     <div class="form-group col-sm-3">

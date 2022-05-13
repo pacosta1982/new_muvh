@@ -241,6 +241,9 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/{applicant}/assig-coop',                             'ApplicantsController@assigCoop');
             Route::post('/estadosstore',                                'ApplicantsController@estadosstore')->name('estadosstore');
             Route::get('/importestados',                                'ApplicantsController@importestados')->name('importestados');
+            Route::post('/{applicant}/assig-atc-edit',                             'ApplicantsController@assigAtcEdit');
+            Route::post('/{applicant}/reassig-atc',                             'ApplicantsController@reassigAtc');
+    
         });
     });
 });

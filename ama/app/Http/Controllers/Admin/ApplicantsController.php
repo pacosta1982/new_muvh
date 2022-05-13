@@ -569,7 +569,7 @@ class ApplicantsController extends Controller
         $client = new Client();
         $vinSoli = [];
         
-            //$url = "http://192.168.98.192:8000/api/getexpe/" . $id;
+             //$url = "http://192.168.98.192:8000/api/getexpe/" . $id;
             $url = "http://192.168.98.192:8000/api/getdataexpe/" . $applicant->government_id;
             $res = $client->request('GET', $url, [
                 'connect_timeout' => 10,
@@ -583,7 +583,7 @@ class ApplicantsController extends Controller
             //return $json;
                     $vinSoli['postulante'] =$json;
             
-            }
+            } 
        
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
@@ -751,7 +751,7 @@ class ApplicantsController extends Controller
             return ['redirect' => url('admin/applicants/' . $applicant->id . '/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/applicants');
+        return redirect('admin/applicants/' . $applicant->id . '/edit#informaciones');
     }
 
     public function show(Applicant $applicant)
@@ -1257,6 +1257,26 @@ class ApplicantsController extends Controller
 
         return redirect('admin/applicants');
     }
+    public function assigAtcEdit(Applicant $applicant, Request $request)
+    {
+
+        //dd($request);
+        //exit;
+        $applicant->construction_entity = $request->atc;
+        $applicant->atc_fec_asig = $request->fec_atc;
+        if ($applicant->save()) {
+
+        }
+
+
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#informacion'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants/'.$applicant->id.'/edit#informacion');
+    }
+
     public function assigCoop(Applicant $applicant, Request $request)
     {
 
@@ -1332,63 +1352,52 @@ class ApplicantsController extends Controller
 
     public function confirmAma(Applicant $applicant, Request $request)
     {
-
-        /* //dd($request->all());
-        $typefinancial = 'S';
-        //validate principal
-        $val = new ValidateDocuments($typefinancial, $applicant->id, 1);
-        $reply = $val->validateRegular();
-        $ResponseValidate = array();
-        $ResponseValidate['message'] = '';
-        $ResponseValidate['error'] = $reply['error'];
-        $ResponseValidate['message'] .= $reply['message'];
-
-        // end validate principal
-        //opcional document
-
-        $val = new ValidateDocuments($typefinancial, $applicant->id, 3);
-        $reply = $val->validateRegular();
-        $ResponseValidate['error'] = $reply['error'];
-        $ResponseValidate['message'] .= $reply['message'];
-
-        //financial document
-        $typefinancial = 'F';
-        $val = new ValidateDocuments($typefinancial, $applicant->id, 2);
-        $reply = $val->validateRegular();
-        $ResponseValidate['error'] = $reply['error'];
-        $ResponseValidate['message'] .= $reply['message'];
-
-        //end financial document
-        if ($request->ajax() && $ResponseValidate['error'] == 1) {
-            return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => $ResponseValidate['message']]];
-        }
-        $ResponseValidate = array();
-        //end opcional document
- */
-
-
-
         $data = $request->all();
 
         $applicant->file_number = $data['file_number'];
         $applicant->resolution_number = $data['resolution_number'];
         $applicant->receiving_file_date = date('Y-m-d');
-        $applicant->construction_entity = $data['atc']['id'] ? $data['atc']['id'] :  null;
-        $applicant->save();
-
-        AssignmentHistory::create([
-            'applicant_id' => $request->id,
-            'entity_id' => $request->atc['id'],
-            'assignment_date' => date('Y-m-d'),
-            'observations' => 'Primera asignacion',
-            'user_id' => Auth::user()->id,
-        ]);
-
+        $applicant->resolution_date = $data['resolution_date'];
+        $applicant->file_date = $data['file_date'];
+       
+        if($applicant->save()){
+            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#informacion'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
         if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/applicants'.$applicant->id.'/edit#informacion'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/applicants');
+        return redirect('admin/applicants'.$applicant->id.'/edit#informacion');
+    }
+    public function reassigAtc(Applicant $applicant, Request $request)
+    {
+        $data = $request->all();
+        //reassig
+        //dd($data['observations']);
+        $applicant->file_number = $data['file_number'];
+        $applicant->resolution_number = $data['resolution_number'];
+        $applicant->receiving_file_date = date('Y-m-d');
+        $applicant->atc_fec_asig = date('Y-m-d');
+        $applicant->resolution_date = $data['resolution_date'];
+        $applicant->file_date = $data['file_date'];
+        $applicant->construction_entity = $data['atc']['id'];
+        $observations=$data['observations'];
+        ApplicantStatus::create([
+            'applicant_id' => $applicant->id,
+            'user_id' => Auth::user()->id,
+            'status_id' => 34, //Reasignaciones
+            'description' => $observations,
+
+        ]); 
+       
+        if($applicant->save()){
+            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#informaciones'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#informaciones'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants/'.$applicant->id.'/edit#informaciones');
     }
 
     public function  graphic(IndexApplicant $request)

@@ -147863,6 +147863,7 @@ Vue.component('applicant-form', {
         names: '',
         last_names: '',
         birthdate: '',
+        padron: '',
         registration_date: '',
         gender: '',
         nationality: '',
@@ -147912,8 +147913,8 @@ Vue.component('applicant-form', {
         value: false
       }],
       datePickerConfig: {
-        dateFormat: 'Y-m-d',
-        altFormat: 'd-m-Y'
+        dateFormat: 'd-m-Y',
+        altFormat: 'd.m.Y'
       }
     };
   },
@@ -148067,25 +148068,6 @@ Vue.component('applicant-form', {
     },
     onCancel: function onCancel() {
       console.log('User cancelled the loader.');
-    },
-    onSubmit: function onSubmit(data) {
-      //alert('HOLA');
-      console.log(data);
-
-      if (data.notify) {
-        this.$notify({
-          type: data.notify.type,
-          title: data.notify.title,
-          text: data.notify.errors
-        });
-        $('#btn-buscar').css({
-          'pointer-events': 'all'
-        });
-        $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
-        $('#btn-buscar').removeAttr("disabled");
-      } else if (data.redirect) {
-        window.location.replace(data.redirect);
-      }
     }
   }
 });
@@ -150249,7 +150231,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\laragon\www\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\mayo-2022\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })

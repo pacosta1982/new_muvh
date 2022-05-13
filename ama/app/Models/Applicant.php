@@ -55,7 +55,7 @@ class Applicant extends Model
     'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 
     'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 
     'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 
-    'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'registration_date'];
+    'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'registration_date', 'atc_fec_asig','padron', 'resolution_date', 'file_date'];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
     protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc', 'statuses', 'beneficiaries', 'conyuge'];

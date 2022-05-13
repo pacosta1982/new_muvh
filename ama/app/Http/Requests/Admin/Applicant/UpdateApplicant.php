@@ -29,8 +29,12 @@ class UpdateApplicant extends FormRequest
 
             'names' => ['required', 'string'],
             'last_names' => ['required', 'string'],
+            'marital_status' => ['required', 'string'],
             'birthdate'  => ['required', 'date'],
             'registration_date'  => ['nullable', 'date'],
+            'file_date'  => ['nullable', 'date'],
+            'resolution_date'  => ['nullable', 'date'],
+            'atc_fec_asig'  => ['nullable', 'date'],
             'gender' => ['required', 'string'],
             'nationality' => ['required', 'string'],
             'government_id' => ['required', 'string'],
@@ -38,6 +42,7 @@ class UpdateApplicant extends FormRequest
             'pregnancy_due_date' => ['nullable', 'int'],
             'parent_applicant' => ['nullable', 'int'],
             'ruc' => ['nullable', 'string'],
+            'padron' => ['nullable', 'string'],
             'applicantrelationship' => ['sometimes'],
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],
@@ -57,6 +62,7 @@ class UpdateApplicant extends FormRequest
         return [
             'government_id.required' => 'Debe cargar el documento de identidad.',
             'names.required' => 'Debe cargar el nombre de la persona.',
+            'marital_status.required' => 'Debe cargar esto civil.',
             'last_names.required' => 'Debe cargar el apellido de la persona.',
             'nationality.required' => 'Debe cargar la nacionalidad de la persona.',
             'gender.required' => 'Debe cargar el genero de la persona.',
