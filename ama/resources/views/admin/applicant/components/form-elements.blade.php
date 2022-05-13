@@ -109,7 +109,7 @@
             
             v-model="form.birthdate" 
             :config="datePickerConfig" 
-            v-validate="'date_format:yyyy-MM-dd'" 
+           
             class="flatpickr" 
           
             :class="{'form-control-danger': errors.has('birthdate'), 'form-control-success': fields.birthdate && fields.birthdate.valid}" 
