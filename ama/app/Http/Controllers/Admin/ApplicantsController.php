@@ -2,72 +2,73 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Exception;
+use App\Models\City;
+use App\Models\User;
+use App\Models\Status;
+use GuzzleHttp\Client;
+use App\Models\Disease;
+use App\Mail\EmailStatus;
+use App\Models\Applicant;
+use Illuminate\View\View;
+use App\Models\Disability;
+use App\Mail\MassiveNotify;
+use Illuminate\Support\Arr;
+use App\Models\DocumentType;
+use Illuminate\Http\Request;
+use App\Models\ContactMethod;
+use Illuminate\Http\Response;
+use App\Models\EducationLevel;
+use App\Models\ApplicantAnswer;
+use App\Models\ApplicantStatus;
+use App\Models\FamiliarSetting;
+use App\Models\FinancialEntity;
+use App\Models\ApplicantDisease;
 use App\Exports\ApplicantsExport;
+use App\Imports\ApplicantsImport;
+use App\Models\ApplicantDocument;
+use App\Models\AssignmentHistory;
 use App\Library\ValidateDocuments;
+use App\Models\ConstructionEntity;
+use Illuminate\Routing\Redirector;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use App\Models\ApplicantDisability;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\Applicant\BulkDestroyApplicant;
-use App\Http\Requests\Admin\Applicant\DestroyApplicant;
-use App\Http\Requests\Admin\Applicant\IndexApplicant;
+use App\Imports\ApplicantsNewImport;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Maatwebsite\Excel\Facades\Excel;
+
+use App\Models\ApplicantRelationship;
+use App\Models\QuestionnaireTemplate;
+use Illuminate\Http\RedirectResponse;
+
+
+use App\Models\ApplicantContactMethod;
+use App\Models\ApplicantQuestionnaire;
+use Illuminate\Contracts\View\Factory;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use App\Imports\ApplicantStatusesImport;
+use PhpOffice\PhpSpreadsheet\Writer\Xls;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use App\Models\QuestionnaireTemplateQuestion;
+use Brackets\AdminListing\Facades\AdminListing;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Auth\Access\AuthorizationException;
 use App\Http\Requests\Admin\Applicant\IndexEstados;
-use App\Http\Requests\Admin\Applicant\IndexBeneficiary;
+use PhpOffice\PhpSpreadsheet\Calculation\Financial;
+use App\Http\Requests\Admin\Applicant\IndexApplicant;
 use App\Http\Requests\Admin\Applicant\StoreApplicant;
+use App\Http\Requests\Admin\Applicant\UpdateApplicant;
+use App\Http\Requests\Admin\Applicant\DestroyApplicant;
+use App\Http\Requests\Admin\Applicant\IndexBeneficiary;
 use App\Http\Requests\Admin\Applicant\StoreBeneficiary;
 use App\Http\Requests\Admin\Applicant\UpdateBeneficiary;
-use App\Http\Requests\Admin\Applicant\UpdateApplicant;
+use App\Http\Requests\Admin\Applicant\BulkDestroyApplicant;
 use App\Http\Requests\Admin\ApplicantDocument\IndexApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\StoreApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\UpdateApplicantDocument;
-use App\Models\Applicant;
-use App\Models\ApplicantAnswer;
-use App\Models\ApplicantContactMethod;
-use App\Models\ApplicantDisability;
-use App\Models\ApplicantDisease;
-use App\Models\ApplicantDocument;
-use App\Models\ApplicantQuestionnaire;
-use App\Models\ApplicantRelationship;
-use App\Models\ApplicantStatus;
-use App\Models\AssignmentHistory;
-use App\Models\City;
-use App\Models\ConstructionEntity;
-use App\Models\ContactMethod;
-use App\Models\Disability;
-use App\Models\Disease;
-use App\Models\DocumentType;
-use App\Models\EducationLevel;
-use App\Models\FinancialEntity;
-use App\Models\QuestionnaireTemplate;
-use App\Models\QuestionnaireTemplateQuestion;
-use App\Models\Status;
-use App\Models\User;
-
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xls;
-use PhpOffice\PhpSpreadsheet\IOFactory;
-
-
-use Brackets\AdminListing\Facades\AdminListing;
-use Exception;
-use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Response;
-use Illuminate\Routing\Redirector;
-use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use GuzzleHttp\Client;
-use Maatwebsite\Excel\Facades\Excel;
-use PhpOffice\PhpSpreadsheet\Calculation\Financial;
-use Illuminate\Support\Collection;
-use App\Mail\EmailStatus;
-use App\Mail\MassiveNotify;
-use Illuminate\Support\Facades\Mail;
-use App\Imports\ApplicantsImport;
-use App\Imports\ApplicantsNewImport;
-use App\Imports\ApplicantStatusesImport;
-use Illuminate\Support\Arr;
 
 class ApplicantsController extends Controller
 {
@@ -501,6 +502,7 @@ class ApplicantsController extends Controller
         //dd($sanitized);
         //exit;
         $sanitized['city_id'] = $request->getCityId();
+        $sanitized['familiar_setting_id'] = $request->getFamilarSettingId();
         $sanitized['education_level'] = $request->getEducationLevelId();
         $sanitized['financial_entity'] = Auth::user()->financial_entity;
 
@@ -550,7 +552,7 @@ class ApplicantsController extends Controller
 
     public function edit(Applicant $applicant, Request $request)
     {
-
+        //return $request;
         $this->authorize('admin.applicant.edit', $applicant);
 
         $cities = City::all();
@@ -559,6 +561,7 @@ class ApplicantsController extends Controller
         $disabilities = Disability::all();
         $contactmethods = ContactMethod::all();
         $atcs = ConstructionEntity::all();
+        $familiarSettings = FamiliarSetting::all();
         $coops = FinancialEntity::all();
         $status_id = ApplicantStatus::where('applicant_id', '=', $applicant->id)->max('status_id');
         $statuslist = ApplicantStatus::where('applicant_id', '=', $applicant->id)->get();
@@ -690,6 +693,7 @@ class ApplicantsController extends Controller
             'contactmethods' => $contactmethods,
             'cities' => $cities,
             'atcs' => $atcs,
+            'familiarSettings' => $familiarSettings,
             'coops' => json_decode($coops),
             'saveddiseases' => json_encode($saveddiseases),
             'saveddisabilities' => json_encode($saveddisabilities),
@@ -717,6 +721,7 @@ class ApplicantsController extends Controller
 
         $sanitized['city_id'] = $request->getCityId();
         $sanitized['education_level'] = $request->getEducationLevelId();
+        $sanitized['familiar_setting_id'] = $request->getFamilarSettingId();
 
         $diseases = $sanitized['diseasecomponents'];
         $disabilities = $sanitized['disabilitycomponents'];

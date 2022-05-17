@@ -22,3 +22,4 @@ import '../tracking';
 import '../applicant-user';
 
 import './financial-summary';
+import './familiar-setting';

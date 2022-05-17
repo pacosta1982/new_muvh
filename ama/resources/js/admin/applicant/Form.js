@@ -28,6 +28,7 @@ Vue.component('applicant-form', {
                 address: '',
                 neighborhood: '',
 
+                familiarsetting:  '' ,
                 city:  '' ,
                 educationlevel:  '',
                 disease: '',

@@ -415,3 +415,18 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         });
     });
 });
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('familiar-settings')->name('familiar-settings/')->group(static function() {
+            Route::get('/',                                             'FamiliarSettingsController@index')->name('index');
+            Route::get('/create',                                       'FamiliarSettingsController@create')->name('create');
+            Route::post('/',                                            'FamiliarSettingsController@store')->name('store');
+            Route::get('/{familiarSetting}/edit',                       'FamiliarSettingsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'FamiliarSettingsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{familiarSetting}',                           'FamiliarSettingsController@update')->name('update');
+            Route::delete('/{familiarSetting}',                         'FamiliarSettingsController@destroy')->name('destroy');
+        });
+    });
+});

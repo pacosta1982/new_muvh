@@ -242,6 +242,8 @@
                                  
                                     <th is='sortable' :column="'applicant_status'" style="text-align: center">{{ trans('admin.applicant.columns.applicant_status') }}</th>
                                     <th is='sortable' :column="'created_at'" style="text-align: center">{{ trans('admin.applicant.columns.create_at') }}</th>
+                                    <th is='sortable' :column="'created_at'" style="text-align: center">{{ trans('admin.applicant.columns.atc_fec_asig') }}</th>
+                                    <th is='sortable' :column="'created_at'" style="text-align: center">{{ trans('admin.applicant.columns.atc_fec_asig_dif') }}</th>
                                   
 
                                     <th></th>
@@ -279,6 +281,13 @@
                                    
                                     <td style="text-align: center">@{{ item.statuses.status.name }}</td>
                                     <td style="text-align: center">@{{ item.created_at| formatDate }}</td>
+                                    <td style="text-align: center">@{{ item.atc_fec_asig  }}</td>
+                                    <td v-if="item.atc_fec_asig" style="text-align: center">
+                                     <span style="font-weight: bold">   @{{compareWithToday(item.atc_fec_asig )}} </span>
+                                    </td>
+                                    <td v-else style="text-align: center">
+                                       0
+                                    </td>
                                     
                                     <td>
                                         <div class="row no-gutters">

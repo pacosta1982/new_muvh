@@ -100,6 +100,7 @@
             
             @endif
            {{-- <li class="nav-item"><a class="nav-link" href="{{ url('admin/financial-summaries') }}"><i class="nav-icon icon-puzzle"></i> {{ trans('admin.financial-summary.title') }}</a></li> --}}
+
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
 
           {{--Report--}}
@@ -191,6 +192,7 @@
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/statuses') }}"><i class="nav-icon fa fa-sitemap"></i> {{ trans('admin.status.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/questionnaire-types') }}"><i class="nav-icon fa fa-file"></i> {{ trans('admin.questionnaire-type.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/questionnaire-templates') }}"><i class="nav-icon fa fa-file-text"></i> {{ trans('admin.questionnaire-template.title') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('admin/familiar-settings') }}"><i class="nav-icon icon-puzzle"></i> {{ trans('admin.familiar-setting.title') }}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('admin/translations') }}"><i class="nav-icon icon-location-pin"></i> {{ __('Translations') }}</a></li>
 
                 </ul>

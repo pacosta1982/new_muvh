@@ -197,13 +197,14 @@ class ReportsController extends Controller
 
             $request,
 
-            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig'],
             ['resolution_number'],
 
             function ($query) use ($idApplicant, $entity, $radio) {
           
                     $query->whereNull('applicants.parent_applicant');
                     $query->whereIn('applicants.id', $idApplicant);
+                   // $query->whereRaw('DATE_PART("day", now() - applicants.atc_fec_asig)');
                             
                         
                         $query->with('applicantGetCellphone','city');

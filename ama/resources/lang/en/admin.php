@@ -201,5 +201,21 @@ return [
         ],
     ],
 
+    'familiar-setting' => [
+        'title' => 'Familiar Settings',
+
+        'actions' => [
+            'index' => 'Familiar Settings',
+            'create' => 'New Familiar Setting',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'name' => 'Name',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

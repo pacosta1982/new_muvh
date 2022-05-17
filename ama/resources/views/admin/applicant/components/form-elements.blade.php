@@ -194,12 +194,11 @@
 <div class="row">
     <div class="form-group col-sm-4">
         <label for="registration_date">{{ trans('admin.applicant.labels.registration_date') }}</label>
-  
-    <div v-if="errors.has('registration_date')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('registration_date') }}</div>
-    
-   {{--  <input type="date" v-model="form.registration_date" class="form-control" /> --}}
-    
-  <datetime v-model="form.registration_date" 
+        
+        <div v-if="errors.has('registration_date')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('registration_date') }}</div>
+        
+        {{--  <input type="date" v-model="form.registration_date" class="form-control" /> --}}|
+        <datetime v-model="form.registration_date" 
         :config="datePickerConfig"
         class="flatpickr" 
         :class="{'form-control-danger': errors.has('registration_date'), 
@@ -208,12 +207,26 @@
         name="registration_date" 
         placeholder="">
     </datetime> 
-
-
-
+    
+</div>
+<div class="form-group col-sm-4">
+    
+    @if(Request::path()!='admin/applicants/create')
+    <label for="familiar_setting_id">Config. Familiar</label>
+    <multiselect
+            
+        v-model="form.familiarsetting"
+        :options="{{$familiarSettings->toJson()}}"
+        :multiple="false"
+        track-by="id"
+        label="name"
+        :taggable="true"
+        tag-placeholder=""
+        placeholder="{{ trans('admin.applicant.actions.search')  }}">
+    </multiselect>
+    @endif  
 </div>
 </div>
-
 
 
 

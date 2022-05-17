@@ -147879,6 +147879,7 @@ Vue.component('applicant-form', {
         monthly_income: '',
         address: '',
         neighborhood: '',
+        familiarsetting: '',
         city: '',
         educationlevel: '',
         disease: '',
@@ -149007,6 +149008,63 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/admin/familiar-setting/Form.js":
+/*!*****************************************************!*\
+  !*** ./resources/js/admin/familiar-setting/Form.js ***!
+  \*****************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('familiar-setting-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        name: ''
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/familiar-setting/Listing.js":
+/*!********************************************************!*\
+  !*** ./resources/js/admin/familiar-setting/Listing.js ***!
+  \********************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('familiar-setting-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/familiar-setting/index.js":
+/*!******************************************************!*\
+  !*** ./resources/js/admin/familiar-setting/index.js ***!
+  \******************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/familiar-setting/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/familiar-setting/Form.js");
+
+
+
+/***/ }),
+
 /***/ "./resources/js/admin/financial-entity/Form.js":
 /*!*****************************************************!*\
   !*** ./resources/js/admin/financial-entity/Form.js ***!
@@ -149155,6 +149213,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _tracking__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../tracking */ "./resources/js/tracking/index.js");
 /* harmony import */ var _applicant_user__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../applicant-user */ "./resources/js/applicant-user/index.js");
 /* harmony import */ var _financial_summary__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./financial-summary */ "./resources/js/admin/financial-summary/index.js");
+/* harmony import */ var _familiar_setting__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./familiar-setting */ "./resources/js/admin/familiar-setting/index.js");
+
 
 
 
@@ -149525,6 +149585,24 @@ Vue.component('atc-status', {
     };
   },
   methods: {
+    compareWithToday: function compareWithToday(date1, date2) {
+      //return 'HOLA';
+      var currentdate = new Date();
+      var date2 = currentdate.toISOString().split('T')[0];
+      console.log('Fecha1> ' + date1);
+      console.log('Fecha2> ' + date2);
+      date1 = new Date(date1);
+      date2 = new Date(date2);
+      var diff = Math.floor((Date.parse(date1) - Date.parse(date2)) / 86400000);
+      return diff;
+    },
+    parseDate: function parseDate(str) {
+      var mdy = str.split('-');
+      console.log('mdy[2]> ' + mdy[2]);
+      console.log('mdy[0]-1> ' + mdy[0] - 1);
+      console.log('mdy[1]> ' + mdy[1]);
+      return new Date(mdy[2], mdy[0] - 1, mdy[1]);
+    },
     updatePage: function updatePage(url, current) {
       setTimeout(this.ListsPage(url, current), 100);
     },
@@ -149621,6 +149699,18 @@ Vue.component('atc-status', {
         this.form.coop = false;
         this.form.municipio = true;
       }
+    }
+  },
+  filters: {
+    // cut yyyy-mm-dd format and return date as string
+    'yymmdd': function yymmdd(date) {
+      var newDay = new Date(date),
+          currentDate = ('0' + newDay.getDate()).slice(-2),
+          currentMonth = ('0' + (newDay.getMonth() + 1)).slice(-2),
+          currentYear = newDay.getFullYear();
+      var day = '';
+      day = currentYear + '-' + currentMonth + '-' + currentDate;
+      return day;
     }
   }
 });
@@ -150231,7 +150321,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\laragon\www\mayo-2022\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })

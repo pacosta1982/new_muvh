@@ -118,6 +118,25 @@ Vue.component('atc-status', {
         }
     },
     methods:{
+
+        compareWithToday(date1,  date2){
+            //return 'HOLA';
+            var currentdate= new Date()
+            var date2=  currentdate.toISOString().split('T')[0];
+            console.log('Fecha1> '+date1);
+            console.log('Fecha2> '+date2);
+            date1 = new Date(date1);
+            date2 = new Date(date2);
+            var diff = Math.floor((Date.parse(date1) - Date.parse(date2)) / 86400000);
+            return diff;
+        },
+        parseDate(str) {
+            var mdy = str.split('-');
+            console.log('mdy[2]> '+mdy[2]);
+            console.log('mdy[0]-1> '+mdy[0]-1);
+            console.log('mdy[1]> '+mdy[1]);
+            return new Date(mdy[2], mdy[0]-1, mdy[1]);
+        },
         updatePage(url, current){
             setTimeout(this.ListsPage(url,  current), 100);
         },
@@ -212,7 +231,21 @@ Vue.component('atc-status', {
           
 
           }
-    }
+    },
+    filters: {
+        // cut yyyy-mm-dd format and return date as string
+        'yymmdd': function (date) { 
+          var newDay = new Date(date),
+              currentDate = ('0'+newDay.getDate()).slice(-2),
+              currentMonth = ('0'+ (newDay.getMonth() + 1) ).slice(-2),
+              currentYear = newDay.getFullYear();
+    
+          var day = '';
+          day = currentYear + '-' + currentMonth + '-' + currentDate;
+    
+          return day;
+        }
+      },
    
 });
 
