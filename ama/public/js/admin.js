@@ -149235,6 +149235,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _type_order__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./type-order */ "./resources/js/admin/type-order/index.js");
 /* harmony import */ var _transfer_order__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./transfer-order */ "./resources/js/admin/transfer-order/index.js");
 /* harmony import */ var _insurance_entity__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./insurance-entity */ "./resources/js/admin/insurance-entity/index.js");
+/* harmony import */ var _insurance_policy__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./insurance-policy */ "./resources/js/admin/insurance-policy/index.js");
+
 
 
 
@@ -149317,6 +149319,78 @@ Vue.component('insurance-entity-listing', {
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/insurance-entity/Listing.js");
 /* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/insurance-entity/Form.js");
+
+
+
+/***/ }),
+
+/***/ "./resources/js/admin/insurance-policy/Form.js":
+/*!*****************************************************!*\
+  !*** ./resources/js/admin/insurance-policy/Form.js ***!
+  \*****************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('insurance-policy-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        nro_poliza: '',
+        concepto: '',
+        fecha_vigencia: '',
+        fecha_vencimiento: '',
+        fecha_desembolso: '',
+        importe: '',
+        applicant_id: '',
+        insurance_entity_id: '',
+        construction_entity_id: ''
+      },
+      datePickerConfig: {
+        dateFormat: 'Y-m-d',
+        //altInput: false, 
+        //noCalendar: true,
+        altFormat: 'd-m-Y' //locale: 'es.js',
+
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/insurance-policy/Listing.js":
+/*!********************************************************!*\
+  !*** ./resources/js/admin/insurance-policy/Listing.js ***!
+  \********************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('insurance-policy-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/insurance-policy/index.js":
+/*!******************************************************!*\
+  !*** ./resources/js/admin/insurance-policy/index.js ***!
+  \******************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/insurance-policy/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/insurance-policy/Form.js");
 
 
 
@@ -150235,7 +150309,10 @@ Vue.component('transfer-order-form', {
         financial_entity_name: '',
         government_id: '',
         name: '',
-        last_name: ''
+        last_name: '',
+        nro_poliza: '',
+        aseguradoras: '',
+        concepto: ''
       },
       datePickerConfig: {
         dateFormat: 'Y-m-d',
@@ -150252,7 +150329,7 @@ Vue.component('transfer-order-form', {
       if (selectID.id == 1) {
         this.form.importe = '28.000.000';
       } else {
-        this.form.importe = '3.500.000';
+        this.form.importe = '7.000.000';
       }
     },
     findApplicant: function findApplicant() {

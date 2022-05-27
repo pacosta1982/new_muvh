@@ -100,14 +100,26 @@ class TransferOrdersController extends Controller
      */
     public function store(StoreTransferOrder $request)
     {
-      /*   $applicants=TransferOrder::where('applicant_id','=', $request->applicant_id)->get();
+
+        
+        $applicants=TransferOrder::where('nro_solicitud','=', $request->nro_solicitud)->get();
+         //dd($applicants);
+         if($applicants->count() >0){
+             if ($request->ajax()) {
+                 return ['notify' => ['type' => 'error', 'title' => 'Atención', 'message' => 'El Numero de Solicitud ya esta Registrado. No puede duplicarse ']];
+                 //exit;
+             }
+         }
+    
+       $applicants=TransferOrder::where('applicant_id','=', $request->applicant_id)
+       ->where('type_order_id','=', $request->type_order_id)->get();
         //dd($applicants);
-        if($applicants->count() < 3){
+        if($applicants->count() > 0){
             if ($request->ajax()) {
-                return ['notify' => ['type' => 'error', 'title' => 'Atención', 'message' => 'Se llego al limiente de Ordenes de transferencia']];
+                return ['notify' => ['type' => 'error', 'title' => 'Atención', 'message' => 'El solicitante ya cuenta con el mismo tipo de orden']];
                 //exit;
             }
-        } */
+        }
    
 
         $sanitized = $request->getSanitized();
@@ -115,7 +127,10 @@ class TransferOrdersController extends Controller
         $sanitized['importe'] = str_replace('.', '', $request->importe);
 
         $transferOrder = TransferOrder::create($sanitized);
+        if($transferOrder){
+        //create poliza
 
+        }
         if ($request->ajax()) {
             return ['redirect' => url('admin/transfer-orders'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }

@@ -17,6 +17,9 @@ Vue.component('transfer-order-form', {
                 government_id:  '' ,
                 name:  '' ,
                 last_name:  '' ,
+                nro_poliza:'',
+                aseguradoras:'',
+                concepto:''
             }, 
             datePickerConfig: {
                 dateFormat: 'Y-m-d',    
@@ -33,7 +36,7 @@ Vue.component('transfer-order-form', {
             if(selectID.id==1){
                 this.form.importe='28.000.000';
             }else{
-                this.form.importe='3.500.000';
+                this.form.importe='7.000.000';
             }
         },
 

@@ -26,3 +26,4 @@ import './familiar-setting';
 import './type-order';
 import './transfer-order';
 import './insurance-entity';
+import './insurance-policy';
