@@ -15,7 +15,8 @@ class StoreConstructionEntity extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.construction-entity.create');
+        //return Gate::allows('admin.construction-entity.create');
+        return true;
     }
 
     /**

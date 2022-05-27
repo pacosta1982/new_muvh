@@ -45,6 +45,12 @@
                                           Por Municipios
                                         </label>
                                       </div>
+                                      <div class="form-check">
+                                        <input class="form-check-input" type="radio" v-model="form.radio" value="4"  @click="showtemplate(4)" name="flexRadioDefault4" id="flexRadioDefault4">
+                                        <label class="form-check-label" for="flexRadioDefault4">
+                                          Por Config. Familiar
+                                        </label>
+                                      </div>
                                     
                                 </div>
                               
@@ -212,6 +218,35 @@
                                 </form>
                             </template>
                         </transition> 
+                        <transition name="fade">
+                            <template v-if="form.configfamily">
+                                <form class="form-horizontal form-edit" @submit.prevent="onSearchforParams">
+                                    <div class="row justify-content-md-between">
+                                        <div class="col col-lg-7 col-xl-3 form-group">
+                                            <div class="form-group">
+                                                        <multiselect 
+                                                        v-model="form.config" 
+                                                        :options="{{ $configfamily->toJson() }}" 
+                                                        placeholder="Seleccionar Config. Familiar" 
+                                                        label="name" 
+                                                        track-by="id" 
+                                                        :taggable="true"
+                                                        :multiple="false">
+                                                    </multiselect>
+                                            </div>
+                                            <div class="form-group">
+                                           
+                                                {{--  <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-resolution') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" /> --}}
+                                                <span class="input-group-append">
+                                                    <button id="btn-reportsocial" type="submit" class="btn btn-primary" >
+                                                        <i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
+                                                    </span>
+                                                </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </template>
+                        </transition>
 
                                 </div>
                                 
@@ -315,14 +350,14 @@
                                 <span class="pagination-caption">Registros desde @{{socialLists.from}}  a @{{socialLists.to}}  de un total de @{{socialLists.total}}  registros.</span>
                             </div>
                         </div>
-                        <div class="row" v-if="pagination.state.total > 0">
+                   {{--      <div class="row" v-if="pagination.state.total > 0">
                             <div class="col-sm">
                                 <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
                             </div>
                             <div class="col-sm-auto">
                                 <pagination></pagination>
                             </div>
-                        </div>
+                        </div> --}}
                         <hr>
                         
                         <o-pagination

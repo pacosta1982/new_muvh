@@ -113,7 +113,7 @@
 
                         <div class="card">
                             <div class="card-footer">
-                                <button type="submit" class="btn btn-primary" :disabled="submiting">
+                                <button id="btn-guardar" type="submit" class="btn btn-primary" :disabled="submiting">
                                     <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                                     {{ trans('brackets/admin-ui::admin.btn.save') }}
                                 </button>
@@ -1010,8 +1010,8 @@
                 </div>
         
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    
+                    <button  type="submit" class="btn btn-primary">Guardar</button>
                 </div>
         </form>
   

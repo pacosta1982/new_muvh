@@ -345,7 +345,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/listado-ejecuciones',                                                      'ReportsController@listejec')->name('listejec');
             Route::get('/asignaciones_atc',                                                         'ReportsController@asignacionesAtc')->name('asignacionesatc');
             Route::get('/atc-by-status',                                                         'ReportsController@atcByStatus')->name('atcByStatus');
-            Route::get('/atc-by-status/{status}/{entity}/{radio}',                                                         'ReportsController@atcByStatus')->name('atcByStatus');
+            Route::get('/atc-by-status/{status}/{entity}/{radio}/{config}',                                                         'ReportsController@atcByStatus')->name('atcByStatus');
         });
     });
 });
@@ -427,6 +427,53 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'FamiliarSettingsController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{familiarSetting}',                           'FamiliarSettingsController@update')->name('update');
             Route::delete('/{familiarSetting}',                         'FamiliarSettingsController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('type-orders')->name('type-orders/')->group(static function() {
+            Route::get('/',                                             'TypeOrdersController@index')->name('index');
+            Route::get('/create',                                       'TypeOrdersController@create')->name('create');
+            Route::post('/',                                            'TypeOrdersController@store')->name('store');
+            Route::get('/{typeOrder}/edit',                             'TypeOrdersController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'TypeOrdersController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{typeOrder}',                                 'TypeOrdersController@update')->name('update');
+            Route::delete('/{typeOrder}',                               'TypeOrdersController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('transfer-orders')->name('transfer-orders/')->group(static function() {
+            Route::get('/',                                             'TransferOrdersController@index')->name('index');
+            Route::get('/create',                                       'TransferOrdersController@create')->name('create');
+            Route::post('/',                                            'TransferOrdersController@store')->name('store');
+            Route::get('/{transferOrder}/edit',                         'TransferOrdersController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'TransferOrdersController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{transferOrder}',                             'TransferOrdersController@update')->name('update');
+            Route::delete('/{transferOrder}',                           'TransferOrdersController@destroy')->name('destroy');
+            Route::get('/{government_id}/findApplicant',                'TransferOrdersController@findApplicant')->name('findApplicant');
+            Route::get('/{transferOrder}/ordentransferencia',           'TransferOrdersController@ordentransferencia')->name('orden.pdf');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('insurance-entities')->name('insurance-entities/')->group(static function() {
+            Route::get('/',                                             'InsuranceEntitiesController@index')->name('index');
+            Route::get('/create',                                       'InsuranceEntitiesController@create')->name('create');
+            Route::post('/',                                            'InsuranceEntitiesController@store')->name('store');
+            Route::get('/{insuranceEntity}/edit',                       'InsuranceEntitiesController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'InsuranceEntitiesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{insuranceEntity}',                           'InsuranceEntitiesController@update')->name('update');
+            Route::delete('/{insuranceEntity}',                         'InsuranceEntitiesController@destroy')->name('destroy');
         });
     });
 });

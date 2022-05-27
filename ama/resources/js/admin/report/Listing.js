@@ -104,10 +104,12 @@ Vue.component('atc-status', {
             form: {
                 entity: '',
                 status: '',
+                config: '',
                 post: false,
                 atc:false,
                 coop:false,
                 municipio:false,
+                configfamily:false,
                 radio:'',
                 actualPage:1
             },
@@ -196,6 +198,15 @@ Vue.component('atc-status', {
                 loader.hide();
             }).catch(error => {});
         }
+        if(this.form.radio==4){
+            var config= (this.form.config.id=='undefined') ? 0 : this.form.config.id;
+                console.log(config);
+         
+                axios.get('/admin/reports/atc-by-status/0/0/'+this.form.radio+'/'+config)
+                .then(response => {this.socialLists = response.data.data.data;
+                loader.hide();
+            }).catch(error => {});
+        }
 
           
         },
@@ -217,16 +228,25 @@ Vue.component('atc-status', {
                     this.form.atc= true;
                     this.form.coop= false;
                     this.form.municipio= false;
+                    this.form.configfamily= false;
                 }
                 if(id==2){
                     this.form.atc= false;
                     this.form.coop= true;
                     this.form.municipio= false;
+                    this.form.configfamily= false;
                 }
                 if(id==3){
                     this.form.atc= false;
                     this.form.coop= false;
                     this.form.municipio= true;
+                    this.form.configfamily= false;
+                }
+                if(id==4){
+                    this.form.atc= false;
+                    this.form.coop= false;
+                    this.form.municipio= false;
+                    this.form.configfamily= true;
                 }
           
 

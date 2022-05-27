@@ -219,3 +219,39 @@ $factory->define(App\Models\FamiliarSetting::class, static function (Faker\Gener
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\TypeOrder::class, static function (Faker\Generator $faker) {
+    return [
+        'title' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\TransferOrder::class, static function (Faker\Generator $faker) {
+    return [
+        'nro_solicitud' => $faker->sentence,
+        'fecha_ot' => $faker->date(),
+        'importe' => $faker->sentence,
+        'type_order_id' => $faker->sentence,
+        'construction_entity_id' => $faker->sentence,
+        'applicant_id' => $faker->sentence,
+        'financial_entity_id' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\InsuranceEntity::class, static function (Faker\Generator $faker) {
+    return [
+        'title' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});

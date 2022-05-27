@@ -217,5 +217,59 @@ return [
         ],
     ],
 
+    'type-order' => [
+        'title' => 'Type Orders',
+
+        'actions' => [
+            'index' => 'Type Orders',
+            'create' => 'New Type Order',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'title' => 'Title',
+            
+        ],
+    ],
+
+    'transfer-order' => [
+        'title' => 'Transfer Orders',
+
+        'actions' => [
+            'index' => 'Transfer Orders',
+            'create' => 'New Transfer Order',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'nro_solicitud' => 'Nro solicitud',
+            'fecha_ot' => 'Fecha ot',
+            'importe' => 'Importe',
+            'type_order_id' => 'Type order',
+            'construction_entity_id' => 'Construction entity',
+            'applicant_id' => 'Applicant',
+            'financial_entity_id' => 'Financial entity',
+            
+        ],
+    ],
+
+    'insurance-entity' => [
+        'title' => 'Insurance Entities',
+
+        'actions' => [
+            'index' => 'Insurance Entities',
+            'create' => 'New Insurance Entity',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'title' => 'Title',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

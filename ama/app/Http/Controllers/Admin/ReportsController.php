@@ -23,6 +23,7 @@ use App\Http\Requests\Admin\Report\IndexReport;
 use Brackets\AdminListing\Facades\AdminListing;
 use App\Http\Requests\Admin\Report\SocialReport;
 use App\Models\City;
+use App\Models\FamiliarSetting;
 
 class ReportsController extends Controller
 {
@@ -177,16 +178,18 @@ class ReportsController extends Controller
 
         return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'statusChart' => $statusChart, 'labels' => $labels, 'coops' => json_decode($coops)]);
     }
-    public function atcByStatus(CoopReport $request, $status=0, $entity=0, $radio=0)
+    public function atcByStatus(CoopReport $request, $status=0, $entity=0, $radio=0, $config=0)
     {
           //return $entity;
         $ConsEntity = ConstructionEntity::all();
         $statusName = Status::all();
+        $configfamily = FamiliarSetting::all();
         $estados=Applicant::whereNull('applicants.parent_applicant')->get();  
         $coops=FinancialEntity::all(); 
         $municipios=City::all(); 
         
         $idApplicant=[];
+      
     foreach ($estados as $value) {
     
         if($value->statuses->status_id==$status){
@@ -197,31 +200,37 @@ class ReportsController extends Controller
 
             $request,
 
-            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig'],
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig', 'familiar_setting_id'],
             ['resolution_number'],
 
-            function ($query) use ($idApplicant, $entity, $radio) {
+            function ($query) use ($idApplicant, $entity, $radio, $config) {
           
-                    $query->whereNull('applicants.parent_applicant');
-                    $query->whereIn('applicants.id', $idApplicant);
-                   // $query->whereRaw('DATE_PART("day", now() - applicants.atc_fec_asig)');
-                            
+                $query->whereNull('applicants.parent_applicant');
+                $query->with('applicantGetCellphone','city');
+                // $query->whereRaw('DATE_PART("day", now() - applicants.atc_fec_asig)');
+                
+                
+                //$query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
+                if($radio==1){ //por ATCs
+                        $query->where('construction_entity',$entity);
+                        $query->whereIn('applicants.id', $idApplicant);
+                    }
+                    if($radio==2){ //por Coops
+                        $query->where('financial_entity',$entity);
+                        $query->whereIn('applicants.id', $idApplicant);
+                    }
+                    if($radio==3){ //por municipios
+                        $query->where('city_id',$entity);
+                        $query->whereIn('applicants.id', $idApplicant);
+                    }
+                    if($radio==4){ //por Config. Familiar
+                            $query->where('familiar_setting_id',$config);
+                    }
                         
-                        $query->with('applicantGetCellphone','city');
-                        //$query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
-                        if($radio==1){ //por ATCs
-                            $query->where('construction_entity',$entity);
-                        }
-                        if($radio==2){ //por Coops
-                            $query->where('financial_entity',$entity);
-                        }
-                        if($radio==3){ //por municipios
-                            $query->where('city_id',$entity);
-                        }
-                        
-                        $query->paginate(20);                        
+                        //$query->paginate(20);                        
             }
         );
+    
         //return $data;
         if ($request->ajax()) {
             if ($request->has('bulk')) {
@@ -232,7 +241,7 @@ class ReportsController extends Controller
             return ['data' => $data, 'paginator'=>''];
         }
 
-        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios]);
+        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios, 'configfamily'=>$configfamily]);
     }
     public function applicantsByResolutionSocial(SocialReport $request)
     {

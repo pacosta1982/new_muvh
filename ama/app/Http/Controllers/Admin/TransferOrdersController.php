@@ -1,0 +1,245 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use Exception;
+use App\Models\Applicant;
+use App\Models\TypeOrder;
+use Illuminate\View\View;
+use App\Models\TransferOrder;
+use Illuminate\Http\Response;
+use App\Models\InsuranceEntity;
+use Barryvdh\DomPDF\Facade as PDF;
+use Illuminate\Routing\Redirector;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Contracts\View\Factory;
+use Brackets\AdminListing\Facades\AdminListing;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Auth\Access\AuthorizationException;
+use App\Http\Requests\Admin\TransferOrder\IndexTransferOrder;
+use App\Http\Requests\Admin\TransferOrder\StoreTransferOrder;
+use App\Http\Requests\Admin\TransferOrder\UpdateTransferOrder;
+use App\Http\Requests\Admin\TransferOrder\DestroyTransferOrder;
+use App\Http\Requests\Admin\TransferOrder\BulkDestroyTransferOrder;
+
+class TransferOrdersController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @param IndexTransferOrder $request
+     * @return array|Factory|View
+     */
+    public function ordentransferencia(TransferOrder $transferOrder)
+    {   
+        //require 'vendor/autoload.php';
+        //$formatter = new NumeroALetras();
+       // echo '38230.44 => '. NumeroALetras::convertir(38230.44, 'dólares') .'<br>';
+
+       // echo $formatter->toMoney(10.10, 2, 'SOLES', 'CENTIMOS');
+
+      $pdf = \PDF::LoadView('admin.transfer-order.ordentransferencia', [
+        'transferOrder' => $transferOrder,
+    ]);
+       //$pdf->loadHTML('<h1>Test</h1>');
+       return $pdf->stream();
+   /*      return view('admin.transfer-order.ordentransferencia', [
+            'transferOrder' => $transferOrder,
+        ]); */
+    }
+    public function index(IndexTransferOrder $request)
+    {
+        // create and AdminListing instance for a specific model and
+        $data = AdminListing::create(TransferOrder::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'nro_solicitud', 'fecha_ot', 'importe', 'type_order_id', 'construction_entity_id', 'applicant_id', 'financial_entity_id'],
+
+            // set columns to searchIn
+            ['id']
+        );
+
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        return view('admin.transfer-order.index', ['data' => $data]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @throws AuthorizationException
+     * @return Factory|View
+     */
+    public function create()
+    {           
+        $this->authorize('admin.transfer-order.create');
+        $typeOrders=TypeOrder::all();
+       $InsuranceEntities= InsuranceEntity::all();
+        return view('admin.transfer-order.create', [
+            'typeOrders'=>$typeOrders,
+            'InsuranceEntities'=>$InsuranceEntities
+        ]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param StoreTransferOrder $request
+     * @return array|RedirectResponse|Redirector
+     */
+    public function store(StoreTransferOrder $request)
+    {
+      /*   $applicants=TransferOrder::where('applicant_id','=', $request->applicant_id)->get();
+        //dd($applicants);
+        if($applicants->count() < 3){
+            if ($request->ajax()) {
+                return ['notify' => ['type' => 'error', 'title' => 'Atención', 'message' => 'Se llego al limiente de Ordenes de transferencia']];
+                //exit;
+            }
+        } */
+   
+
+        $sanitized = $request->getSanitized();
+        $sanitized['type_order_id'] = $request->getTypeOrderlId();
+        $sanitized['importe'] = str_replace('.', '', $request->importe);
+
+        $transferOrder = TransferOrder::create($sanitized);
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/transfer-orders'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/transfer-orders');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param TransferOrder $transferOrder
+     * @throws AuthorizationException
+     * @return void
+     */
+    public function show(TransferOrder $transferOrder)
+    {
+        $this->authorize('admin.transfer-order.show', $transferOrder);
+
+        // TODO your code goes here
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param TransferOrder $transferOrder
+     * @throws AuthorizationException
+     * @return Factory|View
+     */
+    public function findApplicant($government_id)
+    {
+        //return $government_id;
+    $data=Applicant::whereNull('applicants.parent_applicant')
+    ->where('government_id', $government_id)
+    ->get();
+    if($data->count()>0){  //si hay datos retorna
+        
+        return [ 
+            'data'=>$data[0],
+            'cod'=>1
+        ];
+    }else{
+        return response()->json([
+            'cod' => 0,
+            'data' => "",
+            
+        ]);
+
+    }
+  
+    }
+    public function edit(TransferOrder $transferOrder)
+    {
+        $this->authorize('admin.transfer-order.edit', $transferOrder);
+
+
+        return view('admin.transfer-order.edit', [
+            'transferOrder' => $transferOrder,
+        ]);
+    }
+    
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param UpdateTransferOrder $request
+     * @param TransferOrder $transferOrder
+     * @return array|RedirectResponse|Redirector
+     */
+    public function update(UpdateTransferOrder $request, TransferOrder $transferOrder)
+    {
+        // Sanitize input
+        $sanitized = $request->getSanitized();
+
+        // Update changed values TransferOrder
+        $transferOrder->update($sanitized);
+
+        if ($request->ajax()) {
+            return [
+                'redirect' => url('admin/transfer-orders'),
+                'message' => trans('brackets/admin-ui::admin.operation.succeeded'),
+            ];
+        }
+
+        return redirect('admin/transfer-orders');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param DestroyTransferOrder $request
+     * @param TransferOrder $transferOrder
+     * @throws Exception
+     * @return ResponseFactory|RedirectResponse|Response
+     */
+    public function destroy(DestroyTransferOrder $request, TransferOrder $transferOrder)
+    {
+        $transferOrder->delete();
+
+        if ($request->ajax()) {
+            return response(['message' => trans('brackets/admin-ui::admin.operation.succeeded')]);
+        }
+
+        return redirect()->back();
+    }
+
+    /**
+     * Remove the specified resources from storage.
+     *
+     * @param BulkDestroyTransferOrder $request
+     * @throws Exception
+     * @return Response|bool
+     */
+    public function bulkDestroy(BulkDestroyTransferOrder $request) : Response
+    {
+        DB::transaction(static function () use ($request) {
+            collect($request->data['ids'])
+                ->chunk(1000)
+                ->each(static function ($bulkChunk) {
+                    TransferOrder::whereIn('id', $bulkChunk)->delete();
+
+                    // TODO your code goes here
+                });
+        });
+
+        return response(['message' => trans('brackets/admin-ui::admin.operation.succeeded')]);
+    }
+}
