@@ -750,6 +750,7 @@ class ApplicantsController extends Controller
                     ApplicantContactMethod::create(['applicant_id' => $applicant->id, 'contact_method_id' => $contactmethod['id']['id'], 'description' => $contactmethod['description']]);
                 }
             }
+            return ['notify' => ['type' => 'success', 'title' => 'Actualizaciones', 'message' => 'Se realizo con exito la actualización']];
         }
 
         if ($request->ajax()) {
@@ -931,6 +932,15 @@ class ApplicantsController extends Controller
     public function storeBeneficiary(StoreBeneficiary $request, Applicant $applicant)
     {
 
+              // $request->government_id;
+              $applicants=Applicant::where('government_id','=', $request->government_id)->get();
+              if($applicants->count() > 0){
+                  if ($request->ajax()) {
+                      return ['notify' => ['type' => 'Error', 'title' => 'Atención', 'message' => 'La persona ya se encuentra en la base de datos del Proyecto AMA']];
+                      //exit;
+                  }
+              }
+     
         $sanitized = $request->getSanitized();
        
         $sanitized['applicant_relationship'] = $request->getApplicantRelationshipId();
