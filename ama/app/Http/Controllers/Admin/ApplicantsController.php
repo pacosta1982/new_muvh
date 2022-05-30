@@ -34,17 +34,18 @@ use Illuminate\Routing\Redirector;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use App\Models\ApplicantDisability;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Imports\ApplicantsNewImport;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use Maatwebsite\Excel\Facades\Excel;
 
+use Maatwebsite\Excel\Facades\Excel;
 use App\Models\ApplicantRelationship;
 use App\Models\QuestionnaireTemplate;
+
+
 use Illuminate\Http\RedirectResponse;
-
-
 use App\Models\ApplicantContactMethod;
 use App\Models\ApplicantQuestionnaire;
 use Illuminate\Contracts\View\Factory;
@@ -489,7 +490,6 @@ class ApplicantsController extends Controller
                 return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciantes ya se encuentra en la base de datos']];
                 //exit;
             }
-
         }
 
        // exit;
@@ -502,7 +502,7 @@ class ApplicantsController extends Controller
         //dd($sanitized);
         //exit;
         $sanitized['city_id'] = $request->getCityId();
-        $sanitized['familiar_setting_id'] = $request->getFamilarSettingId();
+        $sanitized['familiar_setting_id'] = NULL;
         $sanitized['education_level'] = $request->getEducationLevelId();
         $sanitized['financial_entity'] = Auth::user()->financial_entity;
 
@@ -515,6 +515,12 @@ class ApplicantsController extends Controller
 
         if ($applicant) {
             try {
+                ApplicantStatus::create([
+                    'applicant_id' => $applicant->id,
+                    'user_id' => Auth::user()->id,
+                    'status_id' => 1
+                ]);
+
                 foreach ($diseases as $disease) {
                     if (!is_null($disease['id'])) {
                         ApplicantDisease::create(['applicant_id' => $applicant->id, 'disease_id' => $disease['id']['id']]);
@@ -536,11 +542,7 @@ class ApplicantsController extends Controller
                 dd($exception->getMessage());
             }
 
-            ApplicantStatus::create([
-                'applicant_id' => $applicant->id,
-                'user_id' => Auth::user()->id,
-                'status_id' => 1
-            ]);
+         
         }
 
         if ($request->ajax()) {
@@ -1519,11 +1521,37 @@ class ApplicantsController extends Controller
         $dataStatus = [];
         foreach ($inscipciones as $app) {
     
+            
+            
+            
+            Log::info('Info log test applicants-id '. $app->id);
+            try{
+                if($app->statuses->status->id==1){
+                    $contador=$contador + 1;
+                    $contadorname=$app->statuses->status->name;
+                    $id=$app->statuses->status->id;
+                }
+            }catch(\Throwable $th){
+                $applicantError=$app->id;
+            
+                 $para  = 'fcardozob@gmail.com';
+                 $título = 'Error en Laravel por STATUS';
+                 $cabeceras  = 'MIME-Version: 1.0' . "\r\n";
+                $cabeceras .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
+                 $mensaje = '
+                    <html>
+                    <head>
+                    <title>Error AMA</title>
+                    </head>
+                    <body>
+                    <p>Laravel ERROR Mail: '.$applicantError.'
+                    <br> Error:'.$th.'</p>
 
-            if($app->statuses->status->id==1){
-                $contador=$contador + 1;
-                $contadorname=$app->statuses->status->name;
-                $id=$app->statuses->status->id;
+                    </body>
+                    </html>
+                    ';
+                 mail($para, $título, $mensaje, $cabeceras);
+
             }
       
             if($app->statuses->status->id==3){
