@@ -756,8 +756,6 @@ class ApplicantsController extends Controller
         }
 
         if ($request->ajax()) {
-           
-                return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Respuestas actualizadas']];
        
             return ['redirect' => url('admin/applicants/' . $applicant->id . '/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
@@ -936,6 +934,15 @@ class ApplicantsController extends Controller
 
     public function storeBeneficiary(StoreBeneficiary $request, Applicant $applicant)
     {
+
+         // $request->government_id;
+         $applicants=Applicant::where('government_id','=', $request->government_id)->get();
+         if($applicants->count() > 0){
+             if ($request->ajax()) {
+                 return ['notify' => ['type' => 'Error', 'title' => 'Atención', 'message' => 'El soliciantes ya se encuentra en la base de datos']];
+                 //exit;
+             }
+         }
 
         $sanitized = $request->getSanitized();
        
