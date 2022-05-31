@@ -70,6 +70,7 @@ use App\Http\Requests\Admin\Applicant\BulkDestroyApplicant;
 use App\Http\Requests\Admin\ApplicantDocument\IndexApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\StoreApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\UpdateApplicantDocument;
+use Illuminate\Support\Facades\Log;
 
 class ApplicantsController extends Controller
 {

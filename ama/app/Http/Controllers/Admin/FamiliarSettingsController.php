@@ -63,7 +63,10 @@ class FamiliarSettingsController extends Controller
      */
     public function create()
     {
-        $this->authorize('admin.familiar-setting.create');
+        //$this->authorize('admin.familiar-setting.create');
+	//$this->authorize('create', FamiliarSetting::class);
+
+	//Gate::allows('create', $FamiliarSetting)
 
         return view('admin.familiar-setting.create');
     }
@@ -112,7 +115,7 @@ class FamiliarSettingsController extends Controller
      */
     public function edit(FamiliarSetting $familiarSetting)
     {
-        $this->authorize('admin.familiar-setting.edit', $familiarSetting);
+        //$this->authorize('admin.familiar-setting.edit', $familiarSetting);
 
 
         return view('admin.familiar-setting.edit', [

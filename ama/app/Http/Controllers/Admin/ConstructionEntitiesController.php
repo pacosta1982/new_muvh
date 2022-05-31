@@ -63,7 +63,7 @@ class ConstructionEntitiesController extends Controller
      */
     public function create()
     {
-        $this->authorize('admin.construction-entity.create');
+        //$this->authorize('admin.construction-entity.create');
 
         return view('admin.construction-entity.create');
     }
@@ -112,7 +112,7 @@ class ConstructionEntitiesController extends Controller
      */
     public function edit(ConstructionEntity $constructionEntity)
     {
-        $this->authorize('admin.construction-entity.edit', $constructionEntity);
+        //$this->authorize('admin.construction-entity.edit', $constructionEntity);
 
 
         return view('admin.construction-entity.edit', [
