@@ -15,7 +15,8 @@ class UpdateFamiliarSetting extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.familiar-setting.edit', $this->familiarSetting);
+        //return Gate::allows('admin.familiar-setting.edit', $this->familiarSetting);
+	return true;
     }
 
     /**

@@ -14,7 +14,8 @@ class IndexConstructionEntity extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.construction-entity.index');
+        //return Gate::allows('admin.construction-entity.index');
+	return true;
     }
 
     /**

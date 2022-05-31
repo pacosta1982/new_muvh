@@ -15,7 +15,8 @@ class StoreFamiliarSetting extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.familiar-setting.create');
+        //return Gate::allows('admin.familiar-setting.create');
+	return true;
     }
 
     /**

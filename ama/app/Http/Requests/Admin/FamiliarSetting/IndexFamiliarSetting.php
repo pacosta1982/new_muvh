@@ -14,7 +14,8 @@ class IndexFamiliarSetting extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.familiar-setting.index');
+        //return Gate::allows('admin.familiar-setting.index');
+	return true;
     }
 
     /**

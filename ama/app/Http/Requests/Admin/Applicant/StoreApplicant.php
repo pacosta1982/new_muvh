@@ -53,7 +53,7 @@ class StoreApplicant extends FormRequest
             'property_id' => ['nullable', 'string'],
             'cadaster' => ['nullable', 'string'],
             'registration_date'  => ['nullable', 'date'],
-            
+            'familiarsettings'  => ['sometimes', 'array'],
             'diseasecomponents' => ['sometimes', 'array'],
             'disabilitycomponents' => ['sometimes', 'array'],
             'contactcomponents' => ['sometimes', 'array'],
@@ -105,6 +105,13 @@ class StoreApplicant extends FormRequest
     {
         if ($this->has('city')) {
             return $this->get('city')['id'];
+        }
+        return null;
+    }
+    public function getFamilarSettingId()
+    {
+        if ($this->has('familiarsetting')) {
+            return $this->get('familiarsetting')['id'];
         }
         return null;
     }
