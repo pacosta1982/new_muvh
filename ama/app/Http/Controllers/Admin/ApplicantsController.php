@@ -1525,7 +1525,7 @@ class ApplicantsController extends Controller
             
             
             
-            Log::info('Info log test applicants-id '. $app->id);
+          
             try{
                 if($app->statuses->status->id==1){
                     $contador=$contador + 1;
@@ -1533,6 +1533,7 @@ class ApplicantsController extends Controller
                     $id=$app->statuses->status->id;
                 }
             }catch(\Throwable $th){
+                Log::info('Info log test applicants-id '. $app->id);
                 $applicantError=$app->id;
             
                  $para  = 'fcardozob@gmail.com';
