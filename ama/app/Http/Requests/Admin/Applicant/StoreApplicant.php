@@ -109,7 +109,6 @@ class StoreApplicant extends FormRequest
         }
         return null;
     }
-
     public function getFamilarSettingId()
     {
         if ($this->has('familiarsetting')) {

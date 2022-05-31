@@ -1527,7 +1527,7 @@ class ApplicantsController extends Controller
             
             
             
-            Log::info('Info log test applicants-id '. $app->id);
+            
             try{
                 if($app->statuses->status->id==1){
                     $contador=$contador + 1;
@@ -1536,7 +1536,7 @@ class ApplicantsController extends Controller
                 }
             }catch(\Throwable $th){
                 $applicantError=$app->id;
-            
+                Log::info('Info log test applicants-id '. $app->id);
                  $para  = 'fcardozob@gmail.com';
                  $título = 'Error en Laravel por STATUS';
                  $cabeceras  = 'MIME-Version: 1.0' . "\r\n";

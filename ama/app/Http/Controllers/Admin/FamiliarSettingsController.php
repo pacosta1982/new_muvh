@@ -112,7 +112,7 @@ class FamiliarSettingsController extends Controller
      */
     public function edit(FamiliarSetting $familiarSetting)
     {
-        $this->authorize('admin.familiar-setting.edit', $familiarSetting);
+        //$this->authorize('admin.familiar-setting.edit', $familiarSetting);
 
 
         return view('admin.familiar-setting.edit', [

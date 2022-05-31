@@ -14,7 +14,8 @@ class BulkDestroyFamiliarSetting extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.familiar-setting.bulk-delete');
+        //return Gate::allows('admin.familiar-setting.bulk-delete');
+	return true;
     }
 
     /**
