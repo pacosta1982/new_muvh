@@ -147973,8 +147973,9 @@ Vue.component('applicant-form', {
     },
     showModal: function showModal() {
       this.$modal.show('dialog', {
-        title: 'Atención!',
-        text: 'Este solicitante ya cuenta con certificado de Subsidio como Titular!',
+        title: '<span style="color:red;font-weight: bold;">Atención!</span>',
+        group: 'auth',
+        text: '<span style="color:red;font-weight: bold;">¡Verifique el Numero de Cedula! <br/> ¡Ya se encuentra cargado algún proyecto en el MUVH! </span>' + '<br/> Si el postulante no recibió subsidio puede seguir cargando su información',
         buttons: [{
           title: 'Ok'
         }]
@@ -147992,16 +147993,14 @@ Vue.component('applicant-form', {
     findData: function findData() {
       var _this = this;
 
-      var loader = this.$loading.show({
-        canCancel: false
-      });
-      var control = 0; //busca si existe en la BD de postgres
+      $('#verificando').show(); //busca si existe en la BD de postgres
 
       axios.get(this.finddataurl + '/' + this.form.government_id + '/findapplicant').then(function (response) {
-        console.log(response.data);
-
+        //console.log(response.data);
         if (response.data.error === false) {
           if (parseInt(response.data.cod) === 1) {
+            $('#verificando').hide();
+
             _this.showModalPostulante();
 
             _this.form.government_id = '';
@@ -148010,13 +148009,16 @@ Vue.component('applicant-form', {
           axios.get(_this.finddataurl + '/' + _this.form.government_id + '/hadbenefit').then(function (response) {
             if (response.data.error === false) {
               if (parseInt(response.data.message.cod) === 1) {
+                $('#verificando').hide();
+
                 _this.showModal();
               }
             }
           }); //busca en identificaciones 
 
           axios.get(_this.finddataurl + '/' + _this.form.government_id + '/identificaciones').then(function (response) {
-            console.log(response.data);
+            //console.log(response.data);
+            $('#verificando').hide();
 
             if (response.data.error === false) {
               var data = response.data.message;
@@ -148035,21 +148037,18 @@ Vue.component('applicant-form', {
               });
             }
           });
+          $('#verificando').hide();
         }
       });
-      loader.hide();
     },
     findDataIdentifi: function findDataIdentifi() {
       var _this2 = this;
 
-      var loader = this.$loading.show({
-        canCancel: false
-      });
-      var control = 0; //busca en identificaciones 
+      $('#ver').show();
+      this.form.pregnant = false; //busca en identificaciones 
 
       axios.get(this.finddataurl + '/' + this.form.government_id + '/identificaciones').then(function (response) {
-        console.log(response.data);
-
+        //console.log(response.data);
         if (response.data.error === false) {
           var data = response.data.message;
           _this2.form.names = data.nombres;
@@ -148060,6 +148059,8 @@ Vue.component('applicant-form', {
           var date = new Date(data.fechNacim);
           _this2.form.birthdate = date.toISOString().split('T')[0];
         } else {
+          $('#ver').hide();
+
           _this2.$notify({
             type: 'error',
             title: 'Error buscando datos',
@@ -148067,7 +148068,7 @@ Vue.component('applicant-form', {
           });
         }
       });
-      loader.hide();
+      $('#ver').hide();
     },
     onSuccess: function onSuccess(data) {
       if (data.notify) {
@@ -150621,7 +150622,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\laragon\www\Produ-AMA\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })

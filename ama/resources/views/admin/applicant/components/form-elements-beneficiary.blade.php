@@ -31,6 +31,7 @@
             @else
             <button @click="findDataIdentifi" class="btn btn-info" type="button"><i class="fa fa-plus" aria-hidden="true"></i></button>
             @endif
+            <div id="ver" style="display: none;"><img width="40px" src="/images/loading.gif"></div>
           </div>
           </div>
     </div>

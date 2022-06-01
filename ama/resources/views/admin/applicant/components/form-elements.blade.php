@@ -23,17 +23,18 @@
     <div class="form-group col-sm-3">
         <label for="government_id" >{{ trans('admin.applicant.columns.government_id') }}</label>
         <div class="input-group mb-3">
-        <input  type="text" v-model="form.government_id" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="{{ trans('admin.applicant.columns.government_id') }}">
-        <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
-        <div class="input-group-append">
-          
-            @if(Request::path()=='admin/applicants/create')
-            <button  @click="findData" class="btn btn-primary" type="button"><i class="fa fa-random" aria-hidden="true"></i></button>
-            @else
-            <button @click="findDataIdentifi" class="btn btn-info" type="button"><i class="fa fa-plus" aria-hidden="true"></i></button>
-            @endif
+            <input  type="text" v-model="form.government_id" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="{{ trans('admin.applicant.columns.government_id') }}">
+            <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
+            <div class="input-group-append">
+                
+                @if(Request::path()=='admin/applicants/create')
+                <button  @click="findData" class="btn btn-primary" type="button"><i class="fa fa-random" aria-hidden="true"></i></button>
+                @else
+                <button @click="findDataIdentifi" class="btn btn-info" type="button"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                @endif
+                <div id="verificando" style="display: none;"><img width="40px" src="/images/loading.gif"></div>
         </div>
-          </div>
+    </div>
     </div>
  
     <div class="form-group col-sm-4">
@@ -197,7 +198,7 @@
         
         <div v-if="errors.has('registration_date')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('registration_date') }}</div>
         
-        {{--  <input type="date" v-model="form.registration_date" class="form-control" /> --}}|
+        {{--  <input type="date" v-model="form.registration_date" class="form-control" /> --}}
         <datetime v-model="form.registration_date" 
         :config="datePickerConfig"
         class="flatpickr" 
