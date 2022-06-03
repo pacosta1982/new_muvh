@@ -483,6 +483,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
     Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
         Route::prefix('insurance-policies')->name('insurance-policies/')->group(static function() {
             Route::get('/',                                             'InsurancePoliciesController@index')->name('index');
+            Route::get('{applicant_id}/createOrdenTra',                 'InsurancePoliciesController@createOrdenTra')->name('createOrdenTra');
             Route::get('/create',                                       'InsurancePoliciesController@create')->name('create');
             Route::post('/',                                            'InsurancePoliciesController@store')->name('store');
             Route::get('/{insurancePolicy}/edit',                       'InsurancePoliciesController@edit')->name('edit');

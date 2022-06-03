@@ -26,15 +26,15 @@ class StoreInsurancePolicy extends FormRequest
     public function rules(): array
     {
         return [
-            'nro_poliza' => ['required', 'string'],
-            'concepto' => ['required', 'string'],
-            'fecha_vigencia' => ['required', 'date'],
-            'fecha_vencimiento' => ['required', 'date'],
-            'fecha_desembolso' => ['required', 'date'],
-            'importe' => ['required', 'string'],
-            'applicant_id' => ['required', 'string'],
-            'insurance_entity_id' => ['required', 'string'],
-            'construction_entity_id' => ['required', 'string'],
+            'nro_poliza' => ['nullable', 'string'],
+            'concepto' => ['nullable', 'string'],
+            'fecha_vigencia' => ['nullable', 'date'],
+            'fecha_vencimiento' => ['nullable', 'date'],
+            'fecha_desembolso' => ['nullable', 'date'],
+            'importe' => ['nullable', 'string'],
+            'applicant_id' => ['nullable', 'int'],
+            'insurance_entity_id' => ['nullable', 'int'],
+            'construction_entity_id' => ['nullable', 'int'],
             
         ];
     }
@@ -51,5 +51,19 @@ class StoreInsurancePolicy extends FormRequest
         //Add your code for manipulation with request data here
 
         return $sanitized;
+    }
+    public function getConceptoId()
+    {
+        if ($this->has('concepto')) {
+            return $this->get('concepto')['text'];
+        }
+        return null;
+    }
+    public function getInsuranceEntityId()
+    {
+        if ($this->has('insurance_entity_id')) {
+            return $this->get('insurance_entity_id')['id'];
+        }
+        return null;
     }
 }

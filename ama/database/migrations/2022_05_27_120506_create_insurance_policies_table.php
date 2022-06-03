@@ -21,6 +21,7 @@ class CreateInsurancePoliciesTable extends Migration
             $table->date('fecha_vencimiento');
             $table->date('fecha_desembolso');
             $table->bigInteger('importe');
+            $table->boolean('culminado')->default(0);
             $table->unsignedBigInteger('applicant_id');
             $table->foreign('applicant_id')->references('id')->on('applicants');
             

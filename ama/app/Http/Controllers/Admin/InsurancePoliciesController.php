@@ -8,6 +8,8 @@ use App\Http\Requests\Admin\InsurancePolicy\DestroyInsurancePolicy;
 use App\Http\Requests\Admin\InsurancePolicy\IndexInsurancePolicy;
 use App\Http\Requests\Admin\InsurancePolicy\StoreInsurancePolicy;
 use App\Http\Requests\Admin\InsurancePolicy\UpdateInsurancePolicy;
+use App\Models\Applicant;
+use App\Models\InsuranceEntity;
 use App\Models\InsurancePolicy;
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
@@ -67,6 +69,13 @@ class InsurancePoliciesController extends Controller
 
         return view('admin.insurance-policy.create');
     }
+    public function createOrdenTra($applicnat_id=0)
+    {
+        $applican=Applicant::where('id',$applicnat_id)->get();
+        $InsuranceEntity = InsuranceEntity::all();
+        //return $applican;
+        return view('admin.insurance-policy.createOrdenTra', ['applicant'=>$applican, 'InsuranceEntity'=>$InsuranceEntity]);
+    }
 
     /**
      * Store a newly created resource in storage.
@@ -76,9 +85,13 @@ class InsurancePoliciesController extends Controller
      */
     public function store(StoreInsurancePolicy $request)
     {
+        //return $request;
+        //exit;
         // Sanitize input
         $sanitized = $request->getSanitized();
-
+        $sanitized['concepto'] = $request->getConceptoId();
+        //$applicant->concepto = $request->concepto['id'];
+        $sanitized['insurance_entity_id'] = $request->getInsuranceEntityId();
         // Store the InsurancePolicy
         $insurancePolicy = InsurancePolicy::create($sanitized);
 

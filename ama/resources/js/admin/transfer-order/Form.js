@@ -20,6 +20,7 @@ Vue.component('transfer-order-form', {
                 nro_poliza:'',
                 aseguradoras:'',
                 concepto:''
+               
             }, 
             datePickerConfig: {
                 dateFormat: 'Y-m-d',    
@@ -28,6 +29,7 @@ Vue.component('transfer-order-form', {
                 altFormat: 'd-m-Y',
                 locale: 'es.js',
             },
+            polizalists:[],
         }
     },
     methods: {
@@ -71,6 +73,7 @@ Vue.component('transfer-order-form', {
                             this.form.construction_entity_name=response.data.data.construction.name
                             this.form.financial_entity_name=response.data.data.financial.name
                             this.form.applicant_id=response.data.data.id
+                            this.polizalists=response.data.data.insurance_policies
                         }
                     });
         }
@@ -90,4 +93,10 @@ Vue.component('transfer-order-form', {
                             }
                         },
     },
+});
+import moment from 'moment';
+Vue.filter('formatDate', function(value) {
+  if (value) {
+      return moment(String(value)).format('DD/MM/YYYY')
+  }
 });

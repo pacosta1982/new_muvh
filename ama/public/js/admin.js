@@ -149337,6 +149337,7 @@ __webpack_require__.r(__webpack_exports__);
 
 Vue.component('insurance-policy-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ["government_id"],
   data: function data() {
     return {
       form: {
@@ -149350,6 +149351,13 @@ Vue.component('insurance-policy-form', {
         insurance_entity_id: '',
         construction_entity_id: ''
       },
+      conceptOption: [{
+        text: 'Anticipo Financiero (100%)',
+        value: 1
+      }, {
+        text: 'Fiel Cumplimiento (10%)',
+        value: 2
+      }],
       datePickerConfig: {
         dateFormat: 'Y-m-d',
         //altInput: false, 
@@ -149358,6 +149366,49 @@ Vue.component('insurance-policy-form', {
 
       }
     };
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    //this.government_id
+    axios.get('/admin/transfer-orders/' + this.government_id + '/findApplicant').then(function (response) {
+      if (response.data.cod == 0) {
+        _this.$notify({
+          group: 'auth',
+          type: 'warn',
+          text: 'El numero de cedula ingresado no se ha podido encontrar!!'
+        });
+      } else {
+        //console.log('findApplicant '+this.form.government_id)
+        //console.log(response.data)
+        var lastname;
+
+        if (response.data.data.last_names === null) {
+          lastname = '';
+        } else {
+          lastname = response.data.data.last_names;
+        }
+
+        _this.form.name = response.data.data.names + " " + lastname; //this.form.last_names=response.data.data.last_names
+
+        _this.form.financial_entity_id = response.data.data.financial_entity;
+        _this.form.construction_entity_id = response.data.data.construction_entity;
+        _this.form.construction_entity_name = response.data.data.construction.name;
+        _this.form.financial_entity_name = response.data.data.financial.name;
+        _this.form.applicant_id = response.data.data.id;
+        _this.polizalists = response.data.data.insurance_policies;
+      }
+    });
+  },
+  methods: {
+    executeLoader: function executeLoader(selectID) {
+      //console.log(selectID.value);
+      if (selectID.value == 1) {
+        this.form.importe = '28.000.000';
+      } else {
+        this.form.importe = '7.000.000';
+      }
+    }
   }
 });
 
@@ -150292,6 +150343,8 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
 
 Vue.component('transfer-order-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
@@ -150320,7 +150373,8 @@ Vue.component('transfer-order-form', {
         //noCalendar: true,
         altFormat: 'd-m-Y',
         locale: 'es.js'
-      }
+      },
+      polizalists: []
     };
   },
   methods: {
@@ -150368,6 +150422,7 @@ Vue.component('transfer-order-form', {
             _this.form.construction_entity_name = response.data.data.construction.name;
             _this.form.financial_entity_name = response.data.data.financial.name;
             _this.form.applicant_id = response.data.data.id;
+            _this.polizalists = response.data.data.insurance_policies;
           }
         });
       }
@@ -150388,6 +150443,12 @@ Vue.component('transfer-order-form', {
         window.location.replace(data.redirect);
       }
     }
+  }
+});
+
+Vue.filter('formatDate', function (value) {
+  if (value) {
+    return moment__WEBPACK_IMPORTED_MODULE_1___default()(String(value)).format('DD/MM/YYYY');
   }
 });
 

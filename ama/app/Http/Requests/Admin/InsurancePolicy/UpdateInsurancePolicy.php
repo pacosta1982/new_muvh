@@ -53,4 +53,11 @@ class UpdateInsurancePolicy extends FormRequest
 
         return $sanitized;
     }
+    public function getConceptoId()
+    {
+        if ($this->has('concepto')) {
+            return $this->get('concepto')['text'];
+        }
+        return null;
+    }
 }
