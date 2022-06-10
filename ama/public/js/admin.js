@@ -149334,23 +149334,20 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 
 Vue.component('insurance-policy-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ["government_id"],
+  props: ["government_id", "insuranceentity"],
   data: function data() {
+    var _form;
+
     return {
-      form: {
+      form: (_form = {
         nro_poliza: '',
-        concepto: '',
-        fecha_vigencia: '',
-        fecha_vencimiento: '',
-        fecha_desembolso: '',
-        importe: '',
-        applicant_id: '',
-        insurance_entity_id: '',
-        construction_entity_id: ''
-      },
+        concepto: ''
+      }, _defineProperty(_form, "concepto", ''), _defineProperty(_form, "fecha_vigencia", ''), _defineProperty(_form, "fecha_vencimiento", ''), _defineProperty(_form, "fecha_desembolso", ''), _defineProperty(_form, "importe", ''), _defineProperty(_form, "applicant_id", ''), _defineProperty(_form, "insurance_entity_id", ''), _defineProperty(_form, "construction_entity_id", ''), _defineProperty(_form, "insuranceentity", []), _form),
       conceptOption: [{
         text: 'Anticipo Financiero (100%)',
         value: 1
@@ -149370,7 +149367,8 @@ Vue.component('insurance-policy-form', {
   mounted: function mounted() {
     var _this = this;
 
-    //this.government_id
+    this.form.insuranceentity = this.insuranceentity; //this.government_id
+
     axios.get('/admin/transfer-orders/' + this.government_id + '/findApplicant').then(function (response) {
       if (response.data.cod == 0) {
         _this.$notify({
@@ -149402,11 +149400,55 @@ Vue.component('insurance-policy-form', {
   },
   methods: {
     executeLoader: function executeLoader(selectID) {
-      //console.log(selectID.value);
-      if (selectID.value == 1) {
-        this.form.importe = '28.000.000';
+      //console.log(selectID.length);
+      //let concepto = [];
+      if (selectID.length == 26) {
+        this.form.importe = '';
+        this.form.importe = '28.000.000'; //concepto.push(selectID.text);
       } else {
-        this.form.importe = '7.000.000';
+        this.form.importe = '';
+        this.form.importe = '7.000.000'; //concepto.push(selectID.text);
+      } // this.form.concepto = concepto;
+
+    },
+    updateConcepto: function updateConcepto(users) {
+      console.log(users);
+      var approvers = [];
+      users.forEach(function (user) {
+        approvers.push(user.text);
+      });
+      this.concepto = approvers;
+    },
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-guardar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-guardar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    },
+    onUpdated: function onUpdated(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-guardar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-guardar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
       }
     }
   }
@@ -150348,6 +150390,7 @@ __webpack_require__.r(__webpack_exports__);
 
 Vue.component('transfer-order-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['governmentid'],
   data: function data() {
     return {
       form: {
@@ -150377,6 +150420,13 @@ Vue.component('transfer-order-form', {
       polizalists: []
     };
   },
+  created: function created() {
+    //console.log(this.governmentid);
+    if (this.governmentid > 0) {
+      this.form.government_id = this.governmentid;
+      this.findApplicant();
+    }
+  },
   methods: {
     executeLoader: function executeLoader(selectID) {
       //console.log(selectID.id);
@@ -150397,7 +150447,7 @@ Vue.component('transfer-order-form', {
           text: 'Debe agregar un numero de Cedula que ya se encuentre en la base de datos de AMA'
         });
       } else {
-        axios.get('/admin/transfer-orders/' + this.form.government_id.trim() + '/findApplicant').then(function (response) {
+        axios.get('/admin/transfer-orders/' + this.form.government_id + '/findApplicant').then(function (response) {
           if (response.data.cod == 0) {
             _this.$notify({
               group: 'auth',

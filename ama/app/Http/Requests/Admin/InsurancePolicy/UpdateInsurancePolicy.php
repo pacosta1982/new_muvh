@@ -27,14 +27,16 @@ class UpdateInsurancePolicy extends FormRequest
     {
         return [
             'nro_poliza' => ['sometimes', 'string'],
-            'concepto' => ['sometimes', 'string'],
+            'concepto' => ['nullable', 'string'],
             'fecha_vigencia' => ['sometimes', 'date'],
             'fecha_vencimiento' => ['sometimes', 'date'],
             'fecha_desembolso' => ['sometimes', 'date'],
-            'importe' => ['sometimes', 'string'],
-            'applicant_id' => ['sometimes', 'string'],
-            'insurance_entity_id' => ['sometimes', 'string'],
-            'construction_entity_id' => ['sometimes', 'string'],
+            'importe' => ['nullable', 'int'],
+            'applicant_id' => ['sometimes', 'int'],
+            'insurance_entity_id' => ['nullable', 'int'],
+            'construction_entity_id' => ['sometimes', 'int'],
+            'culminado' => ['nullable', 'boolean'],
+            
             
         ];
     }
@@ -53,11 +55,6 @@ class UpdateInsurancePolicy extends FormRequest
 
         return $sanitized;
     }
-    public function getConceptoId()
-    {
-        if ($this->has('concepto')) {
-            return $this->get('concepto')['text'];
-        }
-        return null;
-    }
+
+
 }

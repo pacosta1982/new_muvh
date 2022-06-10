@@ -18,6 +18,13 @@ class TransferOrder extends Model
     ];
     protected $with = ['financial', 'construction', 'applicant', 'typeorder'];
 
+    public function applicant()
+    {
+        return $this->belongsTo('App\Models\Applicant', 'applicant_id')->withDefault([
+            'names' => '',
+        ]);
+        //return $this->belongsTo('App\Models\FinancialEntity', 'education_level');
+    }
     public function financial()
     {
         return $this->belongsTo('App\Models\FinancialEntity', 'financial_entity_id')->withDefault([
@@ -39,12 +46,7 @@ class TransferOrder extends Model
             'name' => '',
         ]);
     }
-    public function applicant()
-    {
-        return $this->belongsTo('App\Models\Applicant', 'applicant_id')->withDefault([
-            'name' => '',
-        ]);
-    }
+
     protected $dates = [
         'fecha_ot',
         'created_at',

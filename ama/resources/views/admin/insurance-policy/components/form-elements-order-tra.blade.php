@@ -9,17 +9,23 @@
 <div class="form-group row align-items-center" :class="{'has-danger': errors.has('concepto'), 'has-success': fields.concepto && fields.concepto.valid }">
     <label for="concepto" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.insurance-policy.columns.concepto') }}</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-      
+      {{--       <multiselect 
+            v-model="user" 
+            name="userid"
+            :options="types.map(type => type.id)" 
+            :custom-label="opt => types.find(x => x.id == opt).name">
+          </multiselect> --}}
+
             <multiselect
             v-model="form.concepto"
-            :options="conceptOption"
+            name="concepto"
+            :options="conceptOption.map(type => type.text)"
             :multiple="false"
-            track-by="value"
-            label="text"
-            :taggable="true"
-            tag-placeholder=""
+            :custom-label="opt => conceptOption.find(x => x.text == opt).text"
+           
             placeholder="Seleccionar"
             @input="executeLoader"
+           
            >
         </multiselect> 
 
@@ -81,9 +87,18 @@
     <label for="insurance_entity_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.insurance-policy.columns.insurance_entity_id') }}</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
            
+      {{--       <multiselect 
+            v-model="user" 
+            name="userid"
+            :options="types.map(type => type.id)" 
+            :custom-label="opt => types.find(x => x.id == opt).name">
+          </multiselect> --}}
+{{-- @{{form.insuranceentity}} --}}
+
             <multiselect
             v-model="form.insurance_entity_id"
-            :options="{{$InsuranceEntity->toJson()}}"
+            :options="form.insuranceentity.map(type => type.id)"
+            :custom-label="opt => form.insuranceentity.find(x => x.id == opt).title"
             :multiple="false"
             track-by="id"
             label="title"

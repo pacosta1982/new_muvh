@@ -60,7 +60,7 @@ class TransferOrdersController extends Controller
             ['id', 'nro_solicitud', 'fecha_ot', 'importe', 'type_order_id', 'construction_entity_id', 'applicant_id', 'financial_entity_id'],
 
             // set columns to searchIn
-            ['id']
+            ['id', 'nro_solicitud']
         );
 
         if ($request->ajax()) {
@@ -81,14 +81,20 @@ class TransferOrdersController extends Controller
      * @throws AuthorizationException
      * @return Factory|View
      */
-    public function create()
+    public function create($applicantID=0)
     {           
-        $this->authorize('admin.transfer-order.create');
+        $TransferOrder='0';
+        if($applicantID!=0){
+            $TransferOrder= TransferOrder::where('applicant_id',$applicantID)->get();
+        }
+
+        $InsuranceEntities= InsuranceEntity::all();
         $typeOrders=TypeOrder::all();
-       $InsuranceEntities= InsuranceEntity::all();
         return view('admin.transfer-order.create', [
             'typeOrders'=>$typeOrders,
-            'InsuranceEntities'=>$InsuranceEntities
+            'InsuranceEntities'=>$InsuranceEntities,
+            'TransferOrder'=>$TransferOrder,
+
         ]);
     }
 

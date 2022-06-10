@@ -35,6 +35,7 @@ class StoreInsurancePolicy extends FormRequest
             'applicant_id' => ['nullable', 'int'],
             'insurance_entity_id' => ['nullable', 'int'],
             'construction_entity_id' => ['nullable', 'int'],
+            'culminado' => ['nullable', 'boolean'],
             
         ];
     }
@@ -55,7 +56,7 @@ class StoreInsurancePolicy extends FormRequest
     public function getConceptoId()
     {
         if ($this->has('concepto')) {
-            return $this->get('concepto')['text'];
+            return $this->get('concepto')['id'];
         }
         return null;
     }

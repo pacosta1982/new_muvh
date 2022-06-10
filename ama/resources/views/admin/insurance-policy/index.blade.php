@@ -59,6 +59,7 @@
                                         <th is='sortable' :column="'applicant_id'">{{ trans('admin.insurance-policy.columns.applicant_id') }}</th>
                                         <th is='sortable' :column="'insurance_entity_id'">{{ trans('admin.insurance-policy.columns.insurance_entity_id') }}</th>
                                         <th is='sortable' :column="'construction_entity_id'">{{ trans('admin.insurance-policy.columns.construction_entity_id') }}</th>
+                                        <th is='sortable' :column="'culminado'">{{ trans('admin.insurance-policy.columns.culminado') }}</th>
 
                                         <th></th>
                                     </tr>
@@ -90,17 +91,24 @@
                                         <td>@{{ item.fecha_desembolso | date }}</td>
                                         <td>@{{ item.importe }}</td>
                                         <td>@{{ item.applicant_id }}</td>
-                                        <td>@{{ item.insurance_entity_id }}</td>
-                                        <td>@{{ item.construction_entity_id }}</td>
+                                        <td>@{{ item.insurance_entity.title }}</td>
+                                        <td>@{{ item.construction.name }}</td>
+                                        
+                                        <td>
+                                            <label class="switch switch-3d switch-success">
+                                                <input type="checkbox" class="switch-input" v-model="collection[index].culminado" @change="toggleSwitch(item.resource_url, 'culminado', collection[index])">
+                                                <span class="switch-slider"></span>
+                                            </label>
+                                        </td>
                                         
                                         <td>
                                             <div class="row no-gutters">
-                                                <div class="col-auto">
+                                          {{--       <div class="col-auto">
                                                     <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
-                                                </div>
-                                                <form class="col" @submit.prevent="deleteItem(item.resource_url)">
+                                                </div> --}}
+{{--                                                 <form class="col" @submit.prevent="deleteItem(item.resource_url)">
                                                     <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
-                                                </form>
+                                                </form> --}}
                                             </div>
                                         </td>
                                     </tr>

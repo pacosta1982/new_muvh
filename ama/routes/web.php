@@ -452,6 +452,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::prefix('transfer-orders')->name('transfer-orders/')->group(static function() {
             Route::get('/',                                             'TransferOrdersController@index')->name('index');
             Route::get('/create',                                       'TransferOrdersController@create')->name('create');
+            Route::get('/{applicant_id}/create',                                       'TransferOrdersController@create')->name('create');
             Route::post('/',                                            'TransferOrdersController@store')->name('store');
             Route::get('/{transferOrder}/edit',                         'TransferOrdersController@edit')->name('edit');
             Route::post('/bulk-destroy',                                'TransferOrdersController@bulkDestroy')->name('bulk-destroy');

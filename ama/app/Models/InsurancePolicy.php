@@ -16,6 +16,7 @@ class InsurancePolicy extends Model
         'applicant_id',
         'insurance_entity_id',
         'construction_entity_id',
+        'culminado',
     
     ];
     
@@ -24,17 +25,33 @@ class InsurancePolicy extends Model
         'fecha_vigencia',
         'fecha_vencimiento',
         'fecha_desembolso',
+       
         'created_at',
         'updated_at',
     
     ];
-    
+    protected $with = ['insuranceEntity','construction'];
     protected $appends = ['resource_url'];
 
     /* ************************ ACCESSOR ************************* */
-
-    public function getResourceUrlAttribute()
+    public function insuranceEntity()
     {
+        /*return $this->belongsTo(City::class, 'city_id', 'id')->withDefault([
+            'name' => '',
+        ]);;*/
+        return $this->belongsTo('App\Models\InsuranceEntity');
+    }
+    public function construction()
+    {
+        return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity_id')->withDefault([
+            'name' => '',
+        ]);
+    }
+
+    public function getResourceUrlAttribute() {
         return url('/admin/insurance-policies/'.$this->getKey());
     }
+
+
+
 }

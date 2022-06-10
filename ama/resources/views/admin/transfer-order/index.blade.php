@@ -87,16 +87,16 @@
                                         <td>@{{ item.nro_solicitud }}</td>
                                         <td>@{{ item.fecha_ot | date }}</td>
                                         <td>@{{ item.importe }}</td>
-                                        <td>@{{ item.type_order_id }}</td>
-                                        <td>@{{ item.construction_entity_id }}</td>
-                                        <td>@{{ item.applicant_id }}</td>
-                                        <td>@{{ item.financial_entity_id }}</td>
+                                        <td>@{{ item.typeorder.title }}</td>
+                                        <td>@{{ item.construction.name }}</td>
+                                        <td>@{{ item.applicant.names}} @{{item.applicant.last_names }}</td>
+                                        <td>@{{ item.financial.name }}</td>
                                         
                                         <td>
                                             <div class="row no-gutters">
-{{--                                                 <div class="col-auto">
-                                                    <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
-                                                </div> --}}
+                                                 <div class="col-auto">
+                                                    <a class="btn btn-sm btn-success" :href="item.resource_url + '/../'+item.applicant_id+'/create'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                </div>
                                                 <div class="col-auto">
                                                     <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/ordentransferencia'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-file-text"></i></a>
                                                 </div>

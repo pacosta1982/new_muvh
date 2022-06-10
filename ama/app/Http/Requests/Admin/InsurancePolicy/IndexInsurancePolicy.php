@@ -25,7 +25,7 @@ class IndexInsurancePolicy extends FormRequest
     public function rules(): array
     {
         return [
-            'orderBy' => 'in:id,nro_poliza,concepto,fecha_vigencia,fecha_vencimiento,fecha_desembolso,importe,applicant_id,insurance_entity_id,construction_entity_id|nullable',
+            'orderBy' => 'in:id,nro_poliza,concepto,fecha_vigencia,fecha_vencimiento,fecha_desembolso,importe,applicant_id,insurance_entity_id,construction_entity_id,culminado|nullable',
             'orderDirection' => 'in:asc,desc|nullable',
             'search' => 'string|nullable',
             'page' => 'integer|nullable',

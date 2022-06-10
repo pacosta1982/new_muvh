@@ -2,6 +2,7 @@ import AppForm from '../app-components/Form/AppForm';
 
 Vue.component('transfer-order-form', {
     mixins: [AppForm],
+    props: ['governmentid'],
     data: function() {
         return {
             form: {
@@ -32,6 +33,13 @@ Vue.component('transfer-order-form', {
             polizalists:[],
         }
     },
+    created () {
+        //console.log(this.governmentid);
+        if(this.governmentid>0){
+            this.form.government_id=this.governmentid
+            this.findApplicant()
+        }
+    },
     methods: {
         executeLoader(selectID){
             //console.log(selectID.id);
@@ -51,7 +59,7 @@ Vue.component('transfer-order-form', {
                   
             }else{
 
-                axios.get('/admin/transfer-orders/'+this.form.government_id.trim()+'/findApplicant').then(
+                axios.get('/admin/transfer-orders/'+this.form.government_id+'/findApplicant').then(
                     (response) => {
                         if(response.data.cod==0){
                             this.$notify({ group: 'auth', 

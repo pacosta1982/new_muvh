@@ -11,6 +11,7 @@
         <insurance-policy-form
             :action="'{{ url('admin/insurance-policies') }}'"
             :government_id="{{$applicant[0]->government_id}}"
+            :insuranceentity="{{$InsuranceEntity->toJson()}}"
             v-cloak
             inline-template>
 
@@ -25,7 +26,7 @@
                 </div>
                                 
                 <div class="card-footer">
-                    <button type="submit" class="btn btn-primary" :disabled="submiting">
+                    <button id="btn-guardar" type="submit" class="btn btn-primary" :disabled="submiting">
                         <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                         {{ trans('brackets/admin-ui::admin.btn.save') }}
                     </button>
