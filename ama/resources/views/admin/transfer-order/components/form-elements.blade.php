@@ -1,13 +1,32 @@
+<h3>Datos para Orden de Transferencia</h3>
+<div class="row">
+   <div class="col-sm-6">
+<div class="form-group" :class="{'has-danger': errors.has('government_id'), 'has-success': fields.government_id && fields.government_id.valid }">
+    <label for="government_id" class="col-form-label " :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.applicant.columns.government_id') }}</label>
+        <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-4'">
+            <div class="input-group-append">
+                <input type="text" required v-model="form.government_id" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="{{ trans('admin.applicant.columns.government_id') }}">
+                <div class="input-group-append">
+                    <button @click="findApplicant" class="btn btn-info" type="button"><i class="fa fa-search"></i></button>
+                </div>
+                <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
+            </div>
+        </div>
+</div>
 
-     <div class="row">
-        <div class="col-sm-6">
-            <h3>Datos para Orden de Transferencia</h3>
+<div class="form-group">
+<div :class="isFormLocalized ? 'col-md-4' : 'col-sm-8'">
+        <label for="name" class="col-form-label" > Nombre Completo</label>
+        <input type="text" readonly v-model="form.name" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.name && fields.name.valid}" id="name" name="name" placeholder="{{ trans('admin.applicant.columns.names') }}">
+
+</div>
+</div>
+<div v-if="polizalists.length == 2"> 
      <div class="form-group" :class="{'has-danger': errors.has('type_order_id'), 'has-success': fields.type_order_id && fields.type_order_id.valid }">
             <label for="type_order_id" class="col-form-label " :class="isFormLocalized ? 'col-md-4' : 'col-md-3'">{{ trans('admin.transfer-order.columns.type_order_id') }}</label>
                 <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
                     <multiselect
                         v-model="form.type_order_id"
-                      
                         :options="{{$typeOrders->toJson()}}"
                         :multiple="false"
                         track-by="id"
@@ -30,26 +49,6 @@
                 <div v-if="errors.has('nro_solicitud')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('nro_solicitud') }}</div>
             </div>
         </div>
-        <div class="form-group" :class="{'has-danger': errors.has('government_id'), 'has-success': fields.government_id && fields.government_id.valid }">
-            <label for="government_id" class="col-form-label " :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.applicant.columns.government_id') }}</label>
-                <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-4'">
-                    <div class="input-group-append">
-                        <input type="text" required v-model="form.government_id" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.government_id && fields.government_id.valid}" id="government_id" name="government_id" placeholder="{{ trans('admin.applicant.columns.government_id') }}">
-                        <div class="input-group-append">
-                            <button @click="findApplicant" class="btn btn-info" type="button"><i class="fa fa-search"></i></button>
-                        </div>
-                        <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
-                    </div>
-                </div>
-        </div>
-
-    <div class="form-group">
-        <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-4'">
-                <label for="name" class="col-form-label" > Nombre Completo</label>
-                <input type="text" v-model="form.name" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('government_id'), 'form-control-success': fields.name && fields.name.valid}" id="name" name="name" placeholder="{{ trans('admin.applicant.columns.names') }}">
- 
-        </div>
-     </div>
     
 
 
@@ -103,65 +102,46 @@
         </div>
     </div>
     </div>
-        <div class="col-sm-5">
-            <h3>Datos para poliza</h3>
-            <div class="form-group" :class="{'has-danger': errors.has('type_order_id'), 'has-success': fields.type_order_id && fields.type_order_id.valid }">
-                <label for="type_order_id" class="col-form-label " :class="isFormLocalized ? 'col-md-4' : 'col-md-3'">Aseguradoras:</label>
-                    <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-                        <multiselect
-                            v-model="form.type_order_id"
-                          
-                            :options="{{$InsuranceEntities->toJson()}}"
-                            :multiple="false"
-                            track-by="id"
-                            label="title"
-                            :taggable="true"
-                            tag-placeholder=""
-                            placeholder="{{ trans('admin.applicant.actions.search')  }}"
-                            @input="executeLoader">
-                        </multiselect>
-                    <div v-if="errors.has('type_order_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('type_order_id') }}</div>
-                </div>
+    </div>
+        <div class="col-sm-6">
+           
+            <div v-if="polizalists.length != 0"> 
+            <h3>Datos de poliza</h3>
+            
+            <div v-if="polizalists.length < 2"> 
+                <h4>Se debe crear dos polizas antes de generar la orden</h4>
+
+                <a v-if="form.government_id" class="btn btn-primary btn-spinner btn-sm pull-left m-b-0" :href="'/admin/insurance-policies/'+form.applicant_id+'/createOrdenTra'" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.insurance-policy.actions.create') }}</a>
             </div>
-
-
-            <div class="form-group" :class="{'has-danger': errors.has('nro_poliza'), 'has-success': fields.nro_poliza && fields.nro_poliza.valid }">
-                <label for="nro_poliza" class="col-form-label " :class="isFormLocalized ? 'col-md-4' : 'col-md-3'">N° Póliza</label>
-                    <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-                    <input type="text" v-model="form.nro_poliza" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('nro_poliza'), 'form-control-success': fields.nro_poliza && fields.nro_poliza.valid}" id="nro_poliza" name="nro_poliza" >
-
-                    <div v-if="errors.has('nro_poliza')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('nro_poliza') }}</div>
-                </div>
-            </div>
-            <div class="form-group" :class="{'has-danger': errors.has('nro_poliza'), 'has-success': fields.nro_poliza && fields.nro_poliza.valid }">
-                <label for="nro_poliza" class="col-form-label " :class="isFormLocalized ? 'col-md-4' : 'col-md-3'">N° Póliza</label>
-                    <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-                    <select class="form-control" name="" id="">
-                        <option value="100">ANTICIPO FINANCIERO</option>
-                        <option value="10">FIEL CUMPLIMIENTO</option>
-                    </select>
-
-                    <div v-if="errors.has('nro_poliza')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('nro_poliza') }}</div>
-                </div>
-            </div>
-            <div class="form-group" :class="{'has-danger': errors.has('nro_poliza'), 'has-success': fields.nro_poliza && fields.nro_poliza.valid }">
-                <label for="nro_poliza" class="col-form-label " :class="isFormLocalized ? 'col-md-4' : 'col-md-3'">Fecha Inicio</label>
-                    <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-                    <input type="text" v-model="form.nro_poliza" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('nro_poliza'), 'form-control-success': fields.nro_poliza && fields.nro_poliza.valid}" id="nro_poliza" name="nro_poliza" >
-
-                    <div v-if="errors.has('nro_poliza')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('nro_poliza') }}</div>
-                </div>
-            </div>
-            <div class="form-group" :class="{'has-danger': errors.has('nro_poliza'), 'has-success': fields.nro_poliza && fields.nro_poliza.valid }">
-                <label for="nro_poliza" class="col-form-label " :class="isFormLocalized ? 'col-md-4' : 'col-md-3'">Fecha Vencimiento</label>
-                    <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-                    <input type="text" v-model="form.nro_poliza" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('nro_poliza'), 'form-control-success': fields.nro_poliza && fields.nro_poliza.valid}" id="nro_poliza" name="nro_poliza" >
-
-                    <div v-if="errors.has('nro_poliza')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('nro_poliza') }}</div>
-                </div>
-            </div>
+            <div v-if="polizalists.length >0"> 
+            <table class="table table-hover table-listing">
+                <thead>
+                <tr>
+                    <th>Nro de Poliza</th>
+                    <th>Concepto</th>
+                    <th>Importe</th>
+                    <th>Fecha vigencia</th>
+                    <th>Fecha vencimiento</th>
+                    <th>Fecha Desembolso</th>
+                </tr>
+            </thead>
+                <tbody>
+                    <tr v-for="(polizalist, key) in polizalists">
+                        <td>@{{ polizalist.nro_poliza }}</td>
+                        <td>@{{ polizalist.concepto }}</td>
+                        <td>@{{ polizalist.importe  }}</td>
+                        <td>@{{ polizalist.fecha_vigencia | formatDate }}</td>
+                        <td>@{{ polizalist.fecha_vencimiento | formatDate }}</td>
+                        <td>@{{ polizalist.fecha_desembolso | formatDate }}</td>
+                       
+                    </tr>
+                </tbody>
+            </table>
 
         </div>
+        </div>
+
+
     </div>
 
 

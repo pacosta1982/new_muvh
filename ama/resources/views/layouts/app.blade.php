@@ -80,5 +80,6 @@
             @yield('content')
         </main>
     </div>
+    <notifications position="top center" group="auth"/>
 </body>
 </html>

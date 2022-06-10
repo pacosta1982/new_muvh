@@ -2,6 +2,7 @@ import AppForm from '../app-components/Form/AppForm';
 
 Vue.component('transfer-order-form', {
     mixins: [AppForm],
+    props: ['governmentid'],
     data: function() {
         return {
             form: {
@@ -17,6 +18,10 @@ Vue.component('transfer-order-form', {
                 government_id:  '' ,
                 name:  '' ,
                 last_name:  '' ,
+                nro_poliza:'',
+                aseguradoras:'',
+                concepto:''
+               
             }, 
             datePickerConfig: {
                 dateFormat: 'Y-m-d',    
@@ -25,6 +30,14 @@ Vue.component('transfer-order-form', {
                 altFormat: 'd-m-Y',
                 locale: 'es.js',
             },
+            polizalists:[],
+        }
+    },
+    created () {
+        //console.log(this.governmentid);
+        if(this.governmentid>0){
+            this.form.government_id=this.governmentid
+            this.findApplicant()
         }
     },
     methods: {
@@ -33,7 +46,7 @@ Vue.component('transfer-order-form', {
             if(selectID.id==1){
                 this.form.importe='28.000.000';
             }else{
-                this.form.importe='3.500.000';
+                this.form.importe='7.000.000';
             }
         },
 
@@ -46,7 +59,7 @@ Vue.component('transfer-order-form', {
                   
             }else{
 
-                axios.get('/admin/transfer-orders/'+this.form.government_id.trim()+'/findApplicant').then(
+                axios.get('/admin/transfer-orders/'+this.form.government_id+'/findApplicant').then(
                     (response) => {
                         if(response.data.cod==0){
                             this.$notify({ group: 'auth', 
@@ -68,6 +81,7 @@ Vue.component('transfer-order-form', {
                             this.form.construction_entity_name=response.data.data.construction.name
                             this.form.financial_entity_name=response.data.data.financial.name
                             this.form.applicant_id=response.data.data.id
+                            this.polizalists=response.data.data.insurance_policies
                         }
                     });
         }
@@ -87,4 +101,10 @@ Vue.component('transfer-order-form', {
                             }
                         },
     },
+});
+import moment from 'moment';
+Vue.filter('formatDate', function(value) {
+  if (value) {
+      return moment(String(value)).format('DD/MM/YYYY')
+  }
 });

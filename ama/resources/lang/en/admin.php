@@ -271,5 +271,29 @@ return [
         ],
     ],
 
+    'insurance-policy' => [
+        'title' => 'Insurance Policies',
+
+        'actions' => [
+            'index' => 'Insurance Policies',
+            'create' => 'New Insurance Policy',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'nro_poliza' => 'Nro poliza',
+            'concepto' => 'Concepto',
+            'fecha_vigencia' => 'Fecha vigencia',
+            'fecha_vencimiento' => 'Fecha vencimiento',
+            'fecha_desembolso' => 'Fecha desembolso',
+            'importe' => 'Importe',
+            'applicant_id' => 'Applicant',
+            'insurance_entity_id' => 'Insurance entity',
+            'construction_entity_id' => 'Construction entity',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

@@ -452,6 +452,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::prefix('transfer-orders')->name('transfer-orders/')->group(static function() {
             Route::get('/',                                             'TransferOrdersController@index')->name('index');
             Route::get('/create',                                       'TransferOrdersController@create')->name('create');
+            Route::get('/{applicant_id}/create',                                       'TransferOrdersController@create')->name('create');
             Route::post('/',                                            'TransferOrdersController@store')->name('store');
             Route::get('/{transferOrder}/edit',                         'TransferOrdersController@edit')->name('edit');
             Route::post('/bulk-destroy',                                'TransferOrdersController@bulkDestroy')->name('bulk-destroy');
@@ -474,6 +475,22 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'InsuranceEntitiesController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{insuranceEntity}',                           'InsuranceEntitiesController@update')->name('update');
             Route::delete('/{insuranceEntity}',                         'InsuranceEntitiesController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('insurance-policies')->name('insurance-policies/')->group(static function() {
+            Route::get('/',                                             'InsurancePoliciesController@index')->name('index');
+            Route::get('{applicant_id}/createOrdenTra',                 'InsurancePoliciesController@createOrdenTra')->name('createOrdenTra');
+            Route::get('/create',                                       'InsurancePoliciesController@create')->name('create');
+            Route::post('/',                                            'InsurancePoliciesController@store')->name('store');
+            Route::get('/{insurancePolicy}/edit',                       'InsurancePoliciesController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'InsurancePoliciesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{insurancePolicy}',                           'InsurancePoliciesController@update')->name('update');
+            Route::delete('/{insurancePolicy}',                         'InsurancePoliciesController@destroy')->name('destroy');
         });
     });
 });

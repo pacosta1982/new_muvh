@@ -255,3 +255,21 @@ $factory->define(App\Models\InsuranceEntity::class, static function (Faker\Gener
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\InsurancePolicy::class, static function (Faker\Generator $faker) {
+    return [
+        'nro_poliza' => $faker->sentence,
+        'concepto' => $faker->sentence,
+        'fecha_vigencia' => $faker->date(),
+        'fecha_vencimiento' => $faker->date(),
+        'fecha_desembolso' => $faker->date(),
+        'importe' => $faker->sentence,
+        'applicant_id' => $faker->sentence,
+        'insurance_entity_id' => $faker->sentence,
+        'construction_entity_id' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});

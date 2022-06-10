@@ -756,8 +756,6 @@ class ApplicantsController extends Controller
         }
 
         if ($request->ajax()) {
-           
-                return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'Respuestas actualizadas']];
        
             return ['redirect' => url('admin/applicants/' . $applicant->id . '/edit#benficiarios'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
@@ -1527,7 +1525,7 @@ class ApplicantsController extends Controller
             
             
             
-            
+          
             try{
                 if($app->statuses->status->id==1){
                     $contador=$contador + 1;
@@ -1535,6 +1533,7 @@ class ApplicantsController extends Controller
                     $id=$app->statuses->status->id;
                 }
             }catch(\Throwable $th){
+                Log::info('Info log test applicants-id '. $app->id);
                 $applicantError=$app->id;
                 Log::info('Info log test applicants-id '. $app->id);
                  $para  = 'fcardozob@gmail.com';
