@@ -21,7 +21,7 @@ Vue.component('transfer-order-form', {
                 nro_poliza:'',
                 aseguradoras:'',
                 concepto:''
-               
+                
             }, 
             datePickerConfig: {
                 dateFormat: 'Y-m-d',    
@@ -31,6 +31,7 @@ Vue.component('transfer-order-form', {
                 locale: 'es.js',
             },
             polizalists:[],
+            newpoliza:false
         }
     },
     created () {
@@ -82,6 +83,9 @@ Vue.component('transfer-order-form', {
                             this.form.financial_entity_name=response.data.data.financial.name
                             this.form.applicant_id=response.data.data.id
                             this.polizalists=response.data.data.insurance_policies
+                            if(response.data.data.insurance_policies.length==0 ||response.data.data.insurance_policies.length==1||response.data.data.insurance_policies.length==2){
+                                this.newpoliza=true
+                            }
                         }
                     });
         }

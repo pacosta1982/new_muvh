@@ -150418,7 +150418,8 @@ Vue.component('transfer-order-form', {
         altFormat: 'd-m-Y',
         locale: 'es.js'
       },
-      polizalists: []
+      polizalists: [],
+      newpoliza: false
     };
   },
   created: function created() {
@@ -150474,6 +150475,10 @@ Vue.component('transfer-order-form', {
             _this.form.financial_entity_name = response.data.data.financial.name;
             _this.form.applicant_id = response.data.data.id;
             _this.polizalists = response.data.data.insurance_policies;
+
+            if (response.data.data.insurance_policies.length == 0 || response.data.data.insurance_policies.length == 1 || response.data.data.insurance_policies.length == 2) {
+              _this.newpoliza = true;
+            }
           }
         });
       }

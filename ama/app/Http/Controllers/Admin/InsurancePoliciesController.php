@@ -121,10 +121,10 @@ class InsurancePoliciesController extends Controller
         $insurancePolicy = InsurancePolicy::create($sanitized);
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/transfer-orders/'.$request->applicant_id.'/create'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/transfer-orders/'.$request->applicant_id.'/createwithpoliza'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/transfer-orders/'.$request->applicant_id.'/create');
+        return redirect('admin/transfer-orders/'.$request->applicant_id.'/createwithpoliza');
     }
 
     /**

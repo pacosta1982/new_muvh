@@ -83,17 +83,34 @@ class TransferOrdersController extends Controller
      */
     public function create($applicantID=0)
     {           
-        $TransferOrder='0';
-        if($applicantID!=0){
-            $TransferOrder= TransferOrder::where('applicant_id',$applicantID)->get();
-        }
-
+      
         $InsuranceEntities= InsuranceEntity::all();
         $typeOrders=TypeOrder::all();
         return view('admin.transfer-order.create', [
             'typeOrders'=>$typeOrders,
             'InsuranceEntities'=>$InsuranceEntities,
+       
+
+        ]);
+    }
+    public function createwithpoliza($applicantID=0)
+    {           
+        $TransferOrder='0';
+        $app='0';
+        if($applicantID!=0){
+            $TransferOrder= TransferOrder::where('applicant_id',$applicantID)->get();
+        }
+       
+        $app=Applicant::where('id',$applicantID)->get();
+     
+       // return $app;
+        $InsuranceEntities= InsuranceEntity::all();
+        $typeOrders=TypeOrder::all();
+        return view('admin.transfer-order.createwithpoliza', [
+            'typeOrders'=>$typeOrders,
+            'InsuranceEntities'=>$InsuranceEntities,
             'TransferOrder'=>$TransferOrder,
+            'app'=>$app
 
         ]);
     }

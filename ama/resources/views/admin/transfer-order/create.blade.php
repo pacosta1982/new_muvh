@@ -10,11 +10,9 @@
         
         <transfer-order-form
             :action="'{{ url('admin/transfer-orders') }}'"
-            @if($TransferOrder)
-            :governmentid="{{$TransferOrder[0]->applicant->government_id}}"
-            @else
+         
             :governmentid="0"
-            @endif
+      
             
             v-cloak
             inline-template>

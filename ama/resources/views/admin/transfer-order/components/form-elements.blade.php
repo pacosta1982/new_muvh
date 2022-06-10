@@ -105,13 +105,13 @@
     </div>
         <div class="col-sm-6">
            
-            <div v-if="polizalists.length != 0"> 
+        
             <h3>Datos de poliza</h3>
             
             <div v-if="polizalists.length < 2"> 
                 <h4>Se debe crear dos polizas antes de generar la orden</h4>
 
-                <a v-if="form.government_id" class="btn btn-primary btn-spinner btn-sm pull-left m-b-0" :href="'/admin/insurance-policies/'+form.applicant_id+'/createOrdenTra'" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.insurance-policy.actions.create') }}</a>
+                <a v-if="newpoliza" class="btn btn-primary btn-spinner btn-sm pull-left m-b-0" :href="'/admin/insurance-policies/'+form.applicant_id+'/createOrdenTra'" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.insurance-policy.actions.create') }}</a>
             </div>
             <div v-if="polizalists.length >0"> 
             <table class="table table-hover table-listing">
@@ -139,7 +139,7 @@
             </table>
 
         </div>
-        </div>
+     
 
 
     </div>
