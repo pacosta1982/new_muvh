@@ -273,3 +273,16 @@ $factory->define(App\Models\InsurancePolicy::class, static function (Faker\Gener
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\ConstructionEntity::class, static function (Faker\Generator $faker) {
+    return [
+        'name' => $faker->firstName,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        'bank_name' => $faker->sentence,
+        'cta_cte' => $faker->sentence,
+        'const_ruc' => $faker->sentence,
+        
+        
+    ];
+});

@@ -8,22 +8,26 @@ class ConstructionEntity extends Model
 {
     protected $fillable = [
         'name',
+        'bank_name',
+        'cta_cte',
+        'const_ruc',
+    
     ];
-
+    
+    
     protected $dates = [
         'created_at',
         'updated_at',
-
+    
     ];
+    
+    protected $appends = ['resource_url'];
 
+    /* ************************ ACCESSOR ************************* */
     public function adminUsers()
     {
         return $this->hasMany('App\Models\AdminUser', 'construction_entity');
     }
-
-    protected $appends = ['resource_url'];
-
-    /* ************************ ACCESSOR ************************* */
 
     public function getResourceUrlAttribute()
     {

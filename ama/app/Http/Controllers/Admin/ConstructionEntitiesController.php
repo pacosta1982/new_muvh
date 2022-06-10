@@ -37,10 +37,10 @@ class ConstructionEntitiesController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'name'],
+            ['id', 'name', 'bank_name', 'cta_cte', 'const_ruc'],
 
             // set columns to searchIn
-            ['id', 'name']
+            ['id', 'name', 'bank_name', 'cta_cte', 'const_ruc']
         );
 
         if ($request->ajax()) {
@@ -63,7 +63,7 @@ class ConstructionEntitiesController extends Controller
      */
     public function create()
     {
-       // $this->authorize('admin.construction-entity.create');
+        $this->authorize('admin.construction-entity.create');
 
         return view('admin.construction-entity.create');
     }
@@ -112,7 +112,7 @@ class ConstructionEntitiesController extends Controller
      */
     public function edit(ConstructionEntity $constructionEntity)
     {
-        //$this->authorize('admin.construction-entity.edit', $constructionEntity);
+        $this->authorize('admin.construction-entity.edit', $constructionEntity);
 
 
         return view('admin.construction-entity.edit', [

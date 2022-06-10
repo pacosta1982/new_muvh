@@ -495,3 +495,18 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         });
     });
 });
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('construction-entities')->name('construction-entities/')->group(static function() {
+            Route::get('/',                                             'ConstructionEntitiesController@index')->name('index');
+            Route::get('/create',                                       'ConstructionEntitiesController@create')->name('create');
+            Route::post('/',                                            'ConstructionEntitiesController@store')->name('store');
+            Route::get('/{constructionEntity}/edit',                    'ConstructionEntitiesController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'ConstructionEntitiesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{constructionEntity}',                        'ConstructionEntitiesController@update')->name('update');
+            Route::delete('/{constructionEntity}',                      'ConstructionEntitiesController@destroy')->name('destroy');
+        });
+    });
+});

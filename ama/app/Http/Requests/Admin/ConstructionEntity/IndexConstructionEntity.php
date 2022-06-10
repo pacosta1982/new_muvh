@@ -14,8 +14,7 @@ class IndexConstructionEntity extends FormRequest
      */
     public function authorize(): bool
     {
-        //return Gate::allows('admin.construction-entity.index');
-        return true;
+        return Gate::allows('admin.construction-entity.index');
     }
 
     /**
@@ -26,7 +25,7 @@ class IndexConstructionEntity extends FormRequest
     public function rules(): array
     {
         return [
-            'orderBy' => 'in:id,name|nullable',
+            'orderBy' => 'in:id,name,bank_name,cta_cte,const_ruc|nullable',
             'orderDirection' => 'in:asc,desc|nullable',
             'search' => 'string|nullable',
             'page' => 'integer|nullable',

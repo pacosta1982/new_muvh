@@ -6,6 +6,9 @@ Vue.component('construction-entity-form', {
         return {
             form: {
                 name:  '' ,
+                bank_name:  '' ,
+                cta_cte:  '' ,
+                const_ruc:  '' ,
                 
             }
         }

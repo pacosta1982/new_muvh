@@ -15,8 +15,7 @@ class UpdateConstructionEntity extends FormRequest
      */
     public function authorize(): bool
     {
-        //return Gate::allows('admin.construction-entity.edit', $this->constructionEntity);
-        return true;
+        return Gate::allows('admin.construction-entity.edit', $this->constructionEntity);
     }
 
     /**
@@ -28,6 +27,9 @@ class UpdateConstructionEntity extends FormRequest
     {
         return [
             'name' => ['nullable', 'string'],
+            'bank_name' => ['nullable', 'string'],
+            'cta_cte' => ['nullable', 'string'],
+            'const_ruc' => ['nullable', 'string'],
             
         ];
     }

@@ -73,7 +73,7 @@ Vue.component('insurance-policy-form', {
                         //concepto.push(selectID.text);
                     }else{
                         this.form.importe='';
-                        this.form.importe='7.000.000';
+                        this.form.importe='3.500.000';
                         //concepto.push(selectID.text);
                     }
                    // this.form.concepto = concepto;
