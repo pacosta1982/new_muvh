@@ -63,7 +63,7 @@ class TypeOrdersController extends Controller
      */
     public function create()
     {
-        $this->authorize('admin.type-order.create');
+        //$this->authorize('admin.type-order.create');
 
         return view('admin.type-order.create');
     }

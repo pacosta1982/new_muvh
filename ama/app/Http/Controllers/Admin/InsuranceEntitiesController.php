@@ -63,7 +63,7 @@ class InsuranceEntitiesController extends Controller
      */
     public function create()
     {
-        $this->authorize('admin.insurance-entity.create');
+        //$this->authorize('admin.insurance-entity.create');
 
         return view('admin.insurance-entity.create');
     }

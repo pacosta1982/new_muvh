@@ -71,7 +71,7 @@ class InsurancePoliciesController extends Controller
      */
     public function create()
     {
-        $this->authorize('admin.insurance-policy.create');
+        //$this->authorize('admin.insurance-policy.create');
 
         return view('admin.insurance-policy.create');
     }
