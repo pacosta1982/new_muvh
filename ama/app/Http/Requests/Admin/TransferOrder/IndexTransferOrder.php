@@ -14,7 +14,8 @@ class IndexTransferOrder extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.transfer-order.index');
+        //return Gate::allows('admin.transfer-order.index');
+        return true;
     }
 
     /**

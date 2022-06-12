@@ -510,3 +510,18 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         });
     });
 });
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('financial-entities')->name('financial-entities/')->group(static function() {
+            Route::get('/',                                             'FinancialEntitiesController@index')->name('index');
+            Route::get('/create',                                       'FinancialEntitiesController@create')->name('create');
+            Route::post('/',                                            'FinancialEntitiesController@store')->name('store');
+            Route::get('/{financialEntity}/edit',                       'FinancialEntitiesController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'FinancialEntitiesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{financialEntity}',                           'FinancialEntitiesController@update')->name('update');
+            Route::delete('/{financialEntity}',                         'FinancialEntitiesController@destroy')->name('destroy');
+        });
+    });
+});

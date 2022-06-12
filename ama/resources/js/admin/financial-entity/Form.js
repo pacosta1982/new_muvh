@@ -6,6 +6,10 @@ Vue.component('financial-entity-form', {
         return {
             form: {
                 name:  '' ,
+                bank_name:  '' ,
+                address:  '' ,
+                cta_cte:  '' ,
+                const_ruc:  '' ,
                 
             }
         }

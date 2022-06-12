@@ -314,5 +314,25 @@ return [
         ],
     ],
 
+    'financial-entity' => [
+        'title' => 'Financial Entities',
+
+        'actions' => [
+            'index' => 'Financial Entities',
+            'create' => 'New Financial Entity',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'name' => 'Name',
+            'bank_name' => 'Bank name',
+            'address' => 'Address',
+            'cta_cte' => 'Cta cte',
+            'const_ruc' => 'Const ruc',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

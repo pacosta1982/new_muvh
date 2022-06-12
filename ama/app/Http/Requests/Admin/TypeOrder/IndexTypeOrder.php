@@ -14,7 +14,8 @@ class IndexTypeOrder extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.type-order.index');
+        //return Gate::allows('admin.type-order.index');
+        return true;
     }
 
     /**

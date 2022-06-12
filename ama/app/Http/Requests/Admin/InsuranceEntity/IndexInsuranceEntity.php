@@ -14,7 +14,8 @@ class IndexInsuranceEntity extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.insurance-entity.index');
+        //return Gate::allows('admin.insurance-entity.index');
+        return true;
     }
 
     /**
