@@ -1475,6 +1475,10 @@ class ApplicantsController extends Controller
         $contador23=0;
         $contadorname23='2.3 Pendiente Resolución';
  
+        $id39=39;
+        $contador39=0;
+        $contadorname39='2.4 Resolución de Adjudicación';
+ 
         $id24=24;
         $contador24=0;
         $contadorname24='3.1 A iniciar';
@@ -1658,6 +1662,11 @@ class ApplicantsController extends Controller
                 $contadorname33=$app->statuses->status->name;
                 $id33=$app->statuses->status->id;
             }
+            if($app->statuses->status->id==39){
+                $contador39=$contador39 + 1;
+                $contadorname39=$app->statuses->status->name;
+                $id39=$app->statuses->status->id;
+            }
         
         }
   
@@ -1767,6 +1776,12 @@ class ApplicantsController extends Controller
             'name'=>$contadorname33,
             'cont'=>$contador33,
             'id'=>$id33
+        ];
+        //View::share('site_settings', $dataStatus);
+        $dataStatus[] = [
+            'name'=>$contadorname39,
+            'cont'=>$contador39,
+            'id'=>$id39
         ];
         //View::share('site_settings', $dataStatus);
         //dd($dataStatus);

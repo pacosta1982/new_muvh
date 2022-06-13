@@ -21,6 +21,11 @@
         $totalAdj=$totalAdj+$item['cont'];
     @endphp
 @endif
+@if($item['id']==34 )           
+    @php
+        $totalAdj=$totalAdj+$item['cont'];
+    @endphp
+@endif
 @if($item['id']>28 && $item['id']<33 )           
     @php
         $totalinha=$totalinha+$item['cont'];
@@ -100,7 +105,7 @@
 
            <ul class="list-group">
             @foreach ($dataStatus as $item)
-            @if($item['id']>20 && $item['id']<24 )
+            @if(($item['id']>20 && $item['id']<24) || ($item['id']==39))
                 
             @php
             $id=$item['id'];
@@ -127,7 +132,7 @@
 
            <ul class="list-group">
             @foreach ($dataStatus as $item)
-                @if($item['id']>23 && $item['id']<29 )     
+                @if(($item['id']>23 && $item['id']<29)  )     
                 
                 @php
                 $id=$item['id'];
