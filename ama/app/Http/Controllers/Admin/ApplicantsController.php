@@ -569,7 +569,7 @@ class ApplicantsController extends Controller
         $statuslist = ApplicantStatus::where('applicant_id', '=', $applicant->id)->get();
         //dd(json_encode($statuslist));
         $statu = Status::where('id', '=', $status_id)->pluck('name');
-        $statuName = Status::all();
+        $statuName = Status::orderBy('name', 'asc')->get();
         
         $client = new Client();
         $vinSoli = [];
