@@ -6,7 +6,7 @@
     $totalOtros=0;
 @endphp
 @foreach ($dataStatus as $item)
-@if($item['id']>15 && $item['id']<21 )
+@if($item['id']>15 && $item['id']<21 || $item['id']==40 || $item['id']==41 )
       @php
           $totalInscri=$totalInscri+$item['cont'];
       @endphp
@@ -76,14 +76,14 @@
             <br>
            <ul class="list-group">
             @foreach ($dataStatus as $item)
-            @if($item['id']>15 && $item['id']<21 )
+            @if($item['id']>15 && $item['id']<21 || $item['id']==37 || $item['id']==38 )
                 
             @php
             $id=$item['id'];
         @endphp
            
                <li class="list-group-item d-flex justify-content-between align-items-center">
-                   <a class="nav-link"   
+            <a class="nav-link"     
                    href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
                    {{$item['name']}}
                    <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>

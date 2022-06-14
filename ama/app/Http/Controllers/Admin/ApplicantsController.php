@@ -1457,11 +1457,11 @@ class ApplicantsController extends Controller
 
         $id19=19;
         $contador19=0;
-        $contadorname19='1.3 Corrección de Proyecto CT';
+        $contadorname19='1.3 En Corrección de Pyto CT-ATC';
 
         $id20=20;
         $contador20=0;
-        $contadorname20='1.4 Proyecto Aprobado para Mesa de Entrada';
+        $contadorname20='1.4 Pyto Aprobado para Mesa de Entrada - ATC';
         
         $id21=21;
         $contador21=0;
@@ -1477,7 +1477,7 @@ class ApplicantsController extends Controller
  
         $id39=39;
         $contador39=0;
-        $contadorname39='2.4 Resolución de Adjudicación';
+        $contadorname39='2.4 Res. de Adj. sin Inicio de Obra';
  
         $id24=24;
         $contador24=0;
@@ -1518,6 +1518,14 @@ class ApplicantsController extends Controller
         $id32=32;
         $contador32=0;
         $contadorname32='4.4 Renuncia';
+
+        $id37=37;
+        $contador37=0;
+        $contadorname37='1.1 En revisión Coord. Social';
+        
+        $id38=38;
+        $contador38=0;
+        $contadorname38='1.2 A distribuir a ATC Coord. Técnica';
 
         $id33=0;
         $contador33=0;
@@ -1668,6 +1676,17 @@ class ApplicantsController extends Controller
                 $id39=$app->statuses->status->id;
             }
         
+            if($app->statuses->status->id==37){
+                $contador37=$contador37 + 1;
+                $contadorname37=$app->statuses->status->name;
+                $id37=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==38){
+                $contador38=$contador38 + 1;
+                $contadorname38=$app->statuses->status->name;
+                $id38=$app->statuses->status->id;
+            }
+        
         }
   
         $dataStatus[] = [
@@ -1692,10 +1711,22 @@ class ApplicantsController extends Controller
             'cont'=>$contador15,
             'id'=>$id15
         ];
+        
+                $dataStatus[] = [
+                    'name'=>$contadorname17,
+                    'cont'=>$contador17,
+                    'id'=>$id17
+                ];
+
         $dataStatus[] = [
-            'name'=>$contadorname17,
-            'cont'=>$contador17,
-            'id'=>$id17
+            'name'=>$contadorname37,
+            'cont'=>$contador37,
+            'id'=>$id37
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname38,
+            'cont'=>$contador38,
+            'id'=>$id38
         ];
         $dataStatus[] = [
             'name'=>$contadorname18,
@@ -1783,6 +1814,7 @@ class ApplicantsController extends Controller
             'cont'=>$contador39,
             'id'=>$id39
         ];
+   
         //View::share('site_settings', $dataStatus);
         //dd($dataStatus);
         return view('admin.applicant.dashboard', [
