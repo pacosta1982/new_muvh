@@ -334,5 +334,23 @@ return [
         ],
     ],
 
+    'trust' => [
+        'title' => 'Trusts',
+
+        'actions' => [
+            'index' => 'Trusts',
+            'create' => 'New Trust',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'nro_tr' => 'Nro tr',
+            'fecha_tr' => 'Fecha tr',
+            'construction_entity_id' => 'Construction entity',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

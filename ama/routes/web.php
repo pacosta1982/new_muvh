@@ -525,3 +525,19 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         });
     });
 });
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('trusts')->name('trusts/')->group(static function() {
+            Route::get('/',                                             'TrustsController@index')->name('index');
+            Route::get('/create',                                       'TrustsController@create')->name('create');
+            Route::post('/',                                            'TrustsController@store')->name('store');
+            Route::post('/{trust}/addApplicant',                        'TrustsController@addApplicant')->name('addApplicant');
+            Route::get('/{trust}/edit',                                 'TrustsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'TrustsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{trust}',                                     'TrustsController@update')->name('update');
+            Route::delete('/{trust}',                                   'TrustsController@destroy')->name('destroy');
+        });
+    });
+});

@@ -27,3 +27,4 @@ import './type-order';
 import './transfer-order';
 import './insurance-entity';
 import './insurance-policy';
+import './trust';

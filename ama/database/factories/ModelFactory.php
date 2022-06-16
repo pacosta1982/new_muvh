@@ -300,3 +300,15 @@ $factory->define(App\Models\FinancialEntity::class, static function (Faker\Gener
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\Trust::class, static function (Faker\Generator $faker) {
+    return [
+        'nro_tr' => $faker->sentence,
+        'fecha_tr' => $faker->date(),
+        'construction_entity_id' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});
