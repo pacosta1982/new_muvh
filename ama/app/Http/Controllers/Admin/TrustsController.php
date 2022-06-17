@@ -22,6 +22,7 @@ use Brackets\AdminListing\Facades\AdminListing;
 use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Auth\Access\AuthorizationException;
 use App\Http\Requests\Admin\Trust\BulkDestroyTrust;
+use App\Models\ApplicantsTrust;
 
 class TrustsController extends Controller
 {
@@ -181,37 +182,19 @@ class TrustsController extends Controller
     public function addApplicant(Trust $trust, Request $request)
     {
         $data = $request->all();
-
-        $trust->file_number = $data['file_number'];
-        $trust->resolution_number = $data['resolution_number'];
-        $trust->receiving_file_date = date('Y-m-d');
-        $trust->resolution_date = $data['resolution_date'];
-        $trust->file_date = $data['file_date'];
-       
-        if($applicant->save()){}
-    }
-    public function findApplicant($government_id)
-    {
-        //return $government_id;
-    $data=Applicant::whereNull('applicants.parent_applicant')
-    ->where('government_id', $government_id)
-    ->get();
-    if($data->count()>0){  //si hay datos retorna
-        
-        return [ 
-            'data'=>$data[0],
-            'cod'=>1
-        ];
-    }else{
-        return response()->json([
-            'cod' => 0,
-            'data' => "",
-            
+        return $request;
+        $trustsave = ApplicantsTrust::create([
+            'trust_id' => $request['trust_id'],
+            'applicant_id' => $request['applicant_id']
         ]);
-
+        if($trustsave){
+             if ($request->ajax()) {
+                //return $sanitized;
+                return ['redirect' => url('admin/trusts/'.$request['trust_id'].'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            } 
+        }
     }
-  
-    }
+    
     public function bulkDestroy(BulkDestroyTrust $request) : Response
     {
         DB::transaction(static function () use ($request) {

@@ -148503,6 +148503,64 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/admin/applicants-trust/Form.js":
+/*!*****************************************************!*\
+  !*** ./resources/js/admin/applicants-trust/Form.js ***!
+  \*****************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('applicants-trust-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        applicant_id: '',
+        trust_id: ''
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/applicants-trust/Listing.js":
+/*!********************************************************!*\
+  !*** ./resources/js/admin/applicants-trust/Listing.js ***!
+  \********************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('applicants-trust-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/applicants-trust/index.js":
+/*!******************************************************!*\
+  !*** ./resources/js/admin/applicants-trust/index.js ***!
+  \******************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/applicants-trust/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/applicants-trust/Form.js");
+
+
+
+/***/ }),
+
 /***/ "./resources/js/admin/bootstrap.js":
 /*!*****************************************!*\
   !*** ./resources/js/admin/bootstrap.js ***!
@@ -149245,6 +149303,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _insurance_entity__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./insurance-entity */ "./resources/js/admin/insurance-entity/index.js");
 /* harmony import */ var _insurance_policy__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./insurance-policy */ "./resources/js/admin/insurance-policy/index.js");
 /* harmony import */ var _trust__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./trust */ "./resources/js/admin/trust/index.js");
+/* harmony import */ var _applicants_trust__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./applicants-trust */ "./resources/js/admin/applicants-trust/index.js");
+
 
 
 
@@ -150608,7 +150668,9 @@ Vue.component('trust-form-modal', {
   data: function data() {
     return {
       form: {
-        government_id: ''
+        government_id: '',
+        applicant_id: '',
+        trust_id: ''
       },
       datePickerConfig: {
         dateFormat: 'Y-m-d',
@@ -150640,7 +150702,6 @@ Vue.component('trust-form-modal', {
             });
           } else {
             //console.log('findApplicant '+this.form.government_id)
-            console.log(response.data);
             var lastname;
 
             if (response.data.data.last_names === null) {
@@ -150650,7 +150711,10 @@ Vue.component('trust-form-modal', {
             } //this.listApplicant=response.data.data.names+" "+lastname
 
 
-            _this.listApplicant = response.data.data; //this.form.last_names=response.data.data.last_names
+            console.log(_this.trust);
+            _this.listApplicant = response.data.data;
+            _this.applicant_id = response.data.data.id;
+            _this.trust_id = _this.trust.id; //this.form.last_names=response.data.data.last_names
           }
         });
       }

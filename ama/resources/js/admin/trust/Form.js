@@ -55,6 +55,8 @@ Vue.component('trust-form-modal', {
             form: {
   
                 government_id:'',
+                applicant_id:'',
+                trust_id:'',
                 
             },
             datePickerConfig: {
@@ -86,7 +88,6 @@ methods:{
                         text: 'El numero de cedula ingresado no se ha podido encontrar!!' })
                     }else{
                         //console.log('findApplicant '+this.form.government_id)
-                        console.log(response.data)
                         var lastname;
                         if(response.data.data.last_names===null){
                             lastname='';
@@ -94,7 +95,10 @@ methods:{
                             lastname=response.data.data.last_names;
                         }
                         //this.listApplicant=response.data.data.names+" "+lastname
+                        console.log(this.trust)
                         this.listApplicant=response.data.data
+                        this.applicant_id=response.data.data.id
+                        this.trust_id=this.trust.id
                         //this.form.last_names=response.data.data.last_names
               
                     }

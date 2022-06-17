@@ -28,3 +28,4 @@ import './transfer-order';
 import './insurance-entity';
 import './insurance-policy';
 import './trust';
+import './applicants-trust';

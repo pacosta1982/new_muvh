@@ -352,5 +352,37 @@ return [
         ],
     ],
 
+    'applicant-trust' => [
+        'title' => 'Applicant Trusts',
+
+        'actions' => [
+            'index' => 'Applicant Trusts',
+            'create' => 'New Applicant Trust',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            
+        ],
+    ],
+
+    'applicants-trust' => [
+        'title' => 'Applicants Trusts',
+
+        'actions' => [
+            'index' => 'Applicants Trusts',
+            'create' => 'New Applicants Trust',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'applicant_id' => 'Applicant',
+            'trust_id' => 'Trust',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

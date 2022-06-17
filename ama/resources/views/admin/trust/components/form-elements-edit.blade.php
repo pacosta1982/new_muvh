@@ -12,7 +12,7 @@
         <div class="input-group input-group--custom">
             <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
             <input readonly type="text" v-model="form.date" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('name'), 'form-control-success': fields.name && fields.name.valid}" id="name" name="name" placeholder="">
-            {{-- <datetime  v-model="form.fecha_tr" :config="datePickerConfig" v-validate="'required|date_format:yyyy-MM-dd HH:mm:ss'" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_tr'), 'form-control-success': fields.fecha_tr && fields.fecha_tr.valid}" id="fecha_tr" name="fecha_tr" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime> --}}
+            {{-- <datetime v-model="form.fecha_tr" :config="datePickerConfig" v-validate="'required|date_format:yyyy-MM-dd HH:mm:ss'" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_tr'), 'form-control-success': fields.fecha_tr && fields.fecha_tr.valid}" id="fecha_tr" name="fecha_tr" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime> --}}
         </div>
         <div v-if="errors.has('fecha_tr')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('fecha_tr') }}</div>
     </div>

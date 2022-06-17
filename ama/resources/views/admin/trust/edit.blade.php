@@ -58,12 +58,12 @@
           </button>
         </div>
         <trust-form-modal
-        :action="'{{ url('admin/trust/'.$trust->id.'/addApplicant') }}'"
+        :action="'{{ url('admin/applicants-trusts/store') }}'"
         :data="{{ $trust->toJson() }}"
         :trust="{{$trust}}"
         v-cloak
         inline-template>
-        <form class="form-horizontal form-create" method="post"  action='../'+$trust+'/assig-coop'>
+        <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
             <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
                 <div class="modal-body">                 
                     <div class="row">
@@ -78,19 +78,20 @@
                                         <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
                                     </div>
                                 </div>
-                       
+                                
+                            </div>
+                            <div v-if="listApplicant">
+                                <h3>Nombres: @{{listApplicant.names}} @{{listApplicant.last_names}}</h3>
+                                <h3>Ci.Nro: @{{listApplicant.government_id}} </h3>
+                            </div>
+                            
                         </div>
-                       <div v-if="listApplicant">
-                           <h3>Nombres: @{{listApplicant.names}} @{{listApplicant.last_names}}</h3>
-                           <h3>Ci.Nro: @{{listApplicant.government_id}} </h3>
-                        </div>
-            
                     </div>
-                </div>
-        
+                    <input type="hidden" v-model="trust_id" id="trust_id" name="trust_id" >
+                    <input type="hidden" v-model="applicant_id" id="applicant_id" name="applicant_id" >
                 <div class="modal-footer">
                     <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
+                    <button v-if="listApplicant.id" id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
                 </div>
         </form>
         </trust-form-modal>
