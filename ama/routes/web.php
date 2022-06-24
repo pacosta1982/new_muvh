@@ -533,8 +533,9 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/',                                             'TrustsController@index')->name('index');
             Route::get('/create',                                       'TrustsController@create')->name('create');
             Route::post('/',                                            'TrustsController@store')->name('store');
-            Route::post('/{trust}/add-applicant',                       'TrustsController@addApplicant')->name('addApplicant');
+            Route::post('/add-applicant/{trust}',                       'TrustsController@addApplicant')->name('addApplicant');
             Route::get('/{trust}/edit',                                 'TrustsController@edit')->name('edit');
+            Route::get('/find-listado/{trust}',                         'TrustsController@findlistado')->name('findlistado');
             Route::post('/bulk-destroy',                                'TrustsController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{trust}',                                     'TrustsController@update')->name('update');
             Route::delete('/{trust}',                                   'TrustsController@destroy')->name('destroy');

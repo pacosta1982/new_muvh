@@ -20,19 +20,28 @@ Vue.component('trust-form', {
             //noCalendar: true,
             altFormat: 'd-m-Y'
         },
+
+        listado:[],
        
         }
     },
      created () {
-        console.log(moment(String(this.trust.fecha_tr)).format('DD-MM-YYYY'));
-        //new Date(item.admission_data) | dateFormat('DD-MM-YYYY')
-        var dt=moment(String(this.trust.fecha_tr)).format('DD-MM-YYYY');
+    var dt=moment(String(this.trust.fecha_tr)).format('DD-MM-YYYY');
      this.form.name=this.trust.construction.name;
      this.form.date=dt;
-            //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
+
+    this.findlistado()
+           
     },
     methods:{
-        
+        findlistado(){
+            axios.get('/admin/trusts/find-listado/'+this.trust.id).then(
+                (response) => { 
+                    console.log(response.data)
+                    this.listado = response.data;
+
+                });
+        }
     }
     
 });
@@ -69,6 +78,9 @@ Vue.component('trust-form-modal', {
         }
 
         
+    },
+    created:{
+     
     },
 methods:{
     findApplicant(){

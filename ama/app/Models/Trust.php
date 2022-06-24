@@ -13,7 +13,7 @@ class Trust extends Model
     
     ];
     
-    protected $with = ['construction'];
+    protected $with = ['construction','applicant'];
     protected $dates = [
         'fecha_tr',
         'created_at',
@@ -28,6 +28,9 @@ class Trust extends Model
             'name' => '',
         ]);
     }
+
+
+
     /* ************************ ACCESSOR ************************* */
 
     public function getResourceUrlAttribute()
