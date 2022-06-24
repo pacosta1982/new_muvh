@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateTrustsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('trusts', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('nro_tr');
+            $table->date('fecha_tr');
+            $table->unsignedBigInteger('construction_entity_id');
+            $table->foreign('construction_entity_id')->references('id')->on('construction_entities');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('trusts');
+    }
+}

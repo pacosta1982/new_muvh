@@ -525,3 +525,49 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         });
     });
 });
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('trusts')->name('trusts/')->group(static function() {
+            Route::get('/',                                             'TrustsController@index')->name('index');
+            Route::get('/create',                                       'TrustsController@create')->name('create');
+            Route::post('/',                                            'TrustsController@store')->name('store');
+            Route::post('/{trust}/add-applicant',                       'TrustsController@addApplicant')->name('addApplicant');
+            Route::get('/{trust}/edit',                                 'TrustsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'TrustsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{trust}',                                     'TrustsController@update')->name('update');
+            Route::delete('/{trust}',                                   'TrustsController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('applicant-trusts')->name('applicant-trusts/')->group(static function() {
+            Route::get('/',                                             'ApplicantTrustsController@index')->name('index');
+            Route::get('/create',                                       'ApplicantTrustsController@create')->name('create');
+            Route::post('/',                                            'ApplicantTrustsController@store')->name('store');
+            Route::get('/{applicantTrust}/edit',                        'ApplicantTrustsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'ApplicantTrustsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{applicantTrust}',                            'ApplicantTrustsController@update')->name('update');
+            Route::delete('/{applicantTrust}',                          'ApplicantTrustsController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('applicants-trusts')->name('applicants-trusts/')->group(static function() {
+            Route::get('/',                                             'ApplicantsTrustsController@index')->name('index');
+            Route::get('/create',                                       'ApplicantsTrustsController@create')->name('create');
+            Route::post('/',                                            'ApplicantsTrustsController@store')->name('store');
+            Route::get('/{applicantsTrust}/edit',                       'ApplicantsTrustsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'ApplicantsTrustsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{applicantsTrust}',                           'ApplicantsTrustsController@update')->name('update');
+            Route::delete('/{applicantsTrust}',                         'ApplicantsTrustsController@destroy')->name('destroy');
+        });
+    });
+});

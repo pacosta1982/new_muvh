@@ -148503,6 +148503,64 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/admin/applicants-trust/Form.js":
+/*!*****************************************************!*\
+  !*** ./resources/js/admin/applicants-trust/Form.js ***!
+  \*****************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('applicants-trust-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        applicant_id: '',
+        trust_id: ''
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/applicants-trust/Listing.js":
+/*!********************************************************!*\
+  !*** ./resources/js/admin/applicants-trust/Listing.js ***!
+  \********************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('applicants-trust-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/applicants-trust/index.js":
+/*!******************************************************!*\
+  !*** ./resources/js/admin/applicants-trust/index.js ***!
+  \******************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/applicants-trust/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/applicants-trust/Form.js");
+
+
+
+/***/ }),
+
 /***/ "./resources/js/admin/bootstrap.js":
 /*!*****************************************!*\
   !*** ./resources/js/admin/bootstrap.js ***!
@@ -149103,7 +149161,11 @@ Vue.component('financial-entity-form', {
   data: function data() {
     return {
       form: {
-        name: ''
+        name: '',
+        bank_name: '',
+        address: '',
+        cta_cte: '',
+        const_ruc: ''
       }
     };
   }
@@ -149240,6 +149302,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _transfer_order__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./transfer-order */ "./resources/js/admin/transfer-order/index.js");
 /* harmony import */ var _insurance_entity__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./insurance-entity */ "./resources/js/admin/insurance-entity/index.js");
 /* harmony import */ var _insurance_policy__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./insurance-policy */ "./resources/js/admin/insurance-policy/index.js");
+/* harmony import */ var _trust__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./trust */ "./resources/js/admin/trust/index.js");
+/* harmony import */ var _applicants_trust__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./applicants-trust */ "./resources/js/admin/applicants-trust/index.js");
+
+
 
 
 
@@ -150541,6 +150607,167 @@ Vue.component('transfer-order-listing', {
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/transfer-order/Listing.js");
 /* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/transfer-order/Form.js");
+
+
+
+/***/ }),
+
+/***/ "./resources/js/admin/trust/Form.js":
+/*!******************************************!*\
+  !*** ./resources/js/admin/trust/Form.js ***!
+  \******************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
+
+Vue.component('trust-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['trust'],
+  data: function data() {
+    return {
+      form: {
+        nro_tr: '',
+        fecha_tr: '',
+        construction_entity_id: '',
+        construction_entity: '',
+        btnboton: false,
+        name: '',
+        date: ''
+      },
+      datePickerConfig: {
+        dateFormat: 'Y-m-d',
+        //altInput: false, 
+        //noCalendar: true,
+        altFormat: 'd-m-Y'
+      }
+    };
+  },
+  created: function created() {
+    console.log(moment__WEBPACK_IMPORTED_MODULE_1___default()(String(this.trust.fecha_tr)).format('DD-MM-YYYY')); //new Date(item.admission_data) | dateFormat('DD-MM-YYYY')
+
+    var dt = moment__WEBPACK_IMPORTED_MODULE_1___default()(String(this.trust.fecha_tr)).format('DD-MM-YYYY');
+    this.form.name = this.trust.construction.name;
+    this.form.date = dt; //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
+  },
+  methods: {}
+});
+
+Vue.filter('formatDate', function (value) {
+  if (value) {
+    return moment__WEBPACK_IMPORTED_MODULE_1___default()(String(value)).format('MM/DD/YYYY hh:mm');
+  }
+});
+Vue.component('trust-form-modal', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['trust'],
+  data: function data() {
+    return {
+      form: {
+        government_id: '',
+        applicant_id: '',
+        trust_id: ''
+      },
+      datePickerConfig: {
+        dateFormat: 'Y-m-d',
+        //altInput: false, 
+        //noCalendar: true,
+        altFormat: 'd-m-Y'
+      },
+      listApplicant: []
+    };
+  },
+  methods: {
+    findApplicant: function findApplicant() {
+      var _this = this;
+
+      if (this.form.government_id == '') {
+        //console.log('findApplicant ok'+this.form.government_id)
+        this.$notify({
+          group: 'auth',
+          type: 'error',
+          text: 'Debe agregar un numero de Cedula que ya se encuentre en la base de datos de AMA'
+        });
+      } else {
+        axios.get('/admin/transfer-orders/' + this.form.government_id + '/findApplicant').then(function (response) {
+          if (response.data.cod == 0) {
+            _this.$notify({
+              group: 'auth',
+              type: 'warn',
+              text: 'El numero de cedula ingresado no se ha podido encontrar!!'
+            });
+          } else {
+            //console.log('findApplicant '+this.form.government_id)
+            var lastname;
+
+            if (response.data.data.last_names === null) {
+              lastname = '';
+            } else {
+              lastname = response.data.data.last_names;
+            } //this.listApplicant=response.data.data.names+" "+lastname
+
+
+            console.log(_this.trust);
+            _this.listApplicant = response.data.data;
+            _this.applicant_id = response.data.data.id;
+            _this.trust_id = _this.trust.id; //this.form.last_names=response.data.data.last_names
+          }
+        });
+      }
+    },
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-guardar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-guardar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/trust/Listing.js":
+/*!*********************************************!*\
+  !*** ./resources/js/admin/trust/Listing.js ***!
+  \*********************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('trust-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/trust/index.js":
+/*!*******************************************!*\
+  !*** ./resources/js/admin/trust/index.js ***!
+  \*******************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/trust/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/trust/Form.js");
 
 
 
