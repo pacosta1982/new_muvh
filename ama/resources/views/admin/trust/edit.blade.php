@@ -18,7 +18,7 @@
 
 
                     <div class="card-header">
-                        <i class="fa fa-pencil"></i> {{ trans('admin.trust.actions.edit', ['name' => $trust->id]) }}
+                        <i class="fa fa-pencil"></i> Solicitud de Transferencia Aporte 100%
                     </div>
 
                     <div class="card-body">
@@ -40,9 +40,25 @@
 
                     @endif
                 </form>
-
+                
         </trust-form>
-
+        <table class="table table-hover table-listing">
+            <tr>
+              <th>Company</th>
+              <th>Contact</th>
+              <th>Country</th>
+            </tr>
+            <tr>
+              <td>Alfreds Futterkiste</td>
+              <td>Maria Anders</td>
+              <td>Germany</td>
+            </tr>
+            <tr>
+              <td>Centro comercial Moctezuma</td>
+              <td>Francisco Chang</td>
+              <td>Mexico</td>
+            </tr>
+          </table>
         </div>
     
 </div>
@@ -58,12 +74,12 @@
           </button>
         </div>
         <trust-form-modal
-        :action="'{{ url('admin/applicants-trusts/store') }}'"
+        :action="'{{ url('admin/trusts/add-applicant') }}'"
         :data="{{ $trust->toJson() }}"
         :trust="{{$trust}}"
         v-cloak
         inline-template>
-        <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+        <form class="form-horizontal form-create" method="post"  action="/../admin/trusts/add-applicant/{{$trust->id}}" >
             <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
                 <div class="modal-body">                 
                     <div class="row">

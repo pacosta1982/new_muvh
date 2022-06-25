@@ -18,11 +18,17 @@ class ApplicantsTrust extends Model
         'updated_at',
     
     ];
-    
+    protected $with = ['applicant'];
     protected $appends = ['resource_url'];
 
     /* ************************ ACCESSOR ************************* */
-
+    public function applicant()
+    {
+       
+         return $this->belongsTo('App\Models\Applicant', 'applicant_id')->withDefault([
+            'names' => '',
+        ]); 
+    }
     public function getResourceUrlAttribute()
     {
         return url('/admin/applicants-trusts/'.$this->getKey());

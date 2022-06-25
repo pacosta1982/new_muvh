@@ -182,7 +182,7 @@ class TrustsController extends Controller
     public function addApplicant(Trust $trust, Request $request)
     {
         $data = $request->all();
-        return $request;
+        //return $request;
         $trustsave = ApplicantsTrust::create([
             'trust_id' => $request['trust_id'],
             'applicant_id' => $request['applicant_id']
@@ -193,8 +193,32 @@ class TrustsController extends Controller
                 return ['redirect' => url('admin/trusts/'.$request['trust_id'].'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
             } 
         }
+        return redirect('admin/trusts/'.$request['trust_id'].'/edit');
+        //return ['redirect' => url('admin/trusts/'.$request['trust_id'].'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
     }
     
+    public function findlistado($id)
+    {
+        //return $government_id;
+    $data=ApplicantsTrust::where('trust_id', $id)
+    ->get();
+    if($data->count()>0){  //si hay datos retorna
+        
+        return [ 
+            'data'=>$data[0],
+            'cod'=>1
+        ];
+    }else{
+        return response()->json([
+            'cod' => 0,
+            'data' => "",
+            
+        ]);
+
+    }
+  
+    }
+
     public function bulkDestroy(BulkDestroyTrust $request) : Response
     {
         DB::transaction(static function () use ($request) {

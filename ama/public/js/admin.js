@@ -150644,17 +150644,26 @@ Vue.component('trust-form', {
         //altInput: false, 
         //noCalendar: true,
         altFormat: 'd-m-Y'
-      }
+      },
+      listado: []
     };
   },
   created: function created() {
-    console.log(moment__WEBPACK_IMPORTED_MODULE_1___default()(String(this.trust.fecha_tr)).format('DD-MM-YYYY')); //new Date(item.admission_data) | dateFormat('DD-MM-YYYY')
-
     var dt = moment__WEBPACK_IMPORTED_MODULE_1___default()(String(this.trust.fecha_tr)).format('DD-MM-YYYY');
     this.form.name = this.trust.construction.name;
-    this.form.date = dt; //var dt=new Date(this.date_to).dateFormat('DD-MM-YYYY');
+    this.form.date = dt;
+    this.findlistado();
   },
-  methods: {}
+  methods: {
+    findlistado: function findlistado() {
+      var _this = this;
+
+      axios.get('/admin/trusts/find-listado/' + this.trust.id).then(function (response) {
+        console.log(response.data);
+        _this.listado = response.data;
+      });
+    }
+  }
 });
 
 Vue.filter('formatDate', function (value) {
@@ -150681,9 +150690,10 @@ Vue.component('trust-form-modal', {
       listApplicant: []
     };
   },
+  created: {},
   methods: {
     findApplicant: function findApplicant() {
-      var _this = this;
+      var _this2 = this;
 
       if (this.form.government_id == '') {
         //console.log('findApplicant ok'+this.form.government_id)
@@ -150695,7 +150705,7 @@ Vue.component('trust-form-modal', {
       } else {
         axios.get('/admin/transfer-orders/' + this.form.government_id + '/findApplicant').then(function (response) {
           if (response.data.cod == 0) {
-            _this.$notify({
+            _this2.$notify({
               group: 'auth',
               type: 'warn',
               text: 'El numero de cedula ingresado no se ha podido encontrar!!'
@@ -150711,10 +150721,10 @@ Vue.component('trust-form-modal', {
             } //this.listApplicant=response.data.data.names+" "+lastname
 
 
-            console.log(_this.trust);
-            _this.listApplicant = response.data.data;
-            _this.applicant_id = response.data.data.id;
-            _this.trust_id = _this.trust.id; //this.form.last_names=response.data.data.last_names
+            console.log(_this2.trust);
+            _this2.listApplicant = response.data.data;
+            _this2.applicant_id = response.data.data.id;
+            _this2.trust_id = _this2.trust.id; //this.form.last_names=response.data.data.last_names
           }
         });
       }
