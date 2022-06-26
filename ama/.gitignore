@@ -4,7 +4,7 @@
 /storage/*
 /ama/public/*
 /public/media/*
-/public/js/admin.js
+
 composer.lock
 /storage/*.key
 /vendor
