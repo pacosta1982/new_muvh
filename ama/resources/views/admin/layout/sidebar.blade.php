@@ -106,6 +106,7 @@
                 <i class="nav-icon fa fa-money"></i> Financieros
             </a>
             <ul class="nav-dropdown-items">
+                <li class="nav-item"><a class="nav-link" href="{{ url('admin/trusts') }}"><i class="nav-icon icon-diamond"></i> {{ trans('admin.trust.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/type-orders') }}"><i class="nav-icon icon-star"></i> {{ trans('admin.type-order.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/transfer-orders') }}"><i class="nav-icon icon-book-open"></i> {{ trans('admin.transfer-order.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/insurance-entities') }}"><i class="nav-icon icon-graduation"></i> {{ trans('admin.insurance-entity.title') }}</a></li>
@@ -113,7 +114,6 @@
             </ul>
         </li>
 
-           <li class="nav-item"><a class="nav-link" href="{{ url('admin/trusts') }}"><i class="nav-icon icon-diamond"></i> {{ trans('admin.trust.title') }}</a></li>
 
 
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
