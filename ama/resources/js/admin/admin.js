@@ -6,7 +6,7 @@ import VueQuillEditor from 'vue-quill-editor';
 import Notifications from 'vue-notification';
 import Multiselect from 'vue-multiselect';
 import VeeValidate from 'vee-validate';
-import es from 'vue-flatpickr-component/dist/locale/es';
+//import es from 'vue-flatpickr-component/dist/locale/es';
 //import es from 'vee-validate/dist/locale/es'; 
 import 'flatpickr/dist/flatpickr.css';
 import VueCookie from 'vue-cookie';
@@ -35,7 +35,7 @@ Vue.use(Oruga);
 
 Vue.component('multiselect', Multiselect);
 
-Vue.use(VeeValidate, {strict: true, locale: es});
+Vue.use(VeeValidate, {strict: true});
 
 Vue.component('datetime', flatPickr);
 Vue.use(VModal, { dialog: true, dynamic: true, injectModalsContainer: true });

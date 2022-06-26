@@ -6,7 +6,7 @@
       overflow:hidden;padding:10px 5px;word-break:normal;}
     .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:10px;
       font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
-    .tg .tg-x1hj{border-color:inherit;font-size:16px;text-align:left;vertical-align:top;text-align: center}
+    .tg .tg-x1hj{border-color:inherit;font-size:16px;text-align:left;vertical-align:top;text-align:left}
     .tg .tg-9d8n{border-color:inherit;font-size:16px;text-align:center;vertical-align:top}
     .tg .tg-spag{border-color:inherit;font-size:16px;font-weight:bold;text-align:left;vertical-align:top}
     </style>
@@ -62,14 +62,19 @@
         <td class="tg-9d8n"><span style="font-weight:bold">Importe en </span><br><span style="font-weight:bold">Guaranies</span></td>
       </tr>
       <tr>
-        <td class="tg-x1hj" colspan="3">1er. Desembolso 80% del Costo Total del Proyecto<br>
-          <span style="font-weight:bold">Solicitante: </span>{{$transferOrder->applicant->names}}
-          <br>
-          <span style="font-weight:bold">CI. N°</span>{{$transferOrder->applicant->government_id}}
-          <br>
-          <span style="font-weight:bold">Monto:</span>{{$transferOrder->importe}}
+        <td class="tg-x1hj" colspan="3">
+          <p>
+          {{$textConcepto}}
+          </p>
+          <p>
+
+            {{$transferOrder->applicant->names}} &nbsp; &nbsp; &nbsp; <span style="font-weight:bold">CI. N° </span>{{$transferOrder->applicant->government_id}}
+            &nbsp; &nbsp; &nbsp;
+            <span style="font-weight:bold">Monto: </span>{{number_format($transferOrder->importe,0, '.', '.')}}
+          </p>
         </td>
-        <td class="tg-x1hj">{{(float)$transferOrder->importe}}</td>
+        <td class="tg-x1hj">{{number_format($transferOrder->importe,0, '.', '.')}}</td>
+       
       </tr>
       <tr>
         <td class="tg-x1hj"><span style="font-weight:bold">Importe en letras:</span></td>
@@ -77,7 +82,7 @@
           @if($transferOrder->type_order_id==1)
             Guaranies Veintiocho Millones
           @else
-            Guaranies Tres Millones Quiniestos Mil
+            Guaranies {{$mount}}
           @endif
         </td>
       </tr>
@@ -109,7 +114,7 @@
       <tbody>
         <tr>
           <td class="tg2-13pz">Lic. María Gloria Páez<br>Dirección General de la <br>UEP - BID</td>
-          <td class="tg2-13pz">Lic. Arnaldo Andrés Lezcano Silva<br>Dirección General de <br>Administración y Finanzas</td>
+          <td class="tg2-13pz">Lic. Arnaldo Andrés Lezcano<br>Dirección General de <br>Administración y Finanzas</td>
         </tr>
       </tbody>
       </table>

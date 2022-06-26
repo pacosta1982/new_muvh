@@ -11,19 +11,19 @@
     <div :class="isFormLocalized ? 'col-md-4' : 'col-sm-8'">
         <div class="input-group input-group--custom">
             <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
-            <datetime v-model="form.fecha_tr" :config="datePickerConfig" v-validate="'required|date_format:yyyy-MM-dd HH:mm:ss'" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_tr'), 'form-control-success': fields.fecha_tr && fields.fecha_tr.valid}" id="fecha_tr" name="fecha_tr" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
+            <datetime v-model="form.fecha_tr" :config="datePickerConfig" v-validate="'required'" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_tr'), 'form-control-success': fields.fecha_tr && fields.fecha_tr.valid}" id="fecha_tr" name="fecha_tr" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
         </div>
         <div v-if="errors.has('fecha_tr')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('fecha_tr') }}</div>
     </div>
 </div>
 
-<div class="form-group row align-items-center" :class="{'has-danger': errors.has('construction_entity_id'), 'has-success': fields.construction_entity_id && fields.construction_entity_id.valid }">
-    <label for="construction_entity_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.trust.columns.construction_entity_id') }}</label>
+<div class="form-group row align-items-center" :class="{'has-danger': errors.has('financial_entity_id'), 'has-success': fields.financial_entity_id && fields.financial_entity_id.valid }">
+    <label for="financial_entity_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">Cooperativa</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-        {{-- <input type="text" v-model="form.construction_entity_id" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('construction_entity_id'), 'form-control-success': fields.construction_entity_id && fields.construction_entity_id.valid}" id="construction_entity_id" name="construction_entity_id" placeholder="{{ trans('admin.trust.columns.construction_entity_id') }}"> --}}
+        {{-- <input type="text" v-model="form.financial_entity_id" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('financial_entity_id'), 'form-control-success': fields.financial_entity_id && fields.financial_entity_id.valid}" id="financial_entity_id" name="financial_entity_id" placeholder="{{ trans('admin.trust.columns.financial_entity_id') }}"> --}}
         <multiselect
-        v-model="form.construction_entity"
-        :options="{{$atcs->toJson()}}"
+        v-model="form.financial_entity"
+        :options="{{$financial->toJson()}}"
         :multiple="false"
         track-by="id"
         label="name"
@@ -32,7 +32,7 @@
         placeholder=""
        >
     </multiselect>
-        <div v-if="errors.has('construction_entity_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('construction_entity_id') }}</div>
+        <div v-if="errors.has('financial_entity_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('financial_entity_id') }}</div>
     </div>
 </div>
 

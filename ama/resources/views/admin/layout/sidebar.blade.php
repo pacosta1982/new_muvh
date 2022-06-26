@@ -115,7 +115,7 @@
 
            <li class="nav-item"><a class="nav-link" href="{{ url('admin/trusts') }}"><i class="nav-icon icon-diamond"></i> {{ trans('admin.trust.title') }}</a></li>
 
-           <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants-trusts') }}"><i class="nav-icon icon-flag"></i> {{ trans('admin.applicants-trust.title') }}</a></li>
+
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
 
           {{--Report--}}

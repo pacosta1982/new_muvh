@@ -9,11 +9,11 @@ class Trust extends Model
     protected $fillable = [
         'nro_tr',
         'fecha_tr',
-        'construction_entity_id',
+        'financial_entity_id',
     
     ];
     
-    protected $with = ['construction','applicant'];
+    protected $with = ['financial'];
     protected $dates = [
         'fecha_tr',
         'created_at',
@@ -22,9 +22,9 @@ class Trust extends Model
     ];
     
     protected $appends = ['resource_url'];
-    public function construction()
+    public function financial()
     {
-        return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity_id')->withDefault([
+        return $this->belongsTo('App\Models\FinancialEntity', 'financial_entity_id')->withDefault([
             'name' => '',
         ]);
     }

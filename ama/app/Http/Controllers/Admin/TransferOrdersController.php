@@ -23,6 +23,7 @@ use App\Http\Requests\Admin\TransferOrder\StoreTransferOrder;
 use App\Http\Requests\Admin\TransferOrder\UpdateTransferOrder;
 use App\Http\Requests\Admin\TransferOrder\DestroyTransferOrder;
 use App\Http\Requests\Admin\TransferOrder\BulkDestroyTransferOrder;
+use Luecano\NumeroALetras\NumeroALetras;
 
 class TransferOrdersController extends Controller
 {
@@ -34,7 +35,22 @@ class TransferOrdersController extends Controller
      */
     public function ordentransferencia(TransferOrder $transferOrder)
     {   
-        //require 'vendor/autoload.php';
+        //return $transferOrder;
+        $mount=0;
+        $textConcepto="";
+        if($transferOrder->type_order_id==1){
+            $mount=28000000;
+            $textConcepto="1er. Desembolso 80% del Costo Total del Proyecto";
+        }else{
+            $mount=7000000;
+            $textConcepto="Desembolso 20% del Costo Total del Proyecto AMA";
+
+        }
+
+        $number=$mount;
+        $decimals=2;
+        $formatter = new NumeroALetras();
+        $numeroTexto=  $formatter->toWords($number, $decimals);
         //$formatter = new NumeroALetras();
        // echo '38230.44 => '. NumeroALetras::convertir(38230.44, 'dólares') .'<br>';
 
@@ -42,6 +58,8 @@ class TransferOrdersController extends Controller
 
       $pdf = \PDF::LoadView('admin.transfer-order.ordentransferencia', [
         'transferOrder' => $transferOrder,
+        'mount'=>$mount,
+        'textConcepto'=>$textConcepto
     ]);
        //$pdf->loadHTML('<h1>Test</h1>');
        return $pdf->stream();

@@ -8,6 +8,7 @@ use App\Models\Applicant;
 use Illuminate\View\View;
 use Illuminate\Http\Response;
 use App\Models\ConstructionEntity;
+use App\Models\FinancialEntity;
 use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
@@ -23,6 +24,7 @@ use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Auth\Access\AuthorizationException;
 use App\Http\Requests\Admin\Trust\BulkDestroyTrust;
 use App\Models\ApplicantsTrust;
+use Luecano\NumeroALetras\NumeroALetras;
 
 class TrustsController extends Controller
 {
@@ -41,7 +43,7 @@ class TrustsController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'nro_tr', 'fecha_tr', 'construction_entity_id'],
+            ['id', 'nro_tr', 'fecha_tr', 'financial_entity_id'],
 
             // set columns to searchIn
             ['id', 'nro_tr']
@@ -68,9 +70,9 @@ class TrustsController extends Controller
     public function create()
     {
         $this->authorize('admin.trust.create');
-        $construcctionEntity= ConstructionEntity::all();
+        $financialEntity= FinancialEntity::all();
 
-        return view('admin.trust.create', ['atcs'=>$construcctionEntity]);
+        return view('admin.trust.create', ['financial'=>$financialEntity]);
     }
 
     /**
@@ -85,7 +87,7 @@ class TrustsController extends Controller
         // Sanitize input
         $sanitized = $request->getSanitized();
         
-        $sanitized['construction_entity_id'] = $request->getConstructionEntity();
+        $sanitized['financial_entity_id'] = $request->getFinancialEntity();
         // Store the Trust
         //return $sanitized;
         $trust = Trust::create($sanitized);
@@ -118,15 +120,43 @@ class TrustsController extends Controller
      * @throws AuthorizationException
      * @return Factory|View
      */
+    public function showfideicomiso(Trust $trust){
+        //require 'vendor/autoload.php';
+        $applicant=ApplicantsTrust::where('trust_id',$trust->id)->get();
+        $mount= $applicant->count()*34000000;
+
+        $number=$mount;
+        $decimals=2;
+        $formatter = new NumeroALetras();
+        $numeroTexto=  $formatter->toWords($number, $decimals);
+       // return  NumeroALetras::convertir(4599.99, 'soles') .'<br>';
+        $trust->culminado=true;
+        $trust->save();
+
+        $pdf = \PDF::LoadView('admin.trust.showfideicomiso', [
+            'trust' => $trust,
+            'numeroTexto'=>$numeroTexto,
+            'applicant'=> $applicant,
+            'mount'=> $mount
+        ]);
+           //$pdf->loadHTML('<h1>Test</h1>');
+           return $pdf->stream();
+
+        //return view('admin.trust.showfideicomiso', compact('trust'));
+    }
+
     public function edit(Trust $trust)
     {
         $this->authorize('admin.trust.edit', $trust);
-
-
+        $data=ApplicantsTrust::where('trust_id', $trust->id)
+        ->get();
+        //return $data;
         return view('admin.trust.edit', [
             'trust' => $trust,
+            'ApplicantsTrust' => $data,
         ]);
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -199,9 +229,12 @@ class TrustsController extends Controller
     
     public function findlistado($id)
     {
-        //return $government_id;
+        //return $id;
     $data=ApplicantsTrust::where('trust_id', $id)
     ->get();
+
+    //return $data;
+
     if($data->count()>0){  //si hay datos retorna
         
         return [ 

@@ -17,8 +17,9 @@ class CreateTrustsTable extends Migration
             $table->bigIncrements('id');
             $table->string('nro_tr');
             $table->date('fecha_tr');
-            $table->unsignedBigInteger('construction_entity_id');
-            $table->foreign('construction_entity_id')->references('id')->on('construction_entities');
+            $table->unsignedBigInteger('financial_entity_id');
+            $table->foreign('financial_entity_id')->references('id')->on('financial_entities');
+            $table->boolean('culminado')->default(0);
             $table->timestamps();
         });
     }

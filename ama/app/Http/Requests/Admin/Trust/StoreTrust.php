@@ -28,7 +28,7 @@ class StoreTrust extends FormRequest
         return [
             'nro_tr' => ['required', 'string'],
             'fecha_tr' => ['required', 'date'],
-            'construction_entity_id' => ['nullable', 'int'],
+            'financial_entity_id' => ['nullable', 'int'],
             
         ];
     }
@@ -46,10 +46,10 @@ class StoreTrust extends FormRequest
 
         return $sanitized;
     }
-    public function getConstructionEntity()
+    public function getFinancialEntity()
     {
-        if ($this->has('construction_entity')) {
-            return $this->get('construction_entity')['id'];
+        if ($this->has('financial_entity')) {
+            return $this->get('financial_entity')['id'];
         }
         return null;
     }

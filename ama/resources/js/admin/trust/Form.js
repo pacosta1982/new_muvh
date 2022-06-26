@@ -8,8 +8,8 @@ Vue.component('trust-form', {
             form: {
                 nro_tr:  '' ,
                 fecha_tr:  '' ,
-                construction_entity_id:  '' ,
-                construction_entity:  '' ,
+                financial_entity_id:  '' ,
+                financial_entity:  '' ,
                 btnboton:false,
                 name:'',
                 date:'',
@@ -27,7 +27,7 @@ Vue.component('trust-form', {
     },
      created () {
     var dt=moment(String(this.trust.fecha_tr)).format('DD-MM-YYYY');
-     this.form.name=this.trust.construction.name;
+     this.form.name=this.trust.financial.name;
      this.form.date=dt;
 
     this.findlistado()

@@ -132178,18 +132178,6 @@ var main = {
 
 /***/ }),
 
-/***/ "./node_modules/vue-flatpickr-component/dist/locale/es.js":
-/*!****************************************************************!*\
-  !*** ./node_modules/vue-flatpickr-component/dist/locale/es.js ***!
-  \****************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-!function(e,t){ true?module.exports=t():undefined}(this,function(){"use strict";function e(e,t){for(var n=0;n<t.length;n++){var r=t[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(e,r.key,r)}}return new(function(){function t(e,n,r,o){!function(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}(this,t),this.language=e,this.months=n,this.monthsAbbr=r,this.days=o,this.rtl=!1,this.ymd=!1,this.yearSuffix=""}var n,r,o;return n=t,(r=[{key:"language",get:function(){return this._language},set:function(e){if("string"!=typeof e)throw new TypeError("Language must be a string");this._language=e}},{key:"months",get:function(){return this._months},set:function(e){if(12!==e.length)throw new RangeError("There must be 12 months for ".concat(this.language," language"));this._months=e}},{key:"monthsAbbr",get:function(){return this._monthsAbbr},set:function(e){if(12!==e.length)throw new RangeError("There must be 12 abbreviated months for ".concat(this.language," language"));this._monthsAbbr=e}},{key:"days",get:function(){return this._days},set:function(e){if(7!==e.length)throw new RangeError("There must be 7 days for ".concat(this.language," language"));this._days=e}}])&&e(n.prototype,r),o&&e(n,o),t}())("Spanish",["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"])});
-
-
-/***/ }),
-
 /***/ "./node_modules/vue-flatpickr-component/dist/vue-flatpickr.min.js":
 /*!************************************************************************!*\
   !*** ./node_modules/vue-flatpickr-component/dist/vue-flatpickr.min.js ***!
@@ -147416,51 +147404,44 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_5__);
 /* harmony import */ var vee_validate__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! vee-validate */ "./node_modules/vee-validate/dist/vee-validate.esm.js");
-/* harmony import */ var vue_flatpickr_component_dist_locale_es__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! vue-flatpickr-component/dist/locale/es */ "./node_modules/vue-flatpickr-component/dist/locale/es.js");
-/* harmony import */ var vue_flatpickr_component_dist_locale_es__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(vue_flatpickr_component_dist_locale_es__WEBPACK_IMPORTED_MODULE_7__);
-/* harmony import */ var flatpickr_dist_flatpickr_css__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! flatpickr/dist/flatpickr.css */ "./node_modules/flatpickr/dist/flatpickr.css");
-/* harmony import */ var flatpickr_dist_flatpickr_css__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(flatpickr_dist_flatpickr_css__WEBPACK_IMPORTED_MODULE_8__);
-/* harmony import */ var vue_cookie__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! vue-cookie */ "./node_modules/vue-cookie/src/vue-cookie.js");
-/* harmony import */ var vue_cookie__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(vue_cookie__WEBPACK_IMPORTED_MODULE_9__);
-/* harmony import */ var craftable__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! craftable */ "./node_modules/craftable/dist/index.js");
-/* harmony import */ var craftable__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(craftable__WEBPACK_IMPORTED_MODULE_10__);
-/* harmony import */ var vue_js_modal__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! vue-js-modal */ "./node_modules/vue-js-modal/dist/index.js");
-/* harmony import */ var vue_js_modal__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(vue_js_modal__WEBPACK_IMPORTED_MODULE_11__);
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_12__);
-/* harmony import */ var vue_tabs_component__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! vue-tabs-component */ "./node_modules/vue-tabs-component/dist/index.js");
-/* harmony import */ var vue_tabs_component__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(vue_tabs_component__WEBPACK_IMPORTED_MODULE_13__);
-/* harmony import */ var vue_filter_date_format__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! vue-filter-date-format */ "./node_modules/vue-filter-date-format/dist/vue-filter-date-format.esm.js");
-/* harmony import */ var vuejs_paginator__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! vuejs-paginator */ "./node_modules/vuejs-paginator/dist/vuejs-paginator.js");
-/* harmony import */ var vuejs_paginator__WEBPACK_IMPORTED_MODULE_15___default = /*#__PURE__*/__webpack_require__.n(vuejs_paginator__WEBPACK_IMPORTED_MODULE_15__);
-/* harmony import */ var _app_components_bootstrap__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./app-components/bootstrap */ "./resources/js/admin/app-components/bootstrap.js");
-/* harmony import */ var _index__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./index */ "./resources/js/admin/index.js");
-/* harmony import */ var craftable_dist_ui__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! craftable/dist/ui */ "./node_modules/craftable/dist/ui/index.js");
-/* harmony import */ var craftable_dist_ui__WEBPACK_IMPORTED_MODULE_18___default = /*#__PURE__*/__webpack_require__.n(craftable_dist_ui__WEBPACK_IMPORTED_MODULE_18__);
-/* harmony import */ var vue_tabs_component_docs_resources_tabs_component_css__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! vue-tabs-component/docs/resources/tabs-component.css */ "./node_modules/vue-tabs-component/docs/resources/tabs-component.css");
-/* harmony import */ var vue_tabs_component_docs_resources_tabs_component_css__WEBPACK_IMPORTED_MODULE_19___default = /*#__PURE__*/__webpack_require__.n(vue_tabs_component_docs_resources_tabs_component_css__WEBPACK_IMPORTED_MODULE_19__);
-/* harmony import */ var vue_loading_overlay__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! vue-loading-overlay */ "./node_modules/vue-loading-overlay/dist/vue-loading.min.js");
-/* harmony import */ var vue_loading_overlay__WEBPACK_IMPORTED_MODULE_20___default = /*#__PURE__*/__webpack_require__.n(vue_loading_overlay__WEBPACK_IMPORTED_MODULE_20__);
-/* harmony import */ var vue_loading_overlay_dist_vue_loading_css__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! vue-loading-overlay/dist/vue-loading.css */ "./node_modules/vue-loading-overlay/dist/vue-loading.css");
-/* harmony import */ var vue_loading_overlay_dist_vue_loading_css__WEBPACK_IMPORTED_MODULE_21___default = /*#__PURE__*/__webpack_require__.n(vue_loading_overlay_dist_vue_loading_css__WEBPACK_IMPORTED_MODULE_21__);
-/* harmony import */ var _oruga_ui_oruga__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @oruga-ui/oruga */ "./node_modules/@oruga-ui/oruga/dist/esm/index.mjs");
-/* harmony import */ var _oruga_ui_oruga_dist_oruga_css__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @oruga-ui/oruga/dist/oruga.css */ "./node_modules/@oruga-ui/oruga/dist/oruga.css");
-/* harmony import */ var _oruga_ui_oruga_dist_oruga_css__WEBPACK_IMPORTED_MODULE_23___default = /*#__PURE__*/__webpack_require__.n(_oruga_ui_oruga_dist_oruga_css__WEBPACK_IMPORTED_MODULE_23__);
-/* harmony import */ var _oruga_ui_oruga_dist_oruga_full_css__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @oruga-ui/oruga/dist/oruga-full.css */ "./node_modules/@oruga-ui/oruga/dist/oruga-full.css");
-/* harmony import */ var _oruga_ui_oruga_dist_oruga_full_css__WEBPACK_IMPORTED_MODULE_24___default = /*#__PURE__*/__webpack_require__.n(_oruga_ui_oruga_dist_oruga_full_css__WEBPACK_IMPORTED_MODULE_24__);
+/* harmony import */ var flatpickr_dist_flatpickr_css__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! flatpickr/dist/flatpickr.css */ "./node_modules/flatpickr/dist/flatpickr.css");
+/* harmony import */ var flatpickr_dist_flatpickr_css__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(flatpickr_dist_flatpickr_css__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var vue_cookie__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! vue-cookie */ "./node_modules/vue-cookie/src/vue-cookie.js");
+/* harmony import */ var vue_cookie__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(vue_cookie__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var craftable__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! craftable */ "./node_modules/craftable/dist/index.js");
+/* harmony import */ var craftable__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(craftable__WEBPACK_IMPORTED_MODULE_9__);
+/* harmony import */ var vue_js_modal__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! vue-js-modal */ "./node_modules/vue-js-modal/dist/index.js");
+/* harmony import */ var vue_js_modal__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(vue_js_modal__WEBPACK_IMPORTED_MODULE_10__);
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_11__);
+/* harmony import */ var vue_tabs_component__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! vue-tabs-component */ "./node_modules/vue-tabs-component/dist/index.js");
+/* harmony import */ var vue_tabs_component__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(vue_tabs_component__WEBPACK_IMPORTED_MODULE_12__);
+/* harmony import */ var vue_filter_date_format__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! vue-filter-date-format */ "./node_modules/vue-filter-date-format/dist/vue-filter-date-format.esm.js");
+/* harmony import */ var vuejs_paginator__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! vuejs-paginator */ "./node_modules/vuejs-paginator/dist/vuejs-paginator.js");
+/* harmony import */ var vuejs_paginator__WEBPACK_IMPORTED_MODULE_14___default = /*#__PURE__*/__webpack_require__.n(vuejs_paginator__WEBPACK_IMPORTED_MODULE_14__);
+/* harmony import */ var _app_components_bootstrap__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./app-components/bootstrap */ "./resources/js/admin/app-components/bootstrap.js");
+/* harmony import */ var _index__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./index */ "./resources/js/admin/index.js");
+/* harmony import */ var craftable_dist_ui__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! craftable/dist/ui */ "./node_modules/craftable/dist/ui/index.js");
+/* harmony import */ var craftable_dist_ui__WEBPACK_IMPORTED_MODULE_17___default = /*#__PURE__*/__webpack_require__.n(craftable_dist_ui__WEBPACK_IMPORTED_MODULE_17__);
+/* harmony import */ var vue_tabs_component_docs_resources_tabs_component_css__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! vue-tabs-component/docs/resources/tabs-component.css */ "./node_modules/vue-tabs-component/docs/resources/tabs-component.css");
+/* harmony import */ var vue_tabs_component_docs_resources_tabs_component_css__WEBPACK_IMPORTED_MODULE_18___default = /*#__PURE__*/__webpack_require__.n(vue_tabs_component_docs_resources_tabs_component_css__WEBPACK_IMPORTED_MODULE_18__);
+/* harmony import */ var vue_loading_overlay__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! vue-loading-overlay */ "./node_modules/vue-loading-overlay/dist/vue-loading.min.js");
+/* harmony import */ var vue_loading_overlay__WEBPACK_IMPORTED_MODULE_19___default = /*#__PURE__*/__webpack_require__.n(vue_loading_overlay__WEBPACK_IMPORTED_MODULE_19__);
+/* harmony import */ var vue_loading_overlay_dist_vue_loading_css__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! vue-loading-overlay/dist/vue-loading.css */ "./node_modules/vue-loading-overlay/dist/vue-loading.css");
+/* harmony import */ var vue_loading_overlay_dist_vue_loading_css__WEBPACK_IMPORTED_MODULE_20___default = /*#__PURE__*/__webpack_require__.n(vue_loading_overlay_dist_vue_loading_css__WEBPACK_IMPORTED_MODULE_20__);
+/* harmony import */ var _oruga_ui_oruga__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @oruga-ui/oruga */ "./node_modules/@oruga-ui/oruga/dist/esm/index.mjs");
+/* harmony import */ var _oruga_ui_oruga_dist_oruga_css__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @oruga-ui/oruga/dist/oruga.css */ "./node_modules/@oruga-ui/oruga/dist/oruga.css");
+/* harmony import */ var _oruga_ui_oruga_dist_oruga_css__WEBPACK_IMPORTED_MODULE_22___default = /*#__PURE__*/__webpack_require__.n(_oruga_ui_oruga_dist_oruga_css__WEBPACK_IMPORTED_MODULE_22__);
+/* harmony import */ var _oruga_ui_oruga_dist_oruga_full_css__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @oruga-ui/oruga/dist/oruga-full.css */ "./node_modules/@oruga-ui/oruga/dist/oruga-full.css");
+/* harmony import */ var _oruga_ui_oruga_dist_oruga_full_css__WEBPACK_IMPORTED_MODULE_23___default = /*#__PURE__*/__webpack_require__.n(_oruga_ui_oruga_dist_oruga_full_css__WEBPACK_IMPORTED_MODULE_23__);
 
 
 
 
 
 
-
- //import es from 'vee-validate/dist/locale/es'; 
-
-
-
-
-
+ //import es from 'vue-flatpickr-component/dist/locale/es';
+//import es from 'vee-validate/dist/locale/es'; 
 
 
 
@@ -147474,23 +147455,27 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.use(_oruga_ui_oruga__WEBPACK_IMPORTED_MODULE_22__["default"]);
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.component('multiselect', vue_multiselect__WEBPACK_IMPORTED_MODULE_5___default.a);
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.use(vee_validate__WEBPACK_IMPORTED_MODULE_6__["default"], {
-  strict: true,
-  locale: vue_flatpickr_component_dist_locale_es__WEBPACK_IMPORTED_MODULE_7___default.a
+
+
+
+
+
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.use(_oruga_ui_oruga__WEBPACK_IMPORTED_MODULE_21__["default"]);
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.component('multiselect', vue_multiselect__WEBPACK_IMPORTED_MODULE_5___default.a);
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.use(vee_validate__WEBPACK_IMPORTED_MODULE_6__["default"], {
+  strict: true
 });
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.component('datetime', vue_flatpickr_component__WEBPACK_IMPORTED_MODULE_2___default.a);
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.use(vue_js_modal__WEBPACK_IMPORTED_MODULE_11___default.a, {
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.component('datetime', vue_flatpickr_component__WEBPACK_IMPORTED_MODULE_2___default.a);
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.use(vue_js_modal__WEBPACK_IMPORTED_MODULE_10___default.a, {
   dialog: true,
   dynamic: true,
   injectModalsContainer: true
 });
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.use(vue_quill_editor__WEBPACK_IMPORTED_MODULE_3___default.a);
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.use(vue_notification__WEBPACK_IMPORTED_MODULE_4___default.a);
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.use(vue_cookie__WEBPACK_IMPORTED_MODULE_9___default.a);
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.use(vue_filter_date_format__WEBPACK_IMPORTED_MODULE_14__["default"]);
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.use(vue_loading_overlay__WEBPACK_IMPORTED_MODULE_20___default.a, {
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.use(vue_quill_editor__WEBPACK_IMPORTED_MODULE_3___default.a);
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.use(vue_notification__WEBPACK_IMPORTED_MODULE_4___default.a);
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.use(vue_cookie__WEBPACK_IMPORTED_MODULE_8___default.a);
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.use(vue_filter_date_format__WEBPACK_IMPORTED_MODULE_13__["default"]);
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.use(vue_loading_overlay__WEBPACK_IMPORTED_MODULE_19___default.a, {
   isFullPage: true,
   backgroundColor: '#000',
   opacity: 0.7,
@@ -147500,10 +147485,10 @@ vue__WEBPACK_IMPORTED_MODULE_12___default.a.use(vue_loading_overlay__WEBPACK_IMP
   width: 70,
   height: 70
 });
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.component('tabs', vue_tabs_component__WEBPACK_IMPORTED_MODULE_13__["Tabs"]);
-vue__WEBPACK_IMPORTED_MODULE_12___default.a.component('tab', vue_tabs_component__WEBPACK_IMPORTED_MODULE_13__["Tab"]);
-new vue__WEBPACK_IMPORTED_MODULE_12___default.a({
-  mixins: [craftable__WEBPACK_IMPORTED_MODULE_10__["Admin"]]
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.component('tabs', vue_tabs_component__WEBPACK_IMPORTED_MODULE_12__["Tabs"]);
+vue__WEBPACK_IMPORTED_MODULE_11___default.a.component('tab', vue_tabs_component__WEBPACK_IMPORTED_MODULE_12__["Tab"]);
+new vue__WEBPACK_IMPORTED_MODULE_11___default.a({
+  mixins: [craftable__WEBPACK_IMPORTED_MODULE_9__["Admin"]]
 });
 
 /***/ }),
@@ -150633,8 +150618,8 @@ Vue.component('trust-form', {
       form: {
         nro_tr: '',
         fecha_tr: '',
-        construction_entity_id: '',
-        construction_entity: '',
+        financial_entity_id: '',
+        financial_entity: '',
         btnboton: false,
         name: '',
         date: ''
@@ -150650,7 +150635,7 @@ Vue.component('trust-form', {
   },
   created: function created() {
     var dt = moment__WEBPACK_IMPORTED_MODULE_1___default()(String(this.trust.fecha_tr)).format('DD-MM-YYYY');
-    this.form.name = this.trust.construction.name;
+    this.form.name = this.trust.financial.name;
     this.form.date = dt;
     this.findlistado();
   },
@@ -151055,7 +151040,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\laragon\www\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\mayo-2022\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })

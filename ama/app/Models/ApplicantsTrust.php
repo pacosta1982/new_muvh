@@ -24,11 +24,18 @@ class ApplicantsTrust extends Model
     /* ************************ ACCESSOR ************************* */
     public function applicant()
     {
-       
-         return $this->belongsTo('App\Models\Applicant', 'applicant_id')->withDefault([
-            'names' => '',
+        return $this->belongsTo('App\Models\Applicant');
+    }
+
+    public function trust()
+    {
+              return $this->belongsTo('App\Models\Trust', 'trust_id')->withDefault([
+            'name' => '',
         ]); 
     }
+
+
+
     public function getResourceUrlAttribute()
     {
         return url('/admin/applicants-trusts/'.$this->getKey());

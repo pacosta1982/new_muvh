@@ -18,12 +18,12 @@
     </div>
 </div>
 
-<div class="form-group row align-items-center" :class="{'has-danger': errors.has('construction_entity_id'), 'has-success': fields.construction_entity_id && fields.construction_entity_id.valid }">
-    <label for="construction_entity_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.trust.columns.construction_entity_id') }}</label>
+<div class="form-group row align-items-center" :class="{'has-danger': errors.has('financial_entity_id'), 'has-success': fields.financial_entity_id && fields.financial_entity_id.valid }">
+    <label for="financial_entity_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">Cooperativa</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
          <input readonly type="text" v-model="form.name" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('name'), 'form-control-success': fields.name && fields.name.valid}" id="name" name="name" placeholder="">
 
-        <div v-if="errors.has('construction_entity_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('construction_entity_id') }}</div>
+        <div v-if="errors.has('financial_entity_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('financial_entity_id') }}</div>
     </div>
 </div>
 

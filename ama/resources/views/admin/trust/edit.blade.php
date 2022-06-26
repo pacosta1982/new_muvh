@@ -40,25 +40,40 @@
 
                     @endif
                 </form>
-                
+               
         </trust-form>
-        <table class="table table-hover table-listing">
-            <tr>
-              <th>Company</th>
-              <th>Contact</th>
-              <th>Country</th>
-            </tr>
-            <tr>
-              <td>Alfreds Futterkiste</td>
-              <td>Maria Anders</td>
-              <td>Germany</td>
-            </tr>
-            <tr>
-              <td>Centro comercial Moctezuma</td>
-              <td>Francisco Chang</td>
-              <td>Mexico</td>
-            </tr>
-          </table>
+        <trust-listado
+        :data="{{ $trust->toJson() }}"
+        :url="'{{ url('admin/trusts') }}'"
+        inline-template>
+      
+      
+    </trust-listado>
+    <table class="table table-hover table-listing">
+        <thead>
+                <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Monto</th>
+        </tr>
+        </thead>
+        <tbody>
+            @foreach ($ApplicantsTrust as $list)
+        <tr>
+          <td>{{$list->applicant_id }}</td>
+          <td>{{$list->applicant->names }} {{$list->applicant->last_names}}</td>
+          <td>34.000.000</td>
+        </tr>
+        @endforeach 
+        </tbody>
+      </table>
+    @if($ApplicantsTrust)
+    <div class="text-right">
+        <a class="btn btn btn-success" href='{{$trust->resource_url}}/showfideicomiso' title="" role="button"><i class="fa fa-arrow-circle-o-right"></i>
+            Generar Doc
+        </a>
+    </div>
+    @endif
         </div>
     
 </div>
