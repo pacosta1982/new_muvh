@@ -30,7 +30,7 @@ class InsurancePolicy extends Model
         'updated_at',
     
     ];
-    protected $with = ['insuranceEntity','construction'];
+    protected $with = ['insuranceEntity','construction', 'applicant'];
     protected $appends = ['resource_url'];
 
     /* ************************ ACCESSOR ************************* */
@@ -45,6 +45,12 @@ class InsurancePolicy extends Model
     {
         return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity_id')->withDefault([
             'name' => '',
+        ]);
+    }
+    public function applicant()
+    {
+        return $this->belongsTo('App\Models\Applicant', 'applicant_id')->withDefault([
+            'names' => '',
         ]);
     }
 

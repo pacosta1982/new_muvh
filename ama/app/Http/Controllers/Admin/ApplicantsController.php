@@ -566,7 +566,7 @@ class ApplicantsController extends Controller
         $familiarSettings = FamiliarSetting::all();
         $coops = FinancialEntity::all();
         $status_id = ApplicantStatus::where('applicant_id', '=', $applicant->id)->max('status_id');
-        $statuslist = ApplicantStatus::where('applicant_id', '=', $applicant->id)->get();
+        $statuslist = ApplicantStatus::where('applicant_id', '=', $applicant->id)->orderBy('id', 'desc')->get();
         //dd(json_encode($statuslist));
         $statu = Status::where('id', '=', $status_id)->pluck('name');
         $statuName = Status::orderBy('name', 'asc')->get();
@@ -1474,15 +1474,15 @@ class ApplicantsController extends Controller
         $id23=23;
         $contador23=0;
         $contadorname23='2.3 Pendiente Resolución';
- 
-        $id39=39;
-        $contador39=0;
-        $contadorname39='2.4 Res. de Adj. sin Inicio de Obra';
- 
+
         $id24=24;
         $contador24=0;
-        $contadorname24='3.1 A iniciar';
-     
+        $contadorname24='3.1 A iniciar con Resolución';
+        
+        $id39=39;
+        $contador39=0;
+        $contadorname39='3.2 A iniciar Pendiente de pago 80%';
+ 
         $id25=25;
         $contador25=0;
         $contadorname25='3.2 En ejecución';
@@ -1670,6 +1670,7 @@ class ApplicantsController extends Controller
                 $contadorname33=$app->statuses->status->name;
                 $id33=$app->statuses->status->id;
             }
+
             if($app->statuses->status->id==39){
                 $contador39=$contador39 + 1;
                 $contadorname39=$app->statuses->status->name;
@@ -1753,6 +1754,7 @@ class ApplicantsController extends Controller
             'cont'=>$contador22,
             'id'=>$id22
         ];
+
         $dataStatus[] = [
             'name'=>$contadorname23,
             'cont'=>$contador23,
@@ -1762,6 +1764,11 @@ class ApplicantsController extends Controller
             'name'=>$contadorname24,
             'cont'=>$contador24,
             'id'=>$id24
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname39,
+            'cont'=>$contador39,
+            'id'=>$id39
         ];
         $dataStatus[] = [
             'name'=>$contadorname25,
@@ -1809,11 +1816,7 @@ class ApplicantsController extends Controller
             'id'=>$id33
         ];
         //View::share('site_settings', $dataStatus);
-        $dataStatus[] = [
-            'name'=>$contadorname39,
-            'cont'=>$contador39,
-            'id'=>$id39
-        ];
+    
    
         //View::share('site_settings', $dataStatus);
         //dd($dataStatus);

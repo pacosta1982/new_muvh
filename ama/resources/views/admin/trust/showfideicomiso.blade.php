@@ -62,7 +62,7 @@
             <td class="tg-0pky" colspan="3">
               @foreach ($applicant as $item)
               <p>
-                {{$item->applicant->names}} &nbsp; 
+                {{$item->applicant->names}} &nbsp; {{$item->applicant->last_names}} &nbsp; 
                 CI:  {{$item->applicant->government_id}}  &nbsp; &nbsp; &nbsp; Gs. 34.000.000
               </p>
                   <br>

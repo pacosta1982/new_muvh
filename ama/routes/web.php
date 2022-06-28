@@ -459,7 +459,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'TransferOrdersController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{transferOrder}',                             'TransferOrdersController@update')->name('update');
             Route::delete('/{transferOrder}',                           'TransferOrdersController@destroy')->name('destroy');
-            Route::get('/{government_id}/findApplicant',                'TransferOrdersController@findApplicant')->name('findApplicant');
+            Route::get('/{government_id}/find-applicant',                'TransferOrdersController@findApplicant')->name('findApplicant');
             Route::get('/{transferOrder}/ordentransferencia',           'TransferOrdersController@ordentransferencia')->name('orden.pdf');
         });
     });

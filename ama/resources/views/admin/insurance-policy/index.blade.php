@@ -90,7 +90,7 @@
                                         <td>@{{ item.fecha_vencimiento | date }}</td>
                                         <td>@{{ item.fecha_desembolso | date }}</td>
                                         <td>@{{ item.importe }}</td>
-                                        <td>@{{ item.applicant_id }}</td>
+                                        <td>@{{ item.applicant.names }} @{{ item.applicant.last_names }}  </td>
                                         <td>@{{ item.insurance_entity.title }}</td>
                                         <td>@{{ item.construction.name }}</td>
                                         

@@ -33,11 +33,12 @@
                             </button>
                         </div>
                     @else
-                    
+                    @if($trust->culminado==false)
                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
                             <i class="fa fa-plus"></i>&nbsp; Otorgar Subsidio
                         </button>
 
+                    @endif
                     @endif
                 </form>
                
@@ -67,7 +68,7 @@
         @endforeach 
         </tbody>
       </table>
-    @if($ApplicantsTrust)
+    @if($trust->culminado==false)
     <div class="text-right">
         <a class="btn btn btn-success" href='{{$trust->resource_url}}/showfideicomiso' title="" role="button"><i class="fa fa-arrow-circle-o-right"></i>
             Generar Doc

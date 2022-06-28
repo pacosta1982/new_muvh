@@ -45,7 +45,7 @@ class InsurancePoliciesController extends Controller
             // set columns to searchIn
             ['id', 'nro_poliza', 'concepto'],
             function ($query){
-                $query->leftJoin('applicants', 'insurance_policies.applicant_id', '=', 'applicants.id');
+                //$query->leftJoin('applicants', 'insurance_policies.applicant_id', '=', 'applicants.id');
                 
                 $query->get();
             }
@@ -118,6 +118,7 @@ class InsurancePoliciesController extends Controller
         // Sanitize input
         $sanitized = $request->getSanitized();
         $sanitized['importe'] = $importe;
+        $sanitized['fecha_desembolso'] = NULL;
         $insurancePolicy = InsurancePolicy::create($sanitized);
 
         if ($request->ajax()) {

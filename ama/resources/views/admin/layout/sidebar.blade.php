@@ -8,7 +8,7 @@
     <nav class="sidebar-nav">
         <ul class="nav">
             <li class="nav-title">{{ trans('brackets/admin-ui::admin.sidebar.content') }}</li>
-
+            <li class="nav-item"> <a class="nav-link" href="https://ama.muvh.gov.py/admin/"><i class="nav-icon fa fa-home"></i> INICIO</a></li>
             @if($roles->contains('coop') || $roles->contains('atc'))
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant.title') }}</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/processed') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant-processed.title') }}</a></li>

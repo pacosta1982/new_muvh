@@ -867,10 +867,11 @@
                             </tr>
                             </thead>
                             <tbody>
+                              {{--  {{ dd($statuslist)}} --}}
                                 @foreach ($statuslist as $list)
                             <tr>
                                 <td>{{$list->created_at }}</td>
-                                <td>{{$list->status->name }}</td>
+                                <td>{{$list->status ?$list->status->name:'' }}</td>
                                 <td>{{$list->user ? $list->user->first_name : ($list->admin_user ? $list->admin_user->first_name : 'N/A') }}</td>
                                 <td>{{$list->description?$list->description:'No hay observaciones' }}</td>
                     
@@ -982,7 +983,7 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-  
+
         <form class="form-horizontal form-create" method="post"  action='../{{$applicant->id}}/assig-atc-edit'>
             <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
                 <div class="modal-body">                 
@@ -999,7 +1000,7 @@
                         <label for="fec_atc" >Seleccionar Fecha de Asignacion de ATCS</label>
                         <datetime name="fec_atc" 
                         :config="datePickerConfig" 
-                       
+                        v-validate="'date_format:yyyy-MM-dd'"
                         class="flatpickr" 
                       
                         id="fec_atc" 
@@ -1014,6 +1015,7 @@
                     <button id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
                 </div>
         </form>
+
   
       </div>
     </div>

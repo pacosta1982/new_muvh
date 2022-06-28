@@ -36,7 +36,7 @@ Vue.component('insurance-policy-form', {
    mounted(){
        this.form.insuranceentity=this.insuranceentity
     //this.government_id
-                    axios.get('/admin/transfer-orders/'+this.government_id+'/findApplicant').then(
+                    axios.get('/admin/transfer-orders/'+this.government_id+'/find-applicant').then(
                         (response) => {
                             if(response.data.cod==0){
                                 this.$notify({ group: 'auth', 

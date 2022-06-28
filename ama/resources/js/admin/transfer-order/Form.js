@@ -60,8 +60,9 @@ Vue.component('transfer-order-form', {
                   
             }else{
 
-                axios.get('/admin/transfer-orders/'+this.form.government_id+'/findApplicant').then(
+                axios.get('/admin/transfer-orders/'+this.form.government_id+'/find-applicant').then(
                     (response) => {
+                        console.log('findApplicant '+response.data)
                         if(response.data.cod==0){
                             this.$notify({ group: 'auth', 
                             type:'warn',
@@ -74,18 +75,24 @@ Vue.component('transfer-order-form', {
                                 lastname='';
                             }else{
                                 lastname=response.data.data.last_names;
-                            }
+                            } 
                             this.form.name=response.data.data.names+" "+lastname
+                            console.log(response.data.data.names+" "+lastname);
                             //this.form.last_names=response.data.data.last_names
                             this.form.financial_entity_id=response.data.data.financial_entity
                             this.form.construction_entity_id=response.data.data.construction_entity
                             this.form.construction_entity_name=response.data.data.construction.name
                             this.form.financial_entity_name=response.data.data.financial.name
                             this.form.applicant_id=response.data.data.id
-                            this.polizalists=response.data.data.insurance_policies
-                            if(response.data.data.insurance_policies.length==0 ||response.data.data.insurance_policies.length==1||response.data.data.insurance_policies.length==2){
-                                this.newpoliza=true
+                            this.polizalists=response.data.poliza
+                            
+                            console.log('LENGTH'+response.data.poliza.length);
+                            if(response.data.poliza.length==0 || response.data.poliza.length==1){
+                                //console.log(response.data);
+                                this.newpoliza=true;
+                                
                             }
+                     
                         }
                     });
         }

@@ -30,7 +30,7 @@ class UpdateInsurancePolicy extends FormRequest
             'concepto' => ['nullable', 'string'],
             'fecha_vigencia' => ['sometimes', 'date'],
             'fecha_vencimiento' => ['sometimes', 'date'],
-            'fecha_desembolso' => ['sometimes', 'date'],
+            'fecha_desembolso' => ['nullable', 'date'],
             'importe' => ['nullable', 'int'],
             'applicant_id' => ['sometimes', 'int'],
             'insurance_entity_id' => ['nullable', 'int'],

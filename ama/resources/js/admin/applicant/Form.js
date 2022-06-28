@@ -94,7 +94,7 @@ Vue.component('applicant-form', {
         if(typeof this.form.contactcomponents == 'undefined' || this.form.contactcomponents.length === 0 ){
             this.$set(this.form, 'contactcomponents', [{ id:''}])
         }
-
+        
     },
     methods: {
 
@@ -238,6 +238,7 @@ Vue.component('applicant-form', {
                                 window.location.replace(data.redirect);
                             }
                         },
+                 
             onCancel() {
             console.log('User cancelled the loader.')
         },
@@ -535,6 +536,35 @@ Vue.component('assig-coop-form', {
     data: function() {
         return {
             form: {
+            },
+        }
+    },
+    mounted: function () {
+    },
+    methods: {
+        onSuccess(data) {
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+               
+                $('#btn-atc').css({ 'pointer-events': 'all' });
+                $('#btn-atc').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-atc').removeAttr("disabled");
+
+
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
+        }
+    }
+});
+
+Vue.component('assig-atc-form', {
+    mixins: [AppForm],
+    
+    data: function() {
+        return {
+            form: {
+                fec_atc:new Date().toISOString().slice(0,10)
             },
         }
     },

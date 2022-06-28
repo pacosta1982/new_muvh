@@ -6,19 +6,22 @@
     $totalOtros=0;
 @endphp
 @foreach ($dataStatus as $item)
-@if($item['id']>15 && $item['id']<21 || $item['id']==40 || $item['id']==41 )
+@if($item['id']>15 && $item['id']<21 || $item['id']==37 || $item['id']==38 )
       @php
           $totalInscri=$totalInscri+$item['cont'];
+          
       @endphp
 @endif
 @if($item['id']>20 && $item['id']<24 )           
     @php
         $totalPost=$totalPost+$item['cont'];
+        
     @endphp
 @endif
-@if($item['id']>23 && $item['id']<29 )           
+@if($item['id']>23 && $item['id']<29  || ($item['id']==39) )           
     @php
         $totalAdj=$totalAdj+$item['cont'];
+       
     @endphp
 @endif
 @if($item['id']==34 )           
@@ -105,7 +108,7 @@
 
            <ul class="list-group">
             @foreach ($dataStatus as $item)
-            @if(($item['id']>20 && $item['id']<24) || ($item['id']==39))
+            @if(($item['id']>20 && $item['id']<24))
                 
             @php
             $id=$item['id'];
@@ -132,7 +135,7 @@
 
            <ul class="list-group">
             @foreach ($dataStatus as $item)
-                @if(($item['id']>23 && $item['id']<29)  )     
+                @if(($item['id']>23 && $item['id']<29) || ($item['id']==39)  )     
                 
                 @php
                 $id=$item['id'];

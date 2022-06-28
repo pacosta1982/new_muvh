@@ -23,6 +23,7 @@ use App\Http\Requests\Admin\TransferOrder\StoreTransferOrder;
 use App\Http\Requests\Admin\TransferOrder\UpdateTransferOrder;
 use App\Http\Requests\Admin\TransferOrder\DestroyTransferOrder;
 use App\Http\Requests\Admin\TransferOrder\BulkDestroyTransferOrder;
+use App\Models\InsurancePolicy;
 use Luecano\NumeroALetras\NumeroALetras;
 
 class TransferOrdersController extends Controller
@@ -43,7 +44,7 @@ class TransferOrdersController extends Controller
             $textConcepto="1er. Desembolso 80% del Costo Total del Proyecto";
         }else{
             $mount=7000000;
-            $textConcepto="Desembolso 20% del Costo Total del Proyecto AMA";
+            $textConcepto="Pago Final 20% del Costo Total del Proyecto";
 
         }
 
@@ -206,10 +207,12 @@ class TransferOrdersController extends Controller
     $data=Applicant::whereNull('applicants.parent_applicant')
     ->where('government_id', $government_id)
     ->get();
+    $poliza=InsurancePolicy::where('applicant_id', $data[0]->id)->get();
     if($data->count()>0){  //si hay datos retorna
         
         return [ 
             'data'=>$data[0],
+            'poliza'=>$poliza,
             'cod'=>1
         ];
     }else{

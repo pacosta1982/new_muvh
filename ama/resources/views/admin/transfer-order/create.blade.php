@@ -25,7 +25,7 @@
                 <div class="card-body">
                     @include('admin.transfer-order.components.form-elements')
                 </div>
-                <div v-if="polizalists.length ==2">               
+                <div v-if="!newpoliza">               
                 <div class="card-footer">
                     <button id="btn-guardar" type="submit" class="btn btn-primary" :disabled="submiting">
                         <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>

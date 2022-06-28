@@ -148377,6 +148377,35 @@ Vue.component('assig-coop-form', {
     }
   }
 });
+Vue.component('assig-atc-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        fec_atc: new Date().toISOString().slice(0, 10)
+      }
+    };
+  },
+  mounted: function mounted() {},
+  methods: {
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-atc').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-atc').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-atc').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
 
 Vue.component('line-chart-coop', {
   props: ['afpendingcount'],
@@ -149424,7 +149453,7 @@ Vue.component('insurance-policy-form', {
 
     this.form.insuranceentity = this.insuranceentity; //this.government_id
 
-    axios.get('/admin/transfer-orders/' + this.government_id + '/findApplicant').then(function (response) {
+    axios.get('/admin/transfer-orders/' + this.government_id + '/find-applicant').then(function (response) {
       if (response.data.cod == 0) {
         _this.$notify({
           group: 'auth',
@@ -150503,7 +150532,9 @@ Vue.component('transfer-order-form', {
           text: 'Debe agregar un numero de Cedula que ya se encuentre en la base de datos de AMA'
         });
       } else {
-        axios.get('/admin/transfer-orders/' + this.form.government_id + '/findApplicant').then(function (response) {
+        axios.get('/admin/transfer-orders/' + this.form.government_id + '/find-applicant').then(function (response) {
+          console.log('findApplicant ' + response.data);
+
           if (response.data.cod == 0) {
             _this.$notify({
               group: 'auth',
@@ -150521,16 +150552,19 @@ Vue.component('transfer-order-form', {
               lastname = response.data.data.last_names;
             }
 
-            _this.form.name = response.data.data.names + " " + lastname; //this.form.last_names=response.data.data.last_names
+            _this.form.name = response.data.data.names + " " + lastname;
+            console.log(response.data.data.names + " " + lastname); //this.form.last_names=response.data.data.last_names
 
             _this.form.financial_entity_id = response.data.data.financial_entity;
             _this.form.construction_entity_id = response.data.data.construction_entity;
             _this.form.construction_entity_name = response.data.data.construction.name;
             _this.form.financial_entity_name = response.data.data.financial.name;
             _this.form.applicant_id = response.data.data.id;
-            _this.polizalists = response.data.data.insurance_policies;
+            _this.polizalists = response.data.poliza;
+            console.log('LENGTH' + response.data.poliza.length);
 
-            if (response.data.data.insurance_policies.length == 0 || response.data.data.insurance_policies.length == 1 || response.data.data.insurance_policies.length == 2) {
+            if (response.data.poliza.length == 0 || response.data.poliza.length == 1) {
+              //console.log(response.data);
               _this.newpoliza = true;
             }
           }
@@ -150647,6 +150681,22 @@ Vue.component('trust-form', {
         console.log(response.data);
         _this.listado = response.data;
       });
+    },
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-guardar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-guardar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
     }
   }
 });
@@ -151040,7 +151090,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\laragon\www\mayo-2022\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })
