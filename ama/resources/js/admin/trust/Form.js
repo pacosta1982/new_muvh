@@ -105,7 +105,7 @@ methods:{
               
         }else{
 
-            axios.get('/admin/transfer-orders/'+this.form.government_id+'/findApplicant').then(
+            axios.get('/admin/transfer-orders/'+this.form.government_id+'/find-applicant').then(
                 (response) => {
                     if(response.data.cod==0){
                         this.$notify({ group: 'auth', 

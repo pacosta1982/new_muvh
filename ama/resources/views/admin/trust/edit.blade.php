@@ -127,7 +127,7 @@
                 </div>
         </form>
         </trust-form-modal>
-  
+        <notifications position="top center" group="auth"/>
       </div>
     </div>
   </div>

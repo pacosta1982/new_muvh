@@ -150738,7 +150738,7 @@ Vue.component('trust-form-modal', {
           text: 'Debe agregar un numero de Cedula que ya se encuentre en la base de datos de AMA'
         });
       } else {
-        axios.get('/admin/transfer-orders/' + this.form.government_id + '/findApplicant').then(function (response) {
+        axios.get('/admin/transfer-orders/' + this.form.government_id + '/find-applicant').then(function (response) {
           if (response.data.cod == 0) {
             _this2.$notify({
               group: 'auth',

@@ -203,13 +203,14 @@ class TransferOrdersController extends Controller
      */
     public function findApplicant($government_id)
     {
-        //return $government_id;
-    $data=Applicant::whereNull('applicants.parent_applicant')
-    ->where('government_id', $government_id)
-    ->get();
-    $poliza=InsurancePolicy::where('applicant_id', $data[0]->id)->get();
-    if($data->count()>0){  //si hay datos retorna
-        
+        $data=Applicant::whereNull('applicants.parent_applicant')
+        ->where('government_id', $government_id)
+        ->get();
+        //return $data->count();
+
+        if($data->count()>0){  //si hay datos retorna
+            
+            $poliza=InsurancePolicy::where('applicant_id', $data[0]->id)->get();
         return [ 
             'data'=>$data[0],
             'poliza'=>$poliza,
