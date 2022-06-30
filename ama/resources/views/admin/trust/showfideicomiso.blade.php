@@ -40,11 +40,15 @@
           </tr>
           <tr>
             <td class="tg-0pky">Beneficiario:</td>
-            <td class="tg-0pky" colspan="3">{{$trust->financial->name}} </td>
+            <td class="tg-0pky" colspan="3">{{$trust->financial->razon_social}} </td>
           </tr>
           <tr>
             <td class="tg-0pky">RUC:</td>
             <td class="tg-0pky" colspan="3">{{$trust->financial->const_ruc}}</td>
+          </tr>
+          <tr>
+            <td class="tg-0pky">Dirección:</td>
+            <td class="tg-0pky" colspan="3">{{$trust->financial->address}}</td>
           </tr>
           <tr>
             <td class="tg-0pky">Nro. de Cta. Bancaria:</td>

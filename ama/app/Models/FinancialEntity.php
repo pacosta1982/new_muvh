@@ -12,6 +12,7 @@ class FinancialEntity extends Model
         'address',
         'cta_cte',
         'const_ruc',
+        'razon_social',
     
     ];
     

@@ -6,6 +6,13 @@
     </div>
 </div>
 
+<div class="form-group row align-items-center" :class="{'has-danger': errors.has('razon_social'), 'has-success': fields.razon_social && fields.razon_social.valid }">
+    <label for="razon_social" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.construction-entity.columns.razon_social') }}</label>
+        <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
+        <input type="text" v-model="form.razon_social" v-validate="''" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('razon_social'), 'form-control-success': fields.razon_social && fields.razon_social.valid}" id="razon_social" name="razon_social" placeholder="{{ trans('admin.construction-entity.columns.razon_social') }}">
+        <div v-if="errors.has('razon_social')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('razon_social') }}</div>
+    </div>
+</div>
 <div class="form-group row align-items-center" :class="{'has-danger': errors.has('bank_name'), 'has-success': fields.bank_name && fields.bank_name.valid }">
     <label for="bank_name" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.construction-entity.columns.bank_name') }}</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">

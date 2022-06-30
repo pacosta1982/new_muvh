@@ -55,6 +55,7 @@
                                         <th is='sortable' :column="'address'">{{ trans('admin.financial-entity.columns.address') }}</th>
                                         <th is='sortable' :column="'cta_cte'">{{ trans('admin.financial-entity.columns.cta_cte') }}</th>
                                         <th is='sortable' :column="'const_ruc'">{{ trans('admin.financial-entity.columns.const_ruc') }}</th>
+                                        <th is='sortable' :column="'razon_social'">{{ trans('admin.financial-entity.columns.razon_social') }}</th>
 
                                         <th></th>
                                     </tr>
@@ -84,6 +85,7 @@
                                         <td>@{{ item.address }}</td>
                                         <td>@{{ item.cta_cte }}</td>
                                         <td>@{{ item.const_ruc }}</td>
+                                        <td>@{{ item.razon_social }}</td>
                                         
                                         <td>
                                             <div class="row no-gutters">

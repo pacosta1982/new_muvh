@@ -37,10 +37,10 @@ class ConstructionEntitiesController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'name', 'bank_name', 'cta_cte', 'const_ruc'],
+            ['id', 'name', 'bank_name', 'cta_cte', 'const_ruc', 'razon_social'],
 
             // set columns to searchIn
-            ['id', 'name', 'bank_name', 'cta_cte', 'const_ruc']
+            ['id', 'name', 'bank_name', 'cta_cte', 'const_ruc', 'razon_social']
         );
 
         if ($request->ajax()) {

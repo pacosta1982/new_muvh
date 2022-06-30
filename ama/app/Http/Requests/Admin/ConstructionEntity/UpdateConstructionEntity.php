@@ -30,6 +30,7 @@ class UpdateConstructionEntity extends FormRequest
             'bank_name' => ['nullable', 'string'],
             'cta_cte' => ['nullable', 'string'],
             'const_ruc' => ['nullable', 'string'],
+            'razon_social' => ['nullable', 'string'],
             
         ];
     }

@@ -25,7 +25,7 @@ class IndexConstructionEntity extends FormRequest
     public function rules(): array
     {
         return [
-            'orderBy' => 'in:id,name,bank_name,cta_cte,const_ruc|nullable',
+            'orderBy' => 'in:id,name,bank_name,razon_social,cta_cte,const_ruc|nullable',
             'orderDirection' => 'in:asc,desc|nullable',
             'search' => 'string|nullable',
             'page' => 'integer|nullable',
