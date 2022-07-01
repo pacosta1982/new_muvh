@@ -20,7 +20,8 @@
         "laravel/tinker": "^2.0",
         "luecano/numero-a-letras": "^3.0",
         "maatwebsite/excel": "^3.1",
-        "phpoffice/phpspreadsheet": "^1.21"
+        "phpoffice/phpspreadsheet": "^1.21",
+        "villca/numeros-en-letras": "^1.2"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.3",

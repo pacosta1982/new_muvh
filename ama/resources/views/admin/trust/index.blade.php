@@ -52,7 +52,7 @@
                                         <th is='sortable' :column="'id'">{{ trans('admin.trust.columns.id') }}</th>
                                         <th is='sortable' :column="'nro_tr'">{{ trans('admin.trust.columns.nro_tr') }}</th>
                                         <th is='sortable' :column="'fecha_tr'">{{ trans('admin.trust.columns.fecha_tr') }}</th>
-                                        <th is='sortable' :column="'construction_entity_id'">{{ trans('admin.trust.columns.construction_entity_id') }}</th>
+                                        <th is='sortable' :column="'financial_entity_id'">{{ trans('admin.trust.columns.financial_entity_id') }}</th>
 
                                         <th></th>
                                     </tr>
