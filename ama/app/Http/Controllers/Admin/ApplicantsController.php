@@ -1465,15 +1465,19 @@ class ApplicantsController extends Controller
         
         $id21=21;
         $contador21=0;
-        $contadorname21='2.1 En proceso de Calificación Técnica';
+        $contadorname21='2.2 En proceso de Calificación Técnica';
 
         $id22=22;
         $contador22=0;
-        $contadorname22='2.2 En proceso de Calificación Social';
+        $contadorname22='2.1 En proceso de Calificación Social';
+
+        $id40=23;
+        $contador40=0;
+        $contadorname40='2.3 Pendiente de Informe Viabilidad Financiera';
 
         $id23=23;
         $contador23=0;
-        $contadorname23='2.3 Pendiente Resolución';
+        $contadorname23='2.4 Pendiente Resolución';
 
         $id24=24;
         $contador24=0;
@@ -1687,6 +1691,11 @@ class ApplicantsController extends Controller
                 $contadorname38=$app->statuses->status->name;
                 $id38=$app->statuses->status->id;
             }
+            if($app->statuses->status->id==40){
+                $contador40=$contador40 + 1;
+                $contadorname40=$app->statuses->status->name;
+                $id40=$app->statuses->status->id;
+            }
         
         }
   
@@ -1745,14 +1754,19 @@ class ApplicantsController extends Controller
             'id'=>$id20
         ];
         $dataStatus[] = [
+            'name'=>$contadorname22,
+            'cont'=>$contador22,
+            'id'=>$id22
+        ];
+        $dataStatus[] = [
             'name'=>$contadorname21,
             'cont'=>$contador21,
             'id'=>$id21
         ];
         $dataStatus[] = [
-            'name'=>$contadorname22,
-            'cont'=>$contador22,
-            'id'=>$id22
+            'name'=>$contadorname40,
+            'cont'=>$contador40,
+            'id'=>$id40
         ];
 
         $dataStatus[] = [

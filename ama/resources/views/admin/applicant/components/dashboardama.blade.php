@@ -12,7 +12,7 @@
           
       @endphp
 @endif
-@if($item['id']>20 && $item['id']<24 )           
+@if($item['id']>20 && $item['id']<24 || $item['id']==40 )           
     @php
         $totalPost=$totalPost+$item['cont'];
         
@@ -108,7 +108,7 @@
 
            <ul class="list-group">
             @foreach ($dataStatus as $item)
-            @if(($item['id']>20 && $item['id']<24))
+            @if(($item['id']>20 && $item['id']<24) || $item['id']==40 )
                 
             @php
             $id=$item['id'];
