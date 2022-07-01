@@ -94,9 +94,9 @@
                                         
                                         <td>
                                             <div class="row no-gutters">
-                                                 <div class="col-auto">
+                                          {{--        <div class="col-auto">
                                                     <a class="btn btn-sm btn-success" :href="item.resource_url + '/../'+item.applicant_id+'/createwithpoliza'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
-                                                </div>
+                                                </div> --}}
                                                 <div class="col-auto">
                                                     <a class="btn btn-sm btn-info" :href="item.resource_url + '/ordentransferencia'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-file-text"></i></a>
                                                 </div>
