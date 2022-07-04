@@ -1501,11 +1501,11 @@ class ApplicantsController extends Controller
         
         $id27=27;
         $contador27=0;
-        $contadorname27='3.4 Paralizado';
+        $contadorname27='3.9 Paralizado';
         
         $id28=28;
         $contador28=0;
-        $contadorname28='3.5 Rescindido';
+        $contadorname28='3.10 Rescindido';
         
         $id29=29;
         $contador29=0;
@@ -1530,6 +1530,22 @@ class ApplicantsController extends Controller
         $id38=38;
         $contador38=0;
         $contadorname38='1.2 A distribuir a ATC Coord. Técnica';
+   
+        $id41=41;
+        $contador41=0;
+        $contadorname41='3.3 A iniciar OP remitido a CAC';
+
+        $id42=42;
+        $contador42=0;
+        $contadorname42='3.6 Pendiente de OP 20%';
+
+        $id43=43;
+        $contador43=0;
+        $contadorname43='3.7 Orden de Pago 20% remitido a la CAC';
+ 
+        $id44=44;
+        $contador44=0;
+        $contadorname44='3.8 Proceso Concluido';
 
         $id33=0;
         $contador33=0;
@@ -1696,6 +1712,26 @@ class ApplicantsController extends Controller
                 $contadorname40=$app->statuses->status->name;
                 $id40=$app->statuses->status->id;
             }
+            if($app->statuses->status->id==41){
+                $contador41=$contador41 + 1;
+                $contadorname41=$app->statuses->status->name;
+                $id41=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==42){
+                $contador42=$contador42 + 1;
+                $contadorname42=$app->statuses->status->name;
+                $id42=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==43){
+                $contador43=$contador43 + 1;
+                $contadorname43=$app->statuses->status->name;
+                $id43=$app->statuses->status->id;
+            }
+            if($app->statuses->status->id==44){
+                $contador44=$contador44 + 1;
+                $contadorname44=$app->statuses->status->name;
+                $id44=$app->statuses->status->id;
+            }
         
         }
   
@@ -1785,6 +1821,11 @@ class ApplicantsController extends Controller
             'id'=>$id39
         ];
         $dataStatus[] = [
+            'name'=>$contadorname41,
+            'cont'=>$contador41,
+            'id'=>$id41
+        ];
+        $dataStatus[] = [
             'name'=>$contadorname25,
             'cont'=>$contador25,
             'id'=>$id25
@@ -1793,6 +1834,21 @@ class ApplicantsController extends Controller
             'name'=>$contadorname26,
             'cont'=>$contador26,
             'id'=>$id26
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname42,
+            'cont'=>$contador42,
+            'id'=>$id42
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname43,
+            'cont'=>$contador43,
+            'id'=>$id43
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname44,
+            'cont'=>$contador44,
+            'id'=>$id44
         ];
         $dataStatus[] = [
             'name'=>$contadorname27,
