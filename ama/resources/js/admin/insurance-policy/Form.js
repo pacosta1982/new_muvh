@@ -14,6 +14,7 @@ Vue.component('insurance-policy-form', {
                 fecha_desembolso:  '' ,
                 importe:  '' ,
                 applicant_id:  '' ,
+                diferenia:  '' ,
                 insurance_entity_id:  '' ,
                 construction_entity_id:  '' ,
                 insuranceentity:[],

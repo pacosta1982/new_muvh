@@ -56,9 +56,11 @@
                                         <th is='sortable' :column="'fecha_vencimiento'">{{ trans('admin.insurance-policy.columns.fecha_vencimiento') }}</th>
                                         <th is='sortable' :column="'fecha_desembolso'">{{ trans('admin.insurance-policy.columns.fecha_desembolso') }}</th>
                                         <th is='sortable' :column="'importe'">{{ trans('admin.insurance-policy.columns.importe') }}</th>
+                                        <th is='sortable' :column="'government_id'">{{ trans('admin.insurance-policy.columns.applicant.government_id') }}</th>
                                         <th is='sortable' :column="'applicant_id'">{{ trans('admin.insurance-policy.columns.applicant_id') }}</th>
                                         <th is='sortable' :column="'insurance_entity_id'">{{ trans('admin.insurance-policy.columns.insurance_entity_id') }}</th>
                                         <th is='sortable' :column="'construction_entity_id'">{{ trans('admin.insurance-policy.columns.construction_entity_id') }}</th>
+                                        <th is='sortable' :column="'dias'">{{ trans('admin.insurance-policy.columns.dias') }}</th>
                                         <th is='sortable' :column="'culminado'">{{ trans('admin.insurance-policy.columns.culminado') }}</th>
 
                                         <th></th>
@@ -90,9 +92,11 @@
                                         <td>@{{ item.fecha_vencimiento | date }}</td>
                                         <td>@{{ item.fecha_desembolso | date }}</td>
                                         <td>@{{ item.importe }}</td>
+                                        <td>@{{ item.applicant.government_id }} </td>
                                         <td>@{{ item.applicant.names }} @{{ item.applicant.last_names }}  </td>
                                         <td>@{{ item.insurance_entity.title }}</td>
                                         <td>@{{ item.construction.name }}</td>
+                                        <td>@{{ item.dias }}</td>
                                         
                                         <td>
                                             <label class="switch switch-3d switch-success">

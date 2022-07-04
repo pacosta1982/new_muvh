@@ -43,7 +43,7 @@ class InsurancePoliciesController extends Controller
             ['id', 'nro_poliza', 'concepto', 'fecha_vigencia', 'fecha_vencimiento', 'fecha_desembolso', 'importe', 'applicant_id', 'insurance_entity_id', 'construction_entity_id', 'culminado'],
 
             // set columns to searchIn
-            ['id', 'nro_poliza', 'concepto'],
+            ['id', 'nro_poliza', 'concepto', 'government_id'],
             function ($query){
                 //$query->leftJoin('applicants', 'insurance_policies.applicant_id', '=', 'applicants.id');
                 

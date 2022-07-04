@@ -149431,7 +149431,7 @@ Vue.component('insurance-policy-form', {
       form: (_form = {
         nro_poliza: '',
         concepto: ''
-      }, _defineProperty(_form, "concepto", ''), _defineProperty(_form, "fecha_vigencia", ''), _defineProperty(_form, "fecha_vencimiento", ''), _defineProperty(_form, "fecha_desembolso", ''), _defineProperty(_form, "importe", ''), _defineProperty(_form, "applicant_id", ''), _defineProperty(_form, "insurance_entity_id", ''), _defineProperty(_form, "construction_entity_id", ''), _defineProperty(_form, "insuranceentity", []), _form),
+      }, _defineProperty(_form, "concepto", ''), _defineProperty(_form, "fecha_vigencia", ''), _defineProperty(_form, "fecha_vencimiento", ''), _defineProperty(_form, "fecha_desembolso", ''), _defineProperty(_form, "importe", ''), _defineProperty(_form, "applicant_id", ''), _defineProperty(_form, "diferenia", ''), _defineProperty(_form, "insurance_entity_id", ''), _defineProperty(_form, "construction_entity_id", ''), _defineProperty(_form, "insuranceentity", []), _form),
       conceptOption: [{
         text: 'Anticipo Financiero (100%)',
         value: 1
@@ -149552,7 +149552,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
 
 Vue.component('insurance-policy-listing', {
-  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      diferencia: '5555'
+    };
+  },
+  mounted: function mounted() {
+    //this.form.insuranceentity=this.insuranceentity
+    //      var fecha1 = moment('2016-07-12');
+    //var fecha2 = moment('2016-08-01');
+    //console.log(fecha2.diff(fecha1, 'days'), ' dias de diferencia');
+    //  this.diferencia=fecha1
+    console.log(this.data.data);
+  },
+  methods: {
+    diferenciasReal: function diferenciasReal(fecha1, fecha2) {
+      console.log(fecha2.diff(fecha1, 'days'), ' dias de diferencia');
+    }
+  }
 });
 
 /***/ }),
