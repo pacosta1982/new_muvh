@@ -12,6 +12,8 @@ class ConstructionEntity extends Model
         'cta_cte',
         'const_ruc',
         'razon_social',
+        'repre',
+        'nro_ci',
     
     ];
     
