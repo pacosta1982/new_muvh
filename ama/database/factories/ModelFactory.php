@@ -354,3 +354,19 @@ $factory->define(App\Models\ApplicantResourceTransfer::class, static function (F
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\ConstructionEntity::class, static function (Faker\Generator $faker) {
+    return [
+        'name' => $faker->firstName,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        'bank_name' => $faker->sentence,
+        'cta_cte' => $faker->sentence,
+        'const_ruc' => $faker->sentence,
+        'razon_social' => $faker->sentence,
+        'repre' => $faker->sentence,
+        'nro_ci' => $faker->sentence,
+        
+        
+    ];
+});

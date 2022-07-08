@@ -148765,7 +148765,10 @@ Vue.component('construction-entity-form', {
         name: '',
         bank_name: '',
         cta_cte: '',
-        const_ruc: ''
+        const_ruc: '',
+        razon_social: '',
+        repre: '',
+        nro_ci: ''
       }
     };
   }

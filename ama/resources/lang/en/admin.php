@@ -420,5 +420,27 @@ return [
         ],
     ],
 
+    'construction-entity' => [
+        'title' => 'Construction Entities',
+
+        'actions' => [
+            'index' => 'Construction Entities',
+            'create' => 'New Construction Entity',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'name' => 'Name',
+            'bank_name' => 'Bank name',
+            'cta_cte' => 'Cta cte',
+            'const_ruc' => 'Const ruc',
+            'razon_social' => 'Razon social',
+            'repre' => 'Repre',
+            'nro_ci' => 'Nro ci',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];
