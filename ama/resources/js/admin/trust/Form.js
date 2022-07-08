@@ -30,7 +30,7 @@ Vue.component('trust-form', {
      this.form.name=this.trust.financial.name;
      this.form.date=dt;
 
-    this.findlistado()
+    this.findlistado();
            
     },
     methods:{
@@ -81,6 +81,8 @@ Vue.component('trust-form-modal', {
                 trust_id:'',
                 
             },
+            applicant_id:'',
+            trust_id:'',
             datePickerConfig: {
             dateFormat: 'Y-m-d',    
             //altInput: false, 
@@ -92,9 +94,7 @@ Vue.component('trust-form-modal', {
 
         
     },
-    created:{
-     
-    },
+ 
 methods:{
     findApplicant(){
         if(this.form.government_id==''){

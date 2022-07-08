@@ -43,13 +43,7 @@
                 </form>
                
         </trust-form>
-        <trust-listado
-        :data="{{ $trust->toJson() }}"
-        :url="'{{ url('admin/trusts') }}'"
-        inline-template>
-      
-      
-    </trust-listado>
+
     <table class="table table-hover table-listing">
         <thead>
                 <tr>

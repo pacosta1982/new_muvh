@@ -100,7 +100,17 @@
             
             @endif
            {{-- <li class="nav-item"><a class="nav-link" href="{{ url('admin/financial-summaries') }}"><i class="nav-icon icon-puzzle"></i> {{ trans('admin.financial-summary.title') }}</a></li> --}}
-
+           {{-- COORD TECNIC --}}
+           <li class="nav-item nav-dropdown">
+            <a class="nav-link nav-dropdown-toggle" href="#">
+                <i class="nav-icon fa fa-money"></i> Coord. Técnica
+            </a>
+            <ul class="nav-dropdown-items">
+                <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/calif-proyectos/23') }}"><i class="nav-icon icon-diamond"></i> Calif. de Proyecto</a></li>
+                
+            </ul>
+        </li>
+        {{-- ********FINANCIERO --}}
            <li class="nav-item nav-dropdown">
             <a class="nav-link nav-dropdown-toggle" href="#">
                 <i class="nav-icon fa fa-money"></i> Financieros
@@ -109,6 +119,7 @@
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/trusts') }}"><i class="nav-icon icon-diamond"></i> {{ trans('admin.trust.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/type-orders') }}"><i class="nav-icon icon-star"></i> {{ trans('admin.type-order.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/transfer-orders') }}"><i class="nav-icon icon-book-open"></i> {{ trans('admin.transfer-order.title') }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/generacion-op-20/42') }}"><i class="nav-icon icon-diamond"></i> Generar. OP 20%</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/insurance-entities') }}"><i class="nav-icon icon-graduation"></i> {{ trans('admin.insurance-entity.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/insurance-policies') }}"><i class="nav-icon icon-drop"></i> {{ trans('admin.insurance-policy.title') }}</a></li>
             </ul>
@@ -116,6 +127,8 @@
 
 
 
+           <li class="nav-item"><a class="nav-link" href="{{ url('admin/resource-transfers') }}"><i class="nav-icon icon-graduation"></i> {{ trans('admin.resource-transfer.title') }}</a></li>
+           <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicant-resource-transfers') }}"><i class="nav-icon icon-flag"></i> {{ trans('admin.applicant-resource-transfer.title') }}</a></li>
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
 
           {{--Report--}}

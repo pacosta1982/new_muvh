@@ -429,13 +429,14 @@ Vue.component('confirm-ama-form', {
     },
     methods: {
         onSuccess(data) {
+            console.log(data);
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
-               
+                //window.location.replace(data.redirect);
                 $('#btn-ama').css({ 'pointer-events': 'all' });
                 $('#btn-ama').find('i').removeClass().addClass('fa fa-download');
-                $('#btn-ama').removeAttr("disabled");
-
+                $('#btn-ama').removeAttr("disabled"); 
+                window.location.replace(data.notify.redirect);
 
             } else if (data.redirect) {
                 window.location.replace(data.redirect);

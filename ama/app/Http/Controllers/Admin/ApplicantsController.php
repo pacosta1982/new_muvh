@@ -165,6 +165,110 @@ class ApplicantsController extends Controller
 
         return view('admin.applicant.estados', ['data' => $data, 'status'=>$status]);
     }
+    public function califProyectos(IndexEstados $request, $status)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+        //$status = $request->input('status');
+        //dd ($status);
+
+        $roles = Auth::user()->getRoleNames();
+           $estados=Applicant::whereNull('applicants.parent_applicant')
+    
+        ->get();  
+        $idApplicant=[];
+    foreach ($estados as $value) {
+    
+        if($value->statuses->status_id==$status){
+            $idApplicant[]= $value->statuses->applicant_id;
+        }
+    }
+
+      
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+            
+            // set columns to query
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'city_id'],
+            function ($query) use ($financialEntity, $constructionEntity, $roles, $status, $idApplicant) {
+                
+                $query
+                ->whereIn('applicants.id', $idApplicant)
+                
+                    ->whereNull('applicants.parent_applicant')
+                   ->get();
+               
+            }
+        );
+//return $data;
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data, 'status'=>$status];
+        }
+
+        return view('admin.applicant.calif-proyectos', ['data' => $data, 'status'=>$status]);
+    }
+    public function generacionOp20(IndexEstados $request, $status)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+        //$status = $request->input('status');
+        //dd ($status);
+
+        $roles = Auth::user()->getRoleNames();
+           $estados=Applicant::whereNull('applicants.parent_applicant')
+    
+        ->get();  
+        $idApplicant=[];
+    foreach ($estados as $value) {
+    
+        if($value->statuses->status_id==$status){
+            $idApplicant[]= $value->statuses->applicant_id;
+        }
+    }
+
+      
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+            
+            // set columns to query
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'city_id'],
+            function ($query) use ($financialEntity, $constructionEntity, $roles, $status, $idApplicant) {
+                
+                $query
+                ->whereIn('applicants.id', $idApplicant)
+                
+                    ->whereNull('applicants.parent_applicant')
+                   ->get();
+               
+            }
+        );
+//return $data;
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data, 'status'=>$status];
+        }
+
+        return view('admin.applicant.gen-op-20', ['data' => $data, 'status'=>$status]);
+    }
     
     public function processed(IndexApplicant $request)
     {
@@ -1379,13 +1483,17 @@ class ApplicantsController extends Controller
         $applicant->file_date = $data['file_date'];
        
         if($applicant->save()){
-            return ['redirect' => url('admin/applicants/'.$applicant->id.'/edit#informacion'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-        }
-        if ($request->ajax()) {
-            return ['redirect' => url('admin/applicants'.$applicant->id.'/edit#informacion'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['notify' => ['type' => 'error', 'title' => 'Atención', 
+            'message' => 'El Numero de Solicitud ya esta Registrado. No puede duplicarse ',
+            'redirect' => url('admin/applicants/'.$applicant->id.'/edit#informacion'),
+            ]]; 
+            /* return [
+              
+                'redirect' => url('admin/applicants/'.$applicant->id.'/edit#informacion'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')]; */
         }
 
-        return redirect('admin/applicants'.$applicant->id.'/edit#informacion');
+
+       // return redirect('admin/applicants'.$applicant->id.'/edit#informacion');
     }
     public function reassigAtc(Applicant $applicant, Request $request)
     {
@@ -1485,7 +1593,7 @@ class ApplicantsController extends Controller
         
         $id39=39;
         $contador39=0;
-        $contadorname39='3.2 A iniciar Pendiente de pago 80%';
+        $contadorname39='3.2 A iniciar Pendiente OP 80%';
  
         $id25=25;
         $contador25=0;

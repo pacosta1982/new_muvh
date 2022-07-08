@@ -384,5 +384,41 @@ return [
         ],
     ],
 
+    'resource-transfer' => [
+        'title' => 'Resource Transfers',
+
+        'actions' => [
+            'index' => 'Resource Transfers',
+            'create' => 'New Resource Transfer',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'nro_solictud_rt' => 'Nro solictud rt',
+            'fecha_rt' => 'Fecha rt',
+            'type_order_id' => 'Type order',
+            'construction_entity_id' => 'Construction entity',
+            
+        ],
+    ],
+
+    'applicant-resource-transfer' => [
+        'title' => 'Applicant Resource Transfers',
+
+        'actions' => [
+            'index' => 'Applicant Resource Transfers',
+            'create' => 'New Applicant Resource Transfer',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'applicant_id' => 'Applicant',
+            'resource_transfer_id' => 'Resource transfer',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

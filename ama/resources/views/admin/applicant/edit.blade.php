@@ -714,7 +714,7 @@
 
                         <div class="card">
                             <div class="card-footer">
-                                <button id="btn-ama" type="submit" class="btn btn-primary" :disabled="submiting">
+                                <button id="btn-ama" type="submit" class="btn btn-primary" >
                                     <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                                     {{ trans('brackets/admin-ui::admin.btn.save') }}
                                 </button>
