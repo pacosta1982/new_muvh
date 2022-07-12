@@ -30,6 +30,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
                     ')*/
             //->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
             whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
+            ->with('city')
             ->whereNull('applicants.parent_applicant')
             ->whereNotNull('applicants.created_by')
             ->get();

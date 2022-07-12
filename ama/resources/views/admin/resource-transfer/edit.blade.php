@@ -25,17 +25,18 @@
                         @include('admin.resource-transfer.components.form-elements-applicant')
                     </div>
                     
-                    
+                    @if($resourceTransfer->culminado==false)
                     <div class="card-footer">
                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
                             <i class="fa fa-plus"></i>&nbsp; Otorgar Subsidio
                         </button>
                     </div>
+                    @endif
                     
                 </form>
 
         </resource-transfer-form>
-       {{$resourceTransfer->type_order_id}}
+       {{$resourceTransfer->culminada}}
         <table class="table table-hover table-listing">
             <thead>
                     <tr>

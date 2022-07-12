@@ -33,7 +33,7 @@ class ResourceTransfer extends Model
     }
     public function construction()
     {
-        return $this->belongsTo('App\Models\ConstructionEntity', 'type_order_id')->withDefault([
+        return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity_id')->withDefault([
             'name' => '',
         ]);
     }
