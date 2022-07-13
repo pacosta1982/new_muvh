@@ -87,7 +87,7 @@
                                                     <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                 </div>
                                                 <div v-if="!item.culminado" class="col-auto">
-                                                    <a class="btn btn-sm btn-spinner btn-success" :href="item.resource_url + '/showfideicomiso'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-download"></i></a>
+                                                    <a class="btn btn-sm btn-spinner btn-success" :href="item.resource_url + '/showfideicomiso'" title="Generar Doc PDF" role="button"><i class="fa fa-download"></i></a>
                                                 </div>
 {{--                                                 <form class="col" @submit.prevent="deleteItem(item.resource_url)">
                                                     <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>

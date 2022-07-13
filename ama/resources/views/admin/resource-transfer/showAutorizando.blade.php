@@ -49,7 +49,8 @@
 
         <h4 style="text-align: center; margin: 20px 10px">DIRECCIÓN GENERAL UNIDAD EJECUTORA DEL PROGRAMA BID</h4>
 
-        <p style="text-align: right">Asuncion {{date('d')}} de {{$meses[date('n')-1]}} del {{date('Y')}}</p>
+        <p style="text-align: right">Asuncion {{ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('d')}} de {{$meses[ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('n')-1]}} del {{ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('Y')}}</p>
+        {{-- <p style="text-align: right">Asuncion {{ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('d')}} de {{$meses[date('n')-1]}} del {{date('Y')}}</p> --}}
         <p>NOTA AMA BID </p>
         <br>
         <P><b>Señores</b></P>

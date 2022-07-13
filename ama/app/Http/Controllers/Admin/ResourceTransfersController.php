@@ -313,7 +313,7 @@ class ResourceTransfersController extends Controller
         //require 'vendor/autoload.php';
         $applicant=ApplicantResourceTransfer::where('resource_transfer_id',$resourceTransfer->id)->get();
        
-       //return $applicant;
+       //return $resourceTransfer;
         $pdf = \PDF::LoadView('admin.resource-transfer.showAutorizando', [
             'resourceTransfer' => $resourceTransfer,
             'applicant' => $applicant,
