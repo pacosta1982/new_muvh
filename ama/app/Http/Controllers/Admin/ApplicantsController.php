@@ -566,9 +566,9 @@ class ApplicantsController extends Controller
         return view('admin.applicant.disqualified', ['data' => $data]);
     }
 
-    public function export()
+    public function export($status)
     {
-        return Excel::download(new ApplicantsExport, 'applicants.xlsx');
+        return Excel::download(new ApplicantsExport($status), 'applicants.xlsx');
     }
 
     public function create(Request $request)

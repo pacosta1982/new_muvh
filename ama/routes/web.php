@@ -209,7 +209,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/documents/{id}/{type}/edit',                  'ApplicantsController@documentUpdate')->name('document-update');
             Route::post('/documents/create/{id}/{type}',                'ApplicantsController@storeApplicantDocument')->name('document-store');
             Route::get('/create',                                       'ApplicantsController@create')->name('create');
-            Route::get('/export',                                       'ApplicantsController@export')->name('export');
+            Route::get('/export/{status}',                                       'ApplicantsController@export')->name('export');
             Route::get('/graphic',                                      'ApplicantsController@graphic')->name('graphic');
             Route::post('/',                                            'ApplicantsController@store')->name('store');
             Route::get('/{applicant}/edit',                             'ApplicantsController@edit')->name('edit');
@@ -346,8 +346,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/listado-ejecuciones/{year}',                                              'ReportsController@listejec')->name('listejec');
             Route::get('/listado-ejecuciones',                                                      'ReportsController@listejec')->name('listejec');
             Route::get('/asignaciones_atc',                                                         'ReportsController@asignacionesAtc')->name('asignacionesatc');
-            Route::get('/atc-by-status',                                                         'ReportsController@atcByStatus')->name('atcByStatus');
-            Route::get('/atc-by-status/{status}/{entity}/{radio}/{config}',                                                         'ReportsController@atcByStatus')->name('atcByStatus');
+            Route::get('/atc-by-status',                                                            'ReportsController@atcByStatus')->name('atcByStatus');
+            Route::get('/atc-by-status/{status}/{entity}/{radio}/{config}',                         'ReportsController@atcByStatus')->name('atcByStatus');
         });
     });
 });
