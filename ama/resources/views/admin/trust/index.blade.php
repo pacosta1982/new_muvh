@@ -81,9 +81,9 @@
                                         <td>@{{ item.fecha_tr | date }}</td>
                                         <td>@{{ item.financial.name}}</td>
                                         
-                                        <td>
+                                        <td> 
                                             <div class="row no-gutters">
-                                                <div v-if="item.culminado" class="col-auto">
+                                                <div v-if="!item.culminado" class="col-auto">
                                                     <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                 </div>
                                                 <div v-if="!item.culminado" class="col-auto">
@@ -97,7 +97,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-
+                            
                             <div class="row" v-if="pagination.state.total > 0">
                                 <div class="col-sm">
                                     <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>

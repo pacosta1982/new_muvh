@@ -43,7 +43,7 @@ class ResourceTransfersController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'nro_solictud_rt', 'fecha_rt', 'type_order_id', 'construction_entity_id'],
+            ['id', 'nro_solictud_rt', 'fecha_rt', 'type_order_id', 'construction_entity_id','culminado'],
 
             // set columns to searchIn
             ['id', 'nro_solictud_rt']
