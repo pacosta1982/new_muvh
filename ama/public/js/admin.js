@@ -150041,7 +150041,8 @@ Vue.component('atc-status', {
 
       var loader = this.$loading.show({
         canCancel: false
-      }); //console.log(this.form.radio);
+      });
+      console.log(this.form.config);
 
       if (this.form.radio == 1) {
         var statusVar = this.form.status.id == 'undefined' ? 0 : this.form.status.id;
@@ -150052,7 +150053,7 @@ Vue.component('atc-status', {
           this.showModalPostulante();
         }
 
-        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio).then(function (response) {
+        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio + '/' + 0).then(function (response) {
           _this3.socialLists = response.data.data; // console.log(response);
 
           loader.hide();
@@ -150068,7 +150069,7 @@ Vue.component('atc-status', {
           this.showModalPostulante();
         }
 
-        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio).then(function (response) {
+        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio + '/' + 0).then(function (response) {
           _this3.socialLists = response.data.data; //console.log(response.data);
 
           loader.hide();
@@ -150084,17 +150085,18 @@ Vue.component('atc-status', {
           this.showModalPostulante();
         }
 
-        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio).then(function (response) {
-          _this3.socialLists = response.data.data.data;
+        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio + '/' + 0).then(function (response) {
+          _this3.socialLists = response.data.data;
           loader.hide();
         })["catch"](function (error) {});
       }
 
       if (this.form.radio == 4) {
         var config = this.form.config.id == 'undefined' ? 0 : this.form.config.id;
-        console.log(config);
+        console.log('Config:' + config);
+        console.log('Radio' + this.form.radio);
         axios.get('/admin/reports/atc-by-status/0/0/' + this.form.radio + '/' + config).then(function (response) {
-          _this3.socialLists = response.data.data.data;
+          _this3.socialLists = response.data.data;
           loader.hide();
         })["catch"](function (error) {});
       }
