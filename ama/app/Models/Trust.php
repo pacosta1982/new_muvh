@@ -10,6 +10,7 @@ class Trust extends Model
         'nro_tr',
         'fecha_tr',
         'financial_entity_id',
+        'culminado'
     
     ];
     

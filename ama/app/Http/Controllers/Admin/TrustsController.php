@@ -43,7 +43,7 @@ class TrustsController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'nro_tr', 'fecha_tr', 'financial_entity_id'],
+            ['id', 'nro_tr', 'fecha_tr', 'financial_entity_id','culminado'],
 
             // set columns to searchIn
             ['id', 'nro_tr']

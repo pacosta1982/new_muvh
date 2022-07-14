@@ -585,7 +585,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/',                                            'ResourceTransfersController@store')->name('store');
             Route::post('/add-applicant/{resourceTransfer}',            'ResourceTransfersController@addApplicant')->name('addApplicant');
             Route::get('/{resourceTransfer}/edit',                      'ResourceTransfersController@edit')->name('edit');
-            Route::get('/{resourceTransfer}/showfideicomiso',                      'ResourceTransfersController@showfideicomiso')->name('showfideicomiso');
+            Route::get('/{resourceTransfer}/showfideicomiso',           'ResourceTransfersController@showfideicomiso')->name('showfideicomiso');
+            Route::get('/{resourceTransfer}/show-autorizando',          'ResourceTransfersController@showAutorizando')->name('showAutorizando');
             Route::get('/{government_id}/find-applicant',               'ResourceTransfersController@findApplicant')->name('findApplicant');
             Route::get('/find-listado/{resourceTransfer}',              'ResourceTransfersController@findlistado')->name('findlistado');
             Route::post('/bulk-destroy',                                'ResourceTransfersController@bulkDestroy')->name('bulk-destroy');

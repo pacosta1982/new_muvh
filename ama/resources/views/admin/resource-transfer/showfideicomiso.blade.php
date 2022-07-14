@@ -8,16 +8,49 @@
     <title>Document</title>
 </head>
 <body>
+  <header>
+    <img src="{{ public_path('images\logo-cab-transf-recursos.jpg') }}" >
+  </header>
+  <footer>
+    <img src="{{ public_path('images\logo-pie-transf-recursos.png') }}" width=" 750px" >
+</footer>
+<main>
     <style type="text/css">
-        .tg  {border-collapse:collapse;border-spacing:0;width:100%;}
-        .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+
+        .tg  {border-collapse:collapse;border-spacing:0;width:80%;margin: -10px 80px}
+        .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:12px;
           overflow:hidden;padding:10px 5px;word-break:normal;}
-        .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+        .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:12px;
           font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
         .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}
+        header {
+                position: fixed;
+                top: -30px;
+                left: 90px;
+                right: 0px;
+                height: 50px;
+                font-size: 20px !important;
+
+    
+            }
+         
+            footer {
+                position: fixed; 
+                bottom: 40px; 
+                left: 0px; 
+                right: 0px;
+                height: 50px; 
+                font-size: 20px !important;
+            }
+            .noBorder {
+                border:none !important;
+            }
         </style>
-        <h3 style="text-align: center">FORMULARIO DE ORDEN DE TRANSFERENCIA DE RECURSOS</h3>
       
+<br>
+<br>
+        <h5 style="text-align: center; margin: 20px 10px">FORMULARIO DE ORDEN DE TRANSFERENCIA DE RECURSOS</h5>
+
         <table class="tg">
         <thead>
           <tr>
@@ -30,17 +63,24 @@
             <td class="tg-0pky" colspan="3">Ministerio de Urbanismo, Vivienda y Habitad (MUVH)</td>
           </tr>
           <tr>
+            <td class="tg-0pky">Nro. de Resolucion</td>
+            <td class="tg-0pky">{{$applicant[0]->applicant->resolution_number}}</td>
+            <td class="tg-0pky">Fecha de Emisión</td>
+            <td class="tg-0pky">{{empty($resourceTransfer->resolution_date)?'':date('d/m/Y', strtotime($resourceTransfer->resolution_date))}}</td>
+           
+          </tr>
+          <tr>
             <td class="tg-0pky">Nro. de Solicitud</td>
             <td class="tg-0pky">{{$resourceTransfer->nro_solictud_rt}}</td>
             <td class="tg-0pky">Fecha de Emisión</td>
-            <td class="tg-0pky">{{date('d/m/Y', strtotime($resourceTransfer->fecha_rt))}}</td>
+            <td class="tg-0pky">{{empty($resourceTransfer->fecha_rt)?'':date('d/m/Y', strtotime($resourceTransfer->fecha_rt))}}</td>
            
           </tr>
           <tr>
             <td class="tg-0pky"  style="text-align: center" colspan="4"> <b> Datos para la Transferencia</b></td>
           </tr>
           <tr>
-            <td class="tg-0pky">Beneficiario:</td>
+            <td class="tg-0pky">ATC:</td>
             <td class="tg-0pky" colspan="3">{{$resourceTransfer->construction->razon_social}} </td>
           </tr>
           <tr>
@@ -62,19 +102,28 @@
           </tr>
           <tr>
             <td class="tg-0pky" colspan="3">
-              @foreach ($applicant as $item)
-              <p>
-                {{$item->applicant->names}} &nbsp; {{$item->applicant->last_names}} &nbsp; 
-                CI:  {{$item->applicant->government_id}}  &nbsp; &nbsp; &nbsp; 
-                @if($resourceTransfer->type_order_id==1)
+              @if($resourceTransfer->type_order_id==2)
+              Pago Final 20% del Costo del Proyecto
+              @else
+              1er Desembolso 80% del Costo Total del Proyecto
+              @endif
+              <table style="border: none" cellspacing="0" cellpadding="0">
+       
+                <tbody>
+                  @foreach ($applicant as $item)
+                  <tr>           
+              <td class="noBorder">{{$item->applicant->names}} &nbsp; {{$item->applicant->last_names}}</td>
+              <td class="noBorder">{{$item->applicant->government_id}}</td>
+              <td class="noBorder"> @if($resourceTransfer->type_order_id==2)
                 Gs. 7.000.000
                 @else
                 Gs. 28.000.000
                 @endif
-              </p>
-                  <br>
+              </td>
+            </tr>
               @endforeach
-             
+          </tbody>
+        </table>
             </td>
             <td class="tg-0pky" style="text-align: center;" >{{number_format($mount,0, '.', '.')}}</td>
           </tr>
@@ -83,20 +132,21 @@
           </tr>
         </tbody>
         </table>
-
+     
+      
         <br>
         <br>
     
     
     
         <style type="text/css">
-          .tg2  {border-collapse:collapse;border-spacing:0;width:100%;}
-          .tg2 td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+          .tg2  {border-collapse:collapse;border-spacing:0;width:80%;margin: 0px 80px}
+          .tg2 td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:12px;
             overflow:hidden;padding:10px 5px;word-break:normal;}
-          .tg2 th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+          .tg2 th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:12px;
             font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
-          .tg2 .tg2-nx8p{font-size:18px;text-align:left;vertical-align:top}
-          .tg2 .tg2-13pz{font-size:18px;text-align:center;vertical-align:top}
+          .tg2 .tg2-nx8p{font-size:12px;text-align:left;vertical-align:top}
+          .tg2 .tg2-13pz{font-size:12px;text-align:center;vertical-align:top}
           </style>
           <div style="margin: 0 auto;">
           <table class="tg2">
@@ -116,5 +166,6 @@
             </tr>
           </tbody>
           </table>
+        </main>
 </body>
 </html>

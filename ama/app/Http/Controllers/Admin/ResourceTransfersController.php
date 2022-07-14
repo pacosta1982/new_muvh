@@ -43,7 +43,7 @@ class ResourceTransfersController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'nro_solictud_rt', 'fecha_rt', 'type_order_id', 'construction_entity_id'],
+            ['id', 'nro_solictud_rt', 'fecha_rt', 'type_order_id', 'construction_entity_id','culminado'],
 
             // set columns to searchIn
             ['id', 'nro_solictud_rt']
@@ -283,10 +283,10 @@ class ResourceTransfersController extends Controller
         $resource=ResourceTransfer::where('id',$resourceTransfer->id)->get();
        
         $mount=0;
-        if($resourceTransfer->type_order_id==1){
+        if($resourceTransfer->type_order_id==2){
             $mount= $applicant->count()*7000000;
         }else{
-            $mount= $applicant->count()*24000000;
+            $mount= $applicant->count()*28000000;
 
         }
         //return $resourceTransfer;
@@ -295,9 +295,9 @@ class ResourceTransfersController extends Controller
         $formatter = new NumeroALetras();
         $numeroTexto=  $formatter->toWords($number, $decimals);
        // return  NumeroALetras::convertir(4599.99, 'soles') .'<br>';
-/*         $resourceTransfer->culminado=true;
-        $resourceTransfer->save(); */
-       
+         $resourceTransfer->culminado=true;
+        $resourceTransfer->save(); 
+       //return $resourceTransfer;
         $pdf = \PDF::LoadView('admin.resource-transfer.showfideicomiso', [
             'resourceTransfer' => $resourceTransfer,
             'numeroTexto'=>$numeroTexto,
@@ -307,6 +307,20 @@ class ResourceTransfersController extends Controller
            //$pdf->loadHTML('<h1>Test</h1>');
            return $pdf->stream();
 
-        //return view('admin.trust.showfideicomiso', compact('trust'));
+        //return view('admin.resource-transfer.showfideicomiso', compact('resourceTransfer','applicant','mount', 'numeroTexto'));
+    }
+    public function showAutorizando(ResourceTransfer $resourceTransfer){
+        //require 'vendor/autoload.php';
+        $applicant=ApplicantResourceTransfer::where('resource_transfer_id',$resourceTransfer->id)->get();
+       
+       //return $resourceTransfer;
+        $pdf = \PDF::LoadView('admin.resource-transfer.showAutorizando', [
+            'resourceTransfer' => $resourceTransfer,
+            'applicant' => $applicant,
+        ]);
+           //$pdf->loadHTML('<h1>Test</h1>');
+           return $pdf->stream();
+
+        //return view('admin.resource-transfer.showfideicomiso', compact('resourceTransfer','applicant','mount', 'numeroTexto'));
     }
 }
