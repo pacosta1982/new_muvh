@@ -9,10 +9,10 @@
 </head>
 <body>
   <header>
-    <img src="{{ public_path('images\logo-cab-transf-recursos.jpg') }}" >
+    <img src="{{ public_path('logo-cab-transf-recursos.jpg') }}" >
   </header>
   <footer>
-    <img src="{{ public_path('images\logo-pie-transf-recursos.png') }}" width=" 750px" >
+    <img src="{{ public_path('logo-pie-transf-recursos.png') }}" width=" 750px" >
 </footer>
 <main>
     <style type="text/css">
