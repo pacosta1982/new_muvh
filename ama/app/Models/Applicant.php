@@ -100,10 +100,12 @@ class Applicant extends Model
      */
     public function city()
     {
-        /*return $this->belongsTo(City::class, 'city_id', 'id')->withDefault([
+        return $this->belongsTo(City::class, 'city_id')->withDefault([
             'name' => '',
-        ]);;*/
-        return $this->belongsTo('App\Models\City');
+        ]);
+        //return $this->belongsTo('App\Models\City');
+        //return $this->hasMany(City::class, 'id');
+        //return $this->belongsTo('App\Models\Applicant');
     }
     public function familiarSetting()
     {

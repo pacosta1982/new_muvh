@@ -6,7 +6,7 @@
     $totalOtros=0;
 @endphp
 @foreach ($dataStatus as $item)
-@if($item['id']>15 && $item['id']<21 || $item['id']==37 || $item['id']==38 )
+@if($item['id']>17 && $item['id']<21 || $item['id']==37 || $item['id']==38 )
       @php
           $totalInscri=$totalInscri+$item['cont'];
           
@@ -79,7 +79,7 @@
             <br>
            <ul class="list-group">
             @foreach ($dataStatus as $item)
-            @if($item['id']>15 && $item['id']<21 || $item['id']==37 || $item['id']==38 )
+            @if($item['id']>17 && $item['id']<21 || $item['id']==37 || $item['id']==38 )
                 
             @php
             $id=$item['id'];
