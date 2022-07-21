@@ -49,7 +49,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::post('/profile',                                     'ProfileController@updateProfile')->name('update-profile');
         Route::get('/password',                                     'ProfileController@editPassword')->name('edit-password');
         Route::post('/password',                                    'ProfileController@updatePassword')->name('update-password');
-        Route::get('/',                                             'ApplicantsController@graphic')->name('graphic');
+        Route::get('/',                                             'ApplicantsController@gerencial')->name('gerencial');
     });
 });
 
@@ -211,6 +211,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/create',                                       'ApplicantsController@create')->name('create');
             Route::get('/export/{status}',                                       'ApplicantsController@export')->name('export');
             Route::get('/graphic',                                      'ApplicantsController@graphic')->name('graphic');
+            Route::get('/gerencial',                                      'ApplicantsController@gerencial')->name('gerencial');
             Route::post('/',                                            'ApplicantsController@store')->name('store');
             Route::get('/{applicant}/edit',                             'ApplicantsController@edit')->name('edit');
             Route::get('/import',                                       'ApplicantsController@import')->name('import');

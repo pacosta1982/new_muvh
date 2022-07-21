@@ -60,7 +60,7 @@
         <tbody>
           <tr>
             <td class="tg-0pky">Entidad:</td>
-            <td class="tg-0pky" colspan="3">Ministerio de Urbanismo, Vivienda y Habitad (MUVH)</td>
+            <td class="tg-0pky" colspan="3">Ministerio de Urbanismo, Vivienda y Hábitat (MUVH)</td>
           </tr>
           <tr>
             <td class="tg-0pky">Nro. de Resolucion</td>

@@ -84,8 +84,8 @@
                                             <td>@{{ item.neighborhood?item.neighborhood:'' }}</td>
                                             <td style="text-align: center">@{{ item.statuses.status.name }}</td>
                                             <td style="text-align: right">@{{ (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0) | numberFormat }}</td>
-                                            <td>@{{ item.financial.name }}</td>
                                             <td>@{{ item.construction.name }}</td>
+                                            <td>@{{ item.financial.name }}</td>
                                             
                                             <td>@{{ item.item_get_cellphone?item.applicant_get_cellphone.description:'' }}</td>
                                         {{--    <td>@{{ item }}</td> --}}

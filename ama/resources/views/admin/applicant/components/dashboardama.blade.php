@@ -43,28 +43,8 @@
 <div class="col">
     <div class="card text-white bg-primary text-center">
         <div class="card-body">
-        <blockquote class="card-bodyquote">
-        <h2>Bienvenido</h2>
-        <p>Seleccione una de las siguientes opciones para continuar</p>
-        {{-- <footer>
-            <div class="row align-items-center">
-                <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
-                    <a href="/admin/applicants"><button  class="btn btn-lg btn-block btn-square btn-secondary" type="button">Inscripciones
-                        <span class="badge badge-primary badge-pill"></span>    
-                    </button></a>
-                </div>
-                <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
-                <a href="/admin/reports/applicants-by-resolution-social"><button class="btn btn-lg btn-block btn-square btn-lg btn-success" type="button">Postulaciones 
-                    <span class="badge badge-primary badge-pill"></span> </button></a>
-                </div>
-                <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
-                <a href="/admin/applicants/processed"><button class="btn btn-lg btn-block btn-square btn-warning" type="button">Adjudicaciones</button></a>
-                </div>
-                <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
-                    <a href="/admin/applicants/disqualified"><button  class="btn btn-lg btn-block btn-square btn-danger" type="button">Inhabilitaciones</button></a>
-                </div>
-                </div>
-        </footer> --}}
+        <blockquote class="card-bodyquote rounded">
+        <h2>Listado detallado de Estados</h2>
         </blockquote>
         </div>
     </div>
@@ -73,7 +53,7 @@
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
            
-            <button  class="btn btn-lg btn-block btn-square btn-secondary" type="button">Pre - Inscripciones
+            <button  class="btn btn-lg btn-block btn-square btn-secondary rounded" type="button">Pre - Inscripciones
                 <span class="badge badge-primary badge-pill">{{$totalInscri}}</span>    
             </button>
             <br>
@@ -101,7 +81,7 @@
         <div class="col-lg-3">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
-           <button  class="btn btn-lg btn-block btn-square btn-success" type="button">Postulaciones
+           <button  class="btn btn-lg btn-block btn-square btn-success rounded" type="button">Postulaciones
             <span class="badge badge-primary badge-pill">{{$totalPost}}</span>    
         </button>
         <br>
@@ -128,7 +108,7 @@
         <div class="col-lg-3">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
-           <button  class="btn btn-lg btn-block btn-square btn-warning" type="button">Adjudicaciones
+           <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Adjudicaciones
             <span class="badge badge-primary badge-pill">{{$totalAdj}}</span>    
         </button>
         <br>
@@ -155,7 +135,7 @@
         <div class="col-lg-3">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
-           <button  class="btn btn-lg btn-block btn-square btn-danger" type="button">Inhabilitaciones
+           <button  class="btn btn-lg btn-block btn-square btn-danger rounded" type="button">Inhabilitaciones
             <span class="badge badge-primary badge-pill">{{$totalinha}}</span>    
         </button>
         <br>

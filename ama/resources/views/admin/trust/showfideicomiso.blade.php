@@ -59,7 +59,7 @@
         <tbody>
           <tr>
             <td class="tg-0pky">Entidad:</td>
-            <td class="tg-0pky" colspan="3">Ministerio de Urbanismo, Vivienda y Habitad</td>
+            <td class="tg-0pky" colspan="3">Ministerio de Urbanismo, Vivienda y Hábitat</td>
           </tr>
           <tr>
             <td class="tg-0pky">Nro. de Solicitud</td>
