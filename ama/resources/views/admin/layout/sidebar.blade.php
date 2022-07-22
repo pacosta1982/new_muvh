@@ -15,7 +15,7 @@
 @else
 <li class="nav-item"> <a href="{{ env('APP_URL')}}/admin/" class="nav-link"> <i class="nav-icon fa fa-home"></i> INICIO</a></li> 
 @endif
-            <li class="nav-item"> <a class="nav-link" href="/admin/applicants/graphic"><i class="nav-icon fa fa-home"></i> Estados Detallados</a></li>
+            <li class="nav-item"> <a class="nav-link" href="/admin/applicants/graphic"><i class="nav-icon fa fa-sitemap"></i> Estados Detallados</a></li>
             @if($roles->contains('coop') || $roles->contains('atc'))
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant.title') }}</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/processed') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant-processed.title') }}</a></li>
