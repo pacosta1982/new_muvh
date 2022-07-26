@@ -67,6 +67,17 @@
 <div class="form-group row align-items-center" :class="{'has-danger': errors.has('applicant_id'), 'has-success': fields.applicant_id && fields.applicant_id.valid }">
     <label for="applicant_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">Proyecto:</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
+            <multiselect
+            v-model="form.applicant_id"
+            :options="{{$applicant->toJson()}}"
+            
+            :multiple="false"
+            track-by="id"
+            label="government_id' 'names"
+            :taggable="true"
+            tag-placeholder=""
+            placeholder="Aseguradoras">
+        </multiselect>
         <input type="hidden" v-model="form.applicant_id" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('applicant_id'), 'form-control-success': fields.applicant_id && fields.applicant_id.valid}" id="applicant_id" name="applicant_id" placeholder="{{ trans('admin.insurance-policy.columns.applicant_id') }}">
         <input type="text" readonly class="form-control" v-model="form.name" >
         <div v-if="errors.has('applicant_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('applicant_id') }}</div>

@@ -149518,38 +149518,34 @@ Vue.component('insurance-policy-form', {
     };
   },
   mounted: function mounted() {
-    var _this = this;
-
-    this.form.insuranceentity = this.insuranceentity; //this.government_id
-
-    axios.get('/admin/transfer-orders/' + this.government_id + '/find-applicant').then(function (response) {
-      if (response.data.cod == 0) {
-        _this.$notify({
-          group: 'auth',
-          type: 'warn',
-          text: 'El numero de cedula ingresado no se ha podido encontrar!!'
-        });
-      } else {
-        //console.log('findApplicant '+this.form.government_id)
-        //console.log(response.data)
-        var lastname;
-
-        if (response.data.data.last_names === null) {
-          lastname = '';
-        } else {
-          lastname = response.data.data.last_names;
-        }
-
-        _this.form.name = response.data.data.names + " " + lastname; //this.form.last_names=response.data.data.last_names
-
-        _this.form.financial_entity_id = response.data.data.financial_entity;
-        _this.form.construction_entity_id = response.data.data.construction_entity;
-        _this.form.construction_entity_name = response.data.data.construction.name;
-        _this.form.financial_entity_name = response.data.data.financial.name;
-        _this.form.applicant_id = response.data.data.id;
-        _this.polizalists = response.data.data.insurance_policies;
-      }
-    });
+    /* this.form.insuranceentity=this.insuranceentity
+    //this.government_id
+                 axios.get('/admin/transfer-orders/'+this.government_id+'/find-applicant').then(
+                     (response) => {
+                         if(response.data.cod==0){
+                             this.$notify({ group: 'auth', 
+                             type:'warn',
+                             text: 'El numero de cedula ingresado no se ha podido encontrar!!' })
+                         }else{
+                             //console.log('findApplicant '+this.form.government_id)
+                             //console.log(response.data)
+                             var lastname;
+                             if(response.data.data.last_names===null){
+                                 lastname='';
+                             }else{
+                                 lastname=response.data.data.last_names;
+                             }
+                             this.form.name=response.data.data.names+" "+lastname
+                             //this.form.last_names=response.data.data.last_names
+                             this.form.financial_entity_id=response.data.data.financial_entity
+                             this.form.construction_entity_id=response.data.data.construction_entity
+                             this.form.construction_entity_name=response.data.data.construction.name
+                             this.form.financial_entity_name=response.data.data.financial.name
+                             this.form.applicant_id=response.data.data.id
+                             this.polizalists=response.data.data.insurance_policies
+                         }
+                     });
+         */
   },
   methods: {
     executeLoader: function executeLoader(selectID) {

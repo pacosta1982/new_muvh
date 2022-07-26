@@ -72,8 +72,21 @@ class InsurancePoliciesController extends Controller
     public function create()
     {
         //$this->authorize('admin.insurance-policy.create');
+        $applicant=Applicant::whereNull('applicants.parent_applicant')
+        ->whereHas('statuses', function($query) {
+            $query->where('status_id', 24);
+           
+         })
+        ->OrWhereHas('statuses', function($query) {
+            $query->where('status_id', 39);
+           
+         })
 
-        return view('admin.insurance-policy.create');
+         
+         ->get();
+
+         //return $applicant;
+        return view('admin.insurance-policy.create', ['applicant'=>$applicant,]);
     }
     public function createOrdenTra($applicnat_id=0)
     {

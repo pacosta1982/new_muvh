@@ -35,7 +35,9 @@ Vue.component('insurance-policy-form', {
     },
  
    mounted(){
-       this.form.insuranceentity=this.insuranceentity
+
+    
+       /* this.form.insuranceentity=this.insuranceentity
     //this.government_id
                     axios.get('/admin/transfer-orders/'+this.government_id+'/find-applicant').then(
                         (response) => {
@@ -62,8 +64,8 @@ Vue.component('insurance-policy-form', {
                                 this.polizalists=response.data.data.insurance_policies
                             }
                         });
-            
-            },
+            */
+            }, 
             methods: {
                 executeLoader(selectID){
                     //console.log(selectID.length);
