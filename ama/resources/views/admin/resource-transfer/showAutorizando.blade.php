@@ -49,7 +49,7 @@
 
         <h4 style="text-align: center; margin: 20px 10px">DIRECCIÓN GENERAL UNIDAD EJECUTORA DEL PROGRAMA BID</h4>
 
-        <p style="text-align: right">Asuncion ....... de ............ del ........ </p>
+        <p style="text-align: right">Asuncion ............ de ...................... del ............. </p>
         {{-- <p style="text-align: right">Asuncion {{ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('d')}} de {{$meses[date('n')-1]}} del {{date('Y')}}</p> --}}
         <p>NOTA AMA BID </p>
         <br>
@@ -74,8 +74,8 @@
         <p><b> <u>Datos del ATC:</u> </b></p>
         <br>
         <p>
-        {{$resourceTransfer->construction->bank_name}} <br>
-        Cta Cte. N°: {{$resourceTransfer->construction->cta_cte}}  <br>
+        Banco: {{$resourceTransfer->construction->bank_name}} <br>
+        Cuenta N°: {{$resourceTransfer->construction->cta_cte}}  <br>
         RUC: {{$resourceTransfer->construction->const_ruc}} <br>
         Representante Legal:  {{$resourceTransfer->construction->repre}} <br>
         Se Adjunta Formulario de Orden de Transferencia N°  {{$resourceTransfer->nro_solictud_rt}} </p>
@@ -90,12 +90,12 @@
         <br>    
         <style type="text/css">
           .tg2  {border-collapse:none;border-spacing:0;width:80%;margin: 0px 80px}
-          .tg2 td{border-color:black;border-style:none;border-width:1px;font-family:Calibri;font-size:14px;
+          .tg2 td{border-color:black;border-style:none;border-width:1px;font-family:Calibri;font-size:16px;
             overflow:hidden;padding:10px 5px;word-break:normal;}
-          .tg2 th{border-color:black;border-style:none;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+          .tg2 th{border-color:black;border-style:none;border-width:1px;font-family:Calibri;font-size:16px;
             font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
-          .tg2 .tg2-nx8p{font-size:12px;text-align:left;vertical-align:top}
-          .tg2 .tg2-13pz{font-size:12px;text-align:center;vertical-align:top}
+          .tg2 .tg2-nx8p{font-size:16px;text-align:left;vertical-align:top}
+          .tg2 .tg2-13pz{font-size:16px;text-align:center;vertical-align:top}
           </style>
           <div style="margin: 0 auto;">
           <table class="tg2">
