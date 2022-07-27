@@ -17,12 +17,13 @@
 <main>
   
     <style type="text/css">
-        .tg  {border-collapse:collapse;border-spacing:0;width:80%;margin: -10px 80px}
-        .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:12px;
+        .tg  {border-collapse:collapse;border-spacing:0;width:70%;margin: -10px 120px}
+        .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Calibri;font-size:10px;
           overflow:hidden;padding:10px 5px;word-break:normal;}
-        .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:12px;
+        .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Calibri;font-size:10px;
           font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
         .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}
+        .tg .tg-za14{border-color:inherit;text-align:center;vertical-align:bottom}
         header {
                 position: fixed;
                 top: -30px;
@@ -101,37 +102,59 @@
               <table style="border: none" cellspacing="0" cellpadding="0">
        
                 <tbody>
-                  @foreach ($applicant as $item)
+                  @php
+                      $contador=0;
+                  @endphp
+                  @foreach ($applicant as $item) 
+                  @php
+                      $contador=$contador+1;
+                  @endphp
                   <tr>           
               <td class="noBorder">{{$item->applicant->names}} &nbsp; {{$item->applicant->last_names}}</td>
-              <td class="noBorder">{{$item->applicant->government_id}}</td>
+              <td class="noBorder">CI N° {{$item->applicant->government_id}}</td>
               <td class="noBorder"> 
               
-                Gs. 34.000.000
-               
+            
+               @if($contador==$applicant->count())
+               <u> Gs. 34.000.000 </u>
+             
+               @else
+               Gs. 34.000.000
+               @endif
+                
               </td>
             </tr>
               @endforeach
+          
+
           </tbody>
         </table>
 
              
             </td>
-            <td class="tg-0pky" style="text-align: center;" >{{number_format($mount,0, '.', '.')}}</td>
+            <td class="tg-za14"  >
+              
+             Gs. {{number_format($mount,0, '.', '.')}}
+              
+            </td>
           </tr>
           <tr>
-            <td class="tg-0pky" colspan="4">Importe en letras: Guaraníes {{$numeroTexto}}</td>
+            <td class="tg-0pky" colspan="4">IMPORTE EN LETRAS: GUARANÍES {{$numeroTexto}}</td>
           </tr>
         </tbody>
         </table>
 
         <br>
         <br>
+        <br>
+        <br>
+        <br>
+        <br>
     
     
     
         <style type="text/css">
-          .tg2  {border-collapse:collapse;border-spacing:0;width:80%;margin: 0px 80px}
+          .tg2  {border-collapse:collapse;border-spacing:0;width:70%;margin: -10px 120px}
           .tg2 td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:12px;
             overflow:hidden;padding:10px 5px;word-break:normal;}
           .tg2 th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:12px;

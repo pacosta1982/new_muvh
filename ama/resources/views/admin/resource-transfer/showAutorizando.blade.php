@@ -42,22 +42,24 @@
       
 <br>
 <br>
-<div style="text-align: justify; margin: 20px 50px">
+<div style="font-family: Calibri; text-align: justify; margin: 20px 50px">
 @php
     $meses = array("Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre");
 @endphp
 
         <h4 style="text-align: center; margin: 20px 10px">DIRECCIÓN GENERAL UNIDAD EJECUTORA DEL PROGRAMA BID</h4>
 
-        <p style="text-align: right">Asuncion {{ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('d')}} de {{$meses[ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('n')-1]}} del {{ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('Y')}}</p>
+        <p style="text-align: right">Asuncion ....... de ............ del ........ </p>
         {{-- <p style="text-align: right">Asuncion {{ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('d')}} de {{$meses[date('n')-1]}} del {{date('Y')}}</p> --}}
         <p>NOTA AMA BID </p>
+        <br>
         <br>
         <P><b>Señores</b></P>
         <P><b>{{$applicant[0]->applicant->financial->razon_social}}</b></P>
         <P><b><u>PRESENTE</u></b></P>
         <br>
         <p>De nuestra mayor consideracion:</p>
+        <br>
         <p style="text-indent: 3em">Comunicamos que la empresa <b>{{$resourceTransfer->construction->razon_social}}</b>, habilitada como Servicio de Asistencia Técnica (ATC)
           ha cumplido con los requisitos administrativos por tanto autorizamos el desembolso del 
           @if($resourceTransfer->type_order_id==2)
@@ -68,8 +70,12 @@
     
           por beneficiario.
         </p>
+        <br>
         <p><b> <u>Datos del ATC:</u> </b></p>
-        <p>Cta Cte. N°: {{$resourceTransfer->construction->cta_cte}}  <br>
+        <br>
+        <p>
+        {{$resourceTransfer->construction->bank_name}} <br>
+        Cta Cte. N°: {{$resourceTransfer->construction->cta_cte}}  <br>
         RUC: {{$resourceTransfer->construction->const_ruc}} <br>
         Representante Legal:  {{$resourceTransfer->construction->repre}} <br>
         Se Adjunta Formulario de Orden de Transferencia N°  {{$resourceTransfer->nro_solictud_rt}} </p>
@@ -79,12 +85,12 @@
         <br>
         <br>
         <br>
-    
-    
-    
+        <br>
+        <br>
+        <br>    
         <style type="text/css">
           .tg2  {border-collapse:none;border-spacing:0;width:80%;margin: 0px 80px}
-          .tg2 td{border-color:black;border-style:none;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+          .tg2 td{border-color:black;border-style:none;border-width:1px;font-family:Calibri;font-size:14px;
             overflow:hidden;padding:10px 5px;word-break:normal;}
           .tg2 th{border-color:black;border-style:none;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
             font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}

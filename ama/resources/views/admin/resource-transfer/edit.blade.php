@@ -51,9 +51,9 @@
               <td>{{$list->applicant_id }}</td>
               <td>{{$list->applicant->names }} {{$list->applicant->last_names}}</td>
               @if($resourceTransfer->type_order_id===1)
-              <td>7.000.000</td>
-              @else
               <td>28.000.000</td>
+              @else
+              <td>7.000.000</td>
               @endif
             </tr>
             @endforeach 
