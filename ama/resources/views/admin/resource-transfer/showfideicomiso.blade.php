@@ -55,7 +55,7 @@
         <table class="tg">
         <thead>
           <tr>
-            <th  style="text-align: center" class="tg-0pky" colspan="4"> {{$resourceTransfer->typeorder->title}}</th>
+            <td  style="text-align: center" class="tg-0pky" colspan="4"> {{$resourceTransfer->typeorder->title}}</td>
           </tr>
         </thead>
         <tbody>
