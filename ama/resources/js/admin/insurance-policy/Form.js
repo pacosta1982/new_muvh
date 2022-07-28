@@ -2,7 +2,7 @@ import AppForm from '../app-components/Form/AppForm';
 
 Vue.component('insurance-policy-form', {
     mixins: [AppForm],
-    props: ["government_id","insuranceentity"],
+    props: [],
     data: function() {
         return {
             form: {
@@ -18,6 +18,7 @@ Vue.component('insurance-policy-form', {
                 insurance_entity_id:  '' ,
                 construction_entity_id:  '' ,
                 insuranceentity:[],
+                government_id:'',
                 
             }, 
             conceptOption: [
@@ -37,36 +38,33 @@ Vue.component('insurance-policy-form', {
    mounted(){
 
     
-       /* this.form.insuranceentity=this.insuranceentity
-    //this.government_id
-                    axios.get('/admin/transfer-orders/'+this.government_id+'/find-applicant').then(
+       
+            
+            }, 
+            methods: {
+                searchApplicant(government_id){
+                    console.log('government_id '+government_id.id)
+                    // this.form.insuranceentity=this.insuranceentity
+
+                    axios.get('/admin/insurance-policies/'+government_id.id+'/find-applicant').then(
                         (response) => {
+                            //console.log('findApplicant '+response)
                             if(response.data.cod==0){
                                 this.$notify({ group: 'auth', 
                                 type:'warn',
                                 text: 'El numero de cedula ingresado no se ha podido encontrar!!' })
                             }else{
-                                //console.log('findApplicant '+this.form.government_id)
-                                //console.log(response.data)
-                                var lastname;
-                                if(response.data.data.last_names===null){
-                                    lastname='';
-                                }else{
-                                    lastname=response.data.data.last_names;
-                                }
-                                this.form.name=response.data.data.names+" "+lastname
+                                console.log(response.data) 
                                 //this.form.last_names=response.data.data.last_names
                                 this.form.financial_entity_id=response.data.data.financial_entity
                                 this.form.construction_entity_id=response.data.data.construction_entity
                                 this.form.construction_entity_name=response.data.data.construction.name
                                 this.form.financial_entity_name=response.data.data.financial.name
                                 this.form.applicant_id=response.data.data.id
-                                this.polizalists=response.data.data.insurance_policies
+                               // this.polizalists=response.data.data.insurance_policies
                             }
                         });
-            */
-            }, 
-            methods: {
+                },
                 executeLoader(selectID){
                     //console.log(selectID.length);
                     //let concepto = [];

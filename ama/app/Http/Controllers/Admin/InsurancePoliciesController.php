@@ -81,19 +81,34 @@ class InsurancePoliciesController extends Controller
             $query->where('status_id', 39);
            
          })
-
-         
          ->get();
+        $seguro=InsuranceEntity::all();
+        //return $applicant->count();
+        $applicantSelect=[];
+        foreach ($applicant as $value) {
+            $applicantSelect[]=[
+                'id'=> $value->government_id,
+                'names' => $value->government_id .' '. $value->names .' ' . $value->last_name 
+            ];
 
-         //return $applicant;
-        return view('admin.insurance-policy.create', ['applicant'=>$applicant,]);
+         }
+         $conceptOption= [
+             ['id'=> 1,
+             'text'=> 'Anticipo Financiero (100%)'],
+            [
+                'id' => 2,
+                'text'=> 'Fiel Cumplimiento (10%)'
+
+            ] 
+            ];
+        return view('admin.insurance-policy.create', ['applicant'=>$applicant, 'seguros'=>$seguro,  'conceptOption'=>json_encode($conceptOption), 'applicantSelect'=>json_encode($applicantSelect)]);
     }
     public function createOrdenTra($applicnat_id=0)
     {
         $applican=Applicant::where('id',$applicnat_id)->get();
         $InsuranceEntity = InsuranceEntity::all();
         //return $applican;
-        return view('admin.insurance-policy.createOrdenTra', ['applicant'=>$applican, 'InsuranceEntity'=>$InsuranceEntity]);
+        return view('admin.insurance-policy.createOrdenTra', ['applicant'=>$applican,  'InsuranceEntity'=>$InsuranceEntity]);
     }
 
     /**
@@ -247,4 +262,13 @@ class InsurancePoliciesController extends Controller
 
         return response(['message' => trans('brackets/admin-ui::admin.operation.succeeded')]);
     }
+    public function findApplicant($government_id)
+    {
+        $data=Applicant::whereNull('applicants.parent_applicant')
+        ->where('government_id', $government_id)
+        ->get();
+        //return $data->count();
+        return $data;
+
+}
 }
