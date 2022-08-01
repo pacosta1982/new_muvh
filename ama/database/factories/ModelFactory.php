@@ -370,3 +370,13 @@ $factory->define(App\Models\ConstructionEntity::class, static function (Faker\Ge
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\Certificate::class, static function (Faker\Generator $faker) {
+    return [
+        'fecha_tr' => $faker->date(),
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});
