@@ -55,6 +55,7 @@
     </div>
     <div class="form-group col-sm-3">
         <label for="marital_status" >{{ trans('admin.applicant.columns.marital_status') }}</label>
+       {{--  {{$applicant->beneficiaries}} --}}
         <select class="form-control" v-model="form.marital_status" name="marital_status" id="">
             <option value="SO">SOLTERO/A</option>
             <option value="CA">CASADO/A</option>

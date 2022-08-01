@@ -988,11 +988,12 @@
             <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
                 <div class="modal-body">                 
                     <div class="form-group col-sm-6">
-            
+           
+
                         <label for="atc" >Seleccionar</label>
                         <select class="form-control form-control-sm" name="atc">
                             @foreach($atcs as $atc)
-                            <option value="{{$atc->id}}">{{$atc->name}}</option>
+                            <option value="{{$atc->id}}" {{$atc->id==trim($applicant->construction->id) ? 'selected':''}} >{{$atc->name}} </option>
                             @endforeach
                         </select>
                     </div>

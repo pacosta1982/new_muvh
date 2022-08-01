@@ -666,7 +666,7 @@ class ApplicantsController extends Controller
         $diseases = Disease::all();
         $disabilities = Disability::all();
         $contactmethods = ContactMethod::all();
-        $atcs = ConstructionEntity::all();
+        $atcs = ConstructionEntity::orderBy('name', 'asc')->get();;
         $familiarSettings = FamiliarSetting::all();
         $coops = FinancialEntity::all();
         $status_id = ApplicantStatus::where('applicant_id', '=', $applicant->id)->max('status_id');

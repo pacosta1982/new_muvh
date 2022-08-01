@@ -89,9 +89,9 @@
                                                 <div  class="col-auto">
                                                     <a class="btn btn-sm btn-success" target="blank" :href="item.resource_url + '/finalobrapdf'" title="Generar Doc PDF" role="button"><i class="fa fa-download"></i></a>
                                                 </div>
-                                                <form class="col" @submit.prevent="deleteItem(item.resource_url)">
+                                      {{--          <form class="col" @submit.prevent="deleteItem(item.resource_url)">
                                                     <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
-                                                </form>
+                                                </form> --}}
                                             </div>
                                         </td>
                                     </tr>

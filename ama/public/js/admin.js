@@ -148688,6 +148688,81 @@ if (token) {
 
 /***/ }),
 
+/***/ "./resources/js/admin/certificate/Form.js":
+/*!************************************************!*\
+  !*** ./resources/js/admin/certificate/Form.js ***!
+  \************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
+
+Vue.component('certificate-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['applicants'],
+  data: function data() {
+    return {
+      form: {
+        fecha_tr: '',
+        applicants: ''
+      }
+    };
+  },
+  methods: {
+    customLabel: function customLabel(_ref) {
+      var names = _ref.names,
+          last_names = _ref.last_names,
+          government_id = _ref.government_id;
+      return "".concat(government_id, " - ").concat(names, " ").concat(last_names);
+    }
+  }
+});
+
+Vue.filter('formatDate', function (value) {
+  if (value) {
+    return moment__WEBPACK_IMPORTED_MODULE_1___default()(String(value)).format('DD/MM/YYYY');
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/certificate/Listing.js":
+/*!***************************************************!*\
+  !*** ./resources/js/admin/certificate/Listing.js ***!
+  \***************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('certificate-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/certificate/index.js":
+/*!*************************************************!*\
+  !*** ./resources/js/admin/certificate/index.js ***!
+  \*************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/certificate/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/certificate/Form.js");
+
+
+
+/***/ }),
+
 /***/ "./resources/js/admin/city/Form.js":
 /*!*****************************************!*\
   !*** ./resources/js/admin/city/Form.js ***!
@@ -149385,6 +149460,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _applicants_trust__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./applicants-trust */ "./resources/js/admin/applicants-trust/index.js");
 /* harmony import */ var _resource_transfer__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./resource-transfer */ "./resources/js/admin/resource-transfer/index.js");
 /* harmony import */ var _applicant_resource_transfer__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./applicant-resource-transfer */ "./resources/js/admin/applicant-resource-transfer/index.js");
+/* harmony import */ var _certificate__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./certificate */ "./resources/js/admin/certificate/index.js");
+
 
 
 
