@@ -32,7 +32,7 @@ class StoreBeneficiary extends FormRequest
             'birthdate'  => ['required', 'date'],
             'gender' => ['required', 'string'],
             'nationality' => ['required', 'string'],
-            'government_id' => ['required', 'string'],
+            'government_id' => ['nullable', 'string'],
             'marital_status' => ['required', 'string'],
            
             'pregnancy_due_date' => ['nullable', 'int'],

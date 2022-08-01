@@ -1039,8 +1039,8 @@ class ApplicantsController extends Controller
     public function storeBeneficiary(StoreBeneficiary $request, Applicant $applicant)
     {
 
-              // $request->government_id;
-              $applicants=Applicant::where('government_id','=', $request->government_id)->get();
+        $applicants=Applicant::where('government_id','=', $request->government_id)->get();
+             if($request->getApplicantRelationshipId()!=2)
               if($applicants->count() > 0){
                   if ($request->ajax()) {
                       return ['notify' => ['type' => 'Error', 'title' => 'Atención', 'message' => 'La persona ya se encuentra en la base de datos del Proyecto AMA']];
