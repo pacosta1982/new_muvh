@@ -870,7 +870,7 @@
                               {{--  {{ dd($statuslist)}} --}}
                                 @foreach ($statuslist as $list)
                             <tr>
-                                <td>{{$list->created_at }}</td>
+                                <td>{{date('d/m/Y', strtotime($list->created_at)) }}</td>
                                 <td>{{$list->status ?$list->status->name:'' }}</td>
                                 <td>{{$list->user ? $list->user->first_name : ($list->admin_user ? $list->admin_user->first_name : 'N/A') }}</td>
                                 <td>{{$list->description?$list->description:'No hay observaciones' }}</td>
