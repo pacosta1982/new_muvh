@@ -19,6 +19,9 @@ Auth::routes();
 
 
 Route::get('/home', 'HomeController@index')->name('home');
+//Route::get('/applicants/search', [App\Http\Controllers\Admin\CertificatesController::class,'searchApplicants']);
+
+
 
 
 /* Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
@@ -225,9 +228,9 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/{applicant}/create-beneficiary',              'ApplicantsController@storeBeneficiary')->name('store-beneficiary');
             Route::get('/{applicant}/edit-beneficiary/{beneficiary}',   'ApplicantsController@editBeneficiary')->name('edit-beneficiary');
             Route::post('/{applicant}/edit-beneficiary/{beneficiary}',  'ApplicantsController@updateBeneficiary')->name('update-beneficiary');
-            
+
             Route::post('/{applicant}/applicants-questionnaire/{template}',        'ApplicantsController@questionnaire');
-            
+
             Route::post('/bulk-destroy',                                'ApplicantsController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{applicant}',                                 'ApplicantsController@update')->name('update');
             Route::delete('/{applicant}',                               'ApplicantsController@destroy')->name('destroy');
@@ -235,7 +238,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/{id}/hadbenefit',                              'ApplicantsController@hadBenefit')->name('hadbenefit');
             Route::get('/{id}/findapplicant',                              'ApplicantsController@findapplicant')->name('findapplicant');
             Route::get('/{applicant}/print',                                 'ApplicantsController@print')->name('print');
-            
+
             Route::post('/{applicant}/confirm-coop',                           'ApplicantsController@confirmCoop');
             Route::post('/{applicant}/confirm-ama',                            'ApplicantsController@confirmAma');
             Route::post('/{applicant}/confirm-atc',                            'ApplicantsController@confirmAtc');
@@ -246,7 +249,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/importestados',                                'ApplicantsController@importestados')->name('importestados');
             Route::post('/{applicant}/assig-atc-edit',                             'ApplicantsController@assigAtcEdit');
             Route::post('/{applicant}/reassig-atc',                             'ApplicantsController@reassigAtc');
-    
+
         });
     });
 });
@@ -624,6 +627,28 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'ConstructionEntitiesController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{constructionEntity}',                        'ConstructionEntitiesController@update')->name('update');
             Route::delete('/{constructionEntity}',                      'ConstructionEntitiesController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('certificates')->name('certificates/')->group(static function() {
+            Route::get('/',                                             'CertificatesController@index')->name('index');
+            Route::get('/certificate',                                  'CertificatesController@indexCertificate')->name('index');
+            Route::get('/create',                                       'CertificatesController@create')->name('create');
+            Route::get('/createfinalobra',                              'CertificatesController@createFinalObra')->name('create');
+            Route::post('/',                                            'CertificatesController@store')->name('store');
+            Route::post('/finalobra',                                   'CertificatesController@storeFinalObra')->name('store');
+            Route::get('/{certificate}/edit',                           'CertificatesController@edit')->name('edit');
+            Route::get('/{certificate}/showpdf',                        'CertificatesController@showpdf')->name('showpdf');
+            Route::get('/{certificate}/finalobrapdf',                   'CertificatesController@finalobrapdf');
+            Route::get('/applicants/search',                            'CertificatesController@searchApplicants');
+            //Route::get('/applicants/search', [App\Http\Controllers\Admin\CertificatesController::class,'searchApplicants']);
+            Route::post('/bulk-destroy',                                'CertificatesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{certificate}',                               'CertificatesController@update')->name('update');
+            Route::delete('/{certificate}',                             'CertificatesController@destroy')->name('destroy');
         });
     });
 });

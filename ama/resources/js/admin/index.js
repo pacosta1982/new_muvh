@@ -31,3 +31,4 @@ import './trust';
 import './applicants-trust';
 import './resource-transfer';
 import './applicant-resource-transfer';
+import './certificate';

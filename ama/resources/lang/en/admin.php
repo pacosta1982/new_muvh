@@ -442,5 +442,21 @@ return [
         ],
     ],
 
+    'certificate' => [
+        'title' => 'Certificates',
+
+        'actions' => [
+            'index' => 'Certificates',
+            'create' => 'New Certificate',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'fecha_tr' => 'Fecha tr',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];
