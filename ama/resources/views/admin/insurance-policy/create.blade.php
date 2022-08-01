@@ -20,7 +20,7 @@
                 </div>
 
                 <div class="card-body">
-                    @include('admin.insurance-policy.components.form-elements')
+                    @include('admin.insurance-policy.components.form-elements-order-tra')
                 </div>
                                 
                 <div class="card-footer">

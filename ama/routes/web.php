@@ -495,6 +495,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/create',                                       'InsurancePoliciesController@create')->name('create');
             Route::post('/',                                            'InsurancePoliciesController@store')->name('store');
             Route::get('/{insurancePolicy}/edit',                       'InsurancePoliciesController@edit')->name('edit');
+            Route::get('/{government_id}/find-applicant',               'InsurancePoliciesController@findApplicant')->name('findApplicant');
             Route::post('/bulk-destroy',                                'InsurancePoliciesController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{insurancePolicy}',                           'InsurancePoliciesController@update')->name('update');
             Route::delete('/{insurancePolicy}',                         'InsurancePoliciesController@destroy')->name('destroy');

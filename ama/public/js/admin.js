@@ -149569,7 +149569,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
 Vue.component('insurance-policy-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ["government_id", "insuranceentity"],
+  props: [],
   data: function data() {
     var _form;
 
@@ -149577,7 +149577,7 @@ Vue.component('insurance-policy-form', {
       form: (_form = {
         nro_poliza: '',
         concepto: ''
-      }, _defineProperty(_form, "concepto", ''), _defineProperty(_form, "fecha_vigencia", ''), _defineProperty(_form, "fecha_vencimiento", ''), _defineProperty(_form, "fecha_desembolso", ''), _defineProperty(_form, "importe", ''), _defineProperty(_form, "applicant_id", ''), _defineProperty(_form, "diferenia", ''), _defineProperty(_form, "insurance_entity_id", ''), _defineProperty(_form, "construction_entity_id", ''), _defineProperty(_form, "insuranceentity", []), _form),
+      }, _defineProperty(_form, "concepto", ''), _defineProperty(_form, "fecha_vigencia", ''), _defineProperty(_form, "fecha_vencimiento", ''), _defineProperty(_form, "fecha_desembolso", ''), _defineProperty(_form, "importe", ''), _defineProperty(_form, "applicant_id", ''), _defineProperty(_form, "diferenia", ''), _defineProperty(_form, "insurance_entity_id", ''), _defineProperty(_form, "construction_entity_id", ''), _defineProperty(_form, "insuranceentity", []), _defineProperty(_form, "government_id", ''), _form),
       conceptOption: [{
         text: 'Anticipo Financiero (100%)',
         value: 1
@@ -149594,41 +149594,32 @@ Vue.component('insurance-policy-form', {
       }
     };
   },
-  mounted: function mounted() {
-    var _this = this;
-
-    this.form.insuranceentity = this.insuranceentity; //this.government_id
-
-    axios.get('/admin/transfer-orders/' + this.government_id + '/find-applicant').then(function (response) {
-      if (response.data.cod == 0) {
-        _this.$notify({
-          group: 'auth',
-          type: 'warn',
-          text: 'El numero de cedula ingresado no se ha podido encontrar!!'
-        });
-      } else {
-        //console.log('findApplicant '+this.form.government_id)
-        //console.log(response.data)
-        var lastname;
-
-        if (response.data.data.last_names === null) {
-          lastname = '';
-        } else {
-          lastname = response.data.data.last_names;
-        }
-
-        _this.form.name = response.data.data.names + " " + lastname; //this.form.last_names=response.data.data.last_names
-
-        _this.form.financial_entity_id = response.data.data.financial_entity;
-        _this.form.construction_entity_id = response.data.data.construction_entity;
-        _this.form.construction_entity_name = response.data.data.construction.name;
-        _this.form.financial_entity_name = response.data.data.financial.name;
-        _this.form.applicant_id = response.data.data.id;
-        _this.polizalists = response.data.data.insurance_policies;
-      }
-    });
-  },
+  mounted: function mounted() {},
   methods: {
+    searchApplicant: function searchApplicant(government_id) {
+      var _this = this;
+
+      console.log('government_id ' + government_id.id); // this.form.insuranceentity=this.insuranceentity
+
+      axios.get('/admin/insurance-policies/' + government_id.id + '/find-applicant').then(function (response) {
+        //console.log('findApplicant '+response)
+        if (response.data.cod == 0) {
+          _this.$notify({
+            group: 'auth',
+            type: 'warn',
+            text: 'El numero de cedula ingresado no se ha podido encontrar!!'
+          });
+        } else {
+          console.log(response.data); //this.form.last_names=response.data.data.last_names
+
+          _this.form.financial_entity_id = response.data.data.financial_entity;
+          _this.form.construction_entity_id = response.data.data.construction_entity;
+          _this.form.construction_entity_name = response.data.data.construction.name;
+          _this.form.financial_entity_name = response.data.data.financial.name;
+          _this.form.applicant_id = response.data.data.id; // this.polizalists=response.data.data.insurance_policies
+        }
+      });
+    },
     executeLoader: function executeLoader(selectID) {
       //console.log(selectID.length);
       //let concepto = [];
