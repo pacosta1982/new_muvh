@@ -1613,7 +1613,7 @@ class ApplicantsController extends Controller
         
         $id28=28;
         $contador28=0;
-        $contadorname28='3.10 Rescindido';
+        $contadorname28='4.5 Rescindido';
         
         $id29=29;
         $contador29=0;
@@ -1963,11 +1963,7 @@ class ApplicantsController extends Controller
             'cont'=>$contador27,
             'id'=>$id27
         ];
-        $dataStatus[] = [
-            'name'=>$contadorname28,
-            'cont'=>$contador28,
-            'id'=>$id28
-        ];
+ 
         $dataStatus[] = [
             'name'=>$contadorname29,
             'cont'=>$contador29,
@@ -1987,6 +1983,11 @@ class ApplicantsController extends Controller
             'name'=>$contadorname32,
             'cont'=>$contador32,
             'id'=>$id32
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname28,
+            'cont'=>$contador28,
+            'id'=>$id28
         ];
         $dataStatus[] = [
             'name'=>$contadorname33,

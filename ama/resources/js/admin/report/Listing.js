@@ -424,7 +424,7 @@ Vue.component('line-chart-summary', {
             });
                 axios.get('/admin/reports/searchci/'+this.form.txtci)
                 .then(response => {this.items = response.data.items.data ;
-                    console.log(response.data.items.data.length);
+                    //console.log(response.data.items.data.length);
                 loader.hide();
                 if(response.data.items.data.length==0){
                    
@@ -435,7 +435,7 @@ Vue.component('line-chart-summary', {
                                 { title: 'Ok' }
                             ]
                         });
-                        this.form.txtci=''
+                        //this.form.txtci.focus();
                                     }
             }).catch(error => {});
 

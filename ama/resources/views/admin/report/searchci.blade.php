@@ -65,7 +65,7 @@
                                             <th is='sortable' :column="'status.name'">Status</th>
                                             <th is='sortable' :column="'monthly_income'">Ingreso</th>
                                             <th is='sortable' :column="'constuction.name'">ATC</th>
-                                            <th is='sortable' :column="'financial.name'">Coop .</th>
+                                            <th is='sortable' :column="'financial.name'">Coop</th>
                                             <th is='sortable' :column="'city.name'">Telefono</th>
                                         </tr>
                                     </thead>

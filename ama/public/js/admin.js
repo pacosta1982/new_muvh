@@ -150355,8 +150355,8 @@ Vue.component('listing-search-ci', {
         canCancel: false
       });
       axios.get('/admin/reports/searchci/' + this.form.txtci).then(function (response) {
-        _this4.items = response.data.items.data;
-        console.log(response.data.items.data.length);
+        _this4.items = response.data.items.data; //console.log(response.data.items.data.length);
+
         loader.hide();
 
         if (response.data.items.data.length == 0) {
@@ -150366,9 +150366,8 @@ Vue.component('listing-search-ci', {
             buttons: [{
               title: 'Ok'
             }]
-          });
+          }); //this.form.txtci.focus();
 
-          _this4.form.txtci = '';
         }
       })["catch"](function (error) {});
     },
