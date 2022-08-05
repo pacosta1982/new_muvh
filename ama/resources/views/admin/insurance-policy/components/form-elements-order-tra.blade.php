@@ -18,7 +18,7 @@
 
          
         <multiselect
-        v-model="form.concepto"
+        v-model="form.conceptoid"
         :options="{{$conceptOption}}"
         
         :multiple="false"
@@ -30,7 +30,7 @@
         @input="executeLoader"
         >
     </multiselect>
-
+    <input type="hidden" v-model="form.concepto" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('applicant_id'), 'form-control-success': fields.concepto && fields.concepto.valid}" >
         
         <div v-if="errors.has('concepto')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('concepto') }}</div>
     </div>
@@ -71,7 +71,7 @@
     <label for="applicant_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">Proyecto:</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
             <multiselect
-            v-model="form.applicant_id"
+            v-model="form.applicant"
             :options="{{$applicantSelect}}"
             
             :multiple="false"
@@ -92,16 +92,9 @@
 <div class="form-group row align-items-center" :class="{'has-danger': errors.has('insurance_entity_id'), 'has-success': fields.insurance_entity_id && fields.insurance_entity_id.valid }">
     <label for="insurance_entity_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.insurance-policy.columns.insurance_entity_id') }}</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-           
-      {{--       <multiselect 
-            v-model="user" 
-            name="userid"
-            :options="types.map(type => type.id)" 
-            :custom-label="opt => types.find(x => x.id == opt).name">
-          </multiselect> --}}
-{{-- @{{form.insuranceentity}} --}}
+
 <multiselect
-v-model="form.insurance_entity_id"
+v-model="form.insuranceentity"
 :options="{{$seguros}}"
 
 :multiple="false"
@@ -110,20 +103,10 @@ label="title"
 
 tag-placeholder=""
 placeholder="Aseguradoras"
-@input="searchApplicant"
+@input="searchSeguro"
 >
 </multiselect>
-{{--             <multiselect
-            v-model="form.insurance_entity_id"
-            :options="form.insuranceentity.map(type => type.id)"
-            :custom-label="opt => form.insuranceentity.find(x => x.id == opt).title"
-            :multiple="false"
-            track-by="id"
-            label="title"
-            :taggable="true"
-            tag-placeholder=""
-            placeholder="Aseguradoras">
-        </multiselect> --}}
+<input type="hidden" v-model="form.insurance_entity_id" @input="validate($event)" class="form-control" >
         
         <div v-if="errors.has('insurance_entity_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('insurance_entity_id') }}</div>
     </div>

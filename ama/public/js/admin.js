@@ -149564,20 +149564,28 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
 
 Vue.component('insurance-policy-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
   props: [],
   data: function data() {
-    var _form;
-
     return {
-      form: (_form = {
+      form: {
         nro_poliza: '',
-        concepto: ''
-      }, _defineProperty(_form, "concepto", ''), _defineProperty(_form, "fecha_vigencia", ''), _defineProperty(_form, "fecha_vencimiento", ''), _defineProperty(_form, "fecha_desembolso", ''), _defineProperty(_form, "importe", ''), _defineProperty(_form, "applicant_id", ''), _defineProperty(_form, "diferenia", ''), _defineProperty(_form, "insurance_entity_id", ''), _defineProperty(_form, "construction_entity_id", ''), _defineProperty(_form, "insuranceentity", []), _defineProperty(_form, "government_id", ''), _form),
+        concepto: '',
+        conceptoid: '',
+        fecha_vigencia: '',
+        fecha_vencimiento: '',
+        fecha_desembolso: '',
+        importe: '',
+        applicant_id: '',
+        applicant: '',
+        diferenia: '',
+        insurance_entity_id: '',
+        construction_entity_id: '',
+        insuranceentity: '',
+        government_id: ''
+      },
       conceptOption: [{
         text: 'Anticipo Financiero (100%)',
         value: 1
@@ -149602,7 +149610,7 @@ Vue.component('insurance-policy-form', {
       console.log('government_id ' + government_id.id); // this.form.insuranceentity=this.insuranceentity
 
       axios.get('/admin/insurance-policies/' + government_id.id + '/find-applicant').then(function (response) {
-        //console.log('findApplicant '+response)
+        // console.log('findApplicant '+response.data)
         if (response.data.cod == 0) {
           _this.$notify({
             group: 'auth',
@@ -149611,24 +149619,31 @@ Vue.component('insurance-policy-form', {
           });
         } else {
           console.log(response.data); //this.form.last_names=response.data.data.last_names
+          //console.log('construccion name'+response.data.data[0].financial.name) 
 
-          _this.form.financial_entity_id = response.data.data.financial_entity;
-          _this.form.construction_entity_id = response.data.data.construction_entity;
-          _this.form.construction_entity_name = response.data.data.construction.name;
-          _this.form.financial_entity_name = response.data.data.financial.name;
-          _this.form.applicant_id = response.data.data.id; // this.polizalists=response.data.data.insurance_policies
+          _this.form.construction_entity_id = response.data.data[0].construction_entity;
+          _this.form.construction_entity_name = response.data.data[0].construction.name;
+          _this.form.financial_entity_name = response.data.data[0].financial.name;
+          _this.form.applicant_id = response.data.data[0].id; // this.polizalists=response.data.data.insurance_policies
         }
       });
     },
+    searchSeguro: function searchSeguro(seguro) {
+      //console.log('seguro:'+seguro.id);
+      this.form.insurance_entity_id = seguro.id;
+    },
     executeLoader: function executeLoader(selectID) {
-      //console.log(selectID.length);
-      //let concepto = [];
-      if (selectID.length == 26) {
+      console.log(selectID.id); //let concepto = [];
+
+      if (selectID.id == 1) {
         this.form.importe = '';
-        this.form.importe = '28.000.000'; //concepto.push(selectID.text);
+        this.form.importe = '28.000.000';
+        this.form.concepto = selectID.text;
       } else {
         this.form.importe = '';
-        this.form.importe = '3.500.000'; //concepto.push(selectID.text);
+        this.form.importe = '3.500.000'; //this.conceptoid=selectID.text;
+
+        this.form.concepto = selectID.text;
       } // this.form.concepto = concepto;
 
     },
@@ -149641,6 +149656,8 @@ Vue.component('insurance-policy-form', {
       this.concepto = approvers;
     },
     onSuccess: function onSuccess(data) {
+      console.log(data);
+
       if (data.notify) {
         this.$notify({
           type: data.notify.type,

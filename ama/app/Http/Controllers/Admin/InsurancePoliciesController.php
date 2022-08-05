@@ -119,7 +119,7 @@ class InsurancePoliciesController extends Controller
      */
     public function store(StoreInsurancePolicy $request)
     {   
-        
+       //return $request;
         $importe= str_replace( '.', '', $request->importe);
         //return $request->applicant_id;
         $applicants=InsurancePolicy::where('nro_poliza','=', $request->nro_poliza)->get();
@@ -147,13 +147,14 @@ class InsurancePoliciesController extends Controller
         $sanitized = $request->getSanitized();
         $sanitized['importe'] = $importe;
         $sanitized['fecha_desembolso'] = NULL;
+       // $sanitized['concepto'] = $request->getConceptoId();
         $insurancePolicy = InsurancePolicy::create($sanitized);
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/transfer-orders/'.$request->applicant_id.'/createwithpoliza'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/insurance-policies/'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/transfer-orders/'.$request->applicant_id.'/createwithpoliza');
+        return redirect('admin/insurance-policies/');
     }
 
     /**
@@ -268,7 +269,21 @@ class InsurancePoliciesController extends Controller
         ->where('government_id', $government_id)
         ->get();
         //return $data->count();
-        return $data;
+        //return $data;
 
-}
+        if($data->count()>0){  //si hay datos retorna
+            
+            return [ 
+            'data'=>$data,
+            'cod'=>1
+        ];
+    }else{
+        return response()->json([
+            'cod' => 0,
+            'data' => "",
+            
+        ]);
+
+        }
+        }
 }
