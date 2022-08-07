@@ -43,7 +43,7 @@ class TrustsController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'nro_tr', 'fecha_tr', 'financial_entity_id'],
+            ['id', 'nro_tr', 'fecha_tr', 'financial_entity_id','culminado'],
 
             // set columns to searchIn
             ['id', 'nro_tr']
@@ -85,6 +85,14 @@ class TrustsController extends Controller
     {
         //return $request;
         // Sanitize input
+        $existe=Trust::where('nro_tr', $request['nro_tr'])->get();
+        if($existe->count()>0){
+            if ($request->ajax()) {
+                return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El Nro de Solicitid ya se encuentra. Verificar.. No puede repetirse.']];
+                //exit;
+            }
+        }
+
         $sanitized = $request->getSanitized();
         
         $sanitized['financial_entity_id'] = $request->getFinancialEntity();
@@ -213,6 +221,14 @@ class TrustsController extends Controller
     {
         $data = $request->all();
         //return $request;
+        $existe=ApplicantsTrust::where('applicant_id', $request['applicant_id'])->get();
+        if($existe->count()>0){
+            if ($request->ajax()) {
+                return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciante ya fue cargado.']];
+                //exit;
+            }
+        }
+
         $trustsave = ApplicantsTrust::create([
             'trust_id' => $request['trust_id'],
             'applicant_id' => $request['applicant_id']

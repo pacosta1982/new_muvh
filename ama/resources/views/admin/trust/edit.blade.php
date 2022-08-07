@@ -33,22 +33,17 @@
                             </button>
                         </div>
                     @else
-                    
+                    @if($trust->culminado==false)
                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
                             <i class="fa fa-plus"></i>&nbsp; Otorgar Subsidio
                         </button>
 
                     @endif
+                    @endif
                 </form>
                
         </trust-form>
-        <trust-listado
-        :data="{{ $trust->toJson() }}"
-        :url="'{{ url('admin/trusts') }}'"
-        inline-template>
-      
-      
-    </trust-listado>
+
     <table class="table table-hover table-listing">
         <thead>
                 <tr>
@@ -67,7 +62,7 @@
         @endforeach 
         </tbody>
       </table>
-    @if($ApplicantsTrust)
+    @if($trust->culminado==false)
     <div class="text-right">
         <a class="btn btn btn-success" href='{{$trust->resource_url}}/showfideicomiso' title="" role="button"><i class="fa fa-arrow-circle-o-right"></i>
             Generar Doc
@@ -126,7 +121,7 @@
                 </div>
         </form>
         </trust-form-modal>
-  
+        <notifications position="top center" group="auth"/>
       </div>
     </div>
   </div>

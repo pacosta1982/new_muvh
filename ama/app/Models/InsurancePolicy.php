@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class InsurancePolicy extends Model
 {
@@ -30,8 +31,8 @@ class InsurancePolicy extends Model
         'updated_at',
     
     ];
-    protected $with = ['insuranceEntity','construction'];
-    protected $appends = ['resource_url'];
+    protected $with = ['insuranceEntity','construction', 'applicant'];
+    protected $appends = ['resource_url', 'dias'];
 
     /* ************************ ACCESSOR ************************* */
     public function insuranceEntity()
@@ -47,11 +48,23 @@ class InsurancePolicy extends Model
             'name' => '',
         ]);
     }
+    public function applicant()
+    {
+        return $this->belongsTo('App\Models\Applicant', 'applicant_id')->withDefault([
+            'names' => '',
+        ]);
+    }
 
     public function getResourceUrlAttribute() {
         return url('/admin/insurance-policies/'.$this->getKey());
     }
 
+    public function getDiasAttribute(){
+        $fecha1 = date_create($this->fecha_vencimiento);
+        $fecha2 = date_create(Carbon::now());
+        $dias = date_diff($fecha2, $fecha1)->format('%R%a');
+        return $dias.' Días';
+    }
 
 
 }

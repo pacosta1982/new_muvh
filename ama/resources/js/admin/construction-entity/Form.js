@@ -9,6 +9,9 @@ Vue.component('construction-entity-form', {
                 bank_name:  '' ,
                 cta_cte:  '' ,
                 const_ruc:  '' ,
+                razon_social:  '' ,
+                repre:  '' ,
+                nro_ci:  '' ,
                 
             }
         }

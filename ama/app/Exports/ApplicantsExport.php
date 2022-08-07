@@ -14,25 +14,28 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
     /**
      * @return \Illuminate\Support\Collection
      */
+    private $status;
+    function __construct($status) {
+
+        $this->status = $status;
+    }
     public function collection()
     {
-
-        return Applicant::/*selectRaw('applicants.id as id,
-                    applicants.names as names,
-                    applicants.last_names as last_names,applicants.
-                    government_id as government_id,
-                    cities.name as city_name,
-                    (select description from applicant_contact_methods a where a.contact_method_id=1 and applicant_id = applicants.id ) as phone,
-                    coalesce((select count(*) from applicants as beneficiaries where beneficiaries.parent_applicant = applicants.id ),0)::numeric as total_beneficiaries,
-                    coalesce((select sum(beneficiaries.monthly_income) from applicants as beneficiaries
-                    inner join applicant_relationships on beneficiaries.applicant_relationship = applicant_relationships.id
-                    where beneficiaries.parent_applicant = applicants.id and compute_income = true ) + coalesce(applicants.monthly_income,0),0) as total_monthly_income
-                    ')*/
-            //->leftJoin('cities', 'applicants.city_id', '=', 'cities.id')
-            whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
-            ->whereNull('applicants.parent_applicant')
-            ->whereNotNull('applicants.created_by')
-            ->get();
+        $estados=Applicant::whereNull('applicants.parent_applicant')
+    
+        ->get();  
+        $idApplicant=[];
+    foreach ($estados as $value) {
+    
+        if($value->statuses->status_id==$this->status){
+            $idApplicant[]= $value->statuses->applicant_id;
+        }
+    }
+        return Applicant::
+            whereIn('applicants.id', $idApplicant)
+                
+                    ->whereNull('applicants.parent_applicant')
+                   ->get();
     }
 
     public function headings(): array
@@ -47,6 +50,9 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             'Beneficiarios',
             'Ingreso Familiar',
             'Fecha de Inscripción',
+            'ATC',
+            'Cooperativa',
+            'Estatdo',
         ];
     }
 
@@ -63,7 +69,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             $applicant->names,
             $applicant->last_names,
             $applicant->government_id,
-            $applicant->city->name,
+            $applicant->city ? $applicant->city->name:'',
             $applicant->applicantGetCellphone ? $applicant->applicantGetCellphone->description:'',
             $applicant->beneficiaries->count()+1 ,
             intval($applicant->monthly_income) + 
@@ -71,6 +77,9 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             intval($applicant->conyuge->monthly_income):
             intval($applicant->monthly_income)),
             $date->format('d/m/Y'),
+            $applicant->construction ? $applicant->construction->name:'',
+            $applicant->financial ? $applicant->financial->name:'',
+            $applicant->statuses->status->name ? $applicant->statuses->status->name:'',
             // (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0)
         ];
     }

@@ -35,7 +35,7 @@
                 </form>
 
         </transfer-order-form>
-
+        <notifications position="top center" group="auth"/>
         </div>
     
 </div>

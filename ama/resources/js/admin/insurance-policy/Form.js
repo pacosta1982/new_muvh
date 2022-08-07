@@ -2,21 +2,24 @@ import AppForm from '../app-components/Form/AppForm';
 
 Vue.component('insurance-policy-form', {
     mixins: [AppForm],
-    props: ["government_id","insuranceentity"],
+    props: [],
     data: function() {
         return {
             form: {
                 nro_poliza:  '' ,
                 concepto:  '' ,
-                concepto:  '' ,
+                conceptoid:  '' ,
                 fecha_vigencia:  '' ,
                 fecha_vencimiento:  '' ,
                 fecha_desembolso:  '' ,
                 importe:  '' ,
                 applicant_id:  '' ,
+                applicant:  '' ,
+                diferenia:  '' ,
                 insurance_entity_id:  '' ,
                 construction_entity_id:  '' ,
-                insuranceentity:[],
+                insuranceentity:'',
+                government_id:'',
                 
             }, 
             conceptOption: [
@@ -34,47 +37,52 @@ Vue.component('insurance-policy-form', {
     },
  
    mounted(){
-       this.form.insuranceentity=this.insuranceentity
-    //this.government_id
-                    axios.get('/admin/transfer-orders/'+this.government_id+'/findApplicant').then(
+
+    
+       
+            
+            }, 
+            methods: {
+                searchApplicant(government_id){
+                    console.log('government_id '+government_id.id)
+                    // this.form.insuranceentity=this.insuranceentity
+
+                    axios.get('/admin/insurance-policies/'+government_id.id+'/find-applicant').then(
                         (response) => {
+                           // console.log('findApplicant '+response.data)
                             if(response.data.cod==0){
                                 this.$notify({ group: 'auth', 
                                 type:'warn',
                                 text: 'El numero de cedula ingresado no se ha podido encontrar!!' })
                             }else{
-                                //console.log('findApplicant '+this.form.government_id)
-                                //console.log(response.data)
-                                var lastname;
-                                if(response.data.data.last_names===null){
-                                    lastname='';
-                                }else{
-                                    lastname=response.data.data.last_names;
-                                }
-                                this.form.name=response.data.data.names+" "+lastname
+                                console.log(response.data) 
                                 //this.form.last_names=response.data.data.last_names
-                                this.form.financial_entity_id=response.data.data.financial_entity
-                                this.form.construction_entity_id=response.data.data.construction_entity
-                                this.form.construction_entity_name=response.data.data.construction.name
-                                this.form.financial_entity_name=response.data.data.financial.name
-                                this.form.applicant_id=response.data.data.id
-                                this.polizalists=response.data.data.insurance_policies
+                                
+                                //console.log('construccion name'+response.data.data[0].financial.name) 
+                                this.form.construction_entity_id=response.data.data[0].construction_entity
+                                this.form.construction_entity_name=response.data.data[0].construction.name
+                                this.form.financial_entity_name=response.data.data[0].financial.name
+                                this.form.applicant_id=response.data.data[0].id
+                               // this.polizalists=response.data.data.insurance_policies
                             }
                         });
-            
-            },
-            methods: {
+                },
+                searchSeguro(seguro){
+                        //console.log('seguro:'+seguro.id);
+                        this.form.insurance_entity_id=seguro.id
+                },
                 executeLoader(selectID){
-                    //console.log(selectID.length);
+                    console.log(selectID.id);
                     //let concepto = [];
-                    if(selectID.length==26){
+                    if(selectID.id==1){
                         this.form.importe='';
                         this.form.importe='28.000.000';
-                        //concepto.push(selectID.text);
+                        this.form.concepto=selectID.text;
                     }else{
                         this.form.importe='';
                         this.form.importe='3.500.000';
-                        //concepto.push(selectID.text);
+                        //this.conceptoid=selectID.text;
+                        this.form.concepto=selectID.text;
                     }
                    // this.form.concepto = concepto;
                     
@@ -91,6 +99,7 @@ Vue.component('insurance-policy-form', {
                     this.concepto = approvers;
                 },
                 onSuccess(data) {
+                    console.log(data);
                     if(data.notify) {
                         this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
                        

@@ -714,7 +714,7 @@
 
                         <div class="card">
                             <div class="card-footer">
-                                <button id="btn-ama" type="submit" class="btn btn-primary" :disabled="submiting">
+                                <button id="btn-ama" type="submit" class="btn btn-primary" >
                                     <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                                     {{ trans('brackets/admin-ui::admin.btn.save') }}
                                 </button>
@@ -867,10 +867,11 @@
                             </tr>
                             </thead>
                             <tbody>
+                              {{--  {{ dd($statuslist)}} --}}
                                 @foreach ($statuslist as $list)
                             <tr>
-                                <td>{{$list->created_at }}</td>
-                                <td>{{$list->status->name }}</td>
+                                <td>{{date('d/m/Y', strtotime($list->created_at)) }}</td>
+                                <td>{{$list->status ?$list->status->name:'' }}</td>
                                 <td>{{$list->user ? $list->user->first_name : ($list->admin_user ? $list->admin_user->first_name : 'N/A') }}</td>
                                 <td>{{$list->description?$list->description:'No hay observaciones' }}</td>
                     
@@ -982,16 +983,17 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-  
+
         <form class="form-horizontal form-create" method="post"  action='../{{$applicant->id}}/assig-atc-edit'>
             <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
                 <div class="modal-body">                 
                     <div class="form-group col-sm-6">
-            
+           
+
                         <label for="atc" >Seleccionar</label>
                         <select class="form-control form-control-sm" name="atc">
                             @foreach($atcs as $atc)
-                            <option value="{{$atc->id}}">{{$atc->name}}</option>
+                            <option value="{{$atc->id}}" {{$atc->id==trim($applicant->construction->id) ? 'selected':''}} >{{$atc->name}} </option>
                             @endforeach
                         </select>
                     </div>
@@ -999,7 +1001,7 @@
                         <label for="fec_atc" >Seleccionar Fecha de Asignacion de ATCS</label>
                         <datetime name="fec_atc" 
                         :config="datePickerConfig" 
-                       
+                        v-validate="'date_format:yyyy-MM-dd'"
                         class="flatpickr" 
                       
                         id="fec_atc" 
@@ -1014,6 +1016,7 @@
                     <button id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
                 </div>
         </form>
+
   
       </div>
     </div>

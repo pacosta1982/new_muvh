@@ -19,6 +19,9 @@ Auth::routes();
 
 
 Route::get('/home', 'HomeController@index')->name('home');
+//Route::get('/applicants/search', [App\Http\Controllers\Admin\CertificatesController::class,'searchApplicants']);
+
+
 
 
 /* Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
@@ -49,7 +52,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::post('/profile',                                     'ProfileController@updateProfile')->name('update-profile');
         Route::get('/password',                                     'ProfileController@editPassword')->name('edit-password');
         Route::post('/password',                                    'ProfileController@updatePassword')->name('update-password');
-        Route::get('/',                                             'ApplicantsController@graphic')->name('graphic');
+        Route::get('/',                                             'ApplicantsController@gerencial')->name('gerencial');
     });
 });
 
@@ -196,6 +199,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/',                                             'ApplicantsController@index')->name('index');
             Route::get('/processed',                                    'ApplicantsController@processed')->name('processed');
             Route::get('/estados/{status}',                            'ApplicantsController@estados')->name('estados');
+            Route::get('/calif-proyectos/{status}',               'ApplicantsController@califProyectos')->name('califProyectos');
+            Route::get('/generacion-op-20/{status}',               'ApplicantsController@generacionOp20')->name('generacionOp20');
             Route::get('/migrated',                                     'ApplicantsController@migrated')->name('migrated');
             Route::get('/assignedatc',                                   'ApplicantsController@assignedatc')->name('assignedatc');
             Route::get('/assignedcoop',                                  'ApplicantsController@assignedcoop')->name('assignedcoop');
@@ -207,8 +212,9 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/documents/{id}/{type}/edit',                  'ApplicantsController@documentUpdate')->name('document-update');
             Route::post('/documents/create/{id}/{type}',                'ApplicantsController@storeApplicantDocument')->name('document-store');
             Route::get('/create',                                       'ApplicantsController@create')->name('create');
-            Route::get('/export',                                       'ApplicantsController@export')->name('export');
+            Route::get('/export/{status}',                                       'ApplicantsController@export')->name('export');
             Route::get('/graphic',                                      'ApplicantsController@graphic')->name('graphic');
+            Route::get('/gerencial',                                      'ApplicantsController@gerencial')->name('gerencial');
             Route::post('/',                                            'ApplicantsController@store')->name('store');
             Route::get('/{applicant}/edit',                             'ApplicantsController@edit')->name('edit');
             Route::get('/import',                                       'ApplicantsController@import')->name('import');
@@ -222,17 +228,17 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/{applicant}/create-beneficiary',              'ApplicantsController@storeBeneficiary')->name('store-beneficiary');
             Route::get('/{applicant}/edit-beneficiary/{beneficiary}',   'ApplicantsController@editBeneficiary')->name('edit-beneficiary');
             Route::post('/{applicant}/edit-beneficiary/{beneficiary}',  'ApplicantsController@updateBeneficiary')->name('update-beneficiary');
-            
+
             Route::post('/{applicant}/applicants-questionnaire/{template}',        'ApplicantsController@questionnaire');
-            
+
             Route::post('/bulk-destroy',                                'ApplicantsController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{applicant}',                                 'ApplicantsController@update')->name('update');
             Route::delete('/{applicant}',                               'ApplicantsController@destroy')->name('destroy');
             Route::get('/{id}/identificaciones',                        'ApplicantsController@getIdentificaciones')->name('identificaciones');
             Route::get('/{id}/hadbenefit',                              'ApplicantsController@hadBenefit')->name('hadbenefit');
             Route::get('/{id}/findapplicant',                              'ApplicantsController@findapplicant')->name('findapplicant');
-            Route::get('/{applicant}/print',                            'ApplicantsController@print')->name('print');
-            
+            Route::get('/{applicant}/print',                                 'ApplicantsController@print')->name('print');
+
             Route::post('/{applicant}/confirm-coop',                           'ApplicantsController@confirmCoop');
             Route::post('/{applicant}/confirm-ama',                            'ApplicantsController@confirmAma');
             Route::post('/{applicant}/confirm-atc',                            'ApplicantsController@confirmAtc');
@@ -243,7 +249,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/importestados',                                'ApplicantsController@importestados')->name('importestados');
             Route::post('/{applicant}/assig-atc-edit',                             'ApplicantsController@assigAtcEdit');
             Route::post('/{applicant}/reassig-atc',                             'ApplicantsController@reassigAtc');
-    
+
         });
     });
 });
@@ -344,8 +350,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/listado-ejecuciones/{year}',                                              'ReportsController@listejec')->name('listejec');
             Route::get('/listado-ejecuciones',                                                      'ReportsController@listejec')->name('listejec');
             Route::get('/asignaciones_atc',                                                         'ReportsController@asignacionesAtc')->name('asignacionesatc');
-            Route::get('/atc-by-status',                                                         'ReportsController@atcByStatus')->name('atcByStatus');
-            Route::get('/atc-by-status/{status}/{entity}/{radio}/{config}',                                                         'ReportsController@atcByStatus')->name('atcByStatus');
+            Route::get('/atc-by-status',                                                            'ReportsController@atcByStatus')->name('atcByStatus');
+            Route::get('/atc-by-status/{status}/{entity}/{radio}/{config}',                         'ReportsController@atcByStatus')->name('atcByStatus');
         });
     });
 });
@@ -459,7 +465,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'TransferOrdersController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{transferOrder}',                             'TransferOrdersController@update')->name('update');
             Route::delete('/{transferOrder}',                           'TransferOrdersController@destroy')->name('destroy');
-            Route::get('/{government_id}/findApplicant',                'TransferOrdersController@findApplicant')->name('findApplicant');
+            Route::get('/{government_id}/find-applicant',                'TransferOrdersController@findApplicant')->name('findApplicant');
             Route::get('/{transferOrder}/ordentransferencia',           'TransferOrdersController@ordentransferencia')->name('orden.pdf');
         });
     });
@@ -489,6 +495,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/create',                                       'InsurancePoliciesController@create')->name('create');
             Route::post('/',                                            'InsurancePoliciesController@store')->name('store');
             Route::get('/{insurancePolicy}/edit',                       'InsurancePoliciesController@edit')->name('edit');
+            Route::get('/{government_id}/find-applicant',               'InsurancePoliciesController@findApplicant')->name('findApplicant');
             Route::post('/bulk-destroy',                                'InsurancePoliciesController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{insurancePolicy}',                           'InsurancePoliciesController@update')->name('update');
             Route::delete('/{insurancePolicy}',                         'InsurancePoliciesController@destroy')->name('destroy');
@@ -570,6 +577,79 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'ApplicantsTrustsController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{applicantsTrust}',                           'ApplicantsTrustsController@update')->name('update');
             Route::delete('/{applicantsTrust}',                         'ApplicantsTrustsController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('resource-transfers')->name('resource-transfers/')->group(static function() {
+            Route::get('/',                                             'ResourceTransfersController@index')->name('index');
+            Route::get('/create',                                       'ResourceTransfersController@create')->name('create');
+            Route::post('/',                                            'ResourceTransfersController@store')->name('store');
+            Route::post('/add-applicant/{resourceTransfer}',            'ResourceTransfersController@addApplicant')->name('addApplicant');
+            Route::get('/{resourceTransfer}/edit',                      'ResourceTransfersController@edit')->name('edit');
+            Route::get('/{resourceTransfer}/showfideicomiso',           'ResourceTransfersController@showfideicomiso')->name('showfideicomiso');
+            Route::get('/{resourceTransfer}/show-autorizando',          'ResourceTransfersController@showAutorizando')->name('showAutorizando');
+            Route::get('/{government_id}/find-applicant',               'ResourceTransfersController@findApplicant')->name('findApplicant');
+            Route::get('/find-listado/{resourceTransfer}',              'ResourceTransfersController@findlistado')->name('findlistado');
+            Route::post('/bulk-destroy',                                'ResourceTransfersController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{resourceTransfer}',                          'ResourceTransfersController@update')->name('update');
+            Route::delete('/{resourceTransfer}',                        'ResourceTransfersController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('applicant-resource-transfers')->name('applicant-resource-transfers/')->group(static function() {
+            Route::get('/',                                             'ApplicantResourceTransfersController@index')->name('index');
+            Route::get('/create',                                       'ApplicantResourceTransfersController@create')->name('create');
+            Route::post('/add-applicant/{applicantResourceTransfer}',   'ApplicantResourceTransfersController@addApplicant')->name('addApplicant');
+            Route::post('/',                                            'ApplicantResourceTransfersController@store')->name('store');
+            Route::get('/{applicantResourceTransfer}/edit',             'ApplicantResourceTransfersController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'ApplicantResourceTransfersController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{applicantResourceTransfer}',                 'ApplicantResourceTransfersController@update')->name('update');
+            Route::delete('/{applicantResourceTransfer}',               'ApplicantResourceTransfersController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('construction-entities')->name('construction-entities/')->group(static function() {
+            Route::get('/',                                             'ConstructionEntitiesController@index')->name('index');
+            Route::get('/create',                                       'ConstructionEntitiesController@create')->name('create');
+            Route::post('/',                                            'ConstructionEntitiesController@store')->name('store');
+            Route::get('/{constructionEntity}/edit',                    'ConstructionEntitiesController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'ConstructionEntitiesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{constructionEntity}',                        'ConstructionEntitiesController@update')->name('update');
+            Route::delete('/{constructionEntity}',                      'ConstructionEntitiesController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('certificates')->name('certificates/')->group(static function() {
+            Route::get('/',                                             'CertificatesController@index')->name('index');
+            Route::get('/certificate',                                  'CertificatesController@indexCertificate')->name('index');
+            Route::get('/create',                                       'CertificatesController@create')->name('create');
+            Route::get('/createfinalobra',                              'CertificatesController@createFinalObra')->name('create');
+            Route::post('/',                                            'CertificatesController@store')->name('store');
+            Route::post('/finalobra',                                   'CertificatesController@storeFinalObra')->name('store');
+            Route::get('/{certificate}/edit',                           'CertificatesController@edit')->name('edit');
+            Route::get('/{certificate}/showpdf',                        'CertificatesController@showpdf')->name('showpdf');
+            Route::get('/{certificate}/finalobrapdf',                   'CertificatesController@finalobrapdf');
+            Route::get('/applicants/search',                            'CertificatesController@searchApplicants');
+            //Route::get('/applicants/search', [App\Http\Controllers\Admin\CertificatesController::class,'searchApplicants']);
+            Route::post('/bulk-destroy',                                'CertificatesController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{certificate}',                               'CertificatesController@update')->name('update');
+            Route::delete('/{certificate}',                             'CertificatesController@destroy')->name('destroy');
         });
     });
 });

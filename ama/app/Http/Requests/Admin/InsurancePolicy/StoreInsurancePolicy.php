@@ -53,13 +53,7 @@ class StoreInsurancePolicy extends FormRequest
 
         return $sanitized;
     }
-    public function getConceptoId()
-    {
-        if ($this->has('concepto')) {
-            return $this->get('concepto')['id'];
-        }
-        return null;
-    }
+
     public function getInsuranceEntityId()
     {
         if ($this->has('insurance_entity_id')) {

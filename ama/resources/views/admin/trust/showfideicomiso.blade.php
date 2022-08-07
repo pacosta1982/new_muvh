@@ -7,16 +7,50 @@
     <title>Document</title>
 </head>
 <body>
+  <header>
+    <img src="{{ public_path('logo-cab-transf-recursos.jpg') }}" >
+    
+  </header>
+  <footer>
+    <img src="{{ public_path('logo-pie-transf-recursos.png') }}" width=" 750px" >
+</footer>
+<main>
+  
     <style type="text/css">
-        .tg  {border-collapse:collapse;border-spacing:0;width:100%;}
-        .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+        .tg  {border-collapse:collapse;border-spacing:0;width:70%;margin: -10px 120px}
+        .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Calibri;font-size:10px;
           overflow:hidden;padding:10px 5px;word-break:normal;}
-        .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+        .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Calibri;font-size:10px;
           font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
         .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}
+        .tg .tg-za14{border-color:inherit;text-align:center;vertical-align:bottom}
+        header {
+                position: fixed;
+                top: -30px;
+                left: 90px;
+                right: 0px;
+                height: 50px;
+                font-size: 20px !important;
+
+    
+            }
+         
+            footer {
+                position: fixed; 
+                bottom: 40px; 
+                left: 0px; 
+                right: 0px;
+                height: 50px; 
+                font-size: 20px !important;
+            }
+            .noBorder {
+                border:none !important;
+            }
         </style>
-        <h3 style="text-align: center">FORMULARIO DE SOLICITUD DE TRANSFERENCIA</h3>
-        <h3 style="text-align: center">100% APORTE ESTATAL</h3>
+        <br>
+        <br>
+        <h5 style="text-align: center">FORMULARIO DE SOLICITUD DE TRANSFERENCIA
+        <br> 100% APORTE ESTATAL</h5>
         <table class="tg">
         <thead>
           <tr>
@@ -26,7 +60,7 @@
         <tbody>
           <tr>
             <td class="tg-0pky">Entidad:</td>
-            <td class="tg-0pky" colspan="3">Ministerio de Urbanismo, Vivienda y Habitad</td>
+            <td class="tg-0pky" colspan="3">Ministerio de Urbanismo, Vivienda y Hábitat</td>
           </tr>
           <tr>
             <td class="tg-0pky">Nro. de Solicitud</td>
@@ -40,11 +74,15 @@
           </tr>
           <tr>
             <td class="tg-0pky">Beneficiario:</td>
-            <td class="tg-0pky" colspan="3">{{$trust->financial->name}} </td>
+            <td class="tg-0pky" colspan="3">{{$trust->financial->razon_social}} </td>
           </tr>
           <tr>
             <td class="tg-0pky">RUC:</td>
             <td class="tg-0pky" colspan="3">{{$trust->financial->const_ruc}}</td>
+          </tr>
+          <tr>
+            <td class="tg-0pky">Dirección:</td>
+            <td class="tg-0pky" colspan="3">{{$trust->financial->address}}</td>
           </tr>
           <tr>
             <td class="tg-0pky">Nro. de Cta. Bancaria:</td>
@@ -60,36 +98,69 @@
           </tr>
           <tr>
             <td class="tg-0pky" colspan="3">
-              @foreach ($applicant as $item)
-              <p>
-                {{$item->applicant->names}} &nbsp; 
-                CI:  {{$item->applicant->government_id}}  &nbsp; &nbsp; &nbsp; Gs. 34.000.000
-              </p>
-                  <br>
+             Subsidio otorgado por el MUVH a favor de:
+              <table style="border: none" cellspacing="0" cellpadding="0">
+       
+                <tbody>
+                  @php
+                      $contador=0;
+                  @endphp
+                  @foreach ($applicant as $item) 
+                  @php
+                      $contador=$contador+1;
+                  @endphp
+                  <tr>           
+              <td class="noBorder">{{$item->applicant->names}} &nbsp; {{$item->applicant->last_names}}</td>
+              <td class="noBorder">CI N° {{$item->applicant->government_id}}</td>
+              <td class="noBorder"> 
+              
+            
+               @if($contador==$applicant->count())
+               <u> Gs. 34.000.000 </u>
+             
+               @else
+               Gs. 34.000.000
+               @endif
+                
+              </td>
+            </tr>
               @endforeach
+          
+
+          </tbody>
+        </table>
+
              
             </td>
-            <td class="tg-0pky" style="text-align: center;" >{{number_format($mount,0, '.', '.')}}</td>
+            <td class="tg-za14"  >
+              
+             Gs. {{number_format($mount,0, '.', '.')}}
+              
+            </td>
           </tr>
           <tr>
-            <td class="tg-0pky" colspan="4">Importe en letras: Guaraníes {{$numeroTexto}}</td>
+            <td class="tg-0pky" colspan="4">IMPORTE EN LETRAS: GUARANÍES {{$numeroTexto}}</td>
           </tr>
         </tbody>
         </table>
 
         <br>
         <br>
+        <br>
+        <br>
+        <br>
+        <br>
     
     
     
         <style type="text/css">
-          .tg2  {border-collapse:collapse;border-spacing:0;width:100%;}
-          .tg2 td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+          .tg2  {border-collapse:collapse;border-spacing:0;width:70%;margin: -10px 120px}
+          .tg2 td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:12px;
             overflow:hidden;padding:10px 5px;word-break:normal;}
-          .tg2 th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+          .tg2 th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:12px;
             font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
-          .tg2 .tg2-nx8p{font-size:18px;text-align:left;vertical-align:top}
-          .tg2 .tg2-13pz{font-size:18px;text-align:center;vertical-align:top}
+          .tg2 .tg2-nx8p{font-size:12px;text-align:left;vertical-align:top}
+          .tg2 .tg2-13pz{font-size:12px;text-align:center;vertical-align:top}
           </style>
           <div style="margin: 0 auto;">
           <table class="tg2">
@@ -108,5 +179,6 @@
             </tr>
           </tbody>
           </table>
+        </main>
 </body>
 </html>

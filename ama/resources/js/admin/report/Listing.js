@@ -155,7 +155,7 @@ Vue.component('atc-status', {
                 canCancel: false,
             }); 
             
-            //console.log(this.form.radio);
+            console.log(this.form.config);
             if(this.form.radio==1){
             var statusVar= (this.form.status.id=='undefined') ? 0 : this.form.status.id;
             var entityVar= (this.form.entity.id=='undefined') ? 0 : this.form.entity.id;
@@ -163,7 +163,7 @@ Vue.component('atc-status', {
                 loader.hide();
                 this.showModalPostulante();
             }
-                axios.get('/admin/reports/atc-by-status/'+statusVar+'/'+entityVar+'/'+this.form.radio)
+                axios.get('/admin/reports/atc-by-status/'+statusVar+'/'+entityVar+'/'+this.form.radio+'/'+0)
                 .then(response => {this.socialLists = response.data.data;
                    // console.log(response);
                     
@@ -179,7 +179,7 @@ Vue.component('atc-status', {
                 loader.hide();
                 this.showModalPostulante();
             }
-                axios.get('/admin/reports/atc-by-status/'+statusVar+'/'+entityVar+'/'+this.form.radio)
+                axios.get('/admin/reports/atc-by-status/'+statusVar+'/'+entityVar+'/'+this.form.radio+'/'+0)
                 .then(response => {this.socialLists = response.data.data;
                     //console.log(response.data);
             
@@ -193,17 +193,18 @@ Vue.component('atc-status', {
                 loader.hide();
                 this.showModalPostulante();
             }
-                axios.get('/admin/reports/atc-by-status/'+statusVar+'/'+entityVar+'/'+this.form.radio)
-                .then(response => {this.socialLists = response.data.data.data;
+                axios.get('/admin/reports/atc-by-status/'+statusVar+'/'+entityVar+'/'+this.form.radio+'/'+0)
+                .then(response => {this.socialLists = response.data.data;
                 loader.hide();
             }).catch(error => {});
         }
         if(this.form.radio==4){
             var config= (this.form.config.id=='undefined') ? 0 : this.form.config.id;
-                console.log(config);
+                console.log('Config:'+config);
+                console.log('Radio'+this.form.radio);
          
                 axios.get('/admin/reports/atc-by-status/0/0/'+this.form.radio+'/'+config)
-                .then(response => {this.socialLists = response.data.data.data;
+                .then(response => {this.socialLists = response.data.data;
                 loader.hide();
             }).catch(error => {});
         }
@@ -423,7 +424,7 @@ Vue.component('line-chart-summary', {
             });
                 axios.get('/admin/reports/searchci/'+this.form.txtci)
                 .then(response => {this.items = response.data.items.data ;
-                    console.log(response.data.items.data.length);
+                    //console.log(response.data.items.data.length);
                 loader.hide();
                 if(response.data.items.data.length==0){
                    
@@ -434,7 +435,7 @@ Vue.component('line-chart-summary', {
                                 { title: 'Ok' }
                             ]
                         });
-                        this.form.txtci=''
+                        //this.form.txtci.focus();
                                     }
             }).catch(error => {});
 

@@ -20,11 +20,11 @@
                 </div>
 
                 <div class="card-body">
-                    @include('admin.insurance-policy.components.form-elements')
+                    @include('admin.insurance-policy.components.form-elements-order-tra')
                 </div>
                                 
                 <div class="card-footer">
-                    <button type="submit" class="btn btn-primary" :disabled="submiting">
+                    <button id="btn-guardar" type="submit" class="btn btn-primary" :disabled="submiting">
                         <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                         {{ trans('brackets/admin-ui::admin.btn.save') }}
                     </button>

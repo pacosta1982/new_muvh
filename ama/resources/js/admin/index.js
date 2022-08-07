@@ -29,3 +29,6 @@ import './insurance-entity';
 import './insurance-policy';
 import './trust';
 import './applicants-trust';
+import './resource-transfer';
+import './applicant-resource-transfer';
+import './certificate';

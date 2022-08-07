@@ -16,19 +16,22 @@
             :custom-label="opt => types.find(x => x.id == opt).name">
           </multiselect> --}}
 
-            <multiselect
-            v-model="form.concepto"
-            name="concepto"
-            :options="conceptOption.map(type => type.text)"
-            :multiple="false"
-            :custom-label="opt => conceptOption.find(x => x.text == opt).text"
-           
-            placeholder="Seleccionar"
-            @input="executeLoader"
-           
-           >
-        </multiselect> 
-
+         
+        <multiselect
+        v-model="form.conceptoid"
+        :options="{{$conceptOption}}"
+        
+        :multiple="false"
+        track-by="id"
+        label="text"
+     
+        tag-placeholder=""
+        placeholder="Seleccionar"
+        @input="executeLoader"
+        >
+    </multiselect>
+    <input type="hidden" v-model="form.concepto" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('applicant_id'), 'form-control-success': fields.concepto && fields.concepto.valid}" >
+        
         <div v-if="errors.has('concepto')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('concepto') }}</div>
     </div>
 </div>
@@ -55,16 +58,6 @@
     </div>
 </div>
 
-<div class="form-group row align-items-center" :class="{'has-danger': errors.has('fecha_desembolso'), 'has-success': fields.fecha_desembolso && fields.fecha_desembolso.valid }">
-    <label for="fecha_desembolso" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.insurance-policy.columns.fecha_desembolso') }}</label>
-    <div :class="isFormLocalized ? 'col-md-4' : 'col-sm-8'">
-        <div class="input-group input-group--custom">
-            <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
-            <datetime v-model="form.fecha_desembolso" :config="datePickerConfig" v-validate="'required'" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_desembolso'), 'form-control-success': fields.fecha_desembolso && fields.fecha_desembolso.valid}" id="fecha_desembolso" name="fecha_desembolso" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
-        </div>
-        <div v-if="errors.has('fecha_desembolso')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('fecha_desembolso') }}</div>
-    </div>
-</div>
 
 <div class="form-group row align-items-center" :class="{'has-danger': errors.has('importe'), 'has-success': fields.importe && fields.importe.valid }">
     <label for="importe" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.insurance-policy.columns.importe') }}</label>
@@ -77,8 +70,21 @@
 <div class="form-group row align-items-center" :class="{'has-danger': errors.has('applicant_id'), 'has-success': fields.applicant_id && fields.applicant_id.valid }">
     <label for="applicant_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">Proyecto:</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
+            <multiselect
+            v-model="form.applicant"
+            :options="{{$applicantSelect}}"
+            
+            :multiple="false"
+            track-by="id"
+            label="names"
+         
+            tag-placeholder=""
+            placeholder="Seleccionar"
+            @input="searchApplicant"
+            >
+        </multiselect>
         <input type="hidden" v-model="form.applicant_id" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('applicant_id'), 'form-control-success': fields.applicant_id && fields.applicant_id.valid}" id="applicant_id" name="applicant_id" placeholder="{{ trans('admin.insurance-policy.columns.applicant_id') }}">
-        <input type="text" readonly class="form-control" v-model="form.name" >
+       
         <div v-if="errors.has('applicant_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('applicant_id') }}</div>
     </div>
 </div>
@@ -86,26 +92,22 @@
 <div class="form-group row align-items-center" :class="{'has-danger': errors.has('insurance_entity_id'), 'has-success': fields.insurance_entity_id && fields.insurance_entity_id.valid }">
     <label for="insurance_entity_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.insurance-policy.columns.insurance_entity_id') }}</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-           
-      {{--       <multiselect 
-            v-model="user" 
-            name="userid"
-            :options="types.map(type => type.id)" 
-            :custom-label="opt => types.find(x => x.id == opt).name">
-          </multiselect> --}}
-{{-- @{{form.insuranceentity}} --}}
 
-            <multiselect
-            v-model="form.insurance_entity_id"
-            :options="form.insuranceentity.map(type => type.id)"
-            :custom-label="opt => form.insuranceentity.find(x => x.id == opt).title"
-            :multiple="false"
-            track-by="id"
-            label="title"
-            :taggable="true"
-            tag-placeholder=""
-            placeholder="Aseguradoras">
-        </multiselect>
+<multiselect
+v-model="form.insuranceentity"
+:options="{{$seguros}}"
+
+:multiple="false"
+track-by="id"
+label="title"
+
+tag-placeholder=""
+placeholder="Aseguradoras"
+@input="searchSeguro"
+>
+</multiselect>
+<input type="hidden" v-model="form.insurance_entity_id" @input="validate($event)" class="form-control" >
+        
         <div v-if="errors.has('insurance_entity_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('insurance_entity_id') }}</div>
     </div>
 </div>

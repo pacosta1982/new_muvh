@@ -384,5 +384,79 @@ return [
         ],
     ],
 
+    'resource-transfer' => [
+        'title' => 'Resource Transfers',
+
+        'actions' => [
+            'index' => 'Resource Transfers',
+            'create' => 'New Resource Transfer',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'nro_solictud_rt' => 'Nro solictud rt',
+            'fecha_rt' => 'Fecha rt',
+            'type_order_id' => 'Type order',
+            'construction_entity_id' => 'Construction entity',
+            
+        ],
+    ],
+
+    'applicant-resource-transfer' => [
+        'title' => 'Applicant Resource Transfers',
+
+        'actions' => [
+            'index' => 'Applicant Resource Transfers',
+            'create' => 'New Applicant Resource Transfer',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'applicant_id' => 'Applicant',
+            'resource_transfer_id' => 'Resource transfer',
+            
+        ],
+    ],
+
+    'construction-entity' => [
+        'title' => 'Construction Entities',
+
+        'actions' => [
+            'index' => 'Construction Entities',
+            'create' => 'New Construction Entity',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'name' => 'Name',
+            'bank_name' => 'Bank name',
+            'cta_cte' => 'Cta cte',
+            'const_ruc' => 'Const ruc',
+            'razon_social' => 'Razon social',
+            'repre' => 'Repre',
+            'nro_ci' => 'Nro ci',
+            
+        ],
+    ],
+
+    'certificate' => [
+        'title' => 'Certificates',
+
+        'actions' => [
+            'index' => 'Certificates',
+            'create' => 'New Certificate',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'fecha_tr' => 'Fecha tr',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

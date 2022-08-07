@@ -54,11 +54,14 @@
                                         <th is='sortable' :column="'bank_name'">{{ trans('admin.construction-entity.columns.bank_name') }}</th>
                                         <th is='sortable' :column="'cta_cte'">{{ trans('admin.construction-entity.columns.cta_cte') }}</th>
                                         <th is='sortable' :column="'const_ruc'">{{ trans('admin.construction-entity.columns.const_ruc') }}</th>
+                                        <th is='sortable' :column="'razon_social'">{{ trans('admin.construction-entity.columns.razon_social') }}</th>
+                                        <th is='sortable' :column="'repre'">{{ trans('admin.construction-entity.columns.repre') }}</th>
+                                        <th is='sortable' :column="'nro_ci'">{{ trans('admin.construction-entity.columns.nro_ci') }}</th>
 
                                         <th></th>
                                     </tr>
                                     <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
-                                        <td class="bg-bulk-info d-table-cell text-center" colspan="7">
+                                        <td class="bg-bulk-info d-table-cell text-center" colspan="10">
                                             <span class="align-middle font-weight-light text-dark">{{ trans('brackets/admin-ui::admin.listing.selected_items') }} @{{ clickedBulkItemsCount }}.  <a href="#" class="text-primary" @click="onBulkItemsClickedAll('/admin/construction-entities')" v-if="(clickedBulkItemsCount < pagination.state.total)"> <i class="fa" :class="bulkCheckingAllLoader ? 'fa-spinner' : ''"></i> {{ trans('brackets/admin-ui::admin.listing.check_all_items') }} @{{ pagination.state.total }}</a> <span class="text-primary">|</span> <a
                                                         href="#" class="text-primary" @click="onBulkItemsClickedAllUncheck()">{{ trans('brackets/admin-ui::admin.listing.uncheck_all_items') }}</a>  </span>
 
@@ -82,6 +85,9 @@
                                         <td>@{{ item.bank_name }}</td>
                                         <td>@{{ item.cta_cte }}</td>
                                         <td>@{{ item.const_ruc }}</td>
+                                        <td>@{{ item.razon_social }}</td>
+                                        <td>@{{ item.repre }}</td>
+                                        <td>@{{ item.nro_ci }}</td>
                                         
                                         <td>
                                             <div class="row no-gutters">

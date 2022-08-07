@@ -34,10 +34,7 @@ class City extends Model
     {
         return $this->belongsTo('App\Models\State');
     }
-    public function applicant()
-    {
-        return $this->belongsTo('App\Models\Applicant');
-    }
+
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany

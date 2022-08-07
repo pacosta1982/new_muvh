@@ -30,7 +30,7 @@ Vue.component('trust-form', {
      this.form.name=this.trust.financial.name;
      this.form.date=dt;
 
-    this.findlistado()
+    this.findlistado();
            
     },
     methods:{
@@ -41,7 +41,20 @@ Vue.component('trust-form', {
                     this.listado = response.data;
 
                 });
-        }
+        },
+        onSuccess(data) {
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+               
+                $('#btn-guardar').css({ 'pointer-events': 'all' });
+                $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-guardar').removeAttr("disabled");
+
+
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
+        },
     }
     
 });
@@ -68,6 +81,8 @@ Vue.component('trust-form-modal', {
                 trust_id:'',
                 
             },
+            applicant_id:'',
+            trust_id:'',
             datePickerConfig: {
             dateFormat: 'Y-m-d',    
             //altInput: false, 
@@ -79,9 +94,7 @@ Vue.component('trust-form-modal', {
 
         
     },
-    created:{
-     
-    },
+ 
 methods:{
     findApplicant(){
         if(this.form.government_id==''){
@@ -92,7 +105,7 @@ methods:{
               
         }else{
 
-            axios.get('/admin/transfer-orders/'+this.form.government_id+'/findApplicant').then(
+            axios.get('/admin/transfer-orders/'+this.form.government_id+'/find-applicant').then(
                 (response) => {
                     if(response.data.cod==0){
                         this.$notify({ group: 'auth', 

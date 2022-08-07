@@ -147827,6 +147827,64 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/admin/applicant-resource-transfer/Form.js":
+/*!****************************************************************!*\
+  !*** ./resources/js/admin/applicant-resource-transfer/Form.js ***!
+  \****************************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('applicant-resource-transfer-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        applicant_id: '',
+        resource_transfer_id: ''
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/applicant-resource-transfer/Listing.js":
+/*!*******************************************************************!*\
+  !*** ./resources/js/admin/applicant-resource-transfer/Listing.js ***!
+  \*******************************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('applicant-resource-transfer-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/applicant-resource-transfer/index.js":
+/*!*****************************************************************!*\
+  !*** ./resources/js/admin/applicant-resource-transfer/index.js ***!
+  \*****************************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/applicant-resource-transfer/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/applicant-resource-transfer/Form.js");
+
+
+
+/***/ }),
+
 /***/ "./resources/js/admin/applicant/Form.js":
 /*!**********************************************!*\
   !*** ./resources/js/admin/applicant/Form.js ***!
@@ -148249,17 +148307,21 @@ Vue.component('confirm-ama-form', {
   mounted: function mounted() {},
   methods: {
     onSuccess: function onSuccess(data) {
+      console.log(data);
+
       if (data.notify) {
         this.$notify({
           type: data.notify.type,
           title: data.notify.title,
           text: data.notify.message
-        });
+        }); //window.location.replace(data.redirect);
+
         $('#btn-ama').css({
           'pointer-events': 'all'
         });
         $('#btn-ama').find('i').removeClass().addClass('fa fa-download');
         $('#btn-ama').removeAttr("disabled");
+        window.location.replace(data.notify.redirect);
       } else if (data.redirect) {
         window.location.replace(data.redirect);
       }
@@ -148355,6 +148417,35 @@ Vue.component('assig-coop-form', {
   data: function data() {
     return {
       form: {}
+    };
+  },
+  mounted: function mounted() {},
+  methods: {
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-atc').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-atc').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-atc').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
+Vue.component('assig-atc-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        fec_atc: new Date().toISOString().slice(0, 10)
+      }
     };
   },
   mounted: function mounted() {},
@@ -148597,6 +148688,81 @@ if (token) {
 
 /***/ }),
 
+/***/ "./resources/js/admin/certificate/Form.js":
+/*!************************************************!*\
+  !*** ./resources/js/admin/certificate/Form.js ***!
+  \************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
+
+Vue.component('certificate-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['applicants'],
+  data: function data() {
+    return {
+      form: {
+        fecha_tr: '',
+        applicants: ''
+      }
+    };
+  },
+  methods: {
+    customLabel: function customLabel(_ref) {
+      var names = _ref.names,
+          last_names = _ref.last_names,
+          government_id = _ref.government_id;
+      return "".concat(government_id, " - ").concat(names, " ").concat(last_names);
+    }
+  }
+});
+
+Vue.filter('formatDate', function (value) {
+  if (value) {
+    return moment__WEBPACK_IMPORTED_MODULE_1___default()(String(value)).format('DD/MM/YYYY');
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/certificate/Listing.js":
+/*!***************************************************!*\
+  !*** ./resources/js/admin/certificate/Listing.js ***!
+  \***************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('certificate-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/certificate/index.js":
+/*!*************************************************!*\
+  !*** ./resources/js/admin/certificate/index.js ***!
+  \*************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/certificate/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/certificate/Form.js");
+
+
+
+/***/ }),
+
 /***/ "./resources/js/admin/city/Form.js":
 /*!*****************************************!*\
   !*** ./resources/js/admin/city/Form.js ***!
@@ -148674,7 +148840,10 @@ Vue.component('construction-entity-form', {
         name: '',
         bank_name: '',
         cta_cte: '',
-        const_ruc: ''
+        const_ruc: '',
+        razon_social: '',
+        repre: '',
+        nro_ci: ''
       }
     };
   }
@@ -149289,6 +149458,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _insurance_policy__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./insurance-policy */ "./resources/js/admin/insurance-policy/index.js");
 /* harmony import */ var _trust__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./trust */ "./resources/js/admin/trust/index.js");
 /* harmony import */ var _applicants_trust__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./applicants-trust */ "./resources/js/admin/applicants-trust/index.js");
+/* harmony import */ var _resource_transfer__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./resource-transfer */ "./resources/js/admin/resource-transfer/index.js");
+/* harmony import */ var _applicant_resource_transfer__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./applicant-resource-transfer */ "./resources/js/admin/applicant-resource-transfer/index.js");
+/* harmony import */ var _certificate__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./certificate */ "./resources/js/admin/certificate/index.js");
+
+
+
 
 
 
@@ -149389,20 +149564,28 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
 
 Vue.component('insurance-policy-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ["government_id", "insuranceentity"],
+  props: [],
   data: function data() {
-    var _form;
-
     return {
-      form: (_form = {
+      form: {
         nro_poliza: '',
-        concepto: ''
-      }, _defineProperty(_form, "concepto", ''), _defineProperty(_form, "fecha_vigencia", ''), _defineProperty(_form, "fecha_vencimiento", ''), _defineProperty(_form, "fecha_desembolso", ''), _defineProperty(_form, "importe", ''), _defineProperty(_form, "applicant_id", ''), _defineProperty(_form, "insurance_entity_id", ''), _defineProperty(_form, "construction_entity_id", ''), _defineProperty(_form, "insuranceentity", []), _form),
+        concepto: '',
+        conceptoid: '',
+        fecha_vigencia: '',
+        fecha_vencimiento: '',
+        fecha_desembolso: '',
+        importe: '',
+        applicant_id: '',
+        applicant: '',
+        diferenia: '',
+        insurance_entity_id: '',
+        construction_entity_id: '',
+        insuranceentity: '',
+        government_id: ''
+      },
       conceptOption: [{
         text: 'Anticipo Financiero (100%)',
         value: 1
@@ -149419,50 +149602,48 @@ Vue.component('insurance-policy-form', {
       }
     };
   },
-  mounted: function mounted() {
-    var _this = this;
-
-    this.form.insuranceentity = this.insuranceentity; //this.government_id
-
-    axios.get('/admin/transfer-orders/' + this.government_id + '/findApplicant').then(function (response) {
-      if (response.data.cod == 0) {
-        _this.$notify({
-          group: 'auth',
-          type: 'warn',
-          text: 'El numero de cedula ingresado no se ha podido encontrar!!'
-        });
-      } else {
-        //console.log('findApplicant '+this.form.government_id)
-        //console.log(response.data)
-        var lastname;
-
-        if (response.data.data.last_names === null) {
-          lastname = '';
-        } else {
-          lastname = response.data.data.last_names;
-        }
-
-        _this.form.name = response.data.data.names + " " + lastname; //this.form.last_names=response.data.data.last_names
-
-        _this.form.financial_entity_id = response.data.data.financial_entity;
-        _this.form.construction_entity_id = response.data.data.construction_entity;
-        _this.form.construction_entity_name = response.data.data.construction.name;
-        _this.form.financial_entity_name = response.data.data.financial.name;
-        _this.form.applicant_id = response.data.data.id;
-        _this.polizalists = response.data.data.insurance_policies;
-      }
-    });
-  },
+  mounted: function mounted() {},
   methods: {
+    searchApplicant: function searchApplicant(government_id) {
+      var _this = this;
+
+      console.log('government_id ' + government_id.id); // this.form.insuranceentity=this.insuranceentity
+
+      axios.get('/admin/insurance-policies/' + government_id.id + '/find-applicant').then(function (response) {
+        // console.log('findApplicant '+response.data)
+        if (response.data.cod == 0) {
+          _this.$notify({
+            group: 'auth',
+            type: 'warn',
+            text: 'El numero de cedula ingresado no se ha podido encontrar!!'
+          });
+        } else {
+          console.log(response.data); //this.form.last_names=response.data.data.last_names
+          //console.log('construccion name'+response.data.data[0].financial.name) 
+
+          _this.form.construction_entity_id = response.data.data[0].construction_entity;
+          _this.form.construction_entity_name = response.data.data[0].construction.name;
+          _this.form.financial_entity_name = response.data.data[0].financial.name;
+          _this.form.applicant_id = response.data.data[0].id; // this.polizalists=response.data.data.insurance_policies
+        }
+      });
+    },
+    searchSeguro: function searchSeguro(seguro) {
+      //console.log('seguro:'+seguro.id);
+      this.form.insurance_entity_id = seguro.id;
+    },
     executeLoader: function executeLoader(selectID) {
-      //console.log(selectID.length);
-      //let concepto = [];
-      if (selectID.length == 26) {
+      console.log(selectID.id); //let concepto = [];
+
+      if (selectID.id == 1) {
         this.form.importe = '';
-        this.form.importe = '28.000.000'; //concepto.push(selectID.text);
+        this.form.importe = '28.000.000';
+        this.form.concepto = selectID.text;
       } else {
         this.form.importe = '';
-        this.form.importe = '3.500.000'; //concepto.push(selectID.text);
+        this.form.importe = '3.500.000'; //this.conceptoid=selectID.text;
+
+        this.form.concepto = selectID.text;
       } // this.form.concepto = concepto;
 
     },
@@ -149475,6 +149656,8 @@ Vue.component('insurance-policy-form', {
       this.concepto = approvers;
     },
     onSuccess: function onSuccess(data) {
+      console.log(data);
+
       if (data.notify) {
         this.$notify({
           type: data.notify.type,
@@ -149523,7 +149706,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
 
 Vue.component('insurance-policy-listing', {
-  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      diferencia: '5555'
+    };
+  },
+  mounted: function mounted() {
+    //this.form.insuranceentity=this.insuranceentity
+    //      var fecha1 = moment('2016-07-12');
+    //var fecha2 = moment('2016-08-01');
+    //console.log(fecha2.diff(fecha1, 'days'), ' dias de diferencia');
+    //  this.diferencia=fecha1
+    console.log(this.data.data);
+  },
+  methods: {
+    diferenciasReal: function diferenciasReal(fecha1, fecha2) {
+      console.log(fecha2.diff(fecha1, 'days'), ' dias de diferencia');
+    }
+  }
 });
 
 /***/ }),
@@ -149925,7 +150126,8 @@ Vue.component('atc-status', {
 
       var loader = this.$loading.show({
         canCancel: false
-      }); //console.log(this.form.radio);
+      });
+      console.log(this.form.config);
 
       if (this.form.radio == 1) {
         var statusVar = this.form.status.id == 'undefined' ? 0 : this.form.status.id;
@@ -149936,7 +150138,7 @@ Vue.component('atc-status', {
           this.showModalPostulante();
         }
 
-        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio).then(function (response) {
+        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio + '/' + 0).then(function (response) {
           _this3.socialLists = response.data.data; // console.log(response);
 
           loader.hide();
@@ -149952,7 +150154,7 @@ Vue.component('atc-status', {
           this.showModalPostulante();
         }
 
-        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio).then(function (response) {
+        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio + '/' + 0).then(function (response) {
           _this3.socialLists = response.data.data; //console.log(response.data);
 
           loader.hide();
@@ -149968,17 +150170,18 @@ Vue.component('atc-status', {
           this.showModalPostulante();
         }
 
-        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio).then(function (response) {
-          _this3.socialLists = response.data.data.data;
+        axios.get('/admin/reports/atc-by-status/' + statusVar + '/' + entityVar + '/' + this.form.radio + '/' + 0).then(function (response) {
+          _this3.socialLists = response.data.data;
           loader.hide();
         })["catch"](function (error) {});
       }
 
       if (this.form.radio == 4) {
         var config = this.form.config.id == 'undefined' ? 0 : this.form.config.id;
-        console.log(config);
+        console.log('Config:' + config);
+        console.log('Radio' + this.form.radio);
         axios.get('/admin/reports/atc-by-status/0/0/' + this.form.radio + '/' + config).then(function (response) {
-          _this3.socialLists = response.data.data.data;
+          _this3.socialLists = response.data.data;
           loader.hide();
         })["catch"](function (error) {});
       }
@@ -150169,8 +150372,8 @@ Vue.component('listing-search-ci', {
         canCancel: false
       });
       axios.get('/admin/reports/searchci/' + this.form.txtci).then(function (response) {
-        _this4.items = response.data.items.data;
-        console.log(response.data.items.data.length);
+        _this4.items = response.data.items.data; //console.log(response.data.items.data.length);
+
         loader.hide();
 
         if (response.data.items.data.length == 0) {
@@ -150180,9 +150383,8 @@ Vue.component('listing-search-ci', {
             buttons: [{
               title: 'Ok'
             }]
-          });
+          }); //this.form.txtci.focus();
 
-          _this4.form.txtci = '';
         }
       })["catch"](function (error) {});
     },
@@ -150310,6 +150512,191 @@ Vue.component('line-chart-adj', {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/report/Listing.js");
+
+
+/***/ }),
+
+/***/ "./resources/js/admin/resource-transfer/Form.js":
+/*!******************************************************!*\
+  !*** ./resources/js/admin/resource-transfer/Form.js ***!
+  \******************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('resource-transfer-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['resourcetransfer'],
+  data: function data() {
+    return {
+      form: {
+        nro_solictud_rt: '',
+        fecha_rt: '',
+        fecha_rt_date: '',
+        type_order_id: '',
+        type_order: '',
+        type_order_name: '',
+        construction_entity_id: '',
+        construction_entity: '',
+        construction_entity_name: ''
+      },
+      datePickerConfig: {
+        dateFormat: 'Y-m-d',
+        //altInput: false, 
+        //noCalendar: true,
+        altFormat: 'd-m-Y'
+      }
+    };
+  },
+  created: function created() {
+    //console.log(this.resourcetransfer)
+    this.form.type_order_name = this.resourcetransfer.typeorder.title;
+    this.form.construction_entity_name = this.resourcetransfer.construction.name;
+    var dt = moment(String(this.resourcetransfer.fecha_rt)).format('DD-MM-YYYY');
+    this.form.fecha_rt_date = dt;
+    this.findlistado();
+  },
+  methods: {
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-guardar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-guardar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    },
+    findlistado: function findlistado() {
+      var _this = this;
+
+      //console.log('findlistado ->'+this.resourcetransfer.id)
+      axios.get('/admin/resource-transfers/find-listado/' + this.resourcetransfer.id).then(function (response) {
+        console.log(response.data);
+        _this.listado = response.data;
+      });
+    }
+  }
+});
+Vue.component('resource-transfer-modal', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['resourcetransfer'],
+  data: function data() {
+    return {
+      form: {
+        government_id: '',
+        applicant_id: '',
+        resource_transfer_id: ''
+      },
+      applicant_id: '',
+      resource_transfer_id: '',
+      datePickerConfig: {
+        dateFormat: 'Y-m-d',
+        //altInput: false, 
+        //noCalendar: true,
+        altFormat: 'd-m-Y'
+      },
+      listApplicant: []
+    };
+  },
+  created: function created() {},
+  methods: {
+    findApplicant: function findApplicant() {
+      var _this2 = this;
+
+      if (this.form.government_id == '') {
+        //console.log('findApplicant ok'+this.form.government_id)
+        this.$notify({
+          group: 'auth',
+          type: 'error',
+          text: 'Debe agregar un numero de Cedula que ya se encuentre en la base de datos de AMA'
+        });
+      } else {
+        axios.get('/admin/resource-transfers/' + this.form.government_id + '/find-applicant').then(function (response) {
+          if (response.data.cod == 0) {
+            _this2.$notify({
+              group: 'auth',
+              type: 'warn',
+              text: 'El numero de cedula ingresado no se ha podido encontrar!!'
+            });
+          } else {
+            //console.log('findApplicant '+this.form.government_id)
+            var lastname;
+
+            if (response.data.data.last_names === null) {
+              lastname = '';
+            } else {
+              lastname = response.data.data.last_names;
+            } //this.listApplicant=response.data.data.names+" "+lastname
+            //console.log(this.resourcetransfer)
+
+
+            _this2.listApplicant = response.data.data;
+            _this2.applicant_id = response.data.data.id;
+            _this2.resource_transfer_id = _this2.resourcetransfer.id; //this.form.last_names=response.data.data.last_names
+          }
+        });
+      }
+    },
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-guardar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-guardar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/resource-transfer/Listing.js":
+/*!*********************************************************!*\
+  !*** ./resources/js/admin/resource-transfer/Listing.js ***!
+  \*********************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('resource-transfer-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/resource-transfer/index.js":
+/*!*******************************************************!*\
+  !*** ./resources/js/admin/resource-transfer/index.js ***!
+  \*******************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/resource-transfer/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/resource-transfer/Form.js");
+
 
 
 /***/ }),
@@ -150503,7 +150890,9 @@ Vue.component('transfer-order-form', {
           text: 'Debe agregar un numero de Cedula que ya se encuentre en la base de datos de AMA'
         });
       } else {
-        axios.get('/admin/transfer-orders/' + this.form.government_id + '/findApplicant').then(function (response) {
+        axios.get('/admin/transfer-orders/' + this.form.government_id + '/find-applicant').then(function (response) {
+          console.log('findApplicant ' + response.data);
+
           if (response.data.cod == 0) {
             _this.$notify({
               group: 'auth',
@@ -150521,16 +150910,19 @@ Vue.component('transfer-order-form', {
               lastname = response.data.data.last_names;
             }
 
-            _this.form.name = response.data.data.names + " " + lastname; //this.form.last_names=response.data.data.last_names
+            _this.form.name = response.data.data.names + " " + lastname;
+            console.log(response.data.data.names + " " + lastname); //this.form.last_names=response.data.data.last_names
 
             _this.form.financial_entity_id = response.data.data.financial_entity;
             _this.form.construction_entity_id = response.data.data.construction_entity;
             _this.form.construction_entity_name = response.data.data.construction.name;
             _this.form.financial_entity_name = response.data.data.financial.name;
             _this.form.applicant_id = response.data.data.id;
-            _this.polizalists = response.data.data.insurance_policies;
+            _this.polizalists = response.data.poliza;
+            console.log('LENGTH' + response.data.poliza.length);
 
-            if (response.data.data.insurance_policies.length == 0 || response.data.data.insurance_policies.length == 1 || response.data.data.insurance_policies.length == 2) {
+            if (response.data.poliza.length == 0 || response.data.poliza.length == 1) {
+              //console.log(response.data);
               _this.newpoliza = true;
             }
           }
@@ -150647,6 +151039,22 @@ Vue.component('trust-form', {
         console.log(response.data);
         _this.listado = response.data;
       });
+    },
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-guardar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-guardar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
     }
   }
 });
@@ -150666,6 +151074,8 @@ Vue.component('trust-form-modal', {
         applicant_id: '',
         trust_id: ''
       },
+      applicant_id: '',
+      trust_id: '',
       datePickerConfig: {
         dateFormat: 'Y-m-d',
         //altInput: false, 
@@ -150675,7 +151085,6 @@ Vue.component('trust-form-modal', {
       listApplicant: []
     };
   },
-  created: {},
   methods: {
     findApplicant: function findApplicant() {
       var _this2 = this;
@@ -150688,7 +151097,7 @@ Vue.component('trust-form-modal', {
           text: 'Debe agregar un numero de Cedula que ya se encuentre en la base de datos de AMA'
         });
       } else {
-        axios.get('/admin/transfer-orders/' + this.form.government_id + '/findApplicant').then(function (response) {
+        axios.get('/admin/transfer-orders/' + this.form.government_id + '/find-applicant').then(function (response) {
           if (response.data.cod == 0) {
             _this2.$notify({
               group: 'auth',
@@ -151040,7 +151449,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\laragon\www\mayo-2022\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })

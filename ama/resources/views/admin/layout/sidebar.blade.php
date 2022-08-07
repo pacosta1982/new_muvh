@@ -8,7 +8,14 @@
     <nav class="sidebar-nav">
         <ul class="nav">
             <li class="nav-title">{{ trans('brackets/admin-ui::admin.sidebar.content') }}</li>
-
+ 
+           
+@if(url('/')=='https://ama.muvh.gov.py')
+<li class="nav-item"> <a href="{{'https://ama.muvh.gov.py/admin'}}" class="nav-link"><i class="nav-icon fa fa-home"></i> INICIO</a></li> 
+@else
+<li class="nav-item"> <a href="{{ env('APP_URL')}}/admin/" class="nav-link"> <i class="nav-icon fa fa-home"></i> INICIO</a></li> 
+@endif
+            <li class="nav-item"> <a class="nav-link" href="/admin/applicants/graphic"><i class="nav-icon fa fa-sitemap"></i> Estados Detallados</a></li>
             @if($roles->contains('coop') || $roles->contains('atc'))
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant.title') }}</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/processed') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant-processed.title') }}</a></li>
@@ -24,11 +31,11 @@
                     @php
                          $id=$item['id']
                      @endphp
-                    <li class="nav-item"><a class="nav-link" 
+                    <li class="nav-item"><a class="nav-link"
                         {{-- href="admin/applicants/estados/{{$id}}"> --}}
                         href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
                         <i class="nav-icon fa fa-cogs"></i> {{$item['name']}}</a></li>
-                        
+
                     @endif
                     @endforeach
 
@@ -44,11 +51,11 @@
                     @php
                          $id=$item['id']
                      @endphp
-                    <li class="nav-item"><a class="nav-link" 
+                    <li class="nav-item"><a class="nav-link"
                         {{-- href="admin/applicants/estados/{{$id}}"> --}}
                         href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
                         <i class="nav-icon fa fa-file"></i> {{$item['name']}}</a></li>
-                        
+
                     @endif
                     @endforeach
 
@@ -64,16 +71,16 @@
                     @php
                          $id=$item['id']
                      @endphp
-                    <li class="nav-item"><a class="nav-link" 
+                    <li class="nav-item"><a class="nav-link"
                         {{-- href="admin/applicants/estados/{{$id}}"> --}}
                         href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
                         <i class="nav-icon fa fa-plus-circle"></i> {{$item['name']}}</a></li>
-                        
+
                     @endif
                     @endforeach
 
                 </ul>
-            </li>   
+            </li>
             <li class="nav-item nav-dropdown">
                 <a class="nav-link nav-dropdown-toggle" href="#">
                     <i class="nav-icon fa fa-trash-o"></i>Inhabilitaciones
@@ -84,23 +91,35 @@
                     @php
                          $id=$item['id']
                      @endphp
-                    <li class="nav-item"><a class="nav-link" 
+                    <li class="nav-item"><a class="nav-link"
                         {{-- href="admin/applicants/estados/{{$id}}"> --}}
                         href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
                         <i class="nav-icon fa fa-trash-o"></i> {{$item['name']}}</a></li>
-                        
+
                     @endif
                     @endforeach
 
                 </ul>
             </li>
-            
 
-            
-            
+
+
+
             @endif
            {{-- <li class="nav-item"><a class="nav-link" href="{{ url('admin/financial-summaries') }}"><i class="nav-icon icon-puzzle"></i> {{ trans('admin.financial-summary.title') }}</a></li> --}}
+           {{-- COORD TECNIC --}}
+           <li class="nav-item nav-dropdown">
+            <a class="nav-link nav-dropdown-toggle" href="#">
+                <i class="nav-icon fa fa-money"></i> Coord. Técnica
+            </a>
 
+            <ul class="nav-dropdown-items">
+                {{--<li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/calif-proyectos/23') }}"><i class="nav-icon icon-diamond"></i> Calif. de Proyecto</a></li>--}}
+                <li class="nav-item"><a class="nav-link" href="{{ url('admin/certificates') }}"><i class="nav-icon icon-star"></i> {{ trans('admin.certificate.title') }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('admin/certificates/certificate') }}"><i class="nav-icon icon-star"></i> {{ trans('admin.certificate.titlefinalobra') }}</a></li>
+            </ul>
+        </li>
+        {{-- ********FINANCIERO --}}
            <li class="nav-item nav-dropdown">
             <a class="nav-link nav-dropdown-toggle" href="#">
                 <i class="nav-icon fa fa-money"></i> Financieros
@@ -108,11 +127,15 @@
             <ul class="nav-dropdown-items">
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/trusts') }}"><i class="nav-icon icon-diamond"></i> {{ trans('admin.trust.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/type-orders') }}"><i class="nav-icon icon-star"></i> {{ trans('admin.type-order.title') }}</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ url('admin/transfer-orders') }}"><i class="nav-icon icon-book-open"></i> {{ trans('admin.transfer-order.title') }}</a></li>
+                {{-- <li class="nav-item"><a class="nav-link" href="{{ url('admin/transfer-orders') }}"><i class="nav-icon icon-book-open"></i> {{ trans('admin.transfer-order.title') }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/generacion-op-20/42') }}"><i class="nav-icon icon-diamond"></i> Generar. OP 20%</a></li> --}}
+                <li class="nav-item"><a class="nav-link" href="{{ url('admin/resource-transfers') }}"><i class="nav-icon icon-graduation"></i> {{ trans('admin.resource-transfer.title') }}</a></li>
+
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/insurance-entities') }}"><i class="nav-icon icon-graduation"></i> {{ trans('admin.insurance-entity.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/insurance-policies') }}"><i class="nav-icon icon-drop"></i> {{ trans('admin.insurance-policy.title') }}</a></li>
             </ul>
         </li>
+
 
 
 
@@ -169,11 +192,11 @@
 
                   <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/atc-by-status') }}">Filtrados por Selección</a></li>
                   <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/search-names') }}">Filtros por Nombres</a></li>
-      
+
 
                 </ul>
             </li>
-           
+
             <li class="nav-item nav-dropdown">
                 <a class="nav-link nav-dropdown-toggle" href="#">
                     <i class="nav-icon fa fa-plus-circle"></i> Graficos

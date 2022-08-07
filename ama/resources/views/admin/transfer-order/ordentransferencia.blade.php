@@ -43,7 +43,7 @@
       </tr>
       <tr>
         <td class="tg-x1hj">ATC:</td>
-        <td class="tg-x1hj" colspan="3">{{$transferOrder->construction->name}}</td>
+        <td class="tg-x1hj" colspan="3">{{$transferOrder->construction->razon_social}}</td>
       </tr>
       <tr>
         <td class="tg-x1hj">RUC:</td>

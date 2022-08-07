@@ -43,9 +43,9 @@ class InsurancePoliciesController extends Controller
             ['id', 'nro_poliza', 'concepto', 'fecha_vigencia', 'fecha_vencimiento', 'fecha_desembolso', 'importe', 'applicant_id', 'insurance_entity_id', 'construction_entity_id', 'culminado'],
 
             // set columns to searchIn
-            ['id', 'nro_poliza', 'concepto'],
+            ['id', 'nro_poliza', 'concepto', 'government_id'],
             function ($query){
-                $query->leftJoin('applicants', 'insurance_policies.applicant_id', '=', 'applicants.id');
+                //$query->leftJoin('applicants', 'insurance_policies.applicant_id', '=', 'applicants.id');
                 
                 $query->get();
             }
@@ -72,15 +72,43 @@ class InsurancePoliciesController extends Controller
     public function create()
     {
         //$this->authorize('admin.insurance-policy.create');
+        $applicant=Applicant::whereNull('applicants.parent_applicant')
+        ->whereHas('statuses', function($query) {
+            $query->where('status_id', 24);
+           
+         })
+        ->OrWhereHas('statuses', function($query) {
+            $query->where('status_id', 39);
+           
+         })
+         ->get();
+        $seguro=InsuranceEntity::all();
+        //return $applicant->count();
+        $applicantSelect=[];
+        foreach ($applicant as $value) {
+            $applicantSelect[]=[
+                'id'=> $value->government_id,
+                'names' => $value->government_id .' '. $value->names .' ' . $value->last_name 
+            ];
 
-        return view('admin.insurance-policy.create');
+         }
+         $conceptOption= [
+             ['id'=> 1,
+             'text'=> 'Anticipo Financiero (100%)'],
+            [
+                'id' => 2,
+                'text'=> 'Fiel Cumplimiento (10%)'
+
+            ] 
+            ];
+        return view('admin.insurance-policy.create', ['applicant'=>$applicant, 'seguros'=>$seguro,  'conceptOption'=>json_encode($conceptOption), 'applicantSelect'=>json_encode($applicantSelect)]);
     }
     public function createOrdenTra($applicnat_id=0)
     {
         $applican=Applicant::where('id',$applicnat_id)->get();
         $InsuranceEntity = InsuranceEntity::all();
         //return $applican;
-        return view('admin.insurance-policy.createOrdenTra', ['applicant'=>$applican, 'InsuranceEntity'=>$InsuranceEntity]);
+        return view('admin.insurance-policy.createOrdenTra', ['applicant'=>$applican,  'InsuranceEntity'=>$InsuranceEntity]);
     }
 
     /**
@@ -91,7 +119,7 @@ class InsurancePoliciesController extends Controller
      */
     public function store(StoreInsurancePolicy $request)
     {   
-        
+       //return $request;
         $importe= str_replace( '.', '', $request->importe);
         //return $request->applicant_id;
         $applicants=InsurancePolicy::where('nro_poliza','=', $request->nro_poliza)->get();
@@ -118,13 +146,15 @@ class InsurancePoliciesController extends Controller
         // Sanitize input
         $sanitized = $request->getSanitized();
         $sanitized['importe'] = $importe;
+        $sanitized['fecha_desembolso'] = NULL;
+       // $sanitized['concepto'] = $request->getConceptoId();
         $insurancePolicy = InsurancePolicy::create($sanitized);
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/transfer-orders/'.$request->applicant_id.'/createwithpoliza'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/insurance-policies/'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/transfer-orders/'.$request->applicant_id.'/createwithpoliza');
+        return redirect('admin/insurance-policies/');
     }
 
     /**
@@ -233,4 +263,27 @@ class InsurancePoliciesController extends Controller
 
         return response(['message' => trans('brackets/admin-ui::admin.operation.succeeded')]);
     }
+    public function findApplicant($government_id)
+    {
+        $data=Applicant::whereNull('applicants.parent_applicant')
+        ->where('government_id', $government_id)
+        ->get();
+        //return $data->count();
+        //return $data;
+
+        if($data->count()>0){  //si hay datos retorna
+            
+            return [ 
+            'data'=>$data,
+            'cod'=>1
+        ];
+    }else{
+        return response()->json([
+            'cod' => 0,
+            'data' => "",
+            
+        ]);
+
+        }
+        }
 }

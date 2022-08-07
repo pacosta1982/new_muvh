@@ -52,7 +52,7 @@
                                         <th is='sortable' :column="'id'">{{ trans('admin.trust.columns.id') }}</th>
                                         <th is='sortable' :column="'nro_tr'">{{ trans('admin.trust.columns.nro_tr') }}</th>
                                         <th is='sortable' :column="'fecha_tr'">{{ trans('admin.trust.columns.fecha_tr') }}</th>
-                                        <th is='sortable' :column="'construction_entity_id'">{{ trans('admin.trust.columns.construction_entity_id') }}</th>
+                                        <th is='sortable' :column="'financial_entity_id'">{{ trans('admin.trust.columns.financial_entity_id') }}</th>
 
                                         <th></th>
                                     </tr>
@@ -81,13 +81,13 @@
                                         <td>@{{ item.fecha_tr | date }}</td>
                                         <td>@{{ item.financial.name}}</td>
                                         
-                                        <td>
+                                        <td> 
                                             <div class="row no-gutters">
-                                                <div v-if="item.culminado" class="col-auto">
+                                                <div v-if="!item.culminado" class="col-auto">
                                                     <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                 </div>
-                                                <div v-if="!item.culminado" class="col-auto">
-                                                    <a class="btn btn-sm btn-spinner btn-success" :href="item.resource_url + '/showfideicomiso'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-download"></i></a>
+                                                <div  class="col-auto">
+                                                    <a class="btn btn-sm btn-spinner btn-success" :href="item.resource_url + '/showfideicomiso'" title="Generar Doc PDF" role="button"><i class="fa fa-download"></i></a>
                                                 </div>
 {{--                                                 <form class="col" @submit.prevent="deleteItem(item.resource_url)">
                                                     <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
@@ -97,7 +97,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-
+                            
                             <div class="row" v-if="pagination.state.total > 0">
                                 <div class="col-sm">
                                     <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
