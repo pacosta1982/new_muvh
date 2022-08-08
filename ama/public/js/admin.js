@@ -149461,6 +149461,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _resource_transfer__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./resource-transfer */ "./resources/js/admin/resource-transfer/index.js");
 /* harmony import */ var _applicant_resource_transfer__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./applicant-resource-transfer */ "./resources/js/admin/applicant-resource-transfer/index.js");
 /* harmony import */ var _certificate__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./certificate */ "./resources/js/admin/certificate/index.js");
+/* harmony import */ var _supervisor__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./supervisor */ "./resources/js/admin/supervisor/index.js");
+/* harmony import */ var _type_check__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./type-check */ "./resources/js/admin/type-check/index.js");
+/* harmony import */ var _work__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./work */ "./resources/js/admin/work/index.js");
+/* harmony import */ var _works_type_check__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./works-type-check */ "./resources/js/admin/works-type-check/index.js");
+
+
+
+
 
 
 
@@ -150817,6 +150825,63 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/admin/supervisor/Form.js":
+/*!***********************************************!*\
+  !*** ./resources/js/admin/supervisor/Form.js ***!
+  \***********************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('supervisor-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        name: ''
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/supervisor/Listing.js":
+/*!**************************************************!*\
+  !*** ./resources/js/admin/supervisor/Listing.js ***!
+  \**************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('supervisor-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/supervisor/index.js":
+/*!************************************************!*\
+  !*** ./resources/js/admin/supervisor/index.js ***!
+  \************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/supervisor/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/supervisor/Form.js");
+
+
+
+/***/ }),
+
 /***/ "./resources/js/admin/transfer-order/Form.js":
 /*!***************************************************!*\
   !*** ./resources/js/admin/transfer-order/Form.js ***!
@@ -151177,6 +151242,63 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/admin/type-check/Form.js":
+/*!***********************************************!*\
+  !*** ./resources/js/admin/type-check/Form.js ***!
+  \***********************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('type-check-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        name: ''
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/type-check/Listing.js":
+/*!**************************************************!*\
+  !*** ./resources/js/admin/type-check/Listing.js ***!
+  \**************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('type-check-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/type-check/index.js":
+/*!************************************************!*\
+  !*** ./resources/js/admin/type-check/index.js ***!
+  \************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/type-check/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/type-check/Form.js");
+
+
+
+/***/ }),
+
 /***/ "./resources/js/admin/type-order/Form.js":
 /*!***********************************************!*\
   !*** ./resources/js/admin/type-order/Form.js ***!
@@ -151229,6 +151351,123 @@ Vue.component('type-order-listing', {
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/type-order/Listing.js");
 /* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/type-order/Form.js");
+
+
+
+/***/ }),
+
+/***/ "./resources/js/admin/work/Form.js":
+/*!*****************************************!*\
+  !*** ./resources/js/admin/work/Form.js ***!
+  \*****************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('work-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        fecha_ws: '',
+        applicant_id: '',
+        supervisor_id: ''
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/work/Listing.js":
+/*!********************************************!*\
+  !*** ./resources/js/admin/work/Listing.js ***!
+  \********************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('work-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/work/index.js":
+/*!******************************************!*\
+  !*** ./resources/js/admin/work/index.js ***!
+  \******************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/work/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/work/Form.js");
+
+
+
+/***/ }),
+
+/***/ "./resources/js/admin/works-type-check/Form.js":
+/*!*****************************************************!*\
+  !*** ./resources/js/admin/works-type-check/Form.js ***!
+  \*****************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('works-type-check-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        work_id: '',
+        type_check_id: ''
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/works-type-check/Listing.js":
+/*!********************************************************!*\
+  !*** ./resources/js/admin/works-type-check/Listing.js ***!
+  \********************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('works-type-check-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/works-type-check/index.js":
+/*!******************************************************!*\
+  !*** ./resources/js/admin/works-type-check/index.js ***!
+  \******************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/works-type-check/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/works-type-check/Form.js");
 
 
 
@@ -151449,7 +151688,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\laragon\www\mayo-2022\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })

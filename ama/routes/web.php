@@ -653,3 +653,64 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         });
     });
 });
+
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('supervisors')->name('supervisors/')->group(static function() {
+            Route::get('/',                                             'SupervisorsController@index')->name('index');
+            Route::get('/create',                                       'SupervisorsController@create')->name('create');
+            Route::post('/',                                            'SupervisorsController@store')->name('store');
+            Route::get('/{supervisor}/edit',                            'SupervisorsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'SupervisorsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{supervisor}',                                'SupervisorsController@update')->name('update');
+            Route::delete('/{supervisor}',                              'SupervisorsController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('type-checks')->name('type-checks/')->group(static function() {
+            Route::get('/',                                             'TypeChecksController@index')->name('index');
+            Route::get('/create',                                       'TypeChecksController@create')->name('create');
+            Route::post('/',                                            'TypeChecksController@store')->name('store');
+            Route::get('/{typeCheck}/edit',                             'TypeChecksController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'TypeChecksController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{typeCheck}',                                 'TypeChecksController@update')->name('update');
+            Route::delete('/{typeCheck}',                               'TypeChecksController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('works')->name('works/')->group(static function() {
+            Route::get('/',                                             'WorksController@index')->name('index');
+            Route::get('/create',                                       'WorksController@create')->name('create');
+            Route::post('/',                                            'WorksController@store')->name('store');
+            Route::get('/{work}/edit',                                  'WorksController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'WorksController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{work}',                                      'WorksController@update')->name('update');
+            Route::delete('/{work}',                                    'WorksController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('works-type-checks')->name('works-type-checks/')->group(static function() {
+            Route::get('/',                                             'WorksTypeChecksController@index')->name('index');
+            Route::get('/create',                                       'WorksTypeChecksController@create')->name('create');
+            Route::post('/',                                            'WorksTypeChecksController@store')->name('store');
+            Route::get('/{worksTypeCheck}/edit',                        'WorksTypeChecksController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'WorksTypeChecksController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{worksTypeCheck}',                            'WorksTypeChecksController@update')->name('update');
+            Route::delete('/{worksTypeCheck}',                          'WorksTypeChecksController@destroy')->name('destroy');
+        });
+    });
+});

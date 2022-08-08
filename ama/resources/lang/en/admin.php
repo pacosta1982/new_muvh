@@ -458,5 +458,72 @@ return [
         ],
     ],
 
+    'supervisor' => [
+        'title' => 'Supervisors',
+
+        'actions' => [
+            'index' => 'Supervisors',
+            'create' => 'New Supervisor',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'name' => 'Name',
+            
+        ],
+    ],
+
+    'type-check' => [
+        'title' => 'Type Checks',
+
+        'actions' => [
+            'index' => 'Type Checks',
+            'create' => 'New Type Check',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'name' => 'Name',
+            
+        ],
+    ],
+
+    'work' => [
+        'title' => 'Works',
+
+        'actions' => [
+            'index' => 'Works',
+            'create' => 'New Work',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'fecha_ws' => 'Fecha ws',
+            'applicant_id' => 'Applicant',
+            'supervisor_id' => 'Supervisor',
+            
+        ],
+    ],
+
+    'works-type-check' => [
+        'title' => 'Works Type Checks',
+
+        'actions' => [
+            'index' => 'Works Type Checks',
+            'create' => 'New Works Type Check',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'work_id' => 'Work',
+            'type_check_id' => 'Type check',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

@@ -32,3 +32,7 @@ import './applicants-trust';
 import './resource-transfer';
 import './applicant-resource-transfer';
 import './certificate';
+import './supervisor';
+import './type-check';
+import './work';
+import './works-type-check';
