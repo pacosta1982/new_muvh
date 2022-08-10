@@ -10,6 +10,8 @@
         
         <work-form
             :action="'{{ url('admin/works') }}'"
+            :supervisors="{{$supervisors->toJson()}}"
+            :applicants="{{$applicants->toJson()}}"
             v-cloak
             inline-template>
 

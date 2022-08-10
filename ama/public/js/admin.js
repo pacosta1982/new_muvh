@@ -151369,14 +151369,28 @@ __webpack_require__.r(__webpack_exports__);
 
 Vue.component('work-form', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['supervisors', 'applicants'],
   data: function data() {
     return {
       form: {
         fecha_ws: '',
-        applicant_id: '',
-        supervisor_id: ''
+        applicant: '',
+        supervisor: ''
       }
     };
+  },
+  methods: {
+    applicantsLabel: function applicantsLabel(_ref) {
+      var names = _ref.names,
+          last_names = _ref.last_names,
+          government_id = _ref.government_id;
+      return "".concat(government_id, " - ").concat(names, " ").concat(last_names == null ? '' : last_names);
+    },
+    supervisorLabel: function supervisorLabel(_ref2) {
+      var id = _ref2.id,
+          name = _ref2.name;
+      return "".concat(id, " - ").concat(name, " ");
+    }
   }
 });
 

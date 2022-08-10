@@ -2,23 +2,25 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\Work\BulkDestroyWork;
-use App\Http\Requests\Admin\Work\DestroyWork;
-use App\Http\Requests\Admin\Work\IndexWork;
-use App\Http\Requests\Admin\Work\StoreWork;
-use App\Http\Requests\Admin\Work\UpdateWork;
-use App\Models\Work;
-use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
-use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Work;
+use App\Models\Applicant;
+use Illuminate\View\View;
+use App\Models\Supervisor;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Contracts\View\Factory;
+use App\Http\Requests\Admin\Work\IndexWork;
+use App\Http\Requests\Admin\Work\StoreWork;
+use App\Http\Requests\Admin\Work\UpdateWork;
+use App\Http\Requests\Admin\Work\DestroyWork;
+use Brackets\AdminListing\Facades\AdminListing;
+use App\Http\Requests\Admin\Work\BulkDestroyWork;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Auth\Access\AuthorizationException;
 
 class WorksController extends Controller
 {
@@ -64,8 +66,18 @@ class WorksController extends Controller
     public function create()
     {
         $this->authorize('admin.work.create');
-
-        return view('admin.work.create');
+        $supervisors=Supervisor::select('id','name')
+        ->orderBy('name')
+        ->get();
+        $applicants = Applicant::where('parent_applicant', null)
+        ->where('government_id', '>' , 0)
+        ->whereNotNull('file_number')
+        //->wherehas('')
+        ->select('id','names', 'last_names', 'government_id')
+        ->orderBy('government_id')
+        ->get();
+       // return $supervisors;
+        return view('admin.work.create', compact('supervisors', 'applicants'));
     }
 
     /**

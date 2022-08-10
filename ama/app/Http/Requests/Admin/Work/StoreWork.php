@@ -46,4 +46,12 @@ class StoreWork extends FormRequest
 
         return $sanitized;
     }
+    public function getSupervisorId()
+    {
+        return $this->get('supervisor')['id'];
+    }
+    public function getApplicantId()
+    {
+        return $this->get('applicant')['id'];
+    }
 }
