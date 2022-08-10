@@ -46,13 +46,14 @@ class InsurancePoliciesController extends Controller
             ['id', 'nro_poliza', 'concepto', 'fecha_vigencia', 'fecha_vencimiento', 'fecha_desembolso', 'importe', 'applicant_id', 'insurance_entity_id', 'construction_entity_id', 'culminado'],
 
             // set columns to searchIn
-            ['nro_poliza', 'id'],
+            [],
             function ($query)use($ci){
-                //$query->leftJoin('applicants', 'insurance_policies.applicant_id', '=', 'applicants.id');
-       
-                   //$query->where('applicants.government_id', $ci);
-                   
-            
+                if($ci){
+                    $query->whereHas('applicant', function ($query)use($ci) {
+                        $query->where('government_id', $ci);
+                    })->get();
+                }
+                    
                 $query->get();
             }
         );
