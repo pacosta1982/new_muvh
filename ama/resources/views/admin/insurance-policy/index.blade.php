@@ -88,9 +88,9 @@
                                     <td>@{{ item.id }}</td>
                                         <td>@{{ item.nro_poliza }}</td>
                                         <td>@{{ item.concepto }}</td>
-                                        <td>@{{ item.fecha_vigencia | date }}</td>
-                                        <td>@{{ item.fecha_vencimiento | date }}</td>
-                                        <td>@{{ item.fecha_desembolso | date }}</td>
+                                        <td>@{{ item.fecha_vigencia | formatDate }}</td>
+                                        <td>@{{ item.fecha_vencimiento | formatDate }}</td>
+                                        <td>@{{ item.fecha_desembolso | formatDate }}</td>
                                         <td>@{{ item.importe }}</td>
                                         <td>@{{ item.applicant.government_id }} </td>
                                         <td>@{{ item.applicant.names }} @{{ item.applicant.last_names }}  </td>
