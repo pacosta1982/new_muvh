@@ -19,7 +19,10 @@
 @endphp
 @foreach ($dataStatus as $item)
 
-@if($item['id']==17||$item['id']==37||$item['id']==18||$item['id']==19||$item['id']==20)
+@if($item['id']==38||$item['id']==37
+||$item['id']==18
+||$item['id']==19
+||$item['id']==20)
       @php
           $totalPa=$totalPa+$item['cont'];
           
