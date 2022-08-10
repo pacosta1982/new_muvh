@@ -55,6 +55,7 @@
                                         <th is='sortable' :column="'fecha_vigencia'">{{ trans('admin.insurance-policy.columns.fecha_vigencia') }}</th>
                                         <th is='sortable' :column="'fecha_vencimiento'">{{ trans('admin.insurance-policy.columns.fecha_vencimiento') }}</th>
                                         <th is='sortable' :column="'fecha_desembolso'">{{ trans('admin.insurance-policy.columns.fecha_desembolso') }}</th>
+                                        <th is='sortable' :column="'fecha_envio_cac'">{{ trans('admin.insurance-policy.columns.fecha_envio_cac') }}</th>
                                         <th is='sortable' :column="'importe'">{{ trans('admin.insurance-policy.columns.importe') }}</th>
                                         <th is='sortable' :column="'government_id'">{{ trans('admin.insurance-policy.columns.applicant.government_id') }}</th>
                                         <th is='sortable' :column="'applicant_id'">{{ trans('admin.insurance-policy.columns.applicant_id') }}</th>
@@ -91,6 +92,7 @@
                                         <td>@{{ item.fecha_vigencia | formatDate }}</td>
                                         <td>@{{ item.fecha_vencimiento | formatDate }}</td>
                                         <td>@{{ item.fecha_desembolso | formatDate }}</td>
+                                        <td>@{{ item.fecha_envio_cac | formatDate }}</td>
                                         <td>@{{ item.importe }}</td>
                                         <td>@{{ item.applicant.government_id }} </td>
                                         <td>@{{ item.applicant.names }} @{{ item.applicant.last_names }}  </td>

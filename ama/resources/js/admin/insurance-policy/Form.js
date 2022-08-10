@@ -12,6 +12,7 @@ Vue.component('insurance-policy-form', {
                 fecha_vigencia:  '' ,
                 fecha_vencimiento:  '' ,
                 fecha_desembolso:  '' ,
+                fecha_envio_cac:  '' ,
                 importe:  '' ,
                 applicant_id:  '' ,
                 applicant:  '' ,

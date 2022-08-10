@@ -17,6 +17,7 @@ class InsurancePolicy extends Model
         'applicant_id',
         'insurance_entity_id',
         'construction_entity_id',
+        'fecha_envio_cac',
         'culminado',
     
     ];

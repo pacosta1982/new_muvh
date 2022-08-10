@@ -149579,6 +149579,7 @@ Vue.component('insurance-policy-form', {
         fecha_vigencia: '',
         fecha_vencimiento: '',
         fecha_desembolso: '',
+        fecha_envio_cac: '',
         importe: '',
         applicant_id: '',
         applicant: '',
@@ -151457,7 +151458,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\laragon\www\mayo-2022\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\bid-ama\ama\resources\js\admin\admin.js */"./resources/js/admin/admin.js");
 
 
 /***/ })
