@@ -78,8 +78,8 @@
 
                                     <td>@{{ item.id }}</td>
                                         <td>@{{ item.fecha_ws | date }}</td>
-                                        <td>@{{ item.applicant_id }}</td>
-                                        <td>@{{ item.supervisor_id }}</td>
+                                        <td>@{{ item.applicant.names }} @{{ item.applicant.last_names }}</td>
+                                        <td>@{{ item.supervisor.name }}</td>
                                         
                                         <td>
                                             <div class="row no-gutters">

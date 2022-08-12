@@ -128,7 +128,7 @@ class WorksController extends Controller
     {
         $this->authorize('admin.work.edit', $work);
 
-        return $work;
+        //return $work;
         return view('admin.work.edit', [
             'work' => $work,
         ]);
