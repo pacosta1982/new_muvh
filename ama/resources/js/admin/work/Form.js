@@ -7,8 +7,8 @@ Vue.component('work-form', {
         return {
             form: {
                 fecha_ws:  '' ,
-                applicant:  '' ,
-                supervisor:  '' ,
+                applicant_id:  '' ,
+                supervisor_id:  '' ,
                 
             }
         }
@@ -18,6 +18,14 @@ Vue.component('work-form', {
         },
         supervisorLabel({ id, name}) {
           return `${id} - ${name} `;
+        },
+        applicantsLoader(selectID){
+          //console.log(selectID.id)
+          this.form.applicant_id=selectID.id
+        },
+        supervisorsLoader(selectID){
+          //console.log(selectID.id)
+          this.form.supervisor_id=selectID.id
         }
       },
 

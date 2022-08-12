@@ -27,8 +27,8 @@ class StoreWork extends FormRequest
     {
         return [
             'fecha_ws' => ['required', 'date'],
-            'applicant_id' => ['required', 'string'],
-            'supervisor_id' => ['required', 'string'],
+            'applicant_id' => ['required'],
+            'supervisor_id' => ['required'],
             
         ];
     }

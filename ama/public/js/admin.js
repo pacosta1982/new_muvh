@@ -151374,8 +151374,8 @@ Vue.component('work-form', {
     return {
       form: {
         fecha_ws: '',
-        applicant: '',
-        supervisor: ''
+        applicant_id: '',
+        supervisor_id: ''
       }
     };
   },
@@ -151390,6 +151390,14 @@ Vue.component('work-form', {
       var id = _ref2.id,
           name = _ref2.name;
       return "".concat(id, " - ").concat(name, " ");
+    },
+    applicantsLoader: function applicantsLoader(selectID) {
+      //console.log(selectID.id)
+      this.form.applicant_id = selectID.id;
+    },
+    supervisorsLoader: function supervisorsLoader(selectID) {
+      //console.log(selectID.id)
+      this.form.supervisor_id = selectID.id;
     }
   }
 });

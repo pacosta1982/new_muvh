@@ -90,6 +90,8 @@ class WorksController extends Controller
     {
         // Sanitize input
         $sanitized = $request->getSanitized();
+        $sanitized ['applicant_id'] =  $request->getApplicantId();
+        $sanitized ['supervisor_id'] =  $request->getSupervisorId();
 
         // Store the Work
         $work = Work::create($sanitized);
@@ -126,7 +128,7 @@ class WorksController extends Controller
     {
         $this->authorize('admin.work.edit', $work);
 
-
+        return $work;
         return view('admin.work.edit', [
             'work' => $work,
         ]);
