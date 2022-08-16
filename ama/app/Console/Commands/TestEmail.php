@@ -72,7 +72,7 @@ class TestEmail extends Command
         $objDemo->sender = 'Equipo AMA';
         //$objDemo->obs = 'TEST';
         $objDemo->receiver = 'SANDRA';
-        Mail::to('acosta.aleoli@gmail.com')->send(new ExpirationNotify($objDemo));
+        Mail::to('fcardozob@gmail.com')->send(new ExpirationNotify($objDemo));
 
     }
 }
