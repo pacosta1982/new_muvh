@@ -8,7 +8,7 @@
       .tg  {border-collapse:collapse;border-color:#93a1a1;border-spacing:0;}
 .tg td{background-color:#fdf6e3;border-color:#93a1a1;border-style:solid;border-width:0px;color:#002b36;
   font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:7px 7px;word-break:normal;}
-.tg th{background-color:#657b83;border-color:#93a1a1;border-style:solid;border-width:0px;color:#fdf6e3;
+.tg th{background-color:#657b83!important;border-color:#93a1a1;border-style:solid;border-width:0px;color:#fdf6e3;
   font-family:Arial, sans-serif;font-size:14px;font-weight:normal;overflow:hidden;padding:7px 7px;word-break:normal;}
 .tg .tg-0lax{text-align:left;vertical-align:top}
     </style>
@@ -19,31 +19,43 @@ Buenas,
 <p>Este es el reporte de vencimiento de polizas: </p>
 <p><u>Polizas proximas a vencer:</u></p>
 <div>
-<table class="tg" >
-    <thead>
-        <tr>
-            <th class="tg-0lax">Poliza</th>
+
+
+<style type="text/css">
+.tg  {border-collapse:collapse;border-color:#93a1a1;border-spacing:0;width:100%;}
+.tg td{background-color:#fdf6e3;border-color:#93a1a1;border-style:solid;border-width:0px;color:#002b36;
+  font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:7px 7px;word-break:normal;}
+.tg th{background-color:#657b83;border-color:#93a1a1;border-style:solid;border-width:0px;color:#fdf6e3;
+  font-family:Arial, sans-serif;font-size:14px;font-weight:normal;overflow:hidden;padding:7px 7px;word-break:normal;}
+.tg .tg-0lax{text-align:left;vertical-align:top}
+</style>
+<table class="tg">
+<thead>
+
+  <tr>
+	  <th class="tg-0lax">Poliza</th>
             <th class="tg-0lax">Titular</th>
             <th class="tg-0lax">Titular</th>
             <th class="tg-0lax">Concepto</th>
             <th class="tg-0lax">Vencimiento</th>
             <th class="tg-0lax">Dias</th>
-        </tr>
 
-    </thead>
-    <tbody>
+  </tr>
+</thead>
+<tbody>
 @foreach ($data->polizas as $item)
-<tr>
+  <tr>
     <td class="tg-0lax">{{$item['poliza']}}</td>
     <td class="tg-0lax">{{$item['ci']}}</td>
     <td class="tg-0lax">{{$item['titular']}}</td>
     <td class="tg-0lax">{{$item['concepto']}}</td>
     <td class="tg-0lax">{{  date('d/m/Y',strtotime($item['vencimiento']))}}</td>
     <td class="tg-0lax">{{$item['dias']}}</td>
-</tr>
+  </tr>
 @endforeach
-    </tbody>
+</tbody>
 </table>
+
 </div>
 <br/>
 Muchas Gracias,
