@@ -9,6 +9,7 @@ class WorksTypeCheck extends Model
     protected $fillable = [
         'work_id',
         'type_check_id',
+        'fecha_check',
     
     ];
     

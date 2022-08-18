@@ -45,4 +45,8 @@ class StoreWorksTypeCheck extends FormRequest
 
         return $sanitized;
     }
+    public function getTypeCheckId()
+    {
+        return $this->get('typechecks')['id'];
+    }
 }

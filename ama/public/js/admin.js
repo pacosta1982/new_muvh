@@ -151376,6 +151376,12 @@ Vue.component('work-form', {
         fecha_ws: '',
         applicant_id: '',
         supervisor_id: ''
+      },
+      datePickerConfig: {
+        dateFormat: 'Y-m-d',
+        //altInput: false, 
+        //noCalendar: true,
+        altFormat: 'd-m-Y'
       }
     };
   },
@@ -151389,6 +151395,45 @@ Vue.component('work-form', {
     supervisorLabel: function supervisorLabel(_ref2) {
       var id = _ref2.id,
           name = _ref2.name;
+      return "".concat(id, " - ").concat(name, " ");
+    },
+    applicantsLoader: function applicantsLoader(selectID) {
+      //console.log(selectID.id)
+      this.form.applicant_id = selectID.id;
+    },
+    supervisorsLoader: function supervisorsLoader(selectID) {
+      //console.log(selectID.id)
+      this.form.supervisor_id = selectID.id;
+    }
+  }
+});
+Vue.component('work-form-modal', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['typechecks'],
+  data: function data() {
+    return {
+      form: {
+        fecha: '',
+        typechecks: '',
+        work_id: '',
+        datePickerConfig: {},
+        dateFormat: 'Y-m-d',
+        //altInput: false, 
+        //noCalendar: true,
+        altFormat: 'd-m-Y'
+      }
+    };
+  },
+  methods: {
+    applicantsLabel: function applicantsLabel(_ref3) {
+      var names = _ref3.names,
+          last_names = _ref3.last_names,
+          government_id = _ref3.government_id;
+      return "".concat(government_id, " - ").concat(names, " ").concat(last_names == null ? '' : last_names);
+    },
+    typeLabel: function typeLabel(_ref4) {
+      var id = _ref4.id,
+          name = _ref4.name;
       return "".concat(id, " - ").concat(name, " ");
     },
     applicantsLoader: function applicantsLoader(selectID) {

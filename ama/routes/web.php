@@ -691,6 +691,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::prefix('works')->name('works/')->group(static function() {
             Route::get('/',                                             'WorksController@index')->name('index');
             Route::get('/create',                                       'WorksController@create')->name('create');
+            Route::post('/add-type/{work}',                             'WorksController@addtype')->name('addtype');
             Route::post('/',                                            'WorksController@store')->name('store');
             Route::get('/{work}/edit',                                  'WorksController@edit')->name('edit');
             Route::post('/bulk-destroy',                                'WorksController@bulkDestroy')->name('bulk-destroy');

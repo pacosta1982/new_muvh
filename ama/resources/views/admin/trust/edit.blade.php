@@ -106,10 +106,7 @@
                                 </div>
                                 
                             </div>
-                            <div v-if="listApplicant">
-                                <h3>Nombres: @{{listApplicant.names}} @{{listApplicant.last_names}}</h3>
-                                <h3>Ci.Nro: @{{listApplicant.government_id}} </h3>
-                            </div>
+                          
                             
                         </div>
                     </div>
@@ -117,7 +114,7 @@
                     <input type="hidden" v-model="applicant_id" id="applicant_id" name="applicant_id" >
                 <div class="modal-footer">
                     <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button v-if="listApplicant.id" id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
+                    <button  id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
                 </div>
         </form>
         </trust-form-modal>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use Exception;
 use App\Models\Work;
 use App\Models\Applicant;
+use App\Models\TypeCheck;
 use Illuminate\View\View;
 use App\Models\Supervisor;
 use Illuminate\Http\Response;
@@ -19,6 +20,7 @@ use App\Http\Requests\Admin\Work\UpdateWork;
 use App\Http\Requests\Admin\Work\DestroyWork;
 use Brackets\AdminListing\Facades\AdminListing;
 use App\Http\Requests\Admin\Work\BulkDestroyWork;
+use App\Models\WorksTypeCheck;
 use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Auth\Access\AuthorizationException;
 
@@ -127,13 +129,44 @@ class WorksController extends Controller
     public function edit(Work $work)
     {
         $this->authorize('admin.work.edit', $work);
-
+        $typechecks=TypeCheck::select('id','name')
+        ->orderBy('name')
+        ->get();
         //return $work;
+        $worksTypeCheck=WorksTypeCheck::where('work_id', $work->id)
+        ->get();
         return view('admin.work.edit', [
-            'work' => $work,
+            'work' => $work, 
+            'typechecks'=>$typechecks,
+            'worksTypeCheck'=>$worksTypeCheck
         ]);
     }
+    public function addtype(Work $work, IndexWork $request)
+    {
+        $data = $request->all();
+        //return $data;
+        $existe=WorksTypeCheck::where('work_id', $request['work_id'])->get();
+        if($existe->count()>0){
+            if ($request->ajax()) {
+                return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciante ya fue cargado.']];
+                //exit;
+            }
+        }
 
+        $trustsave = WorksTypeCheck::create([
+            'work_id' => $request['work_id'],
+            'fecha_check' => $request['fecha'],
+            'type_check_id' => $request->getTypeCheckId()
+        ]);
+        if($trustsave){
+             if ($request->ajax()) {
+                //return $sanitized;
+                return ['redirect' => url('admin/trusts/'.$request['trust_id'].'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            } 
+        }
+        return redirect('admin/trusts/'.$request['trust_id'].'/edit');
+        //return ['redirect' => url('admin/trusts/'.$request['trust_id'].'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+    }
     /**
      * Update the specified resource in storage.
      *
