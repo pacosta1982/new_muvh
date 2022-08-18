@@ -19,7 +19,7 @@ Buenas,
 <p>Este es el reporte de vencimiento de polizas: </p>
 <p><u>Polizas proximas a vencer:</u></p>
 <div>
-<table >
+<table class="tg" >
     <thead>
         <tr>
             <th class="tg-0lax">Poliza</th>
