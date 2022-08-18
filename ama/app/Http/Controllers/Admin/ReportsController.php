@@ -413,7 +413,7 @@ class ReportsController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at'],
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at','registration_date'],
 
             // set columns to searchIn
             ['id', 'names', 'last_names', 'government_id', 'city_id'],

@@ -74,7 +74,7 @@
                                          <tr v-for="item in items" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''"> 
                                             <td>@{{ item.id }}</td>
                                             <td>@{{ items.file_number }}</td>
-                                             <td style="text-align: center">@{{ item.created_at| formatDate }}</td>
+                                             <td style="text-align: center">@{{ item.registration_date ? item.registration_date : item.created_at }}</td>
                                             <td>@{{ item.names}}  @{{item.last_names}}</td>
                                             <td>@{{ item.government_id }}</td>
                                             <td>@{{ item.conyuge ? item.conyuge.names : '' | limitCharecters(20) }}</td>

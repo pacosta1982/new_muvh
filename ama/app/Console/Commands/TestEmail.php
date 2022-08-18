@@ -58,10 +58,12 @@ class TestEmail extends Command
             if ($dias <= 60 ) {
                 $polizas[] = [
                     'id' => $value->id,
+                    'ci' => $value->applicant->government_id,
                     'titular' => $value->applicant->names." ".$value->applicant->last_names,
                     'poliza' => $value['nro_poliza'],
                     'concepto' => $value['concepto'],
                     'vencimiento' => $value['fecha_vencimiento'],
+                    'dias' => $value['dias'],
                 ];
             }
         }
