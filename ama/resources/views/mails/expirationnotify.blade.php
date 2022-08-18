@@ -33,9 +33,9 @@ Buenas,
 <thead>
 
   <tr>
-	  <th class="tg-0lax">Poliza</th>
-            <th class="tg-0lax">Titular</th>
+	        <th class="tg-0lax">Poliza</th>
             <th class="tg-0lax">CI.</th>
+            <th class="tg-0lax">Titular</th>
             <th class="tg-0lax">Concepto</th>
             <th class="tg-0lax">Vencimiento</th>
             <th class="tg-0lax">Dias</th>
