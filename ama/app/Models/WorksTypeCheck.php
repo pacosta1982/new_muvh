@@ -12,7 +12,7 @@ class WorksTypeCheck extends Model
         'fecha_check',
     
     ];
-    
+    protected $with = ['typecheck'];
     
     protected $dates = [
         'created_at',
@@ -21,7 +21,13 @@ class WorksTypeCheck extends Model
     ];
     
     protected $appends = ['resource_url'];
-
+    public function typecheck()
+    {
+        return $this->belongsTo('App\Models\TypeCheck', 'type_check_id')->withDefault([
+            'names' => '',
+        ]);
+        //return $this->belongsTo('App\Models\FinancialEntity', 'education_level');
+    }
     /* ************************ ACCESSOR ************************* */
 
     public function getResourceUrlAttribute()

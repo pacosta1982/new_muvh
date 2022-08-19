@@ -54,4 +54,8 @@ class StoreWork extends FormRequest
     {
         return $this->get('applicant')['id'];
     }
+    public function getTypeChecksId()
+    {
+        return $this->get('typechecks')['id'];
+    }
 }

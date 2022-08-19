@@ -33,17 +33,19 @@
                     </div>
                     <table class="table table-hover table-listing">
                         <thead>
-                                <tr>
-                          <th>ID</th>
-                          <th>Nombre</th>
-                          
-                        </tr>
+                            <tr>
+                            <th>ID</th>
+                            <th>Checks</th>
+                            <th>Fecha</th>
+                            </tr>
                         </thead>
                         <tbody>
                             @foreach ($worksTypeCheck as $items)
                         <tr>
-                          <td>{{$items->work_id }}</td>
-                          <td>{{$items->type_check_id }} {{$list->applicant->last_names}}</td>
+                          <td>{{$items->typecheck->id }}</td>
+                          <td>{{$items->typecheck->name}}</td>
+                          <td>{{$items->fecha_check}}</td>
+                         
                         
                         </tr>
                         @endforeach 
@@ -88,7 +90,8 @@
                                         :taggable="true"
                                         tag-placeholder=""
                                         :custom-label="typeLabel"
-                                        placeholder="">
+                                        placeholder=""
+                                        @input="executeLoader">
                                     </multiselect>
                                 <div v-if="errors.has('typechecks')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
                             </div>
@@ -109,6 +112,7 @@
                         </div>
                     </div>
                     <input type="hidden" value="{{$work->id}}"  id="work_id" name="work_id" >
+                    <input type="hidden" v-model="form.type_check_id" id="type_check_id" name="type_check_id" >
                    
                 <div class="modal-footer">
                     <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>

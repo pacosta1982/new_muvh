@@ -145,7 +145,8 @@ class WorksController extends Controller
     {
         $data = $request->all();
         //return $data;
-        $existe=WorksTypeCheck::where('work_id', $request['work_id'])->get();
+        $existe=WorksTypeCheck::where('work_id', $request['work_id'])->where('type_check_id', $request['type_check_id']) ->get();
+        //return $existe;
         if($existe->count()>0){
             if ($request->ajax()) {
                 return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciante ya fue cargado.']];
@@ -156,15 +157,15 @@ class WorksController extends Controller
         $trustsave = WorksTypeCheck::create([
             'work_id' => $request['work_id'],
             'fecha_check' => $request['fecha'],
-            'type_check_id' => $request->getTypeCheckId()
+            'type_check_id' => $request['type_check_id']
         ]);
         if($trustsave){
              if ($request->ajax()) {
                 //return $sanitized;
-                return ['redirect' => url('admin/trusts/'.$request['trust_id'].'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+                return ['redirect' => url('admin/works/'.$request['work_id'].'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
             } 
         }
-        return redirect('admin/trusts/'.$request['trust_id'].'/edit');
+        return redirect('admin/works/'.$request['work_id'].'/edit');
         //return ['redirect' => url('admin/trusts/'.$request['trust_id'].'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
     }
     /**

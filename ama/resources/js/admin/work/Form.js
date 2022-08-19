@@ -45,6 +45,7 @@ Vue.component('work-form-modal', {
                 fecha:  '' ,
                 typechecks:  '' ,
                 work_id:  '' ,
+                type_check_id:  '' ,
                 datePickerConfig: {
                  
             },
@@ -68,7 +69,23 @@ Vue.component('work-form-modal', {
         supervisorsLoader(selectID){
           //console.log(selectID.id)
           this.form.supervisor_id=selectID.id
-        }
+        },
+        executeLoader(selectID){
+          this.form.type_check_id=selectID.id
+
+        }, onSuccess(data) {
+          if(data.notify) {
+              this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+             
+              $('#btn-guardar').css({ 'pointer-events': 'all' });
+              $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+              $('#btn-guardar').removeAttr("disabled");
+
+
+          } else if (data.redirect) {
+              window.location.replace(data.redirect);
+          }
+      }
       },
 
 });
