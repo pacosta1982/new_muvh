@@ -3,7 +3,7 @@
     <div :class="isFormLocalized ? 'col-md-4' : 'col-sm-8'">
         <div class="input-group input-group--custom">
             <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
-            <datetime v-model="form.fecha_ws" :config="datePickerConfig" v-validate="'required|date_format:yyyy-MM-dd HH:mm:ss'" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_ws'), 'form-control-success': fields.fecha_ws && fields.fecha_ws.valid}" id="fecha_ws" name="fecha_ws" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
+            <datetime v-model="form.fecha_ws" :config="datePickerConfig"  class="flatpickr" :class="{'form-control-danger': errors.has('fecha_ws'), 'form-control-success': fields.fecha_ws && fields.fecha_ws.valid}" id="fecha_ws" name="fecha_ws" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
         </div>
         <div v-if="errors.has('fecha_ws')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('fecha_ws') }}</div>
     </div>
