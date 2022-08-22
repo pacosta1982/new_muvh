@@ -16,10 +16,10 @@
             <div class="row">
                 <div class="col-sm-6">
                     @if($applicant->financial->name)
-                    <h3>IF/CAC: {{$applicant->financial->name}}
+                    <h4>IF/CAC: {{$applicant->financial->name}}
                      
-                        <a class="btn btn-sm btn-info"  title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" data-toggle="modal" data-target="#exampleModal" role="button"><i class="fa fa-edit"></i></a>
-                    </h3> 
+                        <a class="btn btn-sm btn-info"  title="Agregar IF/CAC" data-toggle="modal" data-target="#exampleModal" role="button"><i class="fa fa-edit"></i></a>
+                    </h4> 
 
                     @else
                     
@@ -29,22 +29,29 @@
 
                     @endif
             
-                    <h3>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }} </h3>
+                    <h4>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }} </h4>
 
-                    <h3>Estado: {{$applicant->statuses->status->name }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h3>
+                    <h4>Estado: {{$applicant->statuses->status->name }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h4>
                 </div>
-                <div class="col-sm-6">
-                    <h3>Nro de Expediente: {{$applicant->file_number}}</h3>
-                    <h3>Nro de Resolucion: {{$applicant->resolution_number}}</h3>
+                <div class="col-sm-3">
+                    <h4>Nro de Expediente: {{$applicant->file_number}}</h4>
+                    <h4>Nro de Resolucion: {{$applicant->resolution_number}}</h4>
                    @if($applicant->construction->name)
-                    <h3>ATC Asignado: {{$applicant->construction->name}} 
-                        <a class="btn btn-sm btn-info"  title="{{ trans('brackets/admin-ui::admin.btn.edit') }}"  data-toggle="modal" data-target="#exampleModal2" role="button"><i class="fa fa-edit"></i></a>
-                    </h3>
+                    <h4>ATC Asignado: {{$applicant->construction->name}} 
+                        <a class="btn btn-sm btn-info"  title="Asignacion de ATC"  data-toggle="modal" data-target="#exampleModal2" role="button"><i class="fa fa-edit"></i></a>
+                      <br>  Fecha Asig:  {{$applicant->atc_fec_asig ? date('d/m/Y', strtotime($applicant->atc_fec_asig)):''}}
+                    </h4>
                     @else
                     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal2">
                         <i class="fa fa-plus"></i>&nbsp; Agregar ATCS
                     </button>
                     @endif
+                </div>
+                <div class="col-sm-3">
+                    <h4>Supervisor: 
+                        {{-- <a class="btn btn-sm btn-info"  title="Agregar Supervisor"  data-toggle="modal" data-target="#exampleModal2" role="button"><i class="fa fa-edit"></i></a> --}}
+                    </h4>
+                    <h4>Fechas de obras:</h4>
                 </div>
             
                 @if(session('message'))
@@ -1000,10 +1007,10 @@
                     <div class="form-group col-sm-6">
                         <label for="fec_atc" >Seleccionar Fecha de Asignacion de ATCS</label>
                         <datetime name="fec_atc" 
-                        :config="datePickerConfig" 
-                        v-validate="'date_format:yyyy-MM-dd'"
+                        :config="datePickerConfig2" 
+                       
                         class="flatpickr" 
-                      
+                        value="{{$applicant->atc_fec_asig}}"
                         id="fec_atc" 
                         
                         placeholder="">

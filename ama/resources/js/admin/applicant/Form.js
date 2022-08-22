@@ -69,8 +69,14 @@ Vue.component('applicant-form', {
                 altFormat: 'd-m-Y',
              
             },
+            datePickerConfig2: {
+                dateFormat: 'Y-m-d',   
+                altFormat: 'd-m-Y',
+             
+            },
         }   
     },
+    
     created: function () {
 
         if(typeof this.saveddiseases !== 'undefined') {
@@ -565,8 +571,13 @@ Vue.component('assig-atc-form', {
     data: function() {
         return {
             form: {
-                fec_atc:new Date().toISOString().slice(0,10)
-            },
+                fec_atc:new Date().toISOString().slice(0,10),
+                datePickerConfig: {
+                dateFormat: 'Y-m-d',   
+                altFormat: 'd-m-Y',
+             
+            }
+            }
         }
     },
     mounted: function () {

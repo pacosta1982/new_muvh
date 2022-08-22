@@ -90,7 +90,7 @@
             <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras en Ejecución <br>
                 <span class="badge badge-primary badge-pill">{{$totalOeje}}</span>    
             </button>
-            <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras a Culminadas <br>
+            <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras Culminadas <br>
             <span class="badge badge-primary badge-pill">{{$totalOcu}}</span>    
         </button>
     <h2 style="text-align: center">Total {{$totalPa+$totalPda+$totalPca+$totalPrm+$totalOini+$totalOeje+$totalOcu}}</h2>
