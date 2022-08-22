@@ -76,7 +76,8 @@
         :typechecks="{{$typechecks->toJson() }}"
         v-cloak
         inline-template>
-        <form class="form-horizontal form-create" method="post"  action="/../admin/works/add-type/{{$work->id}}" >
+        <form class="form-horizontal form-create" @submit="onSubmit" class="add-form">
+        {{-- <form class="form-horizontal form-create" method="post"  action="/../admin/works/add-type/{{$work->id}}" > --}}
             <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
                 <div class="modal-body">                 
                     <div class="row">

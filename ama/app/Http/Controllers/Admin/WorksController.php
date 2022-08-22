@@ -146,11 +146,11 @@ class WorksController extends Controller
         $data = $request->all();
         //return $data;
         $existe=WorksTypeCheck::where('work_id', $request['work_id'])->where('type_check_id', $request['type_check_id']) ->get();
-        //return $existe;
-        if($existe->count()>0){
+        //return $existe->count();
+        if($existe->count()>1){
             if ($request->ajax()) {
-                return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciante ya fue cargado.']];
-                //exit;
+                //return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciante ya fue cargado.']];
+                return ['redirect' => url('admin/works/'.$request['work_id'].'/edit'), 'message' => 'La verificacion ya fue cargada. Favor verificar..!!!'];
             }
         }
 
