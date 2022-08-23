@@ -219,7 +219,7 @@ class Applicant extends Model
     }
     public function enviocac()
     {
-        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 41);
+        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 39);
         //return $this->hasOne('App\Models\ApplicantContactMethod')->where('contact_method_id', 3);
     }
     public function envio20cac()
