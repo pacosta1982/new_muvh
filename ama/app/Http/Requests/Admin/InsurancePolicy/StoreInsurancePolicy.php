@@ -31,6 +31,7 @@ class StoreInsurancePolicy extends FormRequest
             'fecha_vigencia' => ['nullable', 'date'],
             'fecha_vencimiento' => ['nullable', 'date'],
             'fecha_desembolso' => ['nullable', 'date'],
+            'fecha_envio_cac' => ['nullable', 'date'],
             'importe' => ['nullable', 'string'],
             'applicant_id' => ['nullable', 'int'],
             'insurance_entity_id' => ['nullable', 'int'],

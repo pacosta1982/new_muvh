@@ -11,9 +11,9 @@
     <img src="{{ public_path('logo-cab-transf-recursos.jpg') }}" >
     
   </header>
-  <footer>
+{{--   <footer>
     <img src="{{ public_path('logo-pie-transf-recursos.png') }}" width=" 750px" >
-</footer>
+</footer> --}}
 <main>
   
     <style type="text/css">
@@ -35,14 +35,14 @@
     
             }
          
-            footer {
+/*             footer {
                 position: fixed; 
                 bottom: 40px; 
                 left: 0px; 
                 right: 0px;
                 height: 50px; 
                 font-size: 20px !important;
-            }
+            } */
             .noBorder {
                 border:none !important;
             }

@@ -19,7 +19,10 @@
 @endphp
 @foreach ($dataStatus as $item)
 
-@if($item['id']==17||$item['id']==37||$item['id']==18||$item['id']==19||$item['id']==20)
+@if($item['id']==37
+||$item['id']==18
+||$item['id']==19
+||$item['id']==20)
       @php
           $totalPa=$totalPa+$item['cont'];
           
@@ -87,7 +90,7 @@
             <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras en Ejecución <br>
                 <span class="badge badge-primary badge-pill">{{$totalOeje}}</span>    
             </button>
-            <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras a Culminadas <br>
+            <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras Culminadas <br>
             <span class="badge badge-primary badge-pill">{{$totalOcu}}</span>    
         </button>
     <h2 style="text-align: center">Total {{$totalPa+$totalPda+$totalPca+$totalPrm+$totalOini+$totalOeje+$totalOcu}}</h2>

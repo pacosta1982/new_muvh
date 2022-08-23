@@ -1382,12 +1382,18 @@ class ApplicantsController extends Controller
     public function assigAtcEdit(Applicant $applicant, Request $request)
     {
 
-        //dd($request);
+        //return ($request);
         //exit;
         $applicant->construction_entity = $request->atc;
         $applicant->atc_fec_asig = $request->fec_atc;
         if ($applicant->save()) {
-
+            ApplicantStatus::create([
+                'applicant_id' => $applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => $applicant->statuses->status_id,
+                'description' => 'Se ha realizado la asignacion de ATCs de codigo '. $request->atc
+    
+            ]);
         }
 
 

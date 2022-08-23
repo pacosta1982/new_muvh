@@ -14,6 +14,7 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         //
+        Commands\TestEmail::class
     ];
 
     /**
@@ -24,8 +25,13 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')
+        $schedule->command('test:email');
+                    //->weekly();
         //          ->hourly();
+        /*
+        con el putty ejecutar en el servidos el siguiente comando
+        * * * * * cd /www/html/bid-ama/ama && php artisan schedule:run >> /dev/null 2>&1
+        */
     }
 
     /**

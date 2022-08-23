@@ -12,6 +12,7 @@ Vue.component('insurance-policy-form', {
                 fecha_vigencia:  '' ,
                 fecha_vencimiento:  '' ,
                 fecha_desembolso:  '' ,
+                fecha_envio_cac:  '' ,
                 importe:  '' ,
                 applicant_id:  '' ,
                 applicant:  '' ,
@@ -130,4 +131,11 @@ Vue.component('insurance-policy-form', {
 
   
 
+});
+
+import moment from 'moment';
+Vue.filter('formatDate', function(value) {
+  if (value) {
+      return moment(String(value)).format('DD/MM/YYYY hh:mm')
+  }
 });

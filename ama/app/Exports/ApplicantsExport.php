@@ -53,6 +53,8 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             'ATC',
             'Cooperativa',
             'Estatdo',
+            '80% Enviado CAC',
+            '20% Enviado CAC',
         ];
     }
 
@@ -80,6 +82,8 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             $applicant->construction ? $applicant->construction->name:'',
             $applicant->financial ? $applicant->financial->name:'',
             $applicant->statuses->status->name ? $applicant->statuses->status->name:'',
+            $applicant->enviocac?Carbon::parse($applicant->enviocac->created_at)->format('d/m/Y'):'',//$applicant->insurance_policy ? $applicant->insurance_policy:'',
+            $applicant->envio20cac?Carbon::parse($applicant->envio20cac->created_at)->format('d/m/Y'):'',//$applicant->insurance_policy ? $applicant->insurance_policy:'',
             // (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0)
         ];
     }

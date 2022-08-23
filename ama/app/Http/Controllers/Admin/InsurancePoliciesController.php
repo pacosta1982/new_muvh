@@ -35,6 +35,9 @@ class InsurancePoliciesController extends Controller
     public function index(IndexInsurancePolicy $request)
     {
         // create and AdminListing instance for a specific model and
+        //return $request->search;
+        $ci=$request->search;
+        //return $ci->count();
         $data = AdminListing::create(InsurancePolicy::class)->processRequestAndGet(
             // pass the request with params
             $request,
@@ -43,13 +46,24 @@ class InsurancePoliciesController extends Controller
             ['id', 'nro_poliza', 'concepto', 'fecha_vigencia', 'fecha_vencimiento', 'fecha_desembolso', 'importe', 'applicant_id', 'insurance_entity_id', 'construction_entity_id', 'culminado'],
 
             // set columns to searchIn
-            ['id', 'nro_poliza', 'concepto', 'government_id'],
-            function ($query){
-                //$query->leftJoin('applicants', 'insurance_policies.applicant_id', '=', 'applicants.id');
-                
+            [],
+            function ($query)use($ci){
+                if($ci){
+                    $query->whereHas('applicant', function ($query)use($ci) {
+                        $query->where('government_id', $ci);
+                    })->get();
+                }
+                    
                 $query->get();
             }
         );
+/*         if($ci){
+                    
+            $data->whereHas('applicants', function($query2)use ($ci) {
+                $query2->where('government_id', $ci);
+                
+            });
+        } */
 //return $data;
         if ($request->ajax()) {
             if ($request->has('bulk')) {
@@ -122,7 +136,7 @@ class InsurancePoliciesController extends Controller
        //return $request;
         $importe= str_replace( '.', '', $request->importe);
         //return $request->applicant_id;
-        $applicants=InsurancePolicy::where('nro_poliza','=', $request->nro_poliza)->get();
+        $applicants=InsurancePolicy::where('nro_poliza','=', $request->nro_poliza)->where('applicant_id','=', $request->applicant_id)->get();
         if($applicants->count() > 0){
             if ($request->ajax()) {
                 return ['notify' => ['type' => 'Error', 'title' => 'Atención', 'message' => 'Nro de Poliza ya se encuentra registrado']];
