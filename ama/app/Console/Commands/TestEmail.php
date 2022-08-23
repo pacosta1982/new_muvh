@@ -76,6 +76,7 @@ class TestEmail extends Command
         $objDemo->receiver = 'SANDRA';
         Mail::to('fcardozo@muvh.gov.py')->send(new ExpirationNotify($objDemo));
         Mail::to('emaciel@muvh.gov.py')->send(new ExpirationNotify($objDemo));
+        Mail::to('eledezma@muvh.gov.py')->send(new ExpirationNotify($objDemo));
 
     }
 }
