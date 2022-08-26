@@ -6,7 +6,8 @@ Vue.component('work-form', {
     data: function() {
         return {
             form: {
-                fecha_ws:  '' ,
+                //fecha_ws:  '' ,
+                fecha_ws:new Date().toISOString().slice(0,10),
                 applicant_id:  '' ,
                 supervisor_id:  '' ,
                 
@@ -18,7 +19,14 @@ Vue.component('work-form', {
               altFormat: 'd-m-Y'
           },
         }
-    },  methods: {
+    },   
+    created () {
+      //console.log(this.governmentid);
+      if(this.applicants>0){
+          this.form.applicant_id=this.applicants
+          this.findApplicant()
+      }
+  },  methods: {
         applicantsLabel({ names, last_names, government_id }) {
           return `${government_id} - ${names} ${last_names==null?'':last_names}`;
         },

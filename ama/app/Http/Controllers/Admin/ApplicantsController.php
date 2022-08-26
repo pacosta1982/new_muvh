@@ -5,13 +5,16 @@ namespace App\Http\Controllers\Admin;
 use Exception;
 use App\Models\City;
 use App\Models\User;
+use App\Models\Work;
 use App\Models\Status;
 use GuzzleHttp\Client;
 use App\Models\Disease;
 use App\Mail\EmailStatus;
 use App\Models\Applicant;
+use App\Models\TypeCheck;
 use Illuminate\View\View;
 use App\Models\Disability;
+use App\Models\Supervisor;
 use App\Mail\MassiveNotify;
 use Illuminate\Support\Arr;
 use App\Models\DocumentType;
@@ -36,15 +39,15 @@ use Illuminate\Support\Facades\DB;
 use App\Models\ApplicantDisability;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+
 use App\Imports\ApplicantsNewImport;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 
+
 use Maatwebsite\Excel\Facades\Excel;
 use App\Models\ApplicantRelationship;
 use App\Models\QuestionnaireTemplate;
-
-
 use Illuminate\Http\RedirectResponse;
 use App\Models\ApplicantContactMethod;
 use App\Models\ApplicantQuestionnaire;
@@ -674,7 +677,12 @@ class ApplicantsController extends Controller
         //dd(json_encode($statuslist));
         $statu = Status::where('id', '=', $status_id)->pluck('name');
         $statuName = Status::orderBy('name', 'asc')->get();
+        $supervisors = Supervisor::orderBy('name', 'desc')->get();
         
+        $typechecks=TypeCheck::select('id','name')
+        ->orderBy('name')
+        ->whereIn('id', array(2, 3))
+        ->get();
         $client = new Client();
         $vinSoli = [];
         /*
@@ -817,9 +825,30 @@ class ApplicantsController extends Controller
             'statuslist' => json_decode($statuslist),
             'confirmations' => json_encode($confirm),
             'vinSoli' => $vinSoli,
+            'supervisors' => $supervisors,
+            'typechecks' => $typechecks,
         ]);
     }
 
+    public function addsupervisor(Applicant $applicant, Request $request){
+        //return $request;
+
+        /* $sanitized = $request->getSanitized();
+        $sanitized ['applicant_id'] =  $request->applicant_id;
+        $sanitized ['supervisor_id'] =  $request->supervisor_id->id;
+        $sanitized ['fecha_ws'] =  $request->fecha_ws; */
+        $trustsave = Work::create([
+            'applicant_id' => $request['applicant_id'],
+            'supervisor_id' => $request['supervisor_id'],
+            'fecha_ws' => $request['fecha_ws']
+        ]);
+
+        if ($request->ajax()) { //lala
+            return ['redirect' => url('admin/applicants/' . $applicant->id . '/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/applicants/' . $applicant->id . '/edit#informaciones');
+}
     public function update(UpdateApplicant $request, Applicant $applicant)
     {
         //return $request->all();

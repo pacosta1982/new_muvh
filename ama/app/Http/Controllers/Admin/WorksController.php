@@ -91,6 +91,8 @@ class WorksController extends Controller
     public function store(StoreWork $request)
     {
         // Sanitize input
+        //return $request;
+
         $sanitized = $request->getSanitized();
         $sanitized ['applicant_id'] =  $request->getApplicantId();
         $sanitized ['supervisor_id'] =  $request->getSupervisorId();

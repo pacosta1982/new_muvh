@@ -15,7 +15,7 @@
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
          {{-- <input type="hidden" v-model="form.applicant_id" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('applicant_id'), 'form-control-success': fields.applicant_id && fields.applicant_id.valid}" id="applicant_id" name="applicant_id" placeholder="{{ trans('admin.work.columns.applicant_id') }}"> --}}
          {{-- <input type="text" v-model="form.applicants" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('applicant_id'), 'form-control-success': fields.applicant_id && fields.applicant_id.valid}" id="applicant_id" name="applicant_id" placeholder="{{ trans('admin.work.columns.applicant_id') }}"> --}}
-     <input readonly type="text" class="form-control" value="{{$work->applicant->names}}{{$work->applicant->last_names}}">
+     {{-- <input readonly type="text" class="form-control" value="{{$work->applicant->name}}{{$work->applicant->last_name}}"> --}}
 
         <div v-if="errors.has('applicant')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('applicant_id') }}</div>
     </div>

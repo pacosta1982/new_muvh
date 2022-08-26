@@ -245,6 +245,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
             Route::post('/{applicant}/form-status',                            'ApplicantsController@formStatus');
             Route::post('/{applicant}/assig-coop',                             'ApplicantsController@assigCoop');
+            Route::post('/addsupervisor/{applicant}',                             'ApplicantsController@addsupervisor');
             Route::post('/estadosstore',                                'ApplicantsController@estadosstore')->name('estadosstore');
             Route::get('/importestados',                                'ApplicantsController@importestados')->name('importestados');
             Route::post('/{applicant}/assig-atc-edit',                             'ApplicantsController@assigAtcEdit');

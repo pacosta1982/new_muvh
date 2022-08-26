@@ -21,7 +21,7 @@
                     </div>
 
                     <div class="card-body">
-                        @include('admin.work.components.form-elements-items')
+                        {{-- @include('admin.work.components.form-elements-items') --}}
                     </div>
                     
                     

@@ -22,21 +22,31 @@ class Work extends Model
     ];
     
     protected $appends = ['resource_url'];
-    protected $with = ['applicant', 'supervisor'];
+    protected $with = [
+       // 'applicant', 
+        'supervisor','obrasfecha'];
     /* ************************ ACCESSOR ************************* */
-    public function applicant()
+ /*    public function applicant()
     {
         return $this->belongsTo('App\Models\Applicant', 'applicant_id')->withDefault([
             'names' => '',
         ]);
         //return $this->belongsTo('App\Models\FinancialEntity', 'education_level');
-    }
+    } */
     public function supervisor()
     {
         return $this->belongsTo('App\Models\Supervisor', 'supervisor_id')->withDefault([
             'names' => '',
         ]);
         //return $this->belongsTo('App\Models\FinancialEntity', 'education_level');
+    }
+    public function obrasfecha()
+    {
+      /*   return $this->belongsTo('App\Models\WorksTypeCheck', 'work_id')->withDefault([
+            'names' => '',
+        ]); */
+        //return $this->belongsTo('App\Models\WorksTypeCheck', 'work_id');
+        return $this->hasMany('App\Models\WorksTypeCheck');
     }
     public function getResourceUrlAttribute()
     {

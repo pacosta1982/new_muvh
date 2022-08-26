@@ -6,11 +6,12 @@
 
     @php
         $roles = Auth::user()->getRoleNames();
-       // dd($applicant)
+       //dd($applicant)
        $statename = isset($statuse[0]) ? $statuse[0] :'';
        
     @endphp
 <div class="container-fluid">
+    {{$applicant}}
     <tabs>
         <div class="alert alert-primary" role="alert">
             <div class="row">
@@ -48,10 +49,36 @@
                     @endif
                 </div>
                 <div class="col-sm-3">
-                    <h4>Supervisor: 
-                        {{-- <a class="btn btn-sm btn-info"  title="Agregar Supervisor"  data-toggle="modal" data-target="#exampleModal2" role="button"><i class="fa fa-edit"></i></a> --}}
+                    <h4>Supervisor:  
+                   @if($applicant->work->count()>0)
+                    
+
+                        {{$applicant->work[0]->supervisor->name }}
+                    @else
+                        <a class="btn btn-sm btn-info"  title="Agregar Supervisor"  data-toggle="modal" data-target="#exampleModal3" role="button"><i class="fa fa-edit"></i></a>
+
+                    @endif
+                    
+                
+                        </h4>
+                    <h4>Fechas de obras: {{-- {{$applicant->work[0]->obrasfecha[0]->count()}} --}}
+
+                       {{ $applicant->work[0]->obrasfecha[0]->type_check_id}}
+                        @if($applicant->work->count()>0)
+                                @if($applicant->work[0]->obrasfecha[0]->type_check_id==2)
+                    Inicio:{{$applicant->work[0]->obrasfecha[0]->fecha_check }}
+                                @endif
+                                @if($applicant->work[0]->obrasfecha[0]->type_check_id==3)
+                    Fin de obras:{{$applicant->work[0]->obrasfecha[0]->fecha_check }}
+                                @endif
+                        @else
+
+                            <a class="btn btn-sm btn-info"  title="Agregar Supervisor"  data-toggle="modal" data-target="#exampleModal4" role="button"><i class="fa fa-edit"></i></a>
+                        
+
+                        @endif
+
                     </h4>
-                    <h4>Fechas de obras:</h4>
                 </div>
             
                 @if(session('message'))
@@ -1050,7 +1077,7 @@
                                 
                                                 <div class="form-floating">
                                                 
-                                                    <select  name="status" id="status" class="form-control form-control-success"  placeholder="{{ trans('admin.documents.actions.status')  }}">
+                                                    <select  name="status" id="status" class="form-control form-control-lg"  placeholder="{{ trans('admin.documents.actions.status')  }}">
                                                             <option selected value="">Seleccione estados</option>
                                                         @foreach ($statusName as $sn)
                                                             <option value="{{$sn->id}}">
@@ -1097,6 +1124,109 @@
                                   </center>
                           
                             </div>
+        </div>
+    </div>
+<!-- modal status 3-->
+
+  <div class="modal fade" id="exampleModal3" tabindex="-1" aria-labelledby="exampleModalLgLabel" style="display: none;" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLongTitle">Seleccione un Supervisor</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                      <span aria-hidden="true">&times;</span>
+                                    </button>
+                                  </div>
+                            <center>
+                                <work-form
+                                
+                                :action="'{{ url('admin/applicants/addsupervisor/'.$applicant->id) }}'"
+                                :supervisors="{{$supervisors->toJson()}}"
+                                :applicants="{{$applicant->id}}"
+                                v-cloak
+                                inline-template>
+                                <form class="form-horizontal form-edit" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+                                    <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
+                                    
+                                    @include('admin.work.components.form-elements')
+                                <div class="modal-footer">
+                                    <button id="btn-status" type="submit" class="btn btn-primary" :disabled="submiting">
+                                        <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                                        {{ trans('brackets/admin-ui::admin.btn.save') }}
+                                    </button>
+                                </div>
+                            </form>
+                        </work-form>
+                    </center>
+                </div>
+        </div>
+    </div>
+<!-- modal status 4-->
+
+  <div class="modal fade" id="exampleModal4" tabindex="-1" aria-labelledby="exampleModalLgLabel" style="display: none;" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLongTitle">Opciones de obras</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                      <span aria-hidden="true">&times;</span>
+                                    </button>
+                                  </div>
+                            <center>
+                                <work-form-modal
+                                :action="'{{ 'admin/works/add-type' }}'"
+                               
+                                :typechecks="{{$typechecks->toJson() }}"
+                                v-cloak
+                                inline-template>
+                                <form class="form-horizontal form-create" @submit="onSubmit" class="add-form">
+                                {{-- <form class="form-horizontal form-create" method="post"  action="/../admin/works/add-type/{{$work->id}}" > --}}
+                                    <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
+                                        <div class="modal-body">                 
+                                            <div class="row">
+                                                <div class="form-group col-md-6">
+                                                <label for="">Tipo de seguimiento</label>
+                                                                <multiselect
+                                                                v-model="form.typechecks"
+                                                                :options="typechecks"
+                                                                :multiple="false"
+                                                                track-by="id"
+                                                                :taggable="true"
+                                                                tag-placeholder=""
+                                                                :custom-label="typeLabel"
+                                                                placeholder=""
+                                                                @input="executeLoader">
+                                                            </multiselect>
+                                                        <div v-if="errors.has('typechecks')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
+                                                    </div>
+                                              
+                                                </div>
+                                                <div class="row ">
+                                                    <div class="form-group col-md-6" >
+                                                        <label for="">Fecha</label>
+                                                    <datetime v-model="form.fecha" 
+                                                        :config="datePickerConfig" 
+                                                        class="flatpickr" 
+                                                        :class="{'form-control-danger': errors.has('fecha_tr'), 'form-control-success': fields.fecha_tr && fields.fecha_tr.valid}" 
+                                                        id="fecha" 
+                                                        name="fecha" 
+                                                        placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}">
+                                                    </datetime>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <input type="hidden" v-model="form.type_check_id" id="type_check_id" name="type_check_id" >
+                                           
+                                        <div class="modal-footer">
+                                            <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                            <button  id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
+                                        </div>
+                        
+                            </form>
+                            </work-form-modal>
+                    </center>
+                </div>
         </div>
     </div>
             

@@ -148551,6 +148551,65 @@ Vue.filter('formatDate', function (value) {
     return moment__WEBPACK_IMPORTED_MODULE_2___default()(String(value)).format('DD/MM/YYYY hh:mm');
   }
 });
+Vue.component('work-form-modal', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  props: ['typechecks'],
+  data: function data() {
+    return {
+      form: {
+        fecha: '',
+        typechecks: '',
+        work_id: '',
+        type_check_id: '',
+        datePickerConfig: {},
+        dateFormat: 'Y-m-d',
+        //altInput: false, 
+        //noCalendar: true,
+        altFormat: 'd-m-Y'
+      }
+    };
+  },
+  methods: {
+    applicantsLabel: function applicantsLabel(_ref) {
+      var names = _ref.names,
+          last_names = _ref.last_names,
+          government_id = _ref.government_id;
+      return "".concat(government_id, " - ").concat(names, " ").concat(last_names == null ? '' : last_names);
+    },
+    typeLabel: function typeLabel(_ref2) {
+      var id = _ref2.id,
+          name = _ref2.name;
+      return "".concat(id, " - ").concat(name, " ");
+    },
+    applicantsLoader: function applicantsLoader(selectID) {
+      //console.log(selectID.id)
+      this.form.applicant_id = selectID.id;
+    },
+    supervisorsLoader: function supervisorsLoader(selectID) {
+      //console.log(selectID.id)
+      this.form.supervisor_id = selectID.id;
+    },
+    executeLoader: function executeLoader(selectID) {
+      this.form.type_check_id = selectID.id;
+    },
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-guardar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-guardar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
 
 /***/ }),
 
@@ -151390,7 +151449,8 @@ Vue.component('work-form', {
   data: function data() {
     return {
       form: {
-        fecha_ws: '',
+        //fecha_ws:  '' ,
+        fecha_ws: new Date().toISOString().slice(0, 10),
         applicant_id: '',
         supervisor_id: ''
       },
@@ -151401,6 +151461,13 @@ Vue.component('work-form', {
         altFormat: 'd-m-Y'
       }
     };
+  },
+  created: function created() {
+    //console.log(this.governmentid);
+    if (this.applicants > 0) {
+      this.form.applicant_id = this.applicants;
+      this.findApplicant();
+    }
   },
   methods: {
     applicantsLabel: function applicantsLabel(_ref) {
