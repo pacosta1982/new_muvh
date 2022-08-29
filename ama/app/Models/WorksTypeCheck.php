@@ -8,6 +8,7 @@ class WorksTypeCheck extends Model
 {
     protected $fillable = [
         'work_id',
+        'applicant_id',
         'type_check_id',
         'fecha_check',
     
@@ -28,6 +29,9 @@ class WorksTypeCheck extends Model
         ]);
         //return $this->belongsTo('App\Models\FinancialEntity', 'education_level');
     }
+
+
+
     /* ************************ ACCESSOR ************************* */
 
     public function getResourceUrlAttribute()
@@ -35,3 +39,4 @@ class WorksTypeCheck extends Model
         return url('/admin/works-type-checks/'.$this->getKey());
     }
 }
+

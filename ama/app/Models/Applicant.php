@@ -58,7 +58,7 @@ class Applicant extends Model
     'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'registration_date', 'atc_fec_asig','padron', 'resolution_date', 'file_date', 'familiar_setting_id'];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
-    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work'];
+    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work', 'iniciobras'];
     //protected $withCount = ['beneficiaries'];
     public function getFullNameAttribute()
     {
@@ -219,20 +219,19 @@ class Applicant extends Model
     }
     public function enviocac()
     {
-        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 41)->latest('id');;
+        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 41)->latest('id');
         //return $this->hasOne('App\Models\ApplicantContactMethod')->where('contact_method_id', 3);
     }
     public function envio20cac()
     {
-        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 43)->latest('id');;
+        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 43)->latest('id');
         //return $this->hasOne('App\Models\ApplicantContactMethod')->where('contact_method_id', 3);
     }
     public function work()
     {
-           
      return $this->hasMany('App\Models\Work');
-
     }
+ 
     public function construction()
     {
         return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity')->withDefault([
@@ -244,25 +243,13 @@ class Applicant extends Model
     {
         return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity', 'id');
     }
-
-    public function scopeFinaStatus($status, $financial_entity)
+    public function iniciobras()
     {
-        //return $query->where('type', $type);
-
-
-        if ($status > 0) {
-            $query->where('applicant_statuses.status_id', '=', $status);
-        }
-        return  $query->groupBy('financial_entities.name', 'applicants.financial_entity')
-            ->selectRaw('COUNT(applicant_statuses.status_id) sum, financial_entities."name"')
-            ->leftJoin('applicant_statuses', 'applicant_statuses.applicant_id', '=', 'applicants.id')
-            ->leftJoin('financial_entities', 'financial_entities.id', '=', 'applicants.financial_entity')
-            ->leftJoin('statuses', 'statuses.id', '=', 'applicant_statuses.status_id')
-            ->where('applicants.financial_entity', '=', $financial_entity)
-            ->pluck('sum', 'financial_entities.name');
+        ///return $this->hasOne('App\Models\WorksTypeCheck', 'work_id')->where('type_check_id', 1);
+        return $this->hasOne('App\Models\WorksTypeCheck')->where('type_check_id', 2);
+    //return $this->hasOne('App\Models\WorksTypeCheck')->where('type_check_id', 3)->latest('id');
+    // return $this->hasMany('App\Models\Work');
     }
-
-
     /* ************************ ACCESSOR ************************* */
 
     public function getResourceUrlAttribute()

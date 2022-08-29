@@ -151493,13 +151493,14 @@ Vue.component('work-form', {
 });
 Vue.component('work-form-modal', {
   mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
-  props: ['typechecks'],
+  props: ['typechecks', 'applicant'],
   data: function data() {
     return {
       form: {
         fecha: '',
         typechecks: '',
         work_id: '',
+        applicant_id: '',
         type_check_id: '',
         datePickerConfig: {},
         dateFormat: 'Y-m-d',
@@ -151508,6 +151509,10 @@ Vue.component('work-form-modal', {
         altFormat: 'd-m-Y'
       }
     };
+  },
+  created: function created() {
+    //this.form.applicant_id=this.applicant;
+    this.form.applicant_id = this.applicant;
   },
   methods: {
     applicantsLabel: function applicantsLabel(_ref3) {
@@ -151520,10 +151525,6 @@ Vue.component('work-form-modal', {
       var id = _ref4.id,
           name = _ref4.name;
       return "".concat(id, " - ").concat(name, " ");
-    },
-    applicantsLoader: function applicantsLoader(selectID) {
-      //console.log(selectID.id)
-      this.form.applicant_id = selectID.id;
     },
     supervisorsLoader: function supervisorsLoader(selectID) {
       //console.log(selectID.id)
@@ -151603,6 +151604,7 @@ Vue.component('works-type-check-form', {
     return {
       form: {
         work_id: '',
+        applicant_id: '',
         type_check_id: ''
       }
     };

@@ -8,7 +8,6 @@
         $roles = Auth::user()->getRoleNames();
        //dd($applicant)
        $statename = isset($statuse[0]) ? $statuse[0] :'';
-       
     @endphp
 <div class="container-fluid">
     {{$applicant}}
@@ -49,22 +48,18 @@
                     @endif
                 </div>
                 <div class="col-sm-3">
-                    <h4>Supervisor:  
+                    <h4>Supervisor:  {{$applicant->work[0]->count()}}
                    @if($applicant->work->count()>0)
                     
 
                         {{$applicant->work[0]->supervisor->name }}
                     @else
                         <a class="btn btn-sm btn-info"  title="Agregar Supervisor"  data-toggle="modal" data-target="#exampleModal3" role="button"><i class="fa fa-edit"></i></a>
-
                     @endif
-                    
-                
                         </h4>
                     <h4>Fechas de obras: {{-- {{$applicant->work[0]->obrasfecha[0]->count()}} --}}
-
-                       {{ $applicant->work[0]->obrasfecha[0]->type_check_id}}
-                        @if($applicant->work->count()>0)
+                       {{-- {{ $applicant->work[0]->obrasfecha[0]->type_check_id}} --}}
+                        @if($applicant->work[0]->obrasfecha->count()>0)
                                 @if($applicant->work[0]->obrasfecha[0]->type_check_id==2)
                     Inicio:{{$applicant->work[0]->obrasfecha[0]->fecha_check }}
                                 @endif
@@ -72,12 +67,8 @@
                     Fin de obras:{{$applicant->work[0]->obrasfecha[0]->fecha_check }}
                                 @endif
                         @else
-
                             <a class="btn btn-sm btn-info"  title="Agregar Supervisor"  data-toggle="modal" data-target="#exampleModal4" role="button"><i class="fa fa-edit"></i></a>
-                        
-
                         @endif
-
                     </h4>
                 </div>
             
@@ -87,13 +78,9 @@
                   </div>
                 @endif
             </div>
-            
-
-
         </div>
             <tab name="Solicitante">
                 <applicant-form
-
                     :action="'{{ $applicant->resource_url }}'"
                     :data = "{{ $applicant->toJson() }}"
 
@@ -1174,12 +1161,12 @@
                                   </div>
                             <center>
                                 <work-form-modal
-                                :action="'{{ 'admin/works/add-type' }}'"
-                               
+                                :action="'{{ 'admin/works/add-type/' }}'"
                                 :typechecks="{{$typechecks->toJson() }}"
+                                :applicant="{{$applicant->id}}"
                                 v-cloak
                                 inline-template>
-                                <form class="form-horizontal form-create" @submit="onSubmit" class="add-form">
+                                <form class="form-horizontal form-create"  @submit="onSubmit" class="add-form">
                                 {{-- <form class="form-horizontal form-create" method="post"  action="/../admin/works/add-type/{{$work->id}}" > --}}
                                     <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
                                         <div class="modal-body">                 
@@ -1216,9 +1203,10 @@
                                                 </div>
                                             </div>
                                             
-                                            <input type="hidden" v-model="form.type_check_id" id="type_check_id" name="type_check_id" >
-                                           
+                                            
                                         <div class="modal-footer">
+                                            <input type="hidden" v-model="form.type_check_id" id="type_check_id" name="type_check_id" >
+                                            <input type="hidden"  v-model="form.applicant_id"  id="applicant_id"  name="applicant_id" >
                                             <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                                             <button  id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
                                         </div>

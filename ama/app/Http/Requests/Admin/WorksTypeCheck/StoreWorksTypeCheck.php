@@ -27,6 +27,7 @@ class StoreWorksTypeCheck extends FormRequest
     {
         return [
             'work_id' => ['required', 'string'],
+            'applicant_id' => ['required', 'string'],
             'type_check_id' => ['required', 'string'],
             
         ];

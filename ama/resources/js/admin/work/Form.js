@@ -46,13 +46,14 @@ Vue.component('work-form', {
 });
 Vue.component('work-form-modal', {
     mixins: [AppForm],
-    props:['typechecks'],
+    props:['typechecks','applicant'],
     data: function() {
         return {
             form: {
                 fecha:  '' ,
                 typechecks:  '' ,
                 work_id:  '' ,
+                applicant_id:  '' ,
                 type_check_id:  '' ,
                 datePickerConfig: {
                  
@@ -63,17 +64,19 @@ Vue.component('work-form-modal', {
             altFormat: 'd-m-Y'
         } 
         }
-    },  methods: {
+    },
+    created () {
+      //this.form.applicant_id=this.applicant;
+      this.form.applicant_id=this.applicant;
+        },
+      methods: {
         applicantsLabel({ names, last_names, government_id }) {
           return `${government_id} - ${names} ${last_names==null?'':last_names}`;
         },
         typeLabel({ id, name}) {
           return `${id} - ${name} `;
         },
-        applicantsLoader(selectID){
-          //console.log(selectID.id)
-          this.form.applicant_id=selectID.id
-        },
+    
         supervisorsLoader(selectID){
           //console.log(selectID.id)
           this.form.supervisor_id=selectID.id

@@ -6,6 +6,7 @@ Vue.component('works-type-check-form', {
         return {
             form: {
                 work_id:  '' ,
+                applicant_id:  '' ,
                 type_check_id:  '' ,
                 
             }

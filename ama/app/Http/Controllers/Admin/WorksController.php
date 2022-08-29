@@ -146,7 +146,7 @@ class WorksController extends Controller
     public function addtype(Work $work, IndexWork $request)
     {
         $data = $request->all();
-        //return $data;
+        return $data;
         $existe=WorksTypeCheck::where('work_id', $request['work_id'])->where('type_check_id', $request['type_check_id']) ->get();
         //return $existe->count();
         if($existe->count()>1){
@@ -159,7 +159,8 @@ class WorksController extends Controller
         $trustsave = WorksTypeCheck::create([
             'work_id' => $request['work_id'],
             'fecha_check' => $request['fecha'],
-            'type_check_id' => $request['type_check_id']
+            'type_check_id' => $request['type_check_id'],
+            'applicant_id' => $request['applicant_id']
         ]);
         if($trustsave){
              if ($request->ajax()) {
