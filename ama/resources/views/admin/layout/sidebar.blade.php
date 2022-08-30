@@ -117,10 +117,9 @@
                 {{--<li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/calif-proyectos/23') }}"><i class="nav-icon icon-diamond"></i> Calif. de Proyecto</a></li>--}}
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/certificates') }}"><i class="nav-icon icon-star"></i> {{ trans('admin.certificate.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/certificates/certificate') }}"><i class="nav-icon icon-star"></i> {{ trans('admin.certificate.titlefinalobra') }}</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ url('admin/supervisors') }}"><i class="nav-icon icon-graduation"></i> {{ trans('admin.supervisor.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/type-checks') }}"><i class="nav-icon icon-star"></i> {{ trans('admin.type-check.title') }}</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ url('admin/works') }}"><i class="nav-icon icon-drop"></i> {{ trans('admin.work.title') }}</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ url('admin/works-type-checks') }}"><i class="nav-icon icon-flag"></i> {{ trans('admin.works-type-check.title') }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('admin/supervisors') }}"><i class="nav-icon icon-graduation"></i> {{ trans('admin.supervisor.title') }}</a></li>
+
             </ul>
         </li>
         {{-- ********FINANCIERO --}}
