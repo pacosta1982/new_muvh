@@ -22,6 +22,7 @@ use Illuminate\Http\Request;
 use App\Models\ContactMethod;
 use Illuminate\Http\Response;
 use App\Models\EducationLevel;
+use App\Models\WorksTypeCheck;
 use App\Models\ApplicantAnswer;
 use App\Models\ApplicantStatus;
 use App\Models\FamiliarSetting;
@@ -38,13 +39,13 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use App\Models\ApplicantDisability;
 use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\Controller;
 
+use App\Http\Controllers\Controller;
 use App\Imports\ApplicantsNewImport;
 use Illuminate\Support\Facades\Auth;
+
+
 use Illuminate\Support\Facades\Mail;
-
-
 use Maatwebsite\Excel\Facades\Excel;
 use App\Models\ApplicantRelationship;
 use App\Models\QuestionnaireTemplate;
@@ -681,7 +682,6 @@ class ApplicantsController extends Controller
         
         $typechecks=TypeCheck::select('id','name')
         ->orderBy('name')
-        ->whereIn('id', array(2, 3))
         ->get();
         $client = new Client();
         $vinSoli = [];
@@ -849,6 +849,35 @@ class ApplicantsController extends Controller
 
         return redirect('admin/applicants/' . $applicant->id . '/edit#informaciones');
 }
+public function addtype(Applicant $applicant, IndexApplicant $request)
+{
+    $data = $request->all();
+    //return $data;
+    $existe=WorksTypeCheck::where('work_id', $request['work_id'])->where('type_check_id', $request['type_check_id']) ->get();
+    //return $existe->count();
+    if($existe->count()>0){
+        if ($request->ajax()) {
+            //return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciante ya fue cargado.']];
+            return ['redirect' => url('admin/applicants/'. $applicant->id.'/edit'), 'message' => 'La verificacion ya fue cargada. Favor verificar..!!!'];
+        }
+    }
+
+    $trustsave = WorksTypeCheck::create([
+        'work_id' => $applicant->work[0]->id,
+        'fecha_check' => $request['fecha'],
+        'type_check_id' => $request['type_check_id'],
+        'applicant_id' => $applicant->id
+    ]);
+    if($trustsave){
+         if ($request->ajax()) {
+            //return $sanitized;
+            return ['redirect' => url('admin/applicants/'. $applicant->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        } 
+    }
+    return redirect('admin/applicants/'. $applicant->id.'/edit');
+    //return ['redirect' => url('admin/trusts/'.$request['trust_id'].'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+}
+
     public function update(UpdateApplicant $request, Applicant $applicant)
     {
         //return $request->all();

@@ -151511,8 +151511,10 @@ Vue.component('work-form-modal', {
     };
   },
   created: function created() {
-    //this.form.applicant_id=this.applicant;
-    this.form.applicant_id = this.applicant;
+    console.log(this.applicant);
+    this.form.applicant_id = this.applicant.id;
+    this.form.work_id = this.applicant.work[0].id;
+    console.log(this.form.work_id);
   },
   methods: {
     applicantsLabel: function applicantsLabel(_ref3) {

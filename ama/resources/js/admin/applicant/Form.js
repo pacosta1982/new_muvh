@@ -730,7 +730,7 @@ Vue.component('work-form-modal', {
           this.form.type_check_id=selectID.id
 
         }, onSuccess(data) {
-          if(data.notify) {
+           if(data.notify) {
               this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
              
               $('#btn-guardar').css({ 'pointer-events': 'all' });

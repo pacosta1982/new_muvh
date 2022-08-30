@@ -26,9 +26,9 @@ class StoreWorksTypeCheck extends FormRequest
     public function rules(): array
     {
         return [
-            'work_id' => ['required', 'string'],
-            'applicant_id' => ['required', 'string'],
-            'type_check_id' => ['required', 'string'],
+            'work_id' => ['nullable', 'string'],
+            'applicant_id' => ['nullable', 'string'],
+            'type_check_id' => ['nullable', 'string'],
             
         ];
     }

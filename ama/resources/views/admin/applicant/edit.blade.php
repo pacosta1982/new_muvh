@@ -10,7 +10,10 @@
        $statename = isset($statuse[0]) ? $statuse[0] :'';
     @endphp
 <div class="container-fluid">
-    {{$applicant}}
+    <code>
+        {{-- {{@$applicant->work[0]}} --}}
+
+    </code>
     <tabs>
         <div class="alert alert-primary" role="alert">
             <div class="row">
@@ -48,27 +51,38 @@
                     @endif
                 </div>
                 <div class="col-sm-3">
-                    <h4>Supervisor:  {{$applicant->work[0]->count()}}
-                   @if($applicant->work->count()>0)
+                    <h4>Supervisor:
+                   @if(@$applicant->work[0]->supervisor->name )
                     
-
-                        {{$applicant->work[0]->supervisor->name }}
+                      {{@$applicant->work[0]->supervisor->name }}
                     @else
                         <a class="btn btn-sm btn-info"  title="Agregar Supervisor"  data-toggle="modal" data-target="#exampleModal3" role="button"><i class="fa fa-edit"></i></a>
                     @endif
                         </h4>
-                    <h4>Fechas de obras: {{-- {{$applicant->work[0]->obrasfecha[0]->count()}} --}}
+                    <h4>Fechas de obras: {{-- {{@$applicant->work[0]->obrasfecha[0]->count()}} --}}
                        {{-- {{ $applicant->work[0]->obrasfecha[0]->type_check_id}} --}}
-                        @if($applicant->work[0]->obrasfecha->count()>0)
-                                @if($applicant->work[0]->obrasfecha[0]->type_check_id==2)
-                    Inicio:{{$applicant->work[0]->obrasfecha[0]->fecha_check }}
-                                @endif
-                                @if($applicant->work[0]->obrasfecha[0]->type_check_id==3)
-                    Fin de obras:{{$applicant->work[0]->obrasfecha[0]->fecha_check }}
-                                @endif
-                        @else
-                            <a class="btn btn-sm btn-info"  title="Agregar Supervisor"  data-toggle="modal" data-target="#exampleModal4" role="button"><i class="fa fa-edit"></i></a>
+                       @if(@$applicant->work[0]->supervisor->name)
+                                       
+                                    
+                                        @php ($val = 0)
+                                        @foreach (@$applicant->work[0]->obrasfecha as $obra)
+                                            
+                                            @if(@$obra->type_check_id==1)
+                                                <br>Inicio: {{$obra->fecha_check }}
+                                                @php ($val++)
+                                            @endif   
+                                            @if(@$obra->type_check_id==2)
+                                            <br> Fin de obras: {{$obra->fecha_check }}
+                                            @php ($val++)
+                                            @endif   
+                                       
+                                        @endforeach
                         @endif
+                        @if(@$val<2 && @$applicant->work[0]->supervisor->name)
+                            <a class="btn btn-sm btn-info"  title="Agregar Fechas de obras"  data-toggle="modal" data-target="#exampleModal4" role="button"><i class="fa fa-edit"></i></a>
+                        @endif
+                       
+                  
                     </h4>
                 </div>
             
@@ -1161,14 +1175,17 @@
                                   </div>
                             <center>
                                 <work-form-modal
-                                :action="'{{ 'admin/works/add-type/' }}'"
+                                :action="'{{ url('/admin/applicants/addtype/'.$applicant->id) }}'"
                                 :typechecks="{{$typechecks->toJson() }}"
-                                :applicant="{{$applicant->id}}"
+                                :applicant="{{$applicant}}"
+                                
                                 v-cloak
                                 inline-template>
-                                <form class="form-horizontal form-create"  @submit="onSubmit" class="add-form">
+                                <form class="form-horizontal form-create" method="post"  @submit="onSubmit" class="add-form">
                                 {{-- <form class="form-horizontal form-create" method="post"  action="/../admin/works/add-type/{{$work->id}}" > --}}
-                                    <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
+                                    {{-- <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}"> --}}
+                                    @csrf  
+                                    @method('PUT') 
                                         <div class="modal-body">                 
                                             <div class="row">
                                                 <div class="form-group col-md-6">
@@ -1220,5 +1237,5 @@
             
   
 
-
+    <notifications position="top center" group="auth"/>
   @endsection
