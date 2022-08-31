@@ -73,7 +73,7 @@
 
         <div class="col-lg-4">
           <h2 class="text-center">Informes Gerenciales</h2>
-            <button v-tooltip="'Suma de sgtes estados: 1.1, 1.1, 1.3, 1.4 y 1.5'" title="Suma de sgtes estados: 1.1, 1.1, 1.3, 1.4 y 1.5" class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">En proceso de Análisis <br>
+            <button v-tooltip="'Suma de sgtes estados: 1.1, 1.3, 1.4 y 1.5'" title="Suma de sgtes estados: 1.1, 1.1, 1.3, 1.4 y 1.5" class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">En proceso de Análisis <br>
                 <span class="badge badge-primary badge-pill">{{$totalPa}}</span>    
             </button>          
            <button v-tooltip="'Suma de sgtes estados: 1.2'" title="Suma de sgtes estados: 1.2" class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Pendientes de Distribucion a ATC <br>
