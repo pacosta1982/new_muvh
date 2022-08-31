@@ -109,23 +109,23 @@
       <div class="row">
       <div class="col-lg-3">
            
-        <button  title="Nuevo Solicitante" class="btn btn-lg btn-block btn-square btn-success rounded" type="button">
+        <button v-tooltip="'Nuevo Solicitante'"  title="Nuevo Solicitante" class="btn btn-lg btn-block btn-square btn-success rounded" type="button">
           <a class="link-new" href="/admin/applicants/create">   
             {{-- create new Postulante --}}
             <i class="fa-solid fa-file-circle-plus" style="font-size: 50px; color: #fff !important;"></i>
             </a>  
         </button>
-        <button title="Cooperativas" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal4">
+        <button v-tooltip="'Cooperativas'" title="Cooperativas" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal4">
             <i class="fa-solid fa-building-columns" style="font-size: 50px"></i>
         </button>
       
     </div>
     <div class="col-lg-3">
-        <button title="Postulantes" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal6">
+        <button v-tooltip="'Postulantes'" title="Postulantes" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal6">
             <i class="nav-icon icon-user" style="font-size: 50px"></i>
             
         </button>
-        <button title="Listado de Graficos" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal">
+        <button v-tooltip="'Listado de Graficos'" title="Listado de Graficos" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal">
             <i class="fa-solid fa-chart-pie" style="font-size: 50px"></i>
             
         </button>
@@ -133,11 +133,11 @@
     </div>
     <div class="col-lg-3">
         
-        <button title="ATC" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal5">
+        <button v-tooltip="'ATC'" title="ATC" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal5">
             
             <i class="fa-solid fa-house-circle-check"style="font-size: 50px"></i>
         </button>
-        <button title="Financieros" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal3">
+        <button v-tooltip="'Financieros'" title="Financieros" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal3">
             <i class="fa-solid fa-money-bill-wave" style="font-size: 50px"></i>
         </button>
     </div>
@@ -145,10 +145,10 @@
     <div class="col-lg-3">
            
       
-      <button title="Listado de Busquedas" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal2">
+      <button v-tooltip="'Listado de Busquedas'" title="Listado de Busquedas" type="button" class="btn btn-lg btn-block btn-square btn-success rounded" data-toggle="modal" data-target="#exampleModal2">
           <i class="fa-solid fa-magnifying-glass" style="font-size: 50px"></i>
       </button>
-      <button title="Listado de estados" type="button"   class="btn btn-lg btn-block btn-square btn-success rounded">
+      <button v-tooltip="'Listado de estados'" title="Listado de estados" type="button"   class="btn btn-lg btn-block btn-square btn-success rounded">
         {{-- <i class="fa-solid fa-list-ol" style="font-size: 50px"></i> --}}
         <a class="link-new" href="/admin/applicants/graphic">   
         <i class="fa-solid fa-list-check" style="font-size: 50px; color: #fff !important;"></i>
