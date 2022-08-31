@@ -14,7 +14,7 @@ Vue.component('certificate-form', {
     },
     methods: {
         customLabel({ names, last_names, government_id }) {
-          return `${government_id} - ${names} ${last_names}`;
+          return `${government_id} - ${names} ${last_names?last_names:''}`;
         }
       },
 

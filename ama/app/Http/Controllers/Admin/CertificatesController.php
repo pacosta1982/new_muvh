@@ -113,11 +113,24 @@ class CertificatesController extends Controller
 
         $applicants = Applicant::where('parent_applicant', null)
                                 ->where('government_id', '>' , 0)
-                                //->wherehas('')
+                                ->wherehas('statuses', function($query){
+                                    $query->where('status_id', 21);
+                                })
                                 ->select('id','names', 'last_names', 'government_id')
                                 ->orderBy('government_id')
                                 ->get();
 
+                                //return dd($applicants);
+/*          $applicant=Applicant::whereNull('applicants.parent_applicant')
+                                ->whereHas('statuses', function($query) {
+                                    $query->where('status_id', 24);
+                                   
+                                 })
+                                ->OrWhereHas('statuses', function($query) {
+                                    $query->where('status_id', 39);
+                                   
+                                 })
+                                 ->get(); */
         //return ($applicant);
 
         return view('admin.certificate.create', compact('applicants'));
@@ -130,11 +143,13 @@ class CertificatesController extends Controller
 
 
         $applicants = Applicant::where('parent_applicant', null)
-                                ->where('government_id', '>' , 0)
-                                //->wherehas('')
-                                ->select('id','names', 'last_names', 'government_id')
-                                ->orderBy('government_id')
-                                ->get();
+        ->where('government_id', '>' , 0)
+        ->wherehas('statuses', function($query){
+            $query->where('status_id', 26);
+        })
+        ->select('id','names', 'last_names', 'government_id')
+        ->orderBy('government_id')
+        ->get();
 
         //return ($applicant);
 

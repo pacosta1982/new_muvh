@@ -150357,7 +150357,7 @@ Vue.component('certificate-form', {
       var names = _ref.names,
           last_names = _ref.last_names,
           government_id = _ref.government_id;
-      return "".concat(government_id, " - ").concat(names, " ").concat(last_names);
+      return "".concat(government_id, " - ").concat(names, " ").concat(last_names ? last_names : '');
     }
   }
 });
