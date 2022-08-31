@@ -70,32 +70,33 @@
     <div class="row">
       <div class="col-lg-4">
       </div>
+
         <div class="col-lg-4">
           <h2 class="text-center">Informes Gerenciales</h2>
-            <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">En proceso de Análisis <br>
+            <button v-tooltip="'Suma de sgtes estados: 1.1, 1.1, 1.3, 1.4 y 1.5'" title="Suma de sgtes estados: 1.1, 1.1, 1.3, 1.4 y 1.5" class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">En proceso de Análisis <br>
                 <span class="badge badge-primary badge-pill">{{$totalPa}}</span>    
             </button>          
-           <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Pendientes de Distribucion a ATC <br>
+           <button v-tooltip="'Suma de sgtes estados: 1.2'" title="Suma de sgtes estados: 1.2" class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Pendientes de Distribucion a ATC <br>
                 <span class="badge badge-primary badge-pill">{{$totalPda}}</span>    
             </button>
-            <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">En Proceso de Calificación <br>
+            <button v-tooltip="'Suma de sgtes estados: 2.1, 2.2, 2.3'" title="Suma de sgtes estados: 2.1, 2.2, 2.3" class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">En Proceso de Calificación <br>
                 <span class="badge badge-primary badge-pill">{{$totalPca}}</span>    
             </button>
-            <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Pendiente de Resolucion MUVH <br>
+            <button v-tooltip="'Suma de sgtes estados: 2.4'" title="Suma de sgtes estados: 2.4"  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Pendiente de Resolucion MUVH <br>
                 <span class="badge badge-primary badge-pill">{{$totalPrm}}</span>    
             </button>
-            <button  class="btn btn-lg btn-block btn-square btn-warning" type="button">Obras a Iniciar <br>
+            <button v-tooltip="'Suma de sgtes estados: 3.1, 3.2, 3.3'" title="Suma de sgtes estados: 3.1, 3.2, 3.3" class="btn btn-lg btn-block btn-square btn-warning" type="button">Obras a Iniciar <br>
                 <span class="badge badge-primary badge-pill">{{$totalOini}}</span>    
             </button>
-            <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras en Ejecución <br>
+            <button v-tooltip="'Suma de sgtes estados: 3.4'" title="Suma de sgtes estados: 3.4" class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras en Ejecución <br>
                 <span class="badge badge-primary badge-pill">{{$totalOeje}}</span>    
             </button>
-            <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras Culminadas <br>
+            <button v-tooltip="'Suma de sgtes estados: 3.5, 3.6, 3.7, 3.8 y 3.9'"   title="Suma de sgtes estados: 3.5, 3.6, 3.7, 3.8 y 3.9" class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras Culminadas <br>
             <span class="badge badge-primary badge-pill">{{$totalOcu}}</span>    
         </button>
     <h2 style="text-align: center">Total {{$totalPa+$totalPda+$totalPca+$totalPrm+$totalOini+$totalOeje+$totalOcu}}</h2>
         </div>
-        
+      
 
     </div>
     <div class="row">
@@ -285,3 +286,4 @@
     </div>
   </div>
    <!-- FIN Modal 5 SEARCH -->
+
