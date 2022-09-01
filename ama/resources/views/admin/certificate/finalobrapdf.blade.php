@@ -1,4 +1,6 @@
-
+@php
+$naRed='<span id="nda"> N/A </span>';
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,6 +45,7 @@
             .noBorder {
                 border:none !important;
             }
+            #nda{color: red;}
         </style>
 
 <br>
@@ -58,13 +61,13 @@
 
         <p style="padding-left: 40px; padding-right: 40px; text-align: justify;
         text-justify: inter-word;">
-        El Ministerio de Urbanismo, Vivienda y Hábitat (MUVH), a través de la UEP- BID certifica que, la ATC  <strong>ATC {{ $applicant->atc ? $applicant->atc->name : 'N/A'}}</strong>  con
-        <strong>RUC {{ $applicant->atc ? $applicant->atc->const_ruc : 'N/A'}}</strong> , representado por
-        <strong>{{ $applicant->atc ? $applicant->atc->repre : 'N/A'}}</strong> con <strong>C.I. N° {{ $applicant->atc ? number_format($applicant->atc->nro_ci,0,'.','.' ) : 'N/A'}}</strong>
+        El Ministerio de Urbanismo, Vivienda y Hábitat (MUVH), a través de la UEP- BID certifica que, la ATC  <strong>ATC {!! $applicant->atc ? $applicant->atc->name : $naRed !!}</strong>  con
+        <strong>RUC {!! $applicant->atc ? $applicant->atc->const_ruc : $naRed !!}</strong> , representado por
+        <strong>{!! $applicant->atc ? $applicant->atc->repre : $naRed !!}</strong> con <strong>C.I. N° {!! $applicant->atc ? number_format($applicant->atc->nro_ci,0,'.','.' ) : $naRed !!}</strong>
         , ha cumplido con todos los parámetros requeridos para su participación en el “Proyecto de Mejoramiento y/o Ampliación de Vivienda en el Área Metropolitana de Asunción”; y conforme al ACTA DE RECEPCIÓN DE OBRAS de fecha 20/06/2022,
         finalizado con éxito la vivienda perteneciente a <strong> {{ $applicant['names'] }} {{ $applicant['last_names'] }} </strong>
         con <strong>C.I. N°  {{ number_format($applicant['government_id'] ? $applicant['government_id'] : '123',0,'.','.' )  }}</strong>,
-        con SVS aprobado por Resolución N° <strong>{{ $applicant['resolution_number'] }} </strong> con fecha <strong>{{ date('d/m/Y', strtotime($applicant['resolution_date'])) }}</strong>, cuya propiedad está ubicada en la Ciudad de <strong>{{ $applicant->city->name }}</strong>
+        con SVS aprobado por Resolución N° <strong>{!! $applicant['resolution_number']? $applicant['resolution_number']: $naRed !!} </strong> con fecha <strong>{!! $applicant['resolution_date']?date('d/m/Y', strtotime($applicant['resolution_date'])): $naRed !!} </strong>, cuya propiedad está ubicada en la Ciudad de <strong>{{ $applicant->city->name }}</strong>
         </p>
 
         @php

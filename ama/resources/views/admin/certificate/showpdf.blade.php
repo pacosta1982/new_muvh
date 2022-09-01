@@ -1,4 +1,7 @@
-
+@php
+    
+$naRed='<span id="nda"> N/A </span>';
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,23 +46,24 @@
             .noBorder {
                 border:none !important;
             }
+            #nda{color: red;}
         </style>
 
 <br>
 <br>
+
         <h2 style="text-align: center; padding-top: 20px">CALIFICACION DE PROYECTO</h2>
         <h4 style="text-align: center; ">LEY Nº 5.665/16</h4>
         <h4 style="text-align: center; ">PROGRAMA DE MEJORAMIENTO DE VIVIENDA Y DEL HABITAT</h4>
         <h4 style="text-align: center;">COMPONENTE I</h4>
         <h4 style="text-align: center;">Proyecto de Mejoramiento y Ampliación de Vivienda en el Área metropolitana de Asunción</h4>
-
         <p style="padding-left: 40px; padding-right: 40px; text-align: justify;
         text-justify: inter-word;">
         La Unidad Ejecutora del Programa-BID (UEP- BID), certifica que el “Proyecto de Mejoramiento y/o Ampliación de Vivienda en el Área Metropolitana de Asunción”;
-        presentado y a ser ejecutado por el <strong>ATC {{ $applicant->atc ? $applicant->atc->name : 'N/A'}}</strong>  con
-        <strong>RUC {{ $applicant->atc ? $applicant->atc->const_ruc : 'N/A'}}</strong> , representado por
-        <strong>{{ $applicant->atc ? $applicant->atc->repre : 'N/A'}}</strong> con <strong>C.I. N° {{ $applicant->atc ? number_format($applicant->atc->nro_ci,0,'.','.' ) : 'N/A'}}</strong>
-        según expediente <strong>N° {{ $applicant->file_number }}</strong>  de fecha <strong>{{ $applicant->file_date }}</strong> , perteneciente al beneficiario/a <strong> {{ $applicant['names'] }} {{ $applicant['last_names'] }} </strong>
+        presentado y a ser ejecutado por el <strong>ATC {!! $applicant->atc ? $applicant->atc->name : $naRed !!}</strong>  con
+        <strong>RUC {!! $applicant->atc ? $applicant->atc->const_ruc :  $naRed !!}</strong> , representado por
+        <strong>{!! $applicant->atc ? $applicant->atc->repre : $naRed !!}</strong> con <strong>C.I. N° {!! $applicant->atc ? number_format($applicant->atc->nro_ci,0,'.','.' ) : $naRed !!}</strong>
+        según expediente <strong>N° {!! $applicant->file_number ? $applicant->file_number: $naRed !!}</strong>  de fecha <strong>{!! $applicant->file_date ? $applicant->file_date: $naRed !!}</strong> , perteneciente al beneficiario/a <strong> {{ $applicant['names'] }} {{ $applicant['last_names'] }} </strong>
         con <strong>C.I. N°  {{ number_format($applicant['government_id'] ? $applicant['government_id'] : '123',0,'.','.' )  }}</strong>,
         postulante al Aporte Estatal para el Mejoramiento y /o Ampliación de su vivienda, cuya propiedad está ubicada en la Ciudad de <strong>{{ $applicant->city->name }}</strong>,
         cumple con los requisitos establecidos en el Reglamento Operativo del Programa aprobado por Resolución N° 2858 de fecha 29/12/2021.
