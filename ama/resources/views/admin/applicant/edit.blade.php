@@ -68,11 +68,11 @@
                                         @foreach (@$applicant->work[0]->obrasfecha as $obra)
                                             
                                             @if(@$obra->type_check_id==1)
-                                                <br>Inicio: {{$obra->fecha_check }}
+                                                <br>Inicio: {{ date('d/m/Y', strtotime($obra->fecha_check)) }} 
                                                 @php ($val++)
                                             @endif   
                                             @if(@$obra->type_check_id==2)
-                                            <br> Fin de obras: {{$obra->fecha_check }}
+                                            <br> Fin de obras: {{ date('d/m/Y', strtotime($obra->fecha_check)) }} 
                                             @php ($val++)
                                             @endif   
                                        

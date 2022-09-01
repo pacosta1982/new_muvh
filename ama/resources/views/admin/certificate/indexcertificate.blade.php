@@ -79,7 +79,7 @@
                                         <td>@{{ item.id }}</td>
                                         <td>@{{ item.applicant.names  }} @{{ item.applicant.last_names  }}</td>
                                         <td>@{{ item.applicant.government_id }}</td>
-                                        <td>@{{ item.fecha_tr | date }}</td>
+                                        <td>@{{ new Date(item.fecha_tr) | dateFormat('DD-MM-YYYY')  }}</td>
 
                                         <td>
                                             <div class="row no-gutters">
