@@ -79,10 +79,11 @@ Vue.component('trust-form-modal', {
                 government_id:'',
                 applicant_id:'',
                 trust_id:'',
-                nombre:'',
-                cedula:'',
+
                 
             },
+            nombre:' ',
+            cedula:' ',
             applicant_id:'',
             trust_id:'',
             datePickerConfig: {

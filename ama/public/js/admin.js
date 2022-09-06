@@ -152845,10 +152845,10 @@ Vue.component('trust-form-modal', {
       form: {
         government_id: '',
         applicant_id: '',
-        trust_id: '',
-        nombre: '',
-        cedula: ''
+        trust_id: ''
       },
+      nombre: ' ',
+      cedula: ' ',
       applicant_id: '',
       trust_id: '',
       datePickerConfig: {
