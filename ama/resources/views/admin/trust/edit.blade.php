@@ -101,7 +101,13 @@
                                         <div class="input-group-append">
                                             <button @click="findApplicant" class="btn btn-info" type="button"><i class="fa fa-search"></i></button>
                                         </div>
+                                        
                                         <div v-if="errors.has('government_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
+                                    </div>
+                                    <div v-if="nombre">
+                                        <b>   Nombre: @{{nombre}} </b>
+                                        <b>Cedula: @{{cedula}} </b>
+
                                     </div>
                                 </div>
                                 
