@@ -845,49 +845,7 @@
                         </confirm-coop-form>
                         </tab>
                 @endif
-                @if($roles->contains('ama') &&  !empty($applicant->file_number))
-                
-                    <tab name="Reasignaciones">
-                        <assig-ama-form
-                            :action="'{{ url('admin/applicants/'.$applicant->id.'/reassig-atc') }}'"
-                            :data = "{{ $applicant->toJson() }}"
-                            :atcs ="{{$atcs->toJson()}}"
-                          
-
-                            :showrelationships = false
-                            v-cloak
-                            inline-template>
-                           
-                            <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
-
-                                <div class="row">
-                                    <div class="col">
-                                        <div class="card">
-                                            <div class="card-header">
-                                                <i class="fa fa-plus"></i> Reasignación soliciante
-                                            </div>
-                                            <div class="card-body">
-                                                @include('admin.applicant.components.form-atc-assig')
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="card">
-                                    <div class="card-footer">
-                                        <button id="btn-ama" type="submit" class="btn btn-primary" :disabled="submiting">
-                                            <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
-                                            {{ trans('brackets/admin-ui::admin.btn.save') }}
-                                        </button>
-                                    </div>
-                                </div>
-                                <br>
-
-                            </form>
-
-                        </assig-ama-form>
-                    </tab>
-                    @endif
+   
                     <tab name="Informaciones">
                         <div class="row">
                     <div class="col-sm-6">
