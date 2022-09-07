@@ -142,7 +142,7 @@
 
            <ul class="list-group">
             @foreach ($dataStatus as $item)
-                @if(($item['id']>23 && $item['id']<29) || ($item['id']==39)  || ($item['id']==41)|| ($item['id']==42)|| ($item['id']==43)|| ($item['id']==44)  )     
+                @if(($item['id']>23 && $item['id']<28) || ($item['id']==39)  || ($item['id']==41)|| ($item['id']==42)|| ($item['id']==43)|| ($item['id']==44)  )     
                 
                 @php
                 $id=$item['id'];
@@ -166,7 +166,24 @@
             <span class="badge badge-primary badge-pill">{{$totalinha}}</span>    
         </button>
         <br>
-
+        <ul class="list-group">
+            @foreach ($dataStatus as $item)
+            @if($item['id']>28 && $item['id']<33 || $item['id']==28)       
+                
+            @php
+            $id=$item['id'];
+        @endphp
+           
+               <li class="list-group-item d-flex justify-content-between align-items-center">
+                   <a class="nav-link"   
+                   href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
+                   {{$item['name']}}
+                   <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
+               </a>
+                 </li>
+           @endif
+            @endforeach
+        </ul>
         </div>
         
         </div>
