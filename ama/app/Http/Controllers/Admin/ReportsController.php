@@ -561,7 +561,7 @@ if($YY=='2022'){
     unset($var['2022']['01']);
     unset($var['2022']['02']);
         $collection2 = collect($var[$YY]);
-    return $collection2;
+    //eturn $collection2;
     //return $collection->values();
 }else{
 $collection = collect($var[$YY]);
