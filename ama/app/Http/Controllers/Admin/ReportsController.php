@@ -530,7 +530,8 @@ class ReportsController extends Controller
         ->get();
         $arrayData=[];
         $i=1;
-      // return $var['2019'];
+       //return $var['2022'];
+       
         foreach($data->toArray() as $item){
           
             $itemsMonths=$item['months'];
@@ -544,6 +545,9 @@ class ReportsController extends Controller
 
      
         }
+
+//dd($arrayData);
+
 $dataset= $data->pluck('total');
 $labels=$data->pluck('linetime');
 
@@ -552,6 +556,16 @@ $totalProyeccion=$collection->values()->sum() ;
 
 $totalAdj=$dataset->sum();
 //return $totalAdj;
+$collection2=collect();
+if($YY=='2022'){
+    unset($var['2022']['01']);
+    unset($var['2022']['02']);
+        $collection2 = collect($var[$YY]);
+    return $collection2;
+    //return $collection->values();
+}else{
+$collection = collect($var[$YY]);
+}
 
         if ($request->ajax()) {
             if ($request->has('bulk')) {
@@ -559,7 +573,7 @@ $totalAdj=$dataset->sum();
                     'bulkItems' => $data->pluck('id')
                 ];
             }
-            return ['data' => $arrayData, 'labels'=>$labels, 'dataset'=>$dataset, 'dataObj'=>$collection->values(), 'totalAdj'=>$totalAdj, 'totalProyeccion'=>$totalProyeccion];
+            return ['data' => $arrayData, 'labels'=>$labels, 'dataset'=>$dataset, 'dataObj'=>$collection2->values(), 'totalAdj'=>$totalAdj, 'totalProyeccion'=>$totalProyeccion];
         }
 
         return view('admin.report.list-ejecucion', ['data' => $arrayData, 'yy'=>$YY,  'dataObj'=>$collection->values(), 'totalAdj'=>$totalAdj]);
