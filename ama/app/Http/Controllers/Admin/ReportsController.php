@@ -573,7 +573,7 @@ $collection = collect($var[$YY]);
                     'bulkItems' => $data->pluck('id')
                 ];
             }
-            return ['data' => $arrayData, 'labels'=>$labels, 'dataset'=>$dataset, 'dataObj'=>$collection2->values(), 'totalAdj'=>$totalAdj, 'totalProyeccion'=>$totalProyeccion];
+            return ['data' => $arrayData, 'labels'=>$labels, 'dataset'=>$dataset, 'dataObj'=>($YY=='2022' ? $collection2->values():$collection->values()), 'totalAdj'=>$totalAdj, 'totalProyeccion'=>$totalProyeccion];
         }
 
         return view('admin.report.list-ejecucion', ['data' => $arrayData, 'yy'=>$YY,  'dataObj'=>$collection->values(), 'totalAdj'=>$totalAdj]);
