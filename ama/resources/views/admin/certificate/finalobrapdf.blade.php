@@ -1,5 +1,5 @@
 @php
-$naRed='<span id="nda"> N/A </span>';
+$naRed='<span id="nda">N/A</span>';
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -68,13 +68,12 @@ $naRed='<span id="nda"> N/A </span>';
         @if(@$applicant->work[0])
           @foreach ($applicant->work[0]->obrasfecha as $obra)
                   @if(@$obra->type_check_id==2)
-                    <strong> {{ date('d/m/Y', strtotime($obra->fecha_check)) }}</strong>
+                    <strong> {{ date('d/m/Y', strtotime($obra->fecha_check)) }}</strong>,
               @endif 
           @endforeach
         @else 
-        <strong>{!! $naRed !!}</strong>
+        <strong>{!! $naRed !!}</strong>,
         @endif
-        ,
         finalizado con éxito la vivienda perteneciente a <strong> {{ $applicant['names'] }} {{ $applicant['last_names'] }} </strong>
         con <strong>C.I. N°  {{ number_format($applicant['government_id'] ? $applicant['government_id'] : '123',0,'.','.' )  }}</strong>,
         con SVS aprobado por Resolución N° <strong>{!! $applicant['resolution_number']? $applicant['resolution_number']: $naRed !!} </strong> con fecha <strong>{!! $applicant['resolution_date']?date('d/m/Y', strtotime($applicant['resolution_date'])): $naRed !!} </strong>, cuya propiedad está ubicada en la Ciudad de <strong>{{ $applicant->city->name }}</strong>
