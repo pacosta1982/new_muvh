@@ -67,7 +67,7 @@ $naRed='<span id="nda"> N/A </span>';
         ha cumplido con todos los parámetros requeridos para su participación en el “Proyecto de Mejoramiento y/o Ampliación de Vivienda en el Área Metropolitana de Asunción”; y conforme al ACTA DE RECEPCIÓN DE OBRAS de fecha 
         @if(@$applicant->work[0])
           @foreach ($applicant->work[0]->obrasfecha as $obra)
-                  @if(@$obra->type_check_id==1)
+                  @if(@$obra->type_check_id==2)
                     <strong> {{ date('d/m/Y', strtotime($obra->fecha_check)) }}</strong>
               @endif 
           @endforeach
