@@ -402,9 +402,6 @@ Vue.component('line-chart-summary', {
         return {
             form: {
                 txtci: '',
-               
-                
-                
             },
             items:[],
             datePickerConfig: {
@@ -444,6 +441,50 @@ Vue.component('line-chart-summary', {
 
         onSubmit(data) {
 
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+                $('#btn-buscar').css({ 'pointer-events': 'all' });
+                $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-buscar').removeAttr("disabled");
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
+        }
+    }
+});
+  Vue.component('listing-search-checks', {
+    mixins: [AppListing],
+    data: function() {
+        return {
+            form: {
+                txtci: '',
+            },
+            items:[],
+        }
+    },
+    methods:{
+        onSearchCI() {
+    /*         let loader = this.$loading.show({
+                canCancel: false,
+            }); */
+                axios.get('/admin/reports/verificacion-institucional/'+this.form.txtci)
+                .then(response => {this.items = response.data;
+                    console.log(response.data.ama);
+                //loader.hide();
+                if(response.data.postulante){
+                   var msg=response.data.postulante.Expe+"</br>"+ (response.data.ama?response.data.ama:'')+'</br>'+ (response.data.amaconyugue?response.data.amaconyugue:'');
+                        this.$modal.show('dialog', {
+                            title: 'Atención!',
+                            text: msg,
+                            buttons: [
+                                { title: 'Ok' }
+                            ]
+                        });
+                        //this.form.txtci.focus();
+                                    }
+            }).catch(error => {});
+        },
+        onSubmit(data) {
             if(data.notify) {
                 this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
                 $('#btn-buscar').css({ 'pointer-events': 'all' });

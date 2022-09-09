@@ -341,6 +341,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/applicants-by-resolution/{resolution}',                                    'ReportsController@applicantsByResolution')->name('applicants-by-resolution');
             Route::get('/search-names',                                                             'ReportsController@applicantsSearchNames')->name('applicantsSearchNames');
             Route::get('/applicants-by-resolution/export/{resolution}',                             'ReportsController@applicantsByResolutionExport')->name('applicants-by-resolution');
+            Route::get('/verificacion-institucional',                                               'ReportsController@verificacionInstitucional')->name('verificacionInstitucional');
+            Route::get('/verificacion-institucional/{governmentid}',                                               'ReportsController@verificacionInstitucional')->name('verificacionInstitucional');
             Route::get('/searchci',                                                                 'ReportsController@searchci')->name('searchci');
             Route::get('/searchci/{governmentid}',                                                  'ReportsController@searchci')->name('searchci');
             Route::get('/applicants-by-resolution-social',                                          'ReportsController@applicantsByResolutionSocial')->name('applicants-by-resolution-social');

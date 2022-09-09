@@ -197,6 +197,7 @@
         <a href="/admin/reports/search-names" class="list-group-item list-group-item-action"><i class="fa-solid fa-arrow-right-to-bracket"></i> Buscar por Nombres</a>
         <a href="/admin/reports/atc-by-status" class="list-group-item list-group-item-action"><i class="fa-solid fa-arrow-right-to-bracket"></i> Buscar por Secciones</a>
         <a href="/admin/reports/applicants-by-resolution" class="list-group-item list-group-item-action"><i class="fa-solid fa-arrow-right-to-bracket"></i> Buscar por Resolucion</a>
+        <a href="/admin/reports/verificacion-institucional" class="list-group-item list-group-item-action"><i class="fa-solid fa-arrow-right-to-bracket"></i> Verificación Institucional por CI</a>
       </div>
       </div>
     </div>

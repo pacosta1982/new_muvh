@@ -4,13 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use DB;
 use Carbon\Carbon;
+use App\Models\City;
 use App\Models\Status;
+use GuzzleHttp\Client;
 use App\Charts\MyChart;
 use App\Charts\AmaChart;
 use App\Models\Applicant;
 use Illuminate\Http\Request;
 use App\Charts\AmaChartStatus;
 use App\Models\ApplicantStatus;
+use App\Models\FamiliarSetting;
 use App\Models\FinancialEntity;
 use App\Models\ConstructionEntity;
 use App\Http\Controllers\Controller;
@@ -22,8 +25,6 @@ use App\Http\Requests\Admin\Report\CoopReport;
 use App\Http\Requests\Admin\Report\IndexReport;
 use Brackets\AdminListing\Facades\AdminListing;
 use App\Http\Requests\Admin\Report\SocialReport;
-use App\Models\City;
-use App\Models\FamiliarSetting;
 
 class ReportsController extends Controller
 {
@@ -435,6 +436,38 @@ class ReportsController extends Controller
         }
 
         return view('admin.report.searchci', ['items' => $data]);
+    }
+    public function verificacionInstitucional($government_id='', SocialReport $request, $statuName='')
+    {
+        $vinSoli = [];
+        if ($request->ajax()) {
+            $client = new Client();
+        
+            $url = "http://192.168.98.192:8000/api/getexpe/" . $government_id;
+            //$url = "http://192.168.98.192:8000/api/getdataexpe/" . $government_id;
+            $res = $client->request('GET', $url, [
+                'connect_timeout' => 10,
+                'http_errors' => true,
+                'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
+            ]);
+            //return $res;
+
+            if ($res->getStatusCode() == 200) {
+                $json = json_decode($res->getBody(), true);
+            //return $json;
+            $ama=Applicant::whereNull('applicants.parent_applicant')->where('government_id','=',"$government_id")->get();
+            $amaconyugue=Applicant::whereNotNull('applicants.parent_applicant')->where('government_id','=',"$government_id")->get();
+                    $vinSoli['postulante'] =$json;
+                    $vinSoli['ama'] = $ama->count()>0?'Se encuentra en la BASE de datos AMA como Postulante':'';
+                    $vinSoli['amaconyugue'] = $amaconyugue->count()>0?'Se encuentra En grupo Familiar en Base de Datos AMA':'';
+            
+            }  
+            return $vinSoli;
+       
+        }
+ 
+
+        return view('admin.report.verificacion', ['items'=> json_encode($vinSoli)]);
     }
 
 

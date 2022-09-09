@@ -152122,6 +152122,59 @@ Vue.component('listing-search-ci', {
     }
   }
 });
+Vue.component('listing-search-checks', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        txtci: ''
+      },
+      items: []
+    };
+  },
+  methods: {
+    onSearchCI: function onSearchCI() {
+      var _this5 = this;
+
+      /*         let loader = this.$loading.show({
+                  canCancel: false,
+              }); */
+      axios.get('/admin/reports/verificacion-institucional/' + this.form.txtci).then(function (response) {
+        _this5.items = response.data;
+        console.log(response.data.ama); //loader.hide();
+
+        if (response.data.postulante) {
+          var msg = response.data.postulante.Expe + "</br>" + (response.data.ama ? response.data.ama : '') + '</br>' + (response.data.amaconyugue ? response.data.amaconyugue : '');
+
+          _this5.$modal.show('dialog', {
+            title: 'Atención!',
+            text: msg,
+            buttons: [{
+              title: 'Ok'
+            }]
+          }); //this.form.txtci.focus();
+
+        }
+      })["catch"](function (error) {});
+    },
+    onSubmit: function onSubmit(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-buscar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-buscar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-buscar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
+  }
+});
 
 Vue.filter('formatDate', function (value) {
   if (value) {
@@ -152151,7 +152204,7 @@ Vue.component('report-ejecucion', {
   },
   methods: {
     onRefresh: function onRefresh() {
-      var _this5 = this;
+      var _this6 = this;
 
       var value = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
       var loader = this.$loading.show({
@@ -152160,19 +152213,19 @@ Vue.component('report-ejecucion', {
 
       if (value == '') {
         axios.get('/admin/reports/listado-ejecuciones/').then(function (response) {
-          _this5.lists = response.data.data;
+          _this6.lists = response.data.data;
           loader.hide();
-          _this5.totalAdj = response.data.totalAdj;
-          _this5.totalProyeccion = response.data.totalProyeccion;
+          _this6.totalAdj = response.data.totalAdj;
+          _this6.totalProyeccion = response.data.totalProyeccion;
           console.log(response.data);
-          _this5.datacollection = {
+          _this6.datacollection = {
             labels: response.data.labels,
             datasets: [{
-              label: 'Adjudicaciones por Mes - ' + _this5.yy,
+              label: 'Adjudicaciones por Mes - ' + _this6.yy,
               backgroundColor: ['#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482'],
               data: response.data.dataset
             }, {
-              label: 'Metas por Mes - ' + _this5.yy,
+              label: 'Metas por Mes - ' + _this6.yy,
               backgroundColor: ['#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56'],
               data: response.data.dataObj
             }]
@@ -152180,21 +152233,21 @@ Vue.component('report-ejecucion', {
         })["catch"](function (error) {});
       } else {
         axios.post('/admin/reports/listado-ejecuciones/' + value).then(function (response) {
-          _this5.lists = response.data.data;
-          _this5.yy = value;
-          _this5.totalAdj = response.data.totalAdj;
-          _this5.totalProyeccion = response.data.totalProyeccion; //console.log(response.data.labels)
+          _this6.lists = response.data.data;
+          _this6.yy = value;
+          _this6.totalAdj = response.data.totalAdj;
+          _this6.totalProyeccion = response.data.totalProyeccion; //console.log(response.data.labels)
 
           loader.hide();
           console.log(response.data);
-          _this5.datacollection = {
+          _this6.datacollection = {
             labels: response.data.labels,
             datasets: [{
-              label: 'Adjudicaciones por Mes - ' + _this5.yy,
+              label: 'Adjudicaciones por Mes - ' + _this6.yy,
               backgroundColor: ['#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482', '#41B482'],
               data: response.data.dataset
             }, {
-              label: 'Metas por Mes - ' + _this5.yy,
+              label: 'Metas por Mes - ' + _this6.yy,
               backgroundColor: ['#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56', '#FFCE56'],
               data: response.data.dataObj
             }]
