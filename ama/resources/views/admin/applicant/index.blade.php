@@ -103,6 +103,7 @@
                                         <td v-tooltip="item.financial.name">@{{ item.financial ? item.financial.name : '' | limitCharecters(10) }}</td>
                                         <td v-tooltip="item.construction.name">@{{ item.construction.name ? item.construction.name : '' | limitCharecters(10) }}</td>
                                         @endif
+                                        <td style="text-align: center">@{{ item.atc_fec_asig }}</td>
                                         <td style="text-align: center">@{{ item.statuses.status.name }}</td>
                                         <td style="text-align: center">@{{ item.created_at| formatDate }}</td>
                                         
