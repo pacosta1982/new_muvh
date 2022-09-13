@@ -12,6 +12,10 @@ Vue.component('export-button-social', {
     props: ['url','textButton'],
     template: '<a style="margin: 0mpx 20px 0px 20px" class="btn btn-primary btn-sm pull-right m-b-0" v-bind:href="url" role="button"><i class="fa fa-download"></i>&nbsp;{{ textButton }}</a>'
 });
+Vue.component('export-seccion', {
+    props: ['url','textButton'],
+    template: '<a style="margin: 0mpx 20px 0px 20px" class="btn btn-primary btn-sm pull-right m-b-0" v-bind:href="url" role="button"><i class="fa fa-download"></i>&nbsp;{{ textButton }}</a>'
+});
 
 Vue.component('applicant-listing', {
     mixins: [AppListing],

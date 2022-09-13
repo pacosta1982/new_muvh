@@ -458,8 +458,8 @@ class ReportsController extends Controller
             $ama=Applicant::whereNull('applicants.parent_applicant')->where('government_id','=',"$government_id")->get();
             $amaconyugue=Applicant::whereNotNull('applicants.parent_applicant')->where('government_id','=',"$government_id")->get();
                     $vinSoli['postulante'] =$json;
-                    $vinSoli['ama'] = $ama->count()>0?'Se encuentra en la BASE de datos AMA como Postulante':'';
-                    $vinSoli['amaconyugue'] = $amaconyugue->count()>0?'Se encuentra En grupo Familiar en Base de Datos AMA':'';
+                    $vinSoli['ama'] = $ama->count()>0?'* Se encuentra en la Base de Datos AMA como Postulante':'';
+                    $vinSoli['amaconyugue'] = $amaconyugue->count()>0?'* Se encuentra En grupo Familiar en Base de Datos AMA':'';
             
             }  
             return $vinSoli;
