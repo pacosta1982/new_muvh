@@ -172,21 +172,45 @@ class ReportsController extends Controller
     public function atcByStatus(CoopReport $request, $status=0, $entity=0, $radio=0, $config=0)
     {
           //return $entity;
-        $ConsEntity = ConstructionEntity::all();
-        $statusName = Status::all();
-        $configfamily = FamiliarSetting::all();
-        $estados=Applicant::whereNull('applicants.parent_applicant')->get();  
-        $coops=FinancialEntity::all(); 
-        $municipios=City::all(); 
+        $ConsEntity = ConstructionEntity::orderBy('name', 'asc')->get();
+        $statusName = Status::orderBy('name', 'asc')->get();
         
+        $ConsEntity->push([
+        'id'=>'0',
+        'name'=>'Todos'
+        ]);
+        $statusName->push([
+        'id'=>'0',
+        'name'=>'Todos'
+        ]);
+        //return $statusName;
+        $configfamily = FamiliarSetting::all();
+        //$estados=Applicant::whereNull('applicants.parent_applicant')->get();  
+        $coops=FinancialEntity::orderBy('name', 'asc')->get();; 
+        $municipios=City::all(); 
         $idApplicant=[];
       
-    foreach ($estados as $value) {
+/*     foreach ($estados as $value) {
     
         if($value->statuses->status_id==$status){
             $idApplicant[]= $value->statuses->applicant_id;
         }
-    }
+    } */
+if($radio==1){ //por ATCs
+    $applicants = Applicant::where('parent_applicant', null)
+    ->whereNotNull('government_id')
+    ->wherehas('statuses', function($query)use($status){
+        $query->where('status_id', $status);
+    })
+    ->select('id','names', 'last_names', 'government_id')
+    ->orderBy('government_id')
+    //->get();
+    ->toSql();
+    return $applicants;
+    $contador=$applicants->count();
+    return view('admin.report.atcByStatus', ['contador' => $contador, 'data' => $applicants]);
+}
+
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
 
             $request,
@@ -194,7 +218,7 @@ class ReportsController extends Controller
             ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig', 'familiar_setting_id'],
             ['resolution_number'],
 
-            function ($query) use ($idApplicant, $entity, $radio, $config) {
+            function ($query) use ($idApplicant, $entity, $radio, $config, $status) {
           
                 $query->whereNull('applicants.parent_applicant');
                 $query->with('applicantGetCellphone','city');
@@ -203,8 +227,16 @@ class ReportsController extends Controller
                 
                 //$query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
                 if($radio==1){ //por ATCs
-                        $query->where('construction_entity',$entity);
-                        $query->whereIn('applicants.id', $idApplicant);
+                        if($entity>0){
+                            $query->where('construction_entity',$entity);
+                        }
+                        if($status>0){
+                            //$query->whereIn('applicants.id', $idApplicant);
+                            $query->wherehas('statuses', function($query, $status){
+                                $query->where('status_id', $status);
+                            });
+                        }
+                    
                     }
                     if($radio==2){ //por Coops
                         $query->where('financial_entity',$entity);
