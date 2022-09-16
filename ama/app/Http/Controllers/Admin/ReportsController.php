@@ -185,32 +185,18 @@ class ReportsController extends Controller
         ]);
         //return $statusName;
         $configfamily = FamiliarSetting::all();
-        //$estados=Applicant::whereNull('applicants.parent_applicant')->get();  
+        $estados=Applicant::whereNull('applicants.parent_applicant')->get();  
         $coops=FinancialEntity::orderBy('name', 'asc')->get();; 
         $municipios=City::all(); 
         $idApplicant=[];
       
-/*     foreach ($estados as $value) {
+     foreach ($estados as $value) {
     
-        if($value->statuses->status_id==$status){
-            $idApplicant[]= $value->statuses->applicant_id;
-        }
-    } */
-if($radio==1){ //por ATCs
-    $applicants = Applicant::where('parent_applicant', null)
-    ->whereNotNull('government_id')
-    ->wherehas('statuses', function($query)use($status){
-        $query->where('status_id', $status);
-    })
-    ->select('id','names', 'last_names', 'government_id')
-    ->orderBy('government_id')
-    //->get();
-    ->toSql();
-    return $applicants;
-    $contador=$applicants->count();
-    return view('admin.report.atcByStatus', ['contador' => $contador, 'data' => $applicants]);
-}
-
+            if($value->statuses->status_id==$status){
+                $idApplicant[]= $value->statuses->applicant_id;
+            }
+    } 
+    
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
 
             $request,
@@ -220,9 +206,10 @@ if($radio==1){ //por ATCs
 
             function ($query) use ($idApplicant, $entity, $radio, $config, $status) {
           
+                //if($radio>0()
+                // $query->whereRaw('DATE_PART("day", now() - applicants.atc_fec_asig)');
                 $query->whereNull('applicants.parent_applicant');
                 $query->with('applicantGetCellphone','city');
-                // $query->whereRaw('DATE_PART("day", now() - applicants.atc_fec_asig)');
                 
                 
                 //$query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
@@ -231,10 +218,7 @@ if($radio==1){ //por ATCs
                             $query->where('construction_entity',$entity);
                         }
                         if($status>0){
-                            //$query->whereIn('applicants.id', $idApplicant);
-                            $query->wherehas('statuses', function($query, $status){
-                                $query->where('status_id', $status);
-                            });
+                            $query->whereIn('applicants.id', $idApplicant);
                         }
                     
                     }
@@ -250,11 +234,12 @@ if($radio==1){ //por ATCs
                             $query->where('familiar_setting_id',$config);
                     }
                         
-                        //$query->paginate(20);                        
+                                      
             }
         );
     
-        //return $data;
+    
+        //return $data->count();
         if ($request->ajax()) {
             if ($request->has('bulk')) {
                 return [
@@ -264,7 +249,7 @@ if($radio==1){ //por ATCs
             return ['data' => $data, 'paginator'=>''];
         }
 
-        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios, 'configfamily'=>$configfamily]);
+        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios, 'configfamily'=>$configfamily,'status'=>$status,'entity'=>$entity, 'radio'=>$radio, 'config'=>$config]);
     }
     public function applicantsByResolutionSocial(SocialReport $request)
     {
