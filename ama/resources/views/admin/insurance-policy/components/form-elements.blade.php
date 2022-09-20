@@ -15,7 +15,7 @@
     <div :class="isFormLocalized ? 'col-md-4' : 'col-sm-8'">
         <div class="input-group input-group--custom">
             <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
-            <datetime v-model="form.fecha_desembolso" :config="datePickerConfig" v-validate="'required'" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_desembolso'), 'form-control-success': fields.fecha_desembolso && fields.fecha_desembolso.valid}" id="fecha_desembolso" name="fecha_desembolso" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
+            <datetime v-model="form.fecha_desembolso" :config="datePickerConfig"  class="flatpickr" :class="{'form-control-danger': errors.has('fecha_desembolso'), 'form-control-success': fields.fecha_desembolso && fields.fecha_desembolso.valid}" id="fecha_desembolso" name="fecha_desembolso" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
         </div>
         <div v-if="errors.has('fecha_desembolso')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('fecha_desembolso') }}</div>
     </div>
@@ -25,7 +25,7 @@
     <div :class="isFormLocalized ? 'col-md-4' : 'col-sm-8'">
         <div class="input-group input-group--custom">
             <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
-            <datetime v-model="form.fecha_envio_cac" :config="datePickerConfig" v-validate="'required'" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_envio_cac'), 'form-control-success': fields.fecha_envio_cac && fields.fecha_envio_cac.valid}" id="fecha_envio_cac" name="fecha_envio_cac" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
+            <datetime v-model="form.fecha_envio_cac" :config="datePickerConfig" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_envio_cac'), 'form-control-success': fields.fecha_envio_cac && fields.fecha_envio_cac.valid}" id="fecha_envio_cac" name="fecha_envio_cac" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
         </div>
         <div v-if="errors.has('fecha_envio_cac')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('fecha_envio_cac') }}</div>
     </div>
@@ -65,3 +65,24 @@
 
 
  --}}
+ <div class="form-group row align-items-center" :class="{'has-danger': errors.has('fecha_vigencia'), 'has-success': fields.fecha_vigencia && fields.fecha_vigencia.valid }">
+    <label for="fecha_vigencia" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.insurance-policy.columns.fecha_vigencia') }}</label>
+    <div :class="isFormLocalized ? 'col-md-4' : 'col-sm-8'">
+        <div class="input-group input-group--custom">
+            <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
+            <datetime v-model="form.fecha_vigencia" :config="datePickerConfig" v-validate="'required'" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_vigencia'), 'form-control-success': fields.fecha_vigencia && fields.fecha_vigencia.valid}" id="fecha_vigencia" name="fecha_vigencia" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
+        </div>
+        <div v-if="errors.has('fecha_vigencia')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('fecha_vigencia') }}</div>
+    </div>
+</div>
+
+<div class="form-group row align-items-center" :class="{'has-danger': errors.has('fecha_vencimiento'), 'has-success': fields.fecha_vencimiento && fields.fecha_vencimiento.valid }">
+    <label for="fecha_vencimiento" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.insurance-policy.columns.fecha_vencimiento') }}</label>
+    <div :class="isFormLocalized ? 'col-md-4' : 'col-sm-8'">
+        <div class="input-group input-group--custom">
+            <div class="input-group-addon"><i class="fa fa-calendar"></i></div>
+            <datetime v-model="form.fecha_vencimiento" :config="datePickerConfig" v-validate="'required'" class="flatpickr" :class="{'form-control-danger': errors.has('fecha_vencimiento'), 'form-control-success': fields.fecha_vencimiento && fields.fecha_vencimiento.valid}" id="fecha_vencimiento" name="fecha_vencimiento" placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}"></datetime>
+        </div>
+        <div v-if="errors.has('fecha_vencimiento')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('fecha_vencimiento') }}</div>
+    </div>
+</div>

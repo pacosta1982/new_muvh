@@ -110,12 +110,22 @@ class CertificatesController extends Controller
     {
         $this->authorize('admin.certificate.create');
 
-
+        $estados=Applicant::whereNull('applicants.parent_applicant')
+    
+        ->get();  
+        $idApplicant=[];
+    foreach ($estados as $value) {
+    
+        if($value->statuses->status_id==21){
+            $idApplicant[]= $value->statuses->applicant_id;
+        }
+        if($value->statuses->status_id==22){
+            $idApplicant[]= $value->statuses->applicant_id;
+        }
+    }
         $applicants = Applicant::where('parent_applicant', null)
-                                ->where('government_id', '>' , 0)
-                                ->wherehas('statuses', function($query){
-                                    $query->where('status_id', 21);
-                                })
+                                //->where('government_id', '>' , 0)
+                                ->whereIn('applicants.id', $idApplicant)
                                 ->select('id','names', 'last_names', 'government_id')
                                 ->orderBy('government_id')
                                 ->get();
