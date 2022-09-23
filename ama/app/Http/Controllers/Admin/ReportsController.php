@@ -172,18 +172,15 @@ class ReportsController extends Controller
     public function atcByStatus(CoopReport $request, $status=0, $entity=0, $radio=0, $config=0)
     {
           //return $entity;
-        $ConsEntity = ConstructionEntity::orderBy('name', 'asc')->get();
-        $statusName = Status::orderBy('name', 'asc')->get();
-        
-        $ConsEntity->push([
-        'id'=>'0',
-        'name'=>'Todos'
-        ]);
-        $statusName->push([
-        'id'=>'0',
-        'name'=>'Todos'
-        ]);
-        //return $statusName;
+        $ConsEntity = ConstructionEntity::orderBy('name', 'asc')
+        //->select('id','name')
+        ->pluck('name', 'id',);
+        //->toArray(); //lala
+        $statusName = Status::orderBy('name', 'asc')->pluck('name', 'id',);;
+        //$ConsEntity->'0' = '0';
+        $ConsEntity->put('0', 'Todos');
+        $statusName->put('0', 'Todos');
+
         $configfamily = FamiliarSetting::all();
         $estados=Applicant::whereNull('applicants.parent_applicant')->get();  
         $coops=FinancialEntity::orderBy('name', 'asc')->get();; 
@@ -238,7 +235,7 @@ class ReportsController extends Controller
             }
         );
     
-    
+       $searchUrl= 'admin/reports/atc-by-status/'.$status.'/'.$entity.'/'.$radio.'/'.$config;
         //return $data->count();
         if ($request->ajax()) {
             if ($request->has('bulk')) {
@@ -249,7 +246,7 @@ class ReportsController extends Controller
             return ['data' => $data, 'paginator'=>''];
         }
 
-        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios, 'configfamily'=>$configfamily,'status'=>$status,'entity'=>$entity, 'radio'=>$radio, 'config'=>$config]);
+        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios, 'configfamily'=>$configfamily,'status'=>$status,'entity'=>$entity, 'radio'=>$radio, 'config'=>$config, 'searchUrl'=>$searchUrl]);
     }
     public function applicantsByResolutionSocial(SocialReport $request)
     {

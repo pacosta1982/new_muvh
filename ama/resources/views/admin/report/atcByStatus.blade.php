@@ -4,10 +4,13 @@
 
 @section('body')
 <div class="container-fluid">
-
+   {{--   .$status.'/'.$entity.'/'.@{{form.radio}}.'/'.$config) }}'"  
+   '/'+@{{form.estatus}}+'/'+form.entity+'/'+form.radio+'/'+form.config"
+   --}}
+   
     <atc-status
         :data="{{ $data->toJson() }}"
-        :url="'{{ url('admin/reports/atc-by-status/'.$status.'/'.$entity.'/'.$radio.'/'.$config) }}'"
+        :url="'{{$searchUrl}}'"
     
         inline-template>
       
@@ -16,7 +19,7 @@
                 <div class="card">
                     <div class="card-header">
 
-                        <i class="fa fa-align-justify"></i>{{ trans('admin.reports.actions.applicants-by-resolution-social') }}
+                        <i class="fa fa-align-justify"></i>{{ trans('admin.reports.actions.applicants-by-resolution-social') }} -- @{{form.radio}}
                      {{--    <template v-if="collection.length>0">
                             <export-button-social  url="{{ url('admin/reports/applicants-by-resolution-social/export/'.$dateto.'/'.$datefrom.'/'.$status.'/') }}" text-button="{{ trans('admin.applicant.actions.export') }}"></export-button-social>
                         </template> --}}
@@ -60,7 +63,43 @@
                                     
                                    <transition name="fade">
                                     <template v-if="form.atc">
-                                    <form class="form-horizontal form-edit" @submit.prevent="onSearchforParams">
+
+                                        {{ Form::open(['url' => '/admin/reports/atc-by-status', 'method' => 'GET'])}}
+                                        <div class="col col-lg-7 col-xl-3 form-group">
+                                        <div class="form-group"> 
+                                            {{Form::select('entity', $ConsEntity->toArray())}}
+                                                <multiselect 
+                                                v-model="form.entity" 
+                                                name="entity"
+                                                :options="{{ $ConsEntity->toJson() }}" 
+                                                placeholder="Seleccionar ATCs" 
+                                                label="name" 
+                                                track-by="id" 
+                                                :multiple="false"
+                                                :taggable="true"
+                                                >
+                                            </multiselect>
+                                    </div>
+                                    <div class="form-group"> 
+                                        {{Form::select('status', $statusName->toArray(), array('class'=>'form-control form-control-lg'))}}
+                                                <multiselect 
+                                                v-model="form.status"
+                                                name="status" 
+                                                :options="{{ $statusName->toJson() }}" 
+                                                placeholder="Seleccionar Estados" 
+                                                label="name" 
+                                                track-by="id" 
+                                                :taggable="true"
+                                                :multiple="false">
+                                            </multiselect>
+                                    </div>
+                                    </div>
+                                    <input type="hidden" name="radio" value="1">
+                                    <input type="hidden" name="config" value="0">
+                                        {{ Form::submit('Send', array('class'=>'btn btn-primary')) }}
+                                    {{ Form::close() }}
+
+                                    {{-- <form class="form-horizontal form-edit" @submit.prevent="onSearchforParams">
                                         <div class="row justify-content-md-between">
                                             <div class="col col-lg-7 col-xl-3 form-group">
                                                 
@@ -92,7 +131,7 @@
                                         </div>
                                         <div class="form-group">
                                            
-                                            {{--  <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-resolution') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" /> --}}
+                                            
                                             <span class="input-group-append">
                                                 <button id="btn-reportsocial" type="submit" class="btn btn-primary" >
                                                     <i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
@@ -108,7 +147,7 @@
                                             </select>
                                         </div>
                                     </div>
-                                </form>
+                                </form> --}}
                             </template>
                                    </transition>
                                    
