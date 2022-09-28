@@ -58,7 +58,7 @@ class Applicant extends Model
     'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'registration_date', 'atc_fec_asig','padron', 'resolution_date', 'file_date', 'familiar_setting_id'];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
-    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work', 'iniciobras'];
+    protected $with = ['relationship', 'financial', 'construction', 'city', 'educationlevel', 'applicantrelationship', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work', 'finobras', 'enejecucion'];
     //protected $withCount = ['beneficiaries'];
     public function getFullNameAttribute()
     {
@@ -227,6 +227,12 @@ class Applicant extends Model
         return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 43)->latest('id');
         //return $this->hasOne('App\Models\ApplicantContactMethod')->where('contact_method_id', 3);
     }
+    public function enejecucion()
+    {
+        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 25)->latest('id');
+        //return $this->hasOne('App\Models\ApplicantContactMethod')->where('contact_method_id', 3);
+    }
+
     public function work()
     {
      return $this->hasMany('App\Models\Work');
@@ -243,7 +249,7 @@ class Applicant extends Model
     {
         return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity', 'id');
     }
-    public function iniciobras()
+    public function finobras()
     {
         ///return $this->hasOne('App\Models\WorksTypeCheck', 'work_id')->where('type_check_id', 1);
         return $this->hasOne('App\Models\WorksTypeCheck')->where('type_check_id', 2);
