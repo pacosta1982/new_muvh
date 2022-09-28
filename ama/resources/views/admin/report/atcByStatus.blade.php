@@ -4,10 +4,13 @@
 
 @section('body')
 <div class="container-fluid">
-
+   {{--   .$status.'/'.$entity.'/'.@{{form.radio}}.'/'.$config) }}'"  
+   '/'+@{{form.estatus}}+'/'+form.entity+'/'+form.radio+'/'+form.config"
+   --}}
+   
     <atc-status
         :data="{{ $data->toJson() }}"
-        :url="'{{ url('admin/reports/atc-by-status') }}'"
+        :url="'{{$searchUrl}}'"
     
         inline-template>
       
@@ -16,7 +19,7 @@
                 <div class="card">
                     <div class="card-header">
 
-                        <i class="fa fa-align-justify"></i>{{ trans('admin.reports.actions.applicants-by-resolution-social') }}
+                        <i class="fa fa-align-justify"></i>{{ trans('admin.reports.actions.applicants-by-resolution-social') }} -- @{{form.radio}}
                      {{--    <template v-if="collection.length>0">
                             <export-button-social  url="{{ url('admin/reports/applicants-by-resolution-social/export/'.$dateto.'/'.$datefrom.'/'.$status.'/') }}" text-button="{{ trans('admin.applicant.actions.export') }}"></export-button-social>
                         </template> --}}
@@ -60,7 +63,43 @@
                                     
                                    <transition name="fade">
                                     <template v-if="form.atc">
-                                    <form class="form-horizontal form-edit" @submit.prevent="onSearchforParams">
+
+                                        {{ Form::open(['url' => '/admin/reports/atc-by-status', 'method' => 'GET'])}}
+                                        <div class="col col-lg-7 col-xl-3 form-group">
+                                        <div class="form-group"> 
+                                            {{Form::select('entity', $ConsEntity->toArray())}}
+                                                <multiselect 
+                                                v-model="form.entity" 
+                                                name="entity"
+                                                :options="{{ $ConsEntity->toJson() }}" 
+                                                placeholder="Seleccionar ATCs" 
+                                                label="name" 
+                                                track-by="id" 
+                                                :multiple="false"
+                                                :taggable="true"
+                                                >
+                                            </multiselect>
+                                    </div>
+                                    <div class="form-group"> 
+                                        {{Form::select('status', $statusName->toArray(), array('class'=>'form-control form-control-lg'))}}
+                                                <multiselect 
+                                                v-model="form.status"
+                                                name="status" 
+                                                :options="{{ $statusName->toJson() }}" 
+                                                placeholder="Seleccionar Estados" 
+                                                label="name" 
+                                                track-by="id" 
+                                                :taggable="true"
+                                                :multiple="false">
+                                            </multiselect>
+                                    </div>
+                                    </div>
+                                    <input type="hidden" name="radio" value="1">
+                                    <input type="hidden" name="config" value="0">
+                                        {{ Form::submit('Send', array('class'=>'btn btn-primary')) }}
+                                    {{ Form::close() }}
+
+                                    {{-- <form class="form-horizontal form-edit" @submit.prevent="onSearchforParams">
                                         <div class="row justify-content-md-between">
                                             <div class="col col-lg-7 col-xl-3 form-group">
                                                 
@@ -92,7 +131,7 @@
                                         </div>
                                         <div class="form-group">
                                            
-                                            {{--  <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-resolution') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" /> --}}
+                                            
                                             <span class="input-group-append">
                                                 <button id="btn-reportsocial" type="submit" class="btn btn-primary" >
                                                     <i class="fa fa-search"></i>&nbsp; {{ trans('brackets/admin-ui::admin.btn.search') }}</button>
@@ -108,7 +147,7 @@
                                             </select>
                                         </div>
                                     </div>
-                                </form>
+                                </form> --}}
                             </template>
                                    </transition>
                                    
@@ -296,7 +335,8 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="item in socialLists.data"  >
+                                {{-- <tr v-for="item in socialLists.data"  > --}}
+                                    <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''" >
 
                                     <td class="bulk-checkbox">
                                         <input class="form-check-input" :id="'enabled' + item.id" type="checkbox" v-model="bulkItems[item.id]" v-validate="''" :data-vv-name="'enabled' + item.id"  :name="'enabled' + item.id + '_fake_element'" @click="onBulkItemClicked(item.id)" :disabled="bulkCheckingAllLoader">
@@ -342,14 +382,21 @@
                         </table>
 
                         <div class="alert alert-danger" role="alert" v-else-if="socialLists.total<1" style=" text-align: center">No se han encontrado registros</div>
-
+                        <div class="row" v-if="pagination.state.total > 0">
+                            <div class="col-sm">
+                                <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
+                            </div>
+                            <div class="col-sm-auto">
+                                <pagination></pagination>
+                            </div>
+                        </div>
                         {{-- @{{form}} --}}
                         {{--  @{{socialLists}}  --}}
-                        <div v-if="socialLists.total" class="row">
+            {{--             <div v-if="socialLists.total" class="row">
                             <div class="col-sm">
                                 <span class="pagination-caption">Registros desde @{{socialLists.from}}  a @{{socialLists.to}}  de un total de @{{socialLists.total}}  registros.</span>
                             </div>
-                        </div>
+                        </div> --}}
                    {{--      <div class="row" v-if="pagination.state.total > 0">
                             <div class="col-sm">
                                 <span class="pagination-caption">{{ trans('brackets/admin-ui::admin.pagination.overview') }}</span>
@@ -360,16 +407,16 @@
                         </div> --}}
                         <hr>
                         
-                        <o-pagination
+                  {{--       <o-pagination
                         v-if="socialLists.total > 0"
                         @change="ListsPage(socialLists.path)"
                         :total="socialLists.total"
                         :current.sync="socialLists.actualPage"
                        
                         :per-page="socialLists.per_page">
-                            </o-pagination>
+                            </o-pagination >
 
-
+--}}
 
 
 

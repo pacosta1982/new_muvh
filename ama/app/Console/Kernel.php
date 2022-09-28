@@ -14,7 +14,8 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         //
-        Commands\TestEmail::class
+        Commands\TestEmail::class,
+        Commands\opsinejecucion::class
     ];
 
     /**
@@ -25,7 +26,10 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command('test:email');
+        $schedule->command('test:email')
+            ->monthlyOn(2, '8:00');
+            
+        $schedule->command('op:ej');
                     //->weekly();
         //          ->hourly();
         /*

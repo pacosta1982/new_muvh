@@ -172,21 +172,28 @@ class ReportsController extends Controller
     public function atcByStatus(CoopReport $request, $status=0, $entity=0, $radio=0, $config=0)
     {
           //return $entity;
-        $ConsEntity = ConstructionEntity::all();
-        $statusName = Status::all();
+        $ConsEntity = ConstructionEntity::orderBy('name', 'asc')
+        //->select('id','name')
+        ->pluck('name', 'id',);
+        //->toArray(); //lala
+        $statusName = Status::orderBy('name', 'asc')->pluck('name', 'id',);;
+        //$ConsEntity->'0' = '0';
+        $ConsEntity->put('0', 'Todos');
+        $statusName->put('0', 'Todos');
+
         $configfamily = FamiliarSetting::all();
         $estados=Applicant::whereNull('applicants.parent_applicant')->get();  
-        $coops=FinancialEntity::all(); 
+        $coops=FinancialEntity::orderBy('name', 'asc')->get();; 
         $municipios=City::all(); 
-        
         $idApplicant=[];
       
-    foreach ($estados as $value) {
+     foreach ($estados as $value) {
     
-        if($value->statuses->status_id==$status){
-            $idApplicant[]= $value->statuses->applicant_id;
-        }
-    }
+            if($value->statuses->status_id==$status){
+                $idApplicant[]= $value->statuses->applicant_id;
+            }
+    } 
+    
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
 
             $request,
@@ -194,17 +201,23 @@ class ReportsController extends Controller
             ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig', 'familiar_setting_id'],
             ['resolution_number'],
 
-            function ($query) use ($idApplicant, $entity, $radio, $config) {
+            function ($query) use ($idApplicant, $entity, $radio, $config, $status) {
           
+                //if($radio>0()
+                // $query->whereRaw('DATE_PART("day", now() - applicants.atc_fec_asig)');
                 $query->whereNull('applicants.parent_applicant');
                 $query->with('applicantGetCellphone','city');
-                // $query->whereRaw('DATE_PART("day", now() - applicants.atc_fec_asig)');
                 
                 
                 //$query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
                 if($radio==1){ //por ATCs
-                        $query->where('construction_entity',$entity);
-                        $query->whereIn('applicants.id', $idApplicant);
+                        if($entity>0){
+                            $query->where('construction_entity',$entity);
+                        }
+                        if($status>0){
+                            $query->whereIn('applicants.id', $idApplicant);
+                        }
+                    
                     }
                     if($radio==2){ //por Coops
                         $query->where('financial_entity',$entity);
@@ -218,11 +231,12 @@ class ReportsController extends Controller
                             $query->where('familiar_setting_id',$config);
                     }
                         
-                        //$query->paginate(20);                        
+                                      
             }
         );
     
-        //return $data;
+       $searchUrl= 'admin/reports/atc-by-status/'.$status.'/'.$entity.'/'.$radio.'/'.$config;
+        //return $data->count();
         if ($request->ajax()) {
             if ($request->has('bulk')) {
                 return [
@@ -232,7 +246,7 @@ class ReportsController extends Controller
             return ['data' => $data, 'paginator'=>''];
         }
 
-        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios, 'configfamily'=>$configfamily]);
+        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios, 'configfamily'=>$configfamily,'status'=>$status,'entity'=>$entity, 'radio'=>$radio, 'config'=>$config, 'searchUrl'=>$searchUrl]);
     }
     public function applicantsByResolutionSocial(SocialReport $request)
     {

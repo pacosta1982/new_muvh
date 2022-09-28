@@ -2,26 +2,28 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Exception;
+use Validator;
+use App\Models\Applicant;
+use Illuminate\View\View;
+use Illuminate\Http\Response;
+use App\Models\ApplicantStatus;
+use App\Models\InsuranceEntity;
+use App\Models\InsurancePolicy;
+use Illuminate\Routing\Redirector;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\InsurancePolicy\BulkDestroyInsurancePolicy;
-use App\Http\Requests\Admin\InsurancePolicy\DestroyInsurancePolicy;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Contracts\View\Factory;
+use Brackets\AdminListing\Facades\AdminListing;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Auth\Access\AuthorizationException;
 use App\Http\Requests\Admin\InsurancePolicy\IndexInsurancePolicy;
 use App\Http\Requests\Admin\InsurancePolicy\StoreInsurancePolicy;
 use App\Http\Requests\Admin\InsurancePolicy\UpdateInsurancePolicy;
-use App\Models\Applicant;
-use App\Models\InsuranceEntity;
-use App\Models\InsurancePolicy;
-use Brackets\AdminListing\Facades\AdminListing;
-use Exception;
-use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Response;
-use Illuminate\Routing\Redirector;
-use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
-use Validator;
+use App\Http\Requests\Admin\InsurancePolicy\DestroyInsurancePolicy;
+use App\Http\Requests\Admin\InsurancePolicy\BulkDestroyInsurancePolicy;
 
 class InsurancePoliciesController extends Controller
 {
@@ -164,6 +166,17 @@ class InsurancePoliciesController extends Controller
        // $sanitized['concepto'] = $request->getConceptoId();
         $insurancePolicy = InsurancePolicy::create($sanitized);
 
+       
+        if ($insurancePolicy) {
+            ApplicantStatus::create([
+                'applicant_id' => $insurancePolicy->applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => $insurancePolicy->applicant->statuses->status_id,
+                'description' => 'Se ha creado nueva Poliza Nro: '. $request->nro_poliza
+    
+            ]);
+        }
+
         if ($request->ajax()) {
             return ['redirect' => url('admin/insurance-policies/'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
@@ -220,10 +233,19 @@ class InsurancePoliciesController extends Controller
             $sanitized['culminado']='false';
 
         }
-
+        //return $insurancePolicy;
         // Update changed values InsurancePolicy
         $insurancePolicy->update($sanitized);
-      
+
+        if ($insurancePolicy) {
+            ApplicantStatus::create([
+                'applicant_id' => $insurancePolicy->applicant->id,
+                'user_id' => Auth::user()->id,
+                'status_id' => $insurancePolicy->applicant->statuses->status_id,
+                'description' => 'Se ha modificado fechas de vigencia y vencimiento de Poliza Nro: '. $request->nro_poliza
+    
+            ]);
+        }
      
        //return  $insurancePolicy ;
         
