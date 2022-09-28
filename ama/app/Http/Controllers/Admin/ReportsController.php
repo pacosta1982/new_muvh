@@ -25,7 +25,14 @@ use App\Http\Requests\Admin\Report\CoopReport;
 use App\Http\Requests\Admin\Report\IndexReport;
 use Brackets\AdminListing\Facades\AdminListing;
 use App\Http\Requests\Admin\Report\SocialReport;
+<<<<<<< HEAD
 
+=======
+use App\Models\City;
+use App\Exports\InvoicesExport;
+use App\Models\FamiliarSetting;
+use App\Http\Requests\Admin\Applicant\IndexApplicant;
+>>>>>>> origin/piter_changes
 class ReportsController extends Controller
 {
 
@@ -93,7 +100,7 @@ class ReportsController extends Controller
             function ($query) use ($names) {
 
                 $query->whereNull('applicants.parent_applicant')
-               
+
                     ->where("names", "like", "$names%")
                     ->orwhere("last_names", "like", "$names%")
                     ;//->with('status');
@@ -104,7 +111,7 @@ class ReportsController extends Controller
 
         if ($request->ajax()) {
             return ['data' => $data, 'names' => $names];
-            
+
         }
 
 
@@ -134,7 +141,7 @@ class ReportsController extends Controller
         $statusChart->dataset('Solicitantes por Cooperativa', 'pie', $statusData->values())
             ->backgroundColor($colours2);
 
-        
+
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             $request,
 
@@ -169,6 +176,102 @@ class ReportsController extends Controller
 
         return view('admin.report.coop-report', ['data' => $data, 'codCoop' => $codCoop, 'statusChart' => $statusChart, 'labels' => $labels, 'coops' => json_decode($coops)]);
     }
+
+
+    public function report(){
+
+        $coops=FinancialEntity::all();
+        $atc = ConstructionEntity::all();
+        $status = Status::all();
+        $configfamily = FamiliarSetting::all();
+        $municipios=City::all();
+        /*$estados=Applicant::whereNull('applicants.parent_applicant')->get();
+        $coops=FinancialEntity::all();
+        $municipios=City::all();*/
+
+        return view('admin.report.report', compact('coops','atc','status','configfamily','municipios'));
+
+    }
+
+    public function filtros(Request $request)
+    {
+
+        /*$atcic= ConstructionEntity::find($request->input('atc'));
+        $coopic= FinancialEntity::find($request->input('coop'));
+        $muniic=$request->input('muni');
+        $configic=$request->input('config');
+        $estadoic=$request->input('estado');*/
+
+
+
+
+        /*$filtros = [
+            'atc' => $atcic,
+            'coop' => $coopic,
+            /*'muni' => $atcic['name'],
+            'config' => $atcic['name'],
+            'estado' => $atcic['name']
+        ];*/
+
+        /*$coops=FinancialEntity::all();
+        $atc = ConstructionEntity::all();
+        $status = Status::all();
+        $configfamily = FamiliarSetting::all();
+        $municipios=City::all();*/
+
+ //return $request;
+        $atc = "";
+        $coop= "";
+        $muni= "";
+        $config= "";
+        $estado= "";
+
+        $app = Applicant::query();
+
+        $app = $app->whereNull('parent_applicant');
+
+        if ($request->input('atc')) {
+            $app = $app->where('construction_entity', $request->input('atc'));
+            $atcic = ConstructionEntity::find($request->input('atc'));
+            $atc = $atcic ? $atcic['name'] : 'N/A';
+        }
+
+        if ($request->input('coop')) {
+            $app = $app->where('financial_entity', $request->input('coop'));
+            $coopic = FinancialEntity::find($request->input('coop'));
+            $coop = $coopic ? $coopic['name'] : 'N/A';
+        }
+
+        if ($request->input('muni')) {
+            $app = $app->where('city_id', $request->input('muni'));
+            $muniic = City::find($request->input('muni'));
+            $muni = $muniic ? $muniic['name'] : 'N/A';
+        }
+
+        if ($request->input('config')) {
+            $app = $app->where('familiar_setting_id', $request->input('config'));
+            $configic = FamiliarSetting::find($request->input('config'));
+            $config = $configic ? $configic['name'] : 'N/A';
+        }
+
+        if ($request->input('estado')) {
+            //$app->with('statuses')->where('statuses.status_id', $request->input('estado'));
+            $app = $app->whereHas('statuses', function($q) use ($request){
+                $q->where('status_id', '=', $request->input('estado'))->latest('id');
+            });
+            $estadoic = Status::find($request->input('estado'));
+            $estado = $estadoic ? $estadoic['name'] : 'N/A';
+        }
+
+        $scrapper = $app->get();
+        //return $scrapper;
+        return Excel::download(new InvoicesExport($scrapper, $atc, $coop, $muni, $config, $estado), 'reporte_ama.xlsx');
+
+        //return view('admin.report.report',compact('coops','atc','status','configfamily','municipios','atcic','coopic','muniic','configic','estadoic'));
+    }
+
+    //public function
+
     public function atcByStatus(CoopReport $request, $status=0, $entity=0, $radio=0, $config=0)
     {
           //return $entity;
@@ -182,6 +285,7 @@ class ReportsController extends Controller
         $statusName->put('0', 'Todos');
 
         $configfamily = FamiliarSetting::all();
+<<<<<<< HEAD
         $estados=Applicant::whereNull('applicants.parent_applicant')->get();  
         $coops=FinancialEntity::orderBy('name', 'asc')->get();; 
         $municipios=City::all(); 
@@ -194,6 +298,20 @@ class ReportsController extends Controller
             }
     } 
     
+=======
+        $estados=Applicant::whereNull('applicants.parent_applicant')->get();
+        $coops=FinancialEntity::all();
+        $municipios=City::all();
+
+        $idApplicant=[];
+
+    foreach ($estados as $value) {
+
+        if($value->statuses->status_id==$status){
+            $idApplicant[]= $value->statuses->applicant_id;
+        }
+    }
+>>>>>>> origin/piter_changes
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
 
             $request,
@@ -201,6 +319,7 @@ class ReportsController extends Controller
             ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig', 'familiar_setting_id'],
             ['resolution_number'],
 
+<<<<<<< HEAD
             function ($query) use ($idApplicant, $entity, $radio, $config, $status) {
           
                 //if($radio>0()
@@ -209,6 +328,15 @@ class ReportsController extends Controller
                 $query->with('applicantGetCellphone','city');
                 
                 
+=======
+            function ($query) use ($idApplicant, $entity, $radio, $config) {
+
+                $query->whereNull('applicants.parent_applicant');
+                $query->with('applicantGetCellphone','city');
+                // $query->whereRaw('DATE_PART("day", now() - applicants.atc_fec_asig)');
+
+
+>>>>>>> origin/piter_changes
                 //$query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
                 if($radio==1){ //por ATCs
                         if($entity>0){
@@ -230,6 +358,7 @@ class ReportsController extends Controller
                     if($radio==4){ //por Config. Familiar
                             $query->where('familiar_setting_id',$config);
                     }
+<<<<<<< HEAD
                         
                                       
             }
@@ -237,6 +366,14 @@ class ReportsController extends Controller
     
        $searchUrl= 'admin/reports/atc-by-status/'.$status.'/'.$entity.'/'.$radio.'/'.$config;
         //return $data->count();
+=======
+
+                        //$query->paginate(20);
+            }
+        );
+
+        //return $data;
+>>>>>>> origin/piter_changes
         if ($request->ajax()) {
             if ($request->has('bulk')) {
                 return [
@@ -254,7 +391,7 @@ class ReportsController extends Controller
         $data = $request->all();
         //return $data;
         //return $data['params']['dateto'];
-      
+
 
         //$resolution = $data['search'] ?? 0;
         $dateto = $data['dateto'] ?? date('Y-m') . '-01';
@@ -263,13 +400,13 @@ class ReportsController extends Controller
         $statuName = Status::all();
 
 
-   
+
         $estados=Applicant::whereNull('applicants.parent_applicant')
- 
-     ->get();  
+
+     ->get();
      $idApplicant=[];
  foreach ($estados as $value) {
- 
+
      if($value->statuses->status_id==$status){
          $idApplicant[]= $value->statuses->applicant_id;
      }
@@ -286,18 +423,18 @@ class ReportsController extends Controller
             ['resolution_number'],
 
             function ($query) use ($dateto, $datefrom, $status, $idApplicant) {
-          
+
                     $query->whereNull('applicants.parent_applicant');
                         if($status!=0){
                             $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', $status)->latest()->pluck('applicant_id')->toArray());
-                            
+
                         }
                         $query->with('applicantGetCellphone','city');
                         $query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
-                        
+
                         $query->get();
-                    
-                        
+
+
             }
 
         );
@@ -488,12 +625,12 @@ class ReportsController extends Controller
 
     public function listejec(Request $request, $year='')
     {
- 
+
    // $data = Applicant::whereMonth('file_date', 9)->count()->get();
    $YY=($year=='')?2019:$year;
-  
 
- 
+
+
    $var[2019]['09'] = "12";
    $var[2019]['10'] = "12";
    $var[2019]['11'] = "12";
@@ -555,19 +692,19 @@ class ReportsController extends Controller
         DB::raw('count(*) as total'),
         DB::raw("to_char(resolution_date::date,'MM' ) as months"),
         //DB::raw("to_char(file_date::date,'Month' ) as linetime"),
-        DB::raw("CASE 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'January' then 'ENERO' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'February' then 'FEBRERO' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'March' then 'MARZO' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'April' then 'ABRIL' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'May' then 'MAYO' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'June' then 'JUNIO' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'July' then 'JULIO' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'August' then 'AGOSTO' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'September' then 'SETIEMBRE' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'October' then 'OCTUBRE' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'November' then 'NOVIEMBRE' 
-        when trim(to_char(resolution_date::date,'Month' ) ) = 'December' then 'DICIEMBRE' 
+        DB::raw("CASE
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'January' then 'ENERO'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'February' then 'FEBRERO'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'March' then 'MARZO'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'April' then 'ABRIL'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'May' then 'MAYO'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'June' then 'JUNIO'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'July' then 'JULIO'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'August' then 'AGOSTO'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'September' then 'SETIEMBRE'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'October' then 'OCTUBRE'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'November' then 'NOVIEMBRE'
+        when trim(to_char(resolution_date::date,'Month' ) ) = 'December' then 'DICIEMBRE'
         END AS  linetime")
     )
 
@@ -580,17 +717,17 @@ class ReportsController extends Controller
        //return $var['2022'];
        
         foreach($data->toArray() as $item){
-          
+
             $itemsMonths=$item['months'];
              $arrayData[]=[
                 'total'=>$item['total'],
                 'obj'=>$var[$YY]["$itemsMonths"],
                 'linetime'=>$item['linetime']
 
-            ]; 
+            ];
             $i++;
 
-     
+
         }
 
 //dd($arrayData);
@@ -625,7 +762,7 @@ $collection = collect($var[$YY]);
 
         return view('admin.report.list-ejecucion', ['data' => $arrayData, 'yy'=>$YY,  'dataObj'=>$collection->values(), 'totalAdj'=>$totalAdj]);
     }
-    
+
     public function asignacionesAtc(Request $request){
             //dd(phpinfo());
            //ATC count
@@ -642,8 +779,8 @@ $collection = collect($var[$YY]);
             ->backgroundColor($colours);
         //return $atcCount;
 
-    
-        if ($request->ajax()) { 
+
+        if ($request->ajax()) {
             /*  if ($request->has('bulk')) {
                  return [
                      'bulkItems' => $data->pluck('id')
@@ -651,7 +788,7 @@ $collection = collect($var[$YY]);
              } */
              /* return [   'coops' => json_decode($coops)]; */
          }
- 
+
          return view('admin.report.asignaciones_atc', [  'atcCountChart' => $atcCountChart,]);
 
 
