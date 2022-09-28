@@ -350,6 +350,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/listado-ejecuciones',                                                      'ReportsController@listejec')->name('listejec');
             Route::get('/asignaciones_atc',                                                         'ReportsController@asignacionesAtc')->name('asignacionesatc');
             Route::get('/atc-by-status',                                                            'ReportsController@atcByStatus')->name('atcByStatus');
+            Route::get('/report',                                                                   'ReportsController@report');
+            Route::post('/filtros',                                                                 'ReportsController@filtros');
             Route::get('/atc-by-status/{status}/{entity}/{radio}/{config}',                         'ReportsController@atcByStatus')->name('atcByStatus');
         });
     });
