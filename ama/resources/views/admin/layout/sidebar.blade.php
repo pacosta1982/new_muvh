@@ -194,8 +194,8 @@
                 </a>
                 <ul class="nav-dropdown-items">
 
-                  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/atc-by-status') }}">Filtrados por Selección</a></li>
-                  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/report') }}">EXPORT EXCEl</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/report') }}">Filtrados por Selección</a></li>
+{{--                   <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/report') }}">EXPORT EXCEl</a></li> --}}
                   <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/search-names') }}">Filtros por Nombres</a></li>
 
 

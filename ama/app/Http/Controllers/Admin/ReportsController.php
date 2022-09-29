@@ -12,6 +12,7 @@ use App\Charts\AmaChart;
 use App\Models\Applicant;
 use Illuminate\Http\Request;
 use App\Charts\AmaChartStatus;
+use App\Exports\InvoicesExport;
 use App\Models\ApplicantStatus;
 use App\Models\FamiliarSetting;
 use App\Models\FinancialEntity;
@@ -25,14 +26,7 @@ use App\Http\Requests\Admin\Report\CoopReport;
 use App\Http\Requests\Admin\Report\IndexReport;
 use Brackets\AdminListing\Facades\AdminListing;
 use App\Http\Requests\Admin\Report\SocialReport;
-<<<<<<< HEAD
 
-=======
-use App\Models\City;
-use App\Exports\InvoicesExport;
-use App\Models\FamiliarSetting;
-use App\Http\Requests\Admin\Applicant\IndexApplicant;
->>>>>>> origin/piter_changes
 class ReportsController extends Controller
 {
 
@@ -180,11 +174,11 @@ class ReportsController extends Controller
 
     public function report(){
 
-        $coops=FinancialEntity::all();
-        $atc = ConstructionEntity::all();
-        $status = Status::all();
-        $configfamily = FamiliarSetting::all();
-        $municipios=City::all();
+        $coops=FinancialEntity::orderBy('name', 'asc')->get();
+        $atc = ConstructionEntity::orderBy('name', 'asc')->get();
+        $status = Status::orderBy('name', 'asc')->get();
+        $configfamily = FamiliarSetting::orderBy('name', 'asc')->get();
+        $municipios=City::orderBy('name', 'asc')->get();
         /*$estados=Applicant::whereNull('applicants.parent_applicant')->get();
         $coops=FinancialEntity::all();
         $municipios=City::all();*/
@@ -275,43 +269,21 @@ class ReportsController extends Controller
     public function atcByStatus(CoopReport $request, $status=0, $entity=0, $radio=0, $config=0)
     {
           //return $entity;
-        $ConsEntity = ConstructionEntity::orderBy('name', 'asc')
-        //->select('id','name')
-        ->pluck('name', 'id',);
-        //->toArray(); //lala
-        $statusName = Status::orderBy('name', 'asc')->pluck('name', 'id',);;
-        //$ConsEntity->'0' = '0';
-        $ConsEntity->put('0', 'Todos');
-        $statusName->put('0', 'Todos');
-
+        $ConsEntity = ConstructionEntity::all();
+        $statusName = Status::all();
         $configfamily = FamiliarSetting::all();
-<<<<<<< HEAD
         $estados=Applicant::whereNull('applicants.parent_applicant')->get();  
-        $coops=FinancialEntity::orderBy('name', 'asc')->get();; 
+        $coops=FinancialEntity::all(); 
         $municipios=City::all(); 
+        
         $idApplicant=[];
       
-     foreach ($estados as $value) {
-    
-            if($value->statuses->status_id==$status){
-                $idApplicant[]= $value->statuses->applicant_id;
-            }
-    } 
-    
-=======
-        $estados=Applicant::whereNull('applicants.parent_applicant')->get();
-        $coops=FinancialEntity::all();
-        $municipios=City::all();
-
-        $idApplicant=[];
-
     foreach ($estados as $value) {
-
+    
         if($value->statuses->status_id==$status){
             $idApplicant[]= $value->statuses->applicant_id;
         }
     }
->>>>>>> origin/piter_changes
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
 
             $request,
@@ -319,33 +291,17 @@ class ReportsController extends Controller
             ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig', 'familiar_setting_id'],
             ['resolution_number'],
 
-<<<<<<< HEAD
-            function ($query) use ($idApplicant, $entity, $radio, $config, $status) {
-          
-                //if($radio>0()
-                // $query->whereRaw('DATE_PART("day", now() - applicants.atc_fec_asig)');
-                $query->whereNull('applicants.parent_applicant');
-                $query->with('applicantGetCellphone','city');
-                
-                
-=======
             function ($query) use ($idApplicant, $entity, $radio, $config) {
-
+          
                 $query->whereNull('applicants.parent_applicant');
                 $query->with('applicantGetCellphone','city');
                 // $query->whereRaw('DATE_PART("day", now() - applicants.atc_fec_asig)');
-
-
->>>>>>> origin/piter_changes
+                
+                
                 //$query->whereBetween('applicants.created_at', [$dateto . ' 00:00:00', $datefrom . ' 23:59:59']);
                 if($radio==1){ //por ATCs
-                        if($entity>0){
-                            $query->where('construction_entity',$entity);
-                        }
-                        if($status>0){
-                            $query->whereIn('applicants.id', $idApplicant);
-                        }
-                    
+                        $query->where('construction_entity',$entity);
+                        $query->whereIn('applicants.id', $idApplicant);
                     }
                     if($radio==2){ //por Coops
                         $query->where('financial_entity',$entity);
@@ -358,22 +314,12 @@ class ReportsController extends Controller
                     if($radio==4){ //por Config. Familiar
                             $query->where('familiar_setting_id',$config);
                     }
-<<<<<<< HEAD
                         
-                                      
+                        //$query->paginate(20);                        
             }
         );
     
-       $searchUrl= 'admin/reports/atc-by-status/'.$status.'/'.$entity.'/'.$radio.'/'.$config;
-        //return $data->count();
-=======
-
-                        //$query->paginate(20);
-            }
-        );
-
         //return $data;
->>>>>>> origin/piter_changes
         if ($request->ajax()) {
             if ($request->has('bulk')) {
                 return [
@@ -383,8 +329,9 @@ class ReportsController extends Controller
             return ['data' => $data, 'paginator'=>''];
         }
 
-        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios, 'configfamily'=>$configfamily,'status'=>$status,'entity'=>$entity, 'radio'=>$radio, 'config'=>$config, 'searchUrl'=>$searchUrl]);
+        return view('admin.report.atcByStatus', ['data' => $data, 'statusName' => $statusName, 'ConsEntity'=>$ConsEntity, 'coops'=>$coops, 'municipios'=>$municipios, 'configfamily'=>$configfamily]);
     }
+
     public function applicantsByResolutionSocial(SocialReport $request)
     {
 

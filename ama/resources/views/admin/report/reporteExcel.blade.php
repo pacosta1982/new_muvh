@@ -2,7 +2,7 @@
 <h4>ATC: {{ $atc }}</h4>
 <h4>COOPERATIVA: {{ $coop }}</h4>
 <h4>MUNICIPIO: {{ $muni }}</h4>
-<h4>CONF FAMILIAR: {{ $config }}</h4>
+<h4>CONF. FAMILIAR: {{ $config }}</h4>
 <h4>ESTADO: {{ $estado }}</h4>
 <table>
     <thead>
@@ -29,6 +29,13 @@
             $aux = 1
         @endphp
     @foreach($invoices as $index => $invoice)
+    @php
+         $date = $invoice->atc_fec_asig;
+        $datework = Carbon\Carbon::createFromDate($date);
+         $now = Carbon\Carbon::now();
+        $testdate = $datework->diffInDays($now);
+
+    @endphp
         <tr>
             <td style="width: 30pt; border: 1px solid black ;">{{ $index + 1 }}</td>
             <td style="width: 200pt; border: 1px solid black ;">{{ $invoice->names.' '.$invoice->last_names }}</td>
@@ -40,9 +47,9 @@
             <th style="width: 150pt; border: 1px solid black ;">{{ $invoice->financial->name }}</th>
             <th style="width: 150pt; border: 1px solid black ;">{{ $invoice->atc ? $invoice->atc->name : 'N/A' }}</th>
             <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->statuses->status->name }}</th>
-            <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->created_at }}</th>
-            <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->atc_fec_asig }}</th>
-            <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->atc_fec_asig }}</th>
+            <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->registration_date?date('d/m/Y', strtotime($invoice->registration_date)):date('d/m/Y', strtotime($invoice->created_at)) }}</th>
+            <th style="width: 100pt; border: 1px solid black ;">{{ date('d/m/Y', strtotime($invoice->atc_fec_asig)) }}</th>
+            <th style="width: 100pt; border: 1px solid black ;">{{ $testdate }}</th>
 
             {{--<td style="width: 25pt; align-content: center; border: 1px solid black ;">{{ $aux }}</td>
             <td style="width: 40pt; border: 1px solid black ;">{{ $invoice->call->Position->acronym }}</td>

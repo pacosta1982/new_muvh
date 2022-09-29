@@ -235,6 +235,7 @@ return [
         'PDF' => Barryvdh\DomPDF\Farcade::class,
         'Form' => Collective\Html\FormFacade::class,
         'Html' => Collective\Html\HtmlFacade::class,
+        'Carbon' => Illuminate\Support\Carbon::class,
 
     ],
 

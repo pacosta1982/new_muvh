@@ -6,6 +6,7 @@ use App\Models\City;
 //use App\Models\Call;
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\FromView;
+use Carbon\Carbon;
 
 class InvoicesExport implements FromView
 {
@@ -29,7 +30,7 @@ class InvoicesExport implements FromView
         $call = Call::find($this->call);*/
         //$invoices = City::all();
 
-        return view('pdf', [
+        return view('admin.report.reporteExcel', [
             'invoices' => $this->invoices,
             'atc' => $this->atc,
             'coop' => $this->coop,
