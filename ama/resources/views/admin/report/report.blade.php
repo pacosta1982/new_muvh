@@ -13,6 +13,8 @@
                     <i class="fa fa-plus"></i> Listado de Área Social
                 </div>
                 <div class="card-body">
+                    <p style="color:red"> * Este reporte descarga un archivo Excel con los parametros indicados</p>
+                    
                     <div class="row">
                         <div class="form-group col-sm-4">
                             <label for="address" >ATC'S</label>
