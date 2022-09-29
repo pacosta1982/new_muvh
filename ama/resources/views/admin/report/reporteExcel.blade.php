@@ -48,7 +48,7 @@
             <th style="width: 150pt; border: 1px solid black ;">{{ $invoice->atc ? $invoice->atc->name : 'N/A' }}</th>
             <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->statuses->status->name }}</th>
             <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->registration_date?date('d/m/Y', strtotime($invoice->registration_date)):date('d/m/Y', strtotime($invoice->created_at)) }}</th>
-            <th style="width: 100pt; border: 1px solid black ;">{{ date('d/m/Y', strtotime($invoice->atc_fec_asig)) }}</th>
+            <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->atc_fec_asig?date('d/m/Y', strtotime($invoice->atc_fec_asig)):'' }}</th>
             <th style="width: 100pt; border: 1px solid black ;">{{ $testdate }}</th>
 
             {{--<td style="width: 25pt; align-content: center; border: 1px solid black ;">{{ $aux }}</td>
