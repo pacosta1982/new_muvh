@@ -58,7 +58,7 @@ class opsinejecucion extends Command
          foreach ($estadoEnEjecucion as $value) {
             $fecha1 = date_create();
             $fecha2 = date_create(Carbon::parse($value->enejecucion->created_at)->format('Y-m-d') );
-            $dias = date_diff($fecha1, $fecha2)->format('%R%a');
+            $dias = date_diff($fecha2, $fecha1)->format('%R%a');
             //Storage::append("archivo.txt", $value); 
             
             if ($dias <= 30 && is_null($value->finobras)) {
@@ -88,7 +88,7 @@ class opsinejecucion extends Command
          foreach ($adjudicados as $value) {
             $fecha1 = date_create();
             $fecha2 = date_create(Carbon::parse($value->enviocac->created_at)->format('Y-m-d') );
-            $dias = date_diff($fecha1, $fecha2)->format('%R%a');
+            $dias = date_diff($fecha2, $fecha1)->format('%R%a');
             //Storage::append("archivo.txt", $dias); 
       
 
