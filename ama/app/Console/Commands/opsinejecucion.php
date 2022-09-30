@@ -61,7 +61,7 @@ class opsinejecucion extends Command
             $dias = date_diff($fecha2, $fecha1)->format('%R%a');
             //Storage::append("archivo.txt", $value); 
             
-            if ($dias <= 30 && is_null($value->finobras)) {
+            if ($dias >= 30 && is_null($value->finobras)) {
                             $applicantsSCulminar[] = [
                                 'id' => $value->id,
                                 'ci' => $value->government_id,
@@ -92,7 +92,7 @@ class opsinejecucion extends Command
             //Storage::append("archivo.txt", $dias); 
       
 
-                if ($dias <= 15 ) {
+                if ($dias >= 15 ) {
                     $applicantsSEjecucion[] = [
                         'id' => $value->id,
                         'ci' => $value->government_id,
