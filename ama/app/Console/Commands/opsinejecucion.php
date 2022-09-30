@@ -59,9 +59,9 @@ class opsinejecucion extends Command
             $fecha1 = date_create();
             $fecha2 = date_create(Carbon::parse($value->enejecucion->created_at)->format('Y-m-d') );
             $dias = date_diff($fecha1, $fecha2)->format('%R%a');
-            Storage::append("archivo.txt", $value); 
+            //Storage::append("archivo.txt", $value); 
             
-            if ($dias <= 30 && is_null($value->finobras->created_ate)) {
+            if ($dias <= 30 && is_null($value->finobras->created_at)) {
                             $applicantsSCulminar[] = [
                                 'id' => $value->id,
                                 'ci' => $value->government_id,
