@@ -16,10 +16,10 @@
 <body>
 
 Buenas,
-<p><u>Reportes semanal de Seguimiento de obras</u></p>
+<p><u>Alerta de seguimiento de obras</u></p>
 <div>
 
-  <h3>Obras sin Ejecutar 15 dias despues de Fecha de Obra</h3>
+  <h3>OBRAS SIN EJECUTAR CON 15 DIAS SI FECHA DE OBRA</h3>
 <style type="text/css">
 .tg  {border-collapse:collapse;border-color:#93a1a1;border-spacing:0;width:100%;}
 .tg td{background-color:#fdf6e3;border-color:#93a1a1;border-style:solid;border-width:0px;color:#002b36;
@@ -48,14 +48,14 @@ Buenas,
     <td class="tg-0lax">{{$item['ci']}}</td>
     <td class="tg-0lax">{{$item['titular']}}</td>
     <td class="tg-0lax">{{ $item['estado'] }}</td>
-    <td class="tg-0lax">{{$item['fecha_estado']}}</td>
+    <td class="tg-0lax">{{ date('d/m/Y',strtotime($item['fecha_estado']))  }}</td>
     <td class="tg-0lax">{{$item['dias']}}</td>
   </tr>
 @endforeach
 </tbody>
 </table>
 <br>
-<h3>30 Dias Ejecutadas si ser Culminadas</h3>
+<h3>30 DIAS EJECUTADAS SI SER CULMINADAS</h3>
 <table class="tg">
 <thead>
 
@@ -76,7 +76,7 @@ Buenas,
     <td class="tg-0lax">{{$item['ci']}}</td>
     <td class="tg-0lax">{{$item['titular']}}</td>
     <td class="tg-0lax">{{ $item['estado'] }}</td>
-    <td class="tg-0lax">{{$item['fecha_estado']}}</td>
+    <td class="tg-0lax">{{ date('d/m/Y',strtotime($item['fecha_estado']))}}</td>
     <td class="tg-0lax">{{$item['dias']}}</td>
   </tr>
 @endforeach
