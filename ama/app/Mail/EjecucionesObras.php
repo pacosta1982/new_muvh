@@ -10,15 +10,17 @@ use Illuminate\Queue\SerializesModels;
 class EjecucionesObras extends Mailable
 {
     use Queueable, SerializesModels;
-
+    public $data;
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct($data)
     {
-        //
+        $this->data->applicantsSCulminar = $data->applicantsSCulminar;
+        $this->data->applicantsSEjecucion = $data->applicantsSEjecucion;
+
     }
 
     /**
