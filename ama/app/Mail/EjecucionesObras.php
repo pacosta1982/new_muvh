@@ -18,7 +18,7 @@ class EjecucionesObras extends Mailable
      */
     public function __construct($data)
     {
-        $this->data = $data->applicantsSCulminar;
+        $this->data = $data;
 
     }
 
