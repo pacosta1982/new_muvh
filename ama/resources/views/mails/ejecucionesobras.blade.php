@@ -42,7 +42,7 @@ Buenas,
   </tr>
 </thead>
 <tbody>
-@foreach ($applicantsSEjecucion as $item)
+@foreach ($data->applicantsSEjecucion as $item)
   <tr>
     <td class="tg-0lax">{{$item['id']}}</td>
     <td class="tg-0lax">{{$item['ci']}}</td>
@@ -70,7 +70,7 @@ Buenas,
   </tr>
 </thead>
 <tbody>
-@foreach ($applicantsSCulminar as $item)
+@foreach ($data->applicantsSCulminar as $item)
   <tr>
     <td class="tg-0lax">{{$item['id']}}</td>
     <td class="tg-0lax">{{$item['ci']}}</td>
