@@ -114,5 +114,7 @@ class opsinejecucion extends Command
         //$objDemo->obs = 'TEST';
         $objDemo->receiver = 'SANDRA';
         Mail::to('fcardozo@muvh.gov.py')->send(new EjecucionesObras($objDemo));
+        Mail::to('jcorbeta@muvh.gov.py')->send(new EjecucionesObras($objDemo));
+        Mail::to('saruiz@muvh.gov.py')->send(new EjecucionesObras($objDemo));
     }
 }
