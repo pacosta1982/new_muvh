@@ -52,7 +52,7 @@ class TestEmail extends Command
         foreach ($result as $key => $value) {
             $fecha1 = date_create();
             $fecha2 = date_create($value['fecha_vencimiento']);
-            $dias = date_diff($fecha2, $fecha1)->format('%R%a');
+            $dias = date_diff($fecha1, $fecha2)->format('%R%a');
             //Storage::append("archivo.txt", $dias);
 
             if ($dias <= 60 ) {
