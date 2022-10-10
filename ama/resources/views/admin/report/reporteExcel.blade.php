@@ -18,6 +18,7 @@
         <th style="background-color: #001C54; color: white;">INGRESO FAMILIAR</th>
         <th style="background-color: #001C54; color: white;">COOPERATIVA</th>
         <th style="background-color: #001C54; color: white;">ATC</th>
+        <th style="background-color: #001C54; color: white;">ETAPA</th>
         <th style="background-color: #001C54; color: white;">ESTADO</th>
         <th style="background-color: #001C54; color: white;">FECHA INSCRIPCION</th>
         <th style="background-color: #001C54; color: white;">ATC FECHA ASIG</th>
@@ -46,6 +47,21 @@
             <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->monthly_income }}</th>
             <th style="width: 150pt; border: 1px solid black ;">{{ $invoice->financial->name }}</th>
             <th style="width: 150pt; border: 1px solid black ;">{{ $invoice->atc ? $invoice->atc->name : 'N/A' }}</th>
+            <th style="width: 100pt; border: 1px solid black ;">
+                @if($invoice->statuses->status->prefix=='INS')
+                {{'INSCRIPCION'}}
+                @endif
+                @if($invoice->statuses->status->prefix=='POS')
+                {{'POSTULACION'}}
+                @endif
+                @if($invoice->statuses->status->prefix=='ADJ')
+                {{'ADJUDICACION'}}
+                @endif
+                @if($invoice->statuses->status->prefix=='INH')
+                {{'INHABILITADO'}}
+                @endif
+                
+            </th>
             <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->statuses->status->name }}</th>
             <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->registration_date?date('d/m/Y', strtotime($invoice->registration_date)):date('d/m/Y', strtotime($invoice->created_at)) }}</th>
             <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->atc_fec_asig?date('d/m/Y', strtotime($invoice->atc_fec_asig)):'' }}</th>
