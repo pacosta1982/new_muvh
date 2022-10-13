@@ -23,6 +23,8 @@
         <th style="background-color: #001C54; color: white;">FECHA INSCRIPCION</th>
         <th style="background-color: #001C54; color: white;">ATC FECHA ASIG</th>
         <th style="background-color: #001C54; color: white;">DIF DIAS ASIG</th>
+        <th style="background-color: #001C54; color: white;">80% ENVIADO CAC</th>
+        <th style="background-color: #001C54; color: white;">20% ENVIADO CAC</th>
     </tr>
     </thead>
     <tbody>
@@ -66,7 +68,8 @@
             <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->registration_date?date('d/m/Y', strtotime($invoice->registration_date)):date('d/m/Y', strtotime($invoice->created_at)) }}</th>
             <th style="width: 100pt; border: 1px solid black ;">{{ $invoice->atc_fec_asig?date('d/m/Y', strtotime($invoice->atc_fec_asig)):'' }}</th>
             <th style="width: 100pt; border: 1px solid black ;">{{ $testdate?$testdate:'' }}</th>
-
+            <th style="width: 100pt; border: 1px solid black ;">{{$invoice->enviocac? Carbon\Carbon::parse($invoice->enviocac->created_at)->format('d/m/Y'):''}}</th>
+            <th style="width: 100pt; border: 1px solid black ;">{{$invoice->envio20cac? Carbon\Carbon::parse($invoice->envio20cac->created_at)->format('d/m/Y'):''}}</th>
             {{--<td style="width: 25pt; align-content: center; border: 1px solid black ;">{{ $aux }}</td>
             <td style="width: 40pt; border: 1px solid black ;">{{ $invoice->call->Position->acronym }}</td>
             <td style="width: 200pt; border: 1px solid black ;">{{ $invoice->resume->names.' '.$invoice->resume->last_names }}</td>

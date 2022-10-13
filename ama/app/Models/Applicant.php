@@ -218,12 +218,12 @@ class Applicant extends Model
         ]);
     }
     public function enviocac()
-    {
+    { //reporte de applicants.estados
         return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 41)->latest('id');
         //return $this->hasOne('App\Models\ApplicantContactMethod')->where('contact_method_id', 3);
     }
     public function envio20cac()
-    {
+    { //reporte de applicants.estados
         return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 43)->latest('id');
         //return $this->hasOne('App\Models\ApplicantContactMethod')->where('contact_method_id', 3);
     }
