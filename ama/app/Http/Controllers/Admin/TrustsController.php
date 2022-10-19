@@ -217,6 +217,33 @@ class TrustsController extends Controller
      * @throws Exception
      * @return Response|bool
      */
+    public function findApplicant($government_id)
+    {
+        $data=Applicant::whereNull('applicants.parent_applicant')
+        ->where('government_id', $government_id)
+        ->get();
+        //return $data->count();
+        $trust=ApplicantsTrust::where('applicant_id', $data[0]->id)->get();
+        //return $trust->count();
+
+        if($data->count()>0 ){  //si hay datos retorna
+            
+        return [ 
+            'data'=>$data[0],
+            'trust'=>$trust->count(),
+            'cod'=>$trust->count()>0?2:1,
+        ];
+    }else{
+        return response()->json([
+            'cod' => 0,
+            'data' => "",
+            'trust'=>$trust->count(),
+            
+        ]);
+
+    }
+    }
+
     public function addApplicant(Trust $trust, Request $request)
     {
         $data = $request->all();

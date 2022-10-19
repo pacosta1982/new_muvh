@@ -120,8 +120,11 @@
                     <input type="hidden" v-model="applicant_id" id="applicant_id" name="applicant_id" >
                 <div class="modal-footer">
                     <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button  id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
+                    <div v-if="listTusts===0">
+                        <button  id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
                 </div>
+               
         </form>
         </trust-form-modal>
         <notifications position="top center" group="auth"/>

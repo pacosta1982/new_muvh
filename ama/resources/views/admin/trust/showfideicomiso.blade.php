@@ -24,6 +24,12 @@
           font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
         .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}
         .tg .tg-za14{border-color:inherit;text-align:center;vertical-align:bottom}
+        table.no-spacing { border-spacing:0; 
+          /* Removes the cell spacing via css */ 
+          border-collapse: collapse; 
+          /* Optional - if you don't want to have double border where cells touch */ 
+         }
+
         header {
                 position: fixed;
                 top: -30px;
@@ -43,8 +49,9 @@
                 height: 50px; 
                 font-size: 20px !important;
             } */
-            .noBorder {
+            table.no-spacing td {
                 border:none !important;
+                padding: 0;
             }
         </style>
         <br>
@@ -99,7 +106,7 @@
           <tr>
             <td class="tg-0pky" colspan="3">
              Subsidio otorgado por el MUVH a favor de:
-              <table style="border: none" cellspacing="0" cellpadding="0">
+              <table class="no-spacing" style="border-collapse: collapse; border-spacing:0; padding: 0;margin:0" cellspacing="0" cellpadding="0">
        
                 <tbody>
                   @php
@@ -110,16 +117,16 @@
                       $contador=$contador+1;
                   @endphp
                   <tr>           
-              <td class="noBorder">{{$item->applicant->names}} &nbsp; {{$item->applicant->last_names}}</td>
-              <td class="noBorder">CI N° {{$item->applicant->government_id}}</td>
-              <td class="noBorder"> 
+              <td >{{$item->applicant->names}} &nbsp; {{$item->applicant->last_names}}</td>
+              <td >CI N° {{$item->applicant->government_id}}</td>
+              <td > 
               
             
                @if($contador==$applicant->count())
-               <u> Gs. 34.000.000 </u>
+               &nbsp;<u> Gs. 34.000.000 </u>
              
                @else
-               Gs. 34.000.000
+               &nbsp; Gs. 34.000.000
                @endif
                 
               </td>

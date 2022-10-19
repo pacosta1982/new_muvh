@@ -92,7 +92,8 @@ Vue.component('trust-form-modal', {
             //noCalendar: true,
             altFormat: 'd-m-Y'
             },
-                listApplicant:[]
+                listApplicant:[],
+                listTusts:[]
         }
 
         
@@ -108,12 +109,19 @@ methods:{
               
         }else{
 
-            axios.get('/admin/transfer-orders/'+this.form.government_id+'/find-applicant').then(
+            axios.get('/admin/trusts/'+this.form.government_id+'/find-applicant').then(
                 (response) => {
                     if(response.data.cod==0){
                         this.$notify({ group: 'auth', 
                         type:'warn',
                         text: 'El numero de cedula ingresado no se ha podido encontrar!!' })
+                    }else if(response.data.cod==2){
+                        this.$notify({ group: 'auth', 
+                        type:'warn',
+                        text: 'El numero de cedula ya se encuentra cargado' })
+                        this.listApplicant=response.data.data
+                        this.listTusts=response.data.trust
+                    
                     }else{
                         console.log('findApplicant '+response.data.data.last_names)
                         var lastname;
@@ -124,8 +132,9 @@ methods:{
                         }
                         this.nombre=response.data.data.names+" "+lastname
                         this.cedula=response.data.data.government_id
-                        console.log(response.data.data)
+                        console.log(response.data)
                         this.listApplicant=response.data.data
+                        this.listTusts=response.data.trust
                         this.applicant_id=response.data.data.id
                         this.trust_id=this.trust.id
                         //this.form.last_names=response.data.data.last_names

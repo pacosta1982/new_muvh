@@ -152914,7 +152914,8 @@ Vue.component('trust-form-modal', {
         //noCalendar: true,
         altFormat: 'd-m-Y'
       },
-      listApplicant: []
+      listApplicant: [],
+      listTusts: []
     };
   },
   methods: {
@@ -152929,13 +152930,22 @@ Vue.component('trust-form-modal', {
           text: 'Debe agregar un numero de Cedula que ya se encuentre en la base de datos de AMA'
         });
       } else {
-        axios.get('/admin/transfer-orders/' + this.form.government_id + '/find-applicant').then(function (response) {
+        axios.get('/admin/trusts/' + this.form.government_id + '/find-applicant').then(function (response) {
           if (response.data.cod == 0) {
             _this2.$notify({
               group: 'auth',
               type: 'warn',
               text: 'El numero de cedula ingresado no se ha podido encontrar!!'
             });
+          } else if (response.data.cod == 2) {
+            _this2.$notify({
+              group: 'auth',
+              type: 'warn',
+              text: 'El numero de cedula ya se encuentra cargado'
+            });
+
+            _this2.listApplicant = response.data.data;
+            _this2.listTusts = response.data.trust;
           } else {
             console.log('findApplicant ' + response.data.data.last_names);
             var lastname;
@@ -152948,8 +152958,9 @@ Vue.component('trust-form-modal', {
 
             _this2.nombre = response.data.data.names + " " + lastname;
             _this2.cedula = response.data.data.government_id;
-            console.log(response.data.data);
+            console.log(response.data);
             _this2.listApplicant = response.data.data;
+            _this2.listTusts = response.data.trust;
             _this2.applicant_id = response.data.data.id;
             _this2.trust_id = _this2.trust.id; //this.form.last_names=response.data.data.last_names
           }
