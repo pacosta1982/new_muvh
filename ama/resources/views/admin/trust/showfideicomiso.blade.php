@@ -73,7 +73,7 @@
             <td class="tg-0pky">Nro. de Solicitud</td>
             <td class="tg-0pky">{{$trust->nro_tr}}</td>
             <td class="tg-0pky">Fecha de Emisión</td>
-            <td class="tg-0pky">{{date('d/m/Y', strtotime($trust->fecha_tr))}}</td>
+            <td class="tg-0pky"> &nbsp;</td>
            
           </tr>
           <tr>
@@ -118,11 +118,7 @@
                   @endphp
                   <tr>           
               <td >{{$item->applicant->names}} &nbsp; {{$item->applicant->last_names}}</td>
-<<<<<<< HEAD
               <td >&nbsp;CI N° {{$item->applicant->government_id}}</td>
-=======
-              <td >CI N° {{$item->applicant->government_id}}</td>
->>>>>>> parent of b082054 (Cambios sobre Transf. Aportes Nombre solicitante)
               <td > 
               
             
