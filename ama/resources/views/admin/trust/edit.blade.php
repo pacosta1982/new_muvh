@@ -62,9 +62,9 @@
           <td>{{$list->applicant->names }} {{$list->applicant->last_names}}</td>
           <td>34.000.000</td>
           <td>
-            <form class="col" action="/admin/applicants-trusts/{{$list->id}}/delete" method="delete">
+          {{--   <form class="col" action="/admin/applicants-trusts/{{$list->id}}/delete" method="delete">
                 <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
-            </form>
+            </form> --}}
     
           </td>
         </tr>
