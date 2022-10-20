@@ -118,7 +118,11 @@
                   @endphp
                   <tr>           
               <td >{{$item->applicant->names}} &nbsp; {{$item->applicant->last_names}}</td>
+<<<<<<< HEAD
               <td >&nbsp;CI N° {{$item->applicant->government_id}}</td>
+=======
+              <td >CI N° {{$item->applicant->government_id}}</td>
+>>>>>>> parent of b082054 (Cambios sobre Transf. Aportes Nombre solicitante)
               <td > 
               
             
