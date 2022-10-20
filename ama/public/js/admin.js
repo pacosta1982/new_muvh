@@ -152967,6 +152967,12 @@ Vue.component('trust-form-modal', {
         });
       }
     },
+    deleteItem: function deleteItem(url) {
+      console.log(url);
+      /*    axios.get('/admin/trusts/'+this.form.government_id+'/find-applicant').then(
+             (response) => {
+                 if(response.data.cod==0){ */
+    },
     onSuccess: function onSuccess(data) {
       if (data.notify) {
         this.$notify({

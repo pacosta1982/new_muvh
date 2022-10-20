@@ -48,16 +48,25 @@
         <thead>
                 <tr>
           <th>ID</th>
+          <th>ID Solicitante</th>
           <th>Nombre</th>
           <th>Monto</th>
+          <th>Acción</th>
         </tr>
         </thead>
         <tbody>
             @foreach ($ApplicantsTrust as $list)
         <tr>
+          <td>{{$list->id }}</td>
           <td>{{$list->applicant_id }}</td>
           <td>{{$list->applicant->names }} {{$list->applicant->last_names}}</td>
           <td>34.000.000</td>
+          <td>
+            <form class="col" action="/admin/applicants-trusts/{{$list->id}}/delete" method="delete">
+                <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
+            </form>
+    
+          </td>
         </tr>
         @endforeach 
         </tbody>

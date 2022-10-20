@@ -143,6 +143,12 @@ methods:{
                 });
     }
     },
+    deleteItem(url){
+        console.log(url)
+     /*    axios.get('/admin/trusts/'+this.form.government_id+'/find-applicant').then(
+            (response) => {
+                if(response.data.cod==0){ */
+    },
     onSuccess(data) {
         if(data.notify) {
             this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});

@@ -548,7 +548,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/create',                                       'TrustsController@create')->name('create');
             Route::post('/',                                            'TrustsController@store')->name('store');
             Route::post('/add-applicant/{trust}',                       'TrustsController@addApplicant')->name('addApplicant');
-            Route::get('/{government_id}/find-applicant',                            'TrustsController@findApplicant')->name('findApplicant');
+            Route::get('/{government_id}/find-applicant',               'TrustsController@findApplicant')->name('findApplicant');
             Route::get('/{trust}/edit',                                 'TrustsController@edit')->name('edit');
             Route::get('/{trust}/showfideicomiso',                      'TrustsController@showfideicomiso')->name('showfideicomiso');
             Route::get('/find-listado/{trust}',                         'TrustsController@findlistado')->name('findlistado');

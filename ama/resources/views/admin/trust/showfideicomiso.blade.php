@@ -118,7 +118,7 @@
                   @endphp
                   <tr>           
               <td >{{$item->applicant->names}} &nbsp; {{$item->applicant->last_names}}</td>
-              <td >  &nbsp;CI N° {{$item->applicant->government_id}}</td>
+              <td >&nbsp;CI N° {{$item->applicant->government_id}}</td>
               <td > 
               
             

@@ -78,6 +78,7 @@
                                     <td>@{{ item.id }}</td>
                                         <td>@{{ item.applicant_id }}</td>
                                         <td>@{{ item.trust_id }}</td>
+                                        <td>@{{ item.resource_url }}</td>
                                         
                                         <td>
                                             <div class="row no-gutters">
