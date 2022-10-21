@@ -34,5 +34,11 @@
         <div v-if="errors.has('construction_entity_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('construction_entity_id') }}</div>
     </div>
 </div>
-
+<div class="form-group row align-items-center" :class="{'has-danger': errors.has('nro_nota_bid'), 'has-success': fields.nro_nota_bid && fields.nro_nota_bid.valid }">
+    <label for="nro_nota_bid" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.resource-transfer.columns.nro_nota_bid') }}</label>
+        <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
+        <input readonly type="text" v-model="form.nro_nota_bid" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('nro_nota_bid'), 'form-control-success': fields.nro_nota_bid && fields.nro_nota_bid.valid}" id="nro_nota_bid" name="nro_nota_bid" placeholder="{{ trans('admin.resource-transfer.columns.nro_nota_bid') }}">
+        <div v-if="errors.has('nro_nota_bid')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('nro_nota_bid') }}</div>
+    </div>
+</div>
 

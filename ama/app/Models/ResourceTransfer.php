@@ -11,7 +11,8 @@ class ResourceTransfer extends Model
         'fecha_rt',
         'type_order_id',
         'construction_entity_id',
-        'culminado'
+        'culminado',
+        'nro_nota_bid'
     
     ];
     

@@ -30,6 +30,7 @@ class UpdateResourceTransfer extends FormRequest
             'fecha_rt' => ['sometimes', 'date'],
             'type_order_id' => ['sometimes', 'string'],
             'construction_entity_id' => ['sometimes', 'string'],
+            'nro_nota_bid' => ['sometimes', 'string'],
             
         ];
     }
