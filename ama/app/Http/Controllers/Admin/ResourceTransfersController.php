@@ -43,10 +43,10 @@ class ResourceTransfersController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'nro_solictud_rt', 'fecha_rt', 'type_order_id', 'construction_entity_id','culminado'],
+            ['id', 'nro_solictud_rt', 'fecha_rt', 'type_order_id', 'construction_entity_id','culminado', 'nro_nota_bid'],
 
             // set columns to searchIn
-            ['id', 'nro_solictud_rt']
+            ['id', 'nro_solictud_rt', 'nro_nota_bid']
         );
 
         if ($request->ajax()) {

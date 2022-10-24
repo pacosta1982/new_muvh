@@ -51,7 +51,7 @@
 
         <p style="text-align: right">Asuncion ............ de ...................... del ............. </p>
         {{-- <p style="text-align: right">Asuncion {{ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('d')}} de {{$meses[date('n')-1]}} del {{date('Y')}}</p> --}}
-        <p>NOTA AMA BID </p>
+        <p>NOTA AMA BID {{$resourceTransfer->nro_nota_bid}}</p>
         <br>
         <br>
         <P><b>Señores</b></P>

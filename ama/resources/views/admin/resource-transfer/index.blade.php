@@ -54,6 +54,7 @@
                                         <th is='sortable' :column="'fecha_rt'">{{ trans('admin.resource-transfer.columns.fecha_rt') }}</th>
                                         <th is='sortable' :column="'type_order_id'">{{ trans('admin.resource-transfer.columns.type_order_id') }}</th>
                                         <th is='sortable' :column="'construction_entity_id'">{{ trans('admin.resource-transfer.columns.construction_entity_id') }}</th>
+                                        <th is='sortable' :column="'nro_nota_bid'">{{ trans('admin.resource-transfer.columns.nro_nota_bid') }}</th>
 
                                         <th></th>
                                     </tr>
@@ -79,9 +80,10 @@
 
                                     <td>@{{ item.id }}</td>
                                         <td>@{{ item.nro_solictud_rt }}</td>
-                                        <td>@{{ item.fecha_rt | date }}</td>
+                                        <td>@{{ item.fecha_rt | formatDate }}</td>
                                         <td>@{{ item.typeorder.title }}</td>
                                         <td>@{{ item.construction.name}}</td>
+                                        <td>@{{ item.nro_nota_bid }}</td>
                                         
                                         <td>
                                             <div class="row no-gutters">
