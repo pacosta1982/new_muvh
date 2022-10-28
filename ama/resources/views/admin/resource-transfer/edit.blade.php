@@ -43,6 +43,7 @@
               <th>ID</th>
               <th>Nombre</th>
               <th>Monto</th>
+              <th>Acciones</th>
             </tr>
             </thead>
             <tbody>
@@ -55,6 +56,16 @@
               @else
               <td>7.000.000</td>
               @endif
+              <td>  
+                @if($resourceTransfer->culminado==false)
+                
+                <form class="col" action="/admin/applicant-resource-transfers/{{$list->id}}" method="post">
+                    <input type="hidden" name="_method" value="delete" />
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
+                </form>
+                @endif
+            </td>
             </tr>
             @endforeach 
             </tbody>
