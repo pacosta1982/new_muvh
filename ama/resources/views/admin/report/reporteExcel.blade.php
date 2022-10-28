@@ -12,6 +12,8 @@
         <th style="background-color: #001C54; color: white;">#</th>
         <th style="background-color: #001C54; color: white;">NOMBRE</th>
         <th style="background-color: #001C54; color: white;">DOCUMENTO</th>
+        <th style="background-color: #001C54; color: white;">DIRECCION</th>
+        <th style="background-color: #001C54; color: white;">TELEFONO</th>
         <th style="background-color: #001C54; color: white;">CIUDAD</th>
         <th style="background-color: #001C54; color: white;">BENEF</th>
         <th style="background-color: #001C54; color: white;">CONFIG FAMILIAR</th>
@@ -43,6 +45,8 @@
             <td style="width: 30pt; border: 1px solid black ;">{{ $index + 1 }}</td>
             <td style="width: 200pt; border: 1px solid black ;">{{ $invoice->names.' '.$invoice->last_names }}</td>
             <th style="width: 70pt; border: 1px solid black ;">{{ $invoice->government_id }}</th>
+            <th style="width: 70pt; border: 1px solid black ;">{{ $invoice->address }}</th>
+            <th style="width: 70pt; border: 1px solid black ;">{{ $invoice->applicantGetCellphone ? $invoice->applicantGetCellphone->description:'' }}</th> 
             <th style="width: 150pt; border: 1px solid black ;">{{ $invoice->city->name }}</th>
             <td style="width: 50pt; border: 1px solid black ;">{{ $invoice->beneficiaries->count() }}</td>
             <th style="width: 150pt; border: 1px solid black ;">{{ $invoice->familiarSetting ? $invoice->familiarSetting->name :'' }}</th>
