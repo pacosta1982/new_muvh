@@ -63,7 +63,7 @@ $naRed='<span id="nda">N/A</span>';
         text-justify: inter-word;">
         El Ministerio de Urbanismo, Vivienda y Hábitat (MUVH), a través de la UEP- BID certifica que, la ATC  <strong>ATC {!! $applicant->atc ? $applicant->atc->name : $naRed !!}</strong>  con
         <strong>RUC {!! isset($applicant->atc->const_ruc) ? $applicant->atc->const_ruc : $naRed !!}</strong> , representado por
-        <strong>{!! $applicant->atc ? $applicant->atc->repre : $naRed !!}</strong> con <strong>C.I. N° {!! isset($applicant->atc->nro_ci) ? number_format($applicant->atc->nro_ci,0,'.','.' ) : $naRed !!}</strong>, 
+        <strong>{!! $applicant->atc ? $applicant->atc->repre : $naRed !!}</strong> con <strong>C.I. N° {!! isset($applicant->atc->nro_ci) ? number_format(str_replace('.','',$applicant->atc->nro_ci),0,'.','.' ) : $naRed !!}</strong>, 
         ha cumplido con todos los parámetros requeridos para su participación en el “Proyecto de Mejoramiento y/o Ampliación de Vivienda en el Área Metropolitana de Asunción”; y conforme al ACTA DE RECEPCIÓN DE OBRAS de fecha 
         @if(@$applicant->work[0])
           @foreach ($applicant->work[0]->obrasfecha as $obra)
