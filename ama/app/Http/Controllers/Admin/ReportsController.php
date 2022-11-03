@@ -92,7 +92,7 @@ class ReportsController extends Controller
             ['id', 'names', 'last_names', 'government_id', 'city_id'],
 
             function ($query) use ($names) {
-
+                $query->select('id','names', 'last_names', 'parent_applicant', 'government_id', 'registration_date',  'city_id');
                 $query->whereNull('applicants.parent_applicant')
 
                     ->where("names", "like", "$names%")

@@ -33,9 +33,29 @@ class CertificatesController extends Controller
      */
     public function index(IndexCertificate $request)
     {
+        $applicantId =[];
+        $applicant = collect([]);
+        if($request->search){
+            $applicant = Applicant::
+            //where('government_id','=',trim($request->search))
+            where('names','like', '%' .strtoupper($request->search).'%')
+            ->orWhere('last_names','like', '%' .strtoupper($request->search.'%'))
+            ->orwhere('government_id','like', '%' .trim($request->search).'%')
+            ->get();
+            //->toArray();
+            //return $applicant;
+            foreach ($applicant as $value) {
+                $applicantId[]=$value->id;
+            }
+        }
+        //return $applicant;
+        //return $applicantId;
+
         $type = '1';
         // create and AdminListing instance for a specific model and
-        $data = AdminListing::create(Certificate::class)->processRequestAndGet(
+        $data = AdminListing::create(Certificate::class)
+        
+        ->processRequestAndGet(
             // pass the request with params
             $request,
 
@@ -43,11 +63,13 @@ class CertificatesController extends Controller
             ['id', 'fecha_tr','applicant_id','type'],
 
             // set columns to searchIn
-            ['id'],
-            function ($query) use ($type) {
-                $query
-                    ->where('certificates.type', '=', $type);
-                //->orderBy('requirements.requirement_type_id');
+            [],
+            function ($query) use ($type, $applicantId, $request) {
+                
+                $query->where('certificates.type', '=', $type);
+                    if($request->search){
+                        $query->whereIn('applicant_id', $applicantId);
+                    }
             }
         );
 
@@ -59,15 +81,27 @@ class CertificatesController extends Controller
             }
             return ['data' => $data];
         }
-
         //return $data;
-
         return view('admin.certificate.index', ['data' => $data]);
     }
 
     public function indexCertificate(IndexCertificate $request)
     {
-
+        $applicantId =[];
+        $applicant = collect([]);
+        if($request->search){
+            $applicant = Applicant::
+            //where('government_id','=',trim($request->search))
+            where('names','like', '%' .strtoupper($request->search).'%')
+            ->orWhere('last_names','like', '%' .strtoupper($request->search.'%'))
+            ->orwhere('government_id','=',trim($request->search))
+            ->get();
+            //->toArray();
+            //return $applicant;
+            foreach ($applicant as $value) {
+                $applicantId[]=$value->id;
+            }
+        }
         $type = '2';
         // create and AdminListing instance for a specific model and
         $data = AdminListing::create(Certificate::class)->processRequestAndGet(
@@ -78,11 +112,13 @@ class CertificatesController extends Controller
             ['id', 'fecha_tr','applicant_id','type'],
 
             // set columns to searchIn
-            ['id'],
-            function ($query) use ($type) {
+            [],
+            function ($query) use ($type, $request, $applicantId) {
                 $query
                     ->where('certificates.type', '=', $type);
-                //->orderBy('requirements.requirement_type_id');
+                    if($request->search){
+                        $query->whereIn('applicant_id', $applicantId);
+                    }
             }
         );
 

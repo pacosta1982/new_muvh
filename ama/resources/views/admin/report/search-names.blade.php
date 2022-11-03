@@ -18,6 +18,7 @@
                     
                     </div>
                     <div class="card-body" v-cloak>
+                        <p style="color:red"><span style="background-color: yellow" >&nbsp;&nbsp;&nbsp;&nbsp;</span> * Pertenece a un grupo familiar no es Solicitante</p>
                         <div class="card-block">
                             <form @submit.prevent="">
                                 <div class="row justify-content-md-between">
@@ -55,15 +56,8 @@
             <th is='sortable' :column="'city_name'">{{ trans('admin.applicant.columns.city_id') }}</th>
             <th is='sortable' :column="'total_beneficiaries'">{{ trans('admin.applicant.columns.beneficiaries_short') }}</th>
             <th is='sortable' :column="'total_monthly_income'" style="text-align: right">{{ trans('admin.applicant.columns.sum') }}</th>
-           
-{{--             <th is='sortable' :column="'fentityname'">{{ trans('admin.applicant.columns.financial_entity') }}</th>
-            <th is='sortable' :column="'centityname'">{{ trans('admin.applicant.columns.construction_entity') }}</th> --}}
-       
-{{--             <th is='sortable' :column="'applicant_status'" style="text-align: center">{{ trans('admin.applicant.columns.applicant_status') }}</th> --}}
             <th is='sortable' :column="'created_at'" style="text-align: center">{{ trans('admin.applicant.columns.create_at') }}</th>
-          
-
-            <th></th>
+            <th>Acciones</th>
         </tr>
         <tr v-show="(clickedBulkItemsCount > 0) || isClickedAll">
             <td class="bg-bulk-info d-table-cell text-center" colspan="20">
@@ -79,44 +73,23 @@
     </thead>
     <tbody>
         <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''" >
-
-            <td class="bulk-checkbox">
-                <input class="form-check-input" :id="'enabled' + item.id" type="checkbox" v-model="bulkItems[item.id]" v-validate="''" :data-vv-name="'enabled' + item.id"  :name="'enabled' + item.id + '_fake_element'" @click="onBulkItemClicked(item.id)" :disabled="bulkCheckingAllLoader">
-                <label class="form-check-label" :for="'enabled' + item.id">
-                </label>
+            <td  class="bulk-checkbox">  
             </td>
-            <td>@{{ item.id }}</td>
-            <td>@{{ item.names }}</td>
-            <td>@{{ item.last_names }}</td>
-            <td style="text-align: right">@{{ item.government_id | numberFormat }}</td>
-            <td>@{{ item.city ? item.city.name : '' }}</td>
-            <td style="text-align: center">@{{ item.beneficiaries.length + 1 }}</td>
-            <td style="text-align: right">@{{ (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0) | numberFormat }}</td>
-            
-{{--             <td v-tooltip="item.financial.name">@{{ item.financial ? item.financial.name : '' | limitCharecters(10) }}</td>
-            <td v-tooltip="item.construction.name">@{{ item.construction.name ? item.construction.name : '' | limitCharecters(10) }}</td> --}}
-          
-      {{--       <td v-tooltip="item.statuses.status.name" v-if="statuses" style="text-align: center">@{{ item.statuses.status.name }}</td> --}}
-           {{--  <td style="text-align: center">@{{ item.statuses.status.name }}</td> --}}
-            <td style="text-align: center">@{{ (item.registration_date ?  item.registration_date : item.created_at) |formatDate }}</td>
-            
-            <td>
-                <div class="row no-gutters">
-                    <div class="col-auto">
-                        <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
-                    </div>
-                 {{--   <form class="col" @submit.prevent="deleteItem(item.resource_url)">
-                        <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
-                    </form>
-                     <div class="col-auto">
-                        <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/print'" title="{{ trans('brackets/admin-ui::admin.btn.print') }}" role="button"><i class="fa fa-print"></i></a>
-                    </div> --}}
-                </div>
+            <td :style="getWidth(item.parent_applicant)">@{{ item.id }}</td>
+            <td :style="getWidth(item.parent_applicant)">@{{ item.names }}</td>
+            <td :style="getWidth(item.parent_applicant)">@{{ item.last_names }}</td>
+            <td :style="getWidth(item.parent_applicant)" style="text-align: right">@{{ item.government_id | numberFormat }}</td>
+            <td :style="getWidth(item.parent_applicant)">@{{ item.city ? item.city.name : '' }}</td>
+            <td :style="getWidth(item.parent_applicant)" style="text-align: center">@{{ item.beneficiaries.length + 1 }}</td>
+            <td :style="getWidth(item.parent_applicant)" style="text-align: right">@{{ (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0) | numberFormat }}</td>
+            <td :style="getWidth(item.parent_applicant )" style="text-align: center">@{{ (item.registration_date ?  item.registration_date : item.created_at) |formatDate }}</td>
+            <td :style="getWidth(item.parent_applicant )">
+                <a v-if="item.parent_applicant === null" class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+            &nbsp;
             </td>
         </tr>
     </tbody>
 </table>
-
 
                             <div class="row" v-if="pagination.state.total > 0">
                                 <div class="col-sm">

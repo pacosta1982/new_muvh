@@ -35,7 +35,14 @@ Vue.component('applicant-listing', {
         }
     },
     methods:{
-     
+        getWidth(index){
+            //console.log(index.applicant_relationship)
+            if(index === null) {
+                return "";
+              }else{
+                return "background-color:yellow "
+              }
+        },
         onSearchforParams() {
           /*   let loader = this.$loading.show({
                 canCancel: false,
