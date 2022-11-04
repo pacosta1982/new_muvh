@@ -150417,6 +150417,22 @@ Vue.component('certificate-form', {
           last_names = _ref.last_names,
           government_id = _ref.government_id;
       return "".concat(government_id, " - ").concat(names, " ").concat(last_names ? last_names : '');
+    },
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-guardar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-guardar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
     }
   }
 });

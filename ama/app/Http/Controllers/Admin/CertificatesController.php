@@ -292,7 +292,13 @@ class CertificatesController extends Controller
     public function store(StoreCertificate $request)
     {
         // Sanitize input
-
+        $applicants=Certificate::where('applicant_id','=', $request->getApplicantId())->get();
+        if($applicants->count() > 0){
+            if ($request->ajax()) {
+                return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciantes ya tiene Certificado. Verificar!!']];
+                //exit;
+            }
+        }
         //return $request;
 
         $sanitized = $request->getSanitized();
@@ -313,7 +319,14 @@ class CertificatesController extends Controller
     public function storeFinalObra(StoreCertificate $request)
     {
         // Sanitize input
-
+        $applicants=Certificate::where('applicant_id','=', $request->getApplicantId())->get();
+        if($applicants->count() > 0){
+            if ($request->ajax()) {
+                return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El soliciantes ya tiene Certificado. Verificar!!']];
+                //exit;
+            }
+        }
+        //return $request;
         //return $request;
 
         $sanitized = $request->getSanitized();
