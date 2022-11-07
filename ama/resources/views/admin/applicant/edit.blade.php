@@ -393,7 +393,7 @@
                                                 <td>@{{ item.last_names }}</td>
                                                 <td>@{{ item.government_id }}</td>
                                                 <td style="text-align: left">@{{ item.relationship ? item.relationship.name : '' }}</td>
-                                                <td style="text-align: right">@{{ item.monthly_income | numberFormat }}</td>
+                                                <td style="text-align: right">@{{ item.monthly_income ? (item.monthly_income | numberFormat) :'0' }}</td>
                                                 <td>
                                                     <div class="row no-gutters">
                                                         <div class="col-auto">

@@ -59,7 +59,7 @@ class Applicant extends Model
     'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'registration_date', 'atc_fec_asig','padron', 'resolution_date', 'file_date', 'familiar_setting_id'];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
-    protected $with = ['financial', 'construction', 'city', 'educationlevel', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work', 'finobras', 'enejecucion'];
+    protected $with = ['financial', 'construction', 'city', 'educationlevel', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work', 'finobras', 'enejecucion', 'relationship'];
     //protected $withCount = ['beneficiaries'];
     public function getFullNameAttribute()
     {
@@ -193,28 +193,14 @@ class Applicant extends Model
     {
         return $this->hasMany('App\Models\ApplicantsTrust');
     }
-
+    public function relationship()
+    {
+        return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship');
+    }
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    /* public function relationship()
-    {
-        //return $this->hasMany('App\Models\ApplicantRelationship', 'applicant_relationship');
-        //return $this->hasOne('App\Models\ApplicantRelationship');
-        return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship')->withDefault([
-            'name' => '',
-        ]);  */
-
-    /*     return $this->belongsTo('App\Models\FinancialEntity', 'financial_entity')->withDefault([
-            'name' => '',
-        ]); 
-        return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship')->withDefault([
-            'name' => '',
-        ]);
-
-        //return $this->belongsTo('App\Models\ApplicantRelationship');
-    }*/
-
+   
  /*    public function applicantrelationship()
     {
         //return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship');
