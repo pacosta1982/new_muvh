@@ -19,6 +19,7 @@ Auth::routes();
 
 
 Route::get('/home', 'HomeController@index')->name('home');
+
 //Route::get('/applicants/search', [App\Http\Controllers\Admin\CertificatesController::class,'searchApplicants']);
 
 
@@ -199,6 +200,9 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/',                                             'ApplicantsController@index')->name('index');
             Route::get('/processed',                                    'ApplicantsController@processed')->name('processed');
             Route::get('/estados/{status}',                            'ApplicantsController@estados')->name('estados');
+            Route::get('/busqueda-ci/{government_id}',                      'ApplicantsController@busquedaci')->name('busqueda-ci');
+            Route::post('/processFormSearch',                      'ApplicantsController@processFormSearch')->name('busqueda-ci');
+
             Route::get('/calif-proyectos/{status}',               'ApplicantsController@califProyectos')->name('califProyectos');
             Route::get('/generacion-op-20/{status}',               'ApplicantsController@generacionOp20')->name('generacionOp20');
             Route::get('/migrated',                                     'ApplicantsController@migrated')->name('migrated');

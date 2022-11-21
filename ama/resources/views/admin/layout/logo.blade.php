@@ -11,3 +11,16 @@
     {{--Text Logo--}}
 
 </a>
+<form action="/admin/applicants/processFormSearch" method="post">
+  
+    <div class="input-group">
+        <div class="form-outline">
+          <input type="search" id="form1" name="government_id" class="form-control" placeholder="Buscar por CI Solicitante"/>
+          
+        </div>
+        @csrf
+        <button type="submit" class="btn btn-sm btn-info">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+</form>

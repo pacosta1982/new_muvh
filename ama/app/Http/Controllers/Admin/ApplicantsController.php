@@ -99,9 +99,10 @@ class ApplicantsController extends Controller
             // set columns to searchIn
             ['id', 'names', 'last_names', 'government_id', 'city_id'],
             function ($query) use ($financialEntity, $constructionEntity, $roles) {
-                $query->whereIn('applicants.id', ApplicantStatus::where('status_id', '=', 3)->pluck('applicant_id')->toArray())
+                $query
                     ->whereNull('applicants.parent_applicant')
-                    ->whereNotNull('applicants.created_by')->get();
+                    ->whereNotNull('applicants.created_by')
+                    ->get();
               
             }
         );
@@ -117,6 +118,7 @@ class ApplicantsController extends Controller
 
         return view('admin.applicant.index', ['data' => $data]);
     }
+
     public function estados(IndexEstados $request, $status)
     {
 
@@ -168,6 +170,55 @@ class ApplicantsController extends Controller
         }
 
         return view('admin.applicant.estados', ['data' => $data, 'status'=>$status]);
+    }
+    public function processFormSearch(IndexEstados $request)
+    {
+
+        return redirect('admin/applicants/busqueda-ci/'.$request->government_id);
+    }
+    
+    public function busquedaci(Request $request, $government_id)
+    {
+
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+        $status = $request->input('government_id');
+        //dd ($status);
+
+        $roles = Auth::user()->getRoleNames();
+        //return $request;
+
+      
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+            
+            // set columns to query
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'city_id'],
+            function ($query) use ($government_id) {
+                
+                $query
+                ->where('applicants.government_id', str_replace('.','',$government_id) )
+                
+                    ->whereNull('applicants.parent_applicant')
+                   ->get();
+               
+            }
+        );
+//return $data;
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data, 'government_id'=>$government_id];
+        }
+
+        return view('admin.applicant.busqueda-ci', ['data' => $data, 'government_id'=>$government_id]);
     }
     public function califProyectos(IndexEstados $request, $status)
     {
@@ -843,7 +894,7 @@ class ApplicantsController extends Controller
             'fecha_ws' => $request['fecha_ws']
         ]);
 
-        if ($request->ajax()) { //lala
+        if ($request->ajax()) {
             return ['redirect' => url('admin/applicants/' . $applicant->id . '/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 

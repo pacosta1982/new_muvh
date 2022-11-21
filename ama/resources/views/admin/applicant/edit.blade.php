@@ -36,7 +36,7 @@
 
                     <h4>Estado: {{$applicant->statuses->status->name }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h4>
                 </div>
-                <div class="col-sm-3">
+                <div class="col-sm-2">
                     <h4>Nro de Expediente: {{$applicant->file_number}}</h4>
                     <h4>Nro de Resolucion: {{$applicant->resolution_number}}</h4>
                    @if($applicant->construction->name)
@@ -50,7 +50,7 @@
                     </button>
                     @endif
                 </div>
-                <div class="col-sm-3">
+                <div class="col-sm-2">
                     <h4>Supervisor:
                    @if(@$applicant->work[0]->supervisor->name )
                     
@@ -84,6 +84,10 @@
                        
                   
                     </h4>
+                </div>
+                <div class="col-sm-2">
+                    <h4>Responsable:</h4>
+                    <a class="btn btn-sm btn-info"  title="Agregar Fechas de obras"  data-toggle="modal" data-target="#exampleModal5" role="button"><i class="fa fa-edit"></i></a>
                 </div>
             
                 @if(session('message'))
@@ -1193,7 +1197,78 @@
         </div>
     </div>
             
-  
+  <!-- modal status 5-->
+
+  <div class="modal fade" id="exampleModal5" tabindex="-1" aria-labelledby="exampleModalLgLabel" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLongTitle">Seleccionar Responsable</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                              <span aria-hidden="true">&times;</span>
+                            </button>
+                          </div>
+                    <center>
+                        <work-form-modal
+                        :action="'{{ url('/admin/applicants/addtype/'.$applicant->id) }}'"
+                        :typechecks="{{$typechecks->toJson() }}"
+                        :applicant="{{$applicant}}"
+                        
+                        v-cloak
+                        inline-template>
+                        <form class="form-horizontal form-create" method="post"  @submit="onSubmit" class="add-form">
+                        {{-- <form class="form-horizontal form-create" method="post"  action="/../admin/works/add-type/{{$work->id}}" > --}}
+                            {{-- <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}"> --}}
+                            @csrf  
+                            @method('PUT') 
+                                <div class="modal-body">                 
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                        <label for="">Tipo de seguimiento</label>
+                                                        <multiselect
+                                                        v-model="form.typechecks"
+                                                        :options="typechecks"
+                                                        :multiple="false"
+                                                        track-by="id"
+                                                        :taggable="true"
+                                                        tag-placeholder=""
+                                                        :custom-label="typeLabel"
+                                                        placeholder=""
+                                                        @input="executeLoader">
+                                                    </multiselect>
+                                                <div v-if="errors.has('typechecks')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
+                                            </div>
+                                      
+                                        </div>
+                                        <div class="row ">
+                                            <div class="form-group col-md-6" >
+                                                <label for="">Fecha</label>
+                                            <datetime v-model="form.fecha" 
+                                                :config="datePickerConfig" 
+                                                class="flatpickr" 
+                                                :class="{'form-control-danger': errors.has('fecha_tr'), 'form-control-success': fields.fecha_tr && fields.fecha_tr.valid}" 
+                                                id="fecha" 
+                                                name="fecha" 
+                                                placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}">
+                                            </datetime>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    
+                                <div class="modal-footer">
+                                    <input type="hidden" v-model="form.type_check_id" id="type_check_id" name="type_check_id" >
+                                    <input type="hidden"  v-model="form.applicant_id"  id="applicant_id"  name="applicant_id" >
+                                    <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    <button  id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
+                                </div>
+                
+                    </form>
+                    </work-form-modal>
+            </center>
+        </div>
+</div>
+</div>
 
     <notifications position="top center" group="auth"/>
   @endsection
