@@ -45,8 +45,9 @@ Buenas,
 </thead>
 <tbody>
 @foreach ($data->applicantsSEjecucion as $item)
+{{$id=$item['id']}}
   <tr>
-    <td class="tg-0lax">{{$item['id']}}</td>
+    <td class="tg-0lax"><a target="_blank" href="https://ama.muvh.gov.py/admin/applicants/{{$id}}/edit">{{$item['id']}} </a></td>
     <td class="tg-0lax">{{$item['ci']}}</td>
     <td class="tg-0lax">{{$item['titular']}}</td>
     <td class="tg-0lax">{{ $item['atc'] }}</td>
