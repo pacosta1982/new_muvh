@@ -17,7 +17,7 @@
     <tabs>
         <div class="alert alert-primary" role="alert">
             <div class="row">
-                <div class="col-sm-6">
+                <div class="col-sm-5">
                     @if($applicant->financial->name)
                     <h4>IF/CAC: {{$applicant->financial->name}}
                      
@@ -36,7 +36,7 @@
 
                     <h4>Estado: {{$applicant->statuses->status->name }} <button class="btn btn-primary"data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h4>
                 </div>
-                <div class="col-sm-2">
+                <div class="col-sm-3">
                     <h4>Nro de Expediente: {{$applicant->file_number}}</h4>
                     <h4>Nro de Resolucion: {{$applicant->resolution_number}}</h4>
                    @if($applicant->construction->name)
@@ -87,7 +87,7 @@
                 </div>
                 <div class="col-sm-2">
                     <h4>Responsable:</h4>
-                    <a class="btn btn-sm btn-info"  title="Agregar Fechas de obras"  data-toggle="modal" data-target="#exampleModal5" role="button"><i class="fa fa-edit"></i></a>
+                    {{-- <a class="btn btn-sm btn-info"  title="Agregar Fechas de obras"  data-toggle="modal" data-target="#exampleModal5" role="button"><i class="fa fa-edit"></i></a> --}}
                 </div>
             
                 @if(session('message'))
