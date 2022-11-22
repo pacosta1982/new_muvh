@@ -46,6 +46,8 @@ class opsinejecucion extends Command
         $applicantsSCulminar = [];
         $result=Applicant::whereNull('applicants.parent_applicant')->get();
         $idApplicantEJe=[];
+        $mayor15dias=0;
+        $mayor30dias=0;
         foreach ($result as $value) {
             if($value->statuses->status_id==25){
                  $idApplicantEJe[]= $value->statuses->applicant_id;
@@ -67,9 +69,12 @@ class opsinejecucion extends Command
                                 'ci' => $value->government_id,
                                 'titular' => $value->names." ".$value->last_names,
                                 'fecha_estado' => Carbon::parse($value->enejecucion->created_at)->format('Y-m-d') ,
+                                'atc'=> $value->construction->name,
+                                'coop'=> $value->financial->name,
                                 'estado'=> $value->statuses->status->name,
                                 'dias' => $dias,
                             ];
+                            $mayor30dias++;
                     }
         }
         
@@ -98,9 +103,12 @@ class opsinejecucion extends Command
                         'ci' => $value->government_id,
                         'titular' => $value->names." ".$value->last_names,
                         'fecha_estado' => Carbon::parse($value->enviocac->created_at)->format('Y-m-d') ,
+                        'atc'=> $value->construction->name,
+                        'coop'=> $value->financial->name,
                         'estado'=> $value->statuses->status->name,
                         'dias' => $dias,
                     ];
+                    $mayor15dias++;
                 }
             }
 
@@ -110,15 +118,17 @@ class opsinejecucion extends Command
         //$objDemo->name = 'TEST';
         $objDemo->applicantsSCulminar = $applicantsSCulminar;
         $objDemo->applicantsSEjecucion = $applicantsSEjecucion;
+        $objDemo->mayor15dias = $mayor15dias;
+        $objDemo->mayor30dias = $mayor30dias;
         $objDemo->sender = 'Equipo AMA';
         //$objDemo->obs = 'TEST';
         $objDemo->receiver = 'SANDRA';
         Mail::to('fcardozo@muvh.gov.py')->send(new EjecucionesObras($objDemo));
-        sleep(10);
+/*         sleep(10);
         Mail::to('jcorbeta@muvh.gov.py')->send(new EjecucionesObras($objDemo));
         sleep(10);
         Mail::to('saruiz@muvh.gov.py')->send(new EjecucionesObras($objDemo));
         sleep(10);
-        Mail::to('mpaez@muvh.gov.py')->send(new EjecucionesObras($objDemo));
+        Mail::to('mpaez@muvh.gov.py')->send(new EjecucionesObras($objDemo)); */
     }
 }
