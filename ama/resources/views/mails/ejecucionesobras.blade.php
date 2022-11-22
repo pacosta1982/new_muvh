@@ -45,7 +45,10 @@ Buenas,
 </thead>
 <tbody>
 @foreach ($data->applicantsSEjecucion as $item)
-{{$id=$item['id']}}
+
+@php
+    $id=$item['id'];
+@endphp
   <tr>
     <td class="tg-0lax"><a target="_blank" href="https://ama.muvh.gov.py/admin/applicants/{{$id}}/edit">{{$item['id']}} </a></td>
     <td class="tg-0lax">{{$item['ci']}}</td>
@@ -78,7 +81,9 @@ Buenas,
 </thead>
 <tbody>
 @foreach ($data->applicantsSCulminar as $item)
-{{$id=$item['id']}}
+@php
+    $id=$item['id'];
+@endphp
   <tr>
     <td class="tg-0lax"><a target="_blank" href="https://ama.muvh.gov.py/admin/applicants/{{$id}}/edit">{{$item['id']}} </a></td>
     <td class="tg-0lax">{{$item['ci']}}</td>
