@@ -179,16 +179,9 @@ class ApplicantsController extends Controller
     
     public function busquedaci(Request $request, $government_id)
     {
-
-        $financialEntity = Auth::user()->financial_entity;
-        $constructionEntity = Auth::user()->construction_entity;
-        $status = $request->input('government_id');
-        //dd ($status);
-
+        $government_id=strtoupper($government_id);
         $roles = Auth::user()->getRoleNames();
         //return $request;
-
-      
         $data = AdminListing::create(Applicant::class)->processRequestAndGet(
             // pass the request with params
             $request,
@@ -200,10 +193,10 @@ class ApplicantsController extends Controller
             ['id', 'names', 'last_names', 'government_id', 'city_id'],
             function ($query) use ($government_id) {
                 
-                $query
-                ->where('applicants.government_id', str_replace('.','',$government_id) )
-                
-                    ->whereNull('applicants.parent_applicant')
+                $query->whereNull('applicants.parent_applicant')
+                ->where("names", "like", "%$government_id%")
+                ->orwhere("last_names", "like", "%$government_id%")
+                ->orwhere('applicants.government_id', str_replace('.','',$government_id) )
                    ->get();
                
             }
