@@ -19,7 +19,7 @@
                     <div class="card-header">
                         <form @submit.prevent="">
                             <div class="row justify-content-md-between">
-                                <div class="col col-lg-12 form-group">
+                                <div class="col col-lg-3 form-group">
                                     <div class="input-group">
                                         <input class="form-control" placeholder="{{ trans('brackets/admin-ui::admin.placeholder.search-by-goverment_id') }}" v-model="search" @keyup.enter="filter('search', $event.target.value)" />
                                         <span class="input-group-append">
@@ -28,8 +28,8 @@
                                     </div>
                                 </div>
                             </div>
-                        </form>
-
+                        </form> 
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bd-example-modal-lg">Ver Requisitos</button>
                         <template v-if="extra">
                         <tracking-form
                             :data = "extra"
@@ -115,5 +115,14 @@
             </div>
         </div>
     </tracking-listing>
+    <div class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <img src="https://ama.muvh.gov.py/images/ama-2022.jpg" alt="">
+          </div>
+        </div>
+      </div>
+
+
 
 @endsection

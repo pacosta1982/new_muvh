@@ -16,9 +16,10 @@ class TrackingController extends Controller
 
         $applicantId = 0;
         $applicant = collect([]);
-
+        //str_replace('.','',$government_id) )$government_id) )
         if($request->search){
-            $applicant = Applicant::where('government_id','=',$request->search)->orWhere('file_number','=',$request->search)->first();
+            $applicant = Applicant::where('government_id','=', str_replace('.','',$request->search))
+            ->orWhere('file_number','=',$request->search)->first();
             $applicantId = $applicant->id ?? 0;
         }
 
