@@ -30,6 +30,7 @@
                             </div>
                         </form> 
 <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bd-example-modal-lg">Ver Requisitos</button>
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bd2-example-modal-lg">Ver Estados</button>
                         <template v-if="extra">
                         <tracking-form
                             :data = "extra"
@@ -119,6 +120,13 @@
         <div class="modal-dialog modal-lg">
           <div class="modal-content">
             <img src="https://ama.muvh.gov.py/images/ama-2022.jpg" alt="">
+          </div>
+        </div>
+      </div>
+    <div class="modal fade bd2-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <img src="https://ama.muvh.gov.py/images/estados.png " alt="">
           </div>
         </div>
       </div>
