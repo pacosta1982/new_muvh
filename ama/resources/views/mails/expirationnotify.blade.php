@@ -36,6 +36,8 @@ Buenas,
 	        <th class="tg-0lax">Poliza</th>
             <th class="tg-0lax">CI.</th>
             <th class="tg-0lax">Titular</th>
+            <th class="tg-0lax">ATC</th>
+            <th class="tg-0lax">Cooperativa</th>
             <th class="tg-0lax">Concepto</th>
             <th class="tg-0lax">Vencimiento</th>
             <th class="tg-0lax">Dias</th>
@@ -48,6 +50,8 @@ Buenas,
     <td class="tg-0lax">{{$item['poliza']}}</td>
     <td class="tg-0lax">{{$item['ci']}}</td>
     <td class="tg-0lax">{{$item['titular']}}</td>
+    <td class="tg-0lax">{{ $item['atc'] }}</td>
+    <td class="tg-0lax">{{ $item['coop'] }}</td>
     <td class="tg-0lax">{{$item['concepto']}}</td>
     <td class="tg-0lax">{{  date('d/m/Y',strtotime($item['vencimiento']))}}</td>
     <td class="tg-0lax">{{$item['dias']}}</td>

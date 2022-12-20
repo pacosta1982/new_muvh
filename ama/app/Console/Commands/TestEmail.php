@@ -61,6 +61,8 @@ class TestEmail extends Command
                     'ci' => $value->applicant->government_id,
                     'titular' => $value->applicant->names." ".$value->applicant->last_names,
                     'poliza' => $value['nro_poliza'],
+                    'atc'=> $value->applicant->construction->name,
+                    'coop'=> $value->applicant->financial->name,
                     'concepto' => $value['concepto'],
                     'vencimiento' => $value['fecha_vencimiento'],
                     'dias' => $value['dias'],
