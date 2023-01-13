@@ -87,7 +87,7 @@
                 </div>
                 <div class="col-sm-2">
                     <h4>Responsable:</h4>
-                    {{-- <a class="btn btn-sm btn-info"  title="Agregar Fechas de obras"  data-toggle="modal" data-target="#exampleModal5" role="button"><i class="fa fa-edit"></i></a> --}}
+                     <a class="btn btn-sm btn-info"  title="Agregar Fechas de obras"  data-toggle="modal" data-target="#exampleModal5" role="button"><i class="fa fa-edit"></i></a>
                 </div>
             
                 @if(session('message'))
@@ -1226,8 +1226,8 @@
                                         <div class="form-group col-md-6">
                                         <label for="">Tipo de seguimiento</label>
                                                         <multiselect
-                                                        v-model="form.typechecks"
-                                                        :options="typechecks"
+                                                        v-model="form.users"
+                                                        :options="users"
                                                         :multiple="false"
                                                         track-by="id"
                                                         :taggable="true"

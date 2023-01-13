@@ -74,6 +74,7 @@ use App\Http\Requests\Admin\Applicant\BulkDestroyApplicant;
 use App\Http\Requests\Admin\ApplicantDocument\IndexApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\StoreApplicantDocument;
 use App\Http\Requests\Admin\ApplicantDocument\UpdateApplicantDocument;
+use App\Models\AdminUser;
 
 class ApplicantsController extends Controller
 {
@@ -727,6 +728,9 @@ class ApplicantsController extends Controller
         $typechecks=TypeCheck::select('id','name')
         ->orderBy('name')
         ->get();
+        $users=AdminUser::select('id','first_name', 'last_name')
+        ->orderBy('first_name')
+        ->get();
         $client = new Client();
         $vinSoli = [];
         
@@ -871,6 +875,7 @@ class ApplicantsController extends Controller
             'vinSoli' => $vinSoli,
             'supervisors' => $supervisors,
             'typechecks' => $typechecks,
+            'users' => $users,
         ]);
     }
 
