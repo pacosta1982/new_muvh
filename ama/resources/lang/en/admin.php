@@ -525,5 +525,24 @@ return [
         ],
     ],
 
+    'feedback' => [
+        'title' => 'Feedbacks',
+
+        'actions' => [
+            'index' => 'Feedbacks',
+            'create' => 'New Feedback',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'type' => 'Type',
+            'message' => 'Message',
+            'user_info' => 'User info',
+            'reviewed' => 'Reviewed',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

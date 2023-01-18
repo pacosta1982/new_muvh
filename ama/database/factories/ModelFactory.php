@@ -423,3 +423,16 @@ $factory->define(App\Models\WorksTypeCheck::class, static function (Faker\Genera
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\Feedback::class, static function (Faker\Generator $faker) {
+    return [
+        'type' => $faker->sentence,
+        'message' => $faker->text(),
+        'user_info' => $faker->text(),
+        'reviewed' => $faker->boolean(),
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});

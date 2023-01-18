@@ -37,7 +37,7 @@ return [
     |
     */
 
-    'logo' => '/vendor/kustomer/assets/logo.svg',
+    'logo' => '/vendor/kustomer/assets/logo.jpg',
 
     /*
     |--------------------------------------------------------------------------

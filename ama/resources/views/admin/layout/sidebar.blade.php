@@ -143,6 +143,7 @@
 
 
           
+           <li class="nav-item"><a class="nav-link" href="{{ url('admin/feedback') }}"><i class="nav-icon icon-diamond"></i> {{ trans('admin.feedback.title') }}</a></li>
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
 
           {{--Report--}}
