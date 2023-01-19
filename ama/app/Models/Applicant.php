@@ -59,7 +59,7 @@ class Applicant extends Model
     'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'registration_date', 'atc_fec_asig','padron', 'resolution_date', 'file_date', 'familiar_setting_id'];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
-    protected $with = ['financial', 'construction', 'city', 'educationlevel', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work', 'finobras', 'enejecucion', 'relationship'];
+    protected $with = ['financial', 'construction', 'city', 'educationlevel', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work', 'finobras', 'enejecucion', 'relationship', 'responsable'];
     //protected $withCount = ['beneficiaries'];
     public function getFullNameAttribute()
     {
@@ -119,6 +119,11 @@ class Applicant extends Model
     public function statuses()
     {
         return $this->hasOne('App\Models\ApplicantStatus')->latest('id');
+    }
+    public function responsable()
+    {
+        return $this->hasOne('App\Models\ApplicantOwner')->latest('id')->withDefault([
+            'name' => '']);
     }
  
     /**

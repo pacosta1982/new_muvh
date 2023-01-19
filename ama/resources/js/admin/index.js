@@ -36,3 +36,4 @@ import './supervisor';
 import './type-check';
 import './work';
 import './works-type-check';
+import './applicant-owner';

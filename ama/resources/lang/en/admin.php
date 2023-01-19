@@ -525,5 +525,22 @@ return [
         ],
     ],
 
+    'applicant-owner' => [
+        'title' => 'Applicant Owners',
+
+        'actions' => [
+            'index' => 'Applicant Owners',
+            'create' => 'New Applicant Owner',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'applicant_id' => 'Applicant',
+            'admin_user_id' => 'Admin user',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

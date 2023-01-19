@@ -143,6 +143,7 @@
 
 
           
+           <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicant-owners') }}"><i class="nav-icon icon-compass"></i> {{ trans('admin.applicant-owner.title') }}</a></li>
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
 
           {{--Report--}}

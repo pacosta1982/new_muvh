@@ -727,3 +727,18 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         });
     });
 });
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+        Route::prefix('applicant-owners')->name('applicant-owners/')->group(static function() {
+            Route::get('/',                                             'ApplicantOwnersController@index')->name('index');
+            Route::get('/create',                                       'ApplicantOwnersController@create')->name('create');
+            Route::post('/',                                            'ApplicantOwnersController@store')->name('store');
+            Route::get('/{applicantOwner}/edit',                        'ApplicantOwnersController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'ApplicantOwnersController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{applicantOwner}',                            'ApplicantOwnersController@update')->name('update');
+            Route::delete('/{applicantOwner}',                          'ApplicantOwnersController@destroy')->name('destroy');
+        });
+    });
+});

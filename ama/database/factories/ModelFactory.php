@@ -423,3 +423,14 @@ $factory->define(App\Models\WorksTypeCheck::class, static function (Faker\Genera
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\ApplicantOwner::class, static function (Faker\Generator $faker) {
+    return [
+        'applicant_id' => $faker->sentence,
+        'admin_user_id' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});

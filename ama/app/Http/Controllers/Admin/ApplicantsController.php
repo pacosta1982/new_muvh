@@ -729,6 +729,7 @@ class ApplicantsController extends Controller
         ->orderBy('name')
         ->get();
         $users=AdminUser::select('id','first_name', 'last_name')
+        ->whereNotIn('id', [3, 4, 1, 2, 5]) //exluidos
         ->orderBy('first_name')
         ->get();
         $client = new Client();
