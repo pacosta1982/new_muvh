@@ -74,12 +74,12 @@ return [
      */
 
     'feedbacks' => [
-        'like' => [
+   /*      'like' => [
             'icon' => '/vendor/kustomer/assets/like.svg',
         ],
         'dislike' => [
             'icon' => '/vendor/kustomer/assets/dislike.svg',
-        ],
+        ], */
         'suggestion' => [
             'icon' => '/vendor/kustomer/assets/idea.svg',
         ],

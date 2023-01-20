@@ -16,15 +16,6 @@
     </div>
 </div>
 
-<div class="form-group row align-items-center" :class="{'has-danger': errors.has('user_info'), 'has-success': fields.user_info && fields.user_info.valid }">
-    <label for="user_info" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.feedback.columns.user_info') }}</label>
-    <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-        <div>
-            <textarea class="form-control" v-model="form.user_info" v-validate="''" id="user_info" name="user_info"></textarea>
-        </div>
-        <div v-if="errors.has('user_info')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('user_info') }}</div>
-    </div>
-</div>
 
 <div class="form-check row" :class="{'has-danger': errors.has('reviewed'), 'has-success': fields.reviewed && fields.reviewed.valid }">
     <div class="ml-md-auto" :class="isFormLocalized ? 'col-md-8' : 'col-md-10'">

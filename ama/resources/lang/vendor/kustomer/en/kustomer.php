@@ -45,7 +45,7 @@ return [
     |
     */
 
-    'placeholder' => 'Ingrese la sugerencia aqui...',
+    'placeholder' => 'Ingrese el reclamo con el CI del postulante aqui..',
 
     /*
     |--------------------------------------------------------------------------
@@ -76,8 +76,8 @@ return [
             'label' => '¿Qué te disgustó?',
         ],
         'suggestion' => [
-            'title' => 'Tengo una sugerencia',
-            'label' => 'Cuál es tu sugerencia ?',
+            'title' => 'Tengo un reclamo',
+            'label' => 'Cuál es el reclamo ?',
         ],
         // 'bug' => [
         //     'title' => 'I found a bug',
