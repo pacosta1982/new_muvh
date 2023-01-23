@@ -17,7 +17,7 @@
 
 
                     <div class="card-header">
-                        <i class="fa fa-pencil"></i> {{ trans('admin.feedback.actions.edit', ['name' => $feedback->id]) }}
+                        {{-- <i class="fa fa-pencil"></i> {{ trans('admin.feedback.actions.edit', ['name' => $feedback->id]) }} --}}
                     </div>
 
                     <div class="card-body">
