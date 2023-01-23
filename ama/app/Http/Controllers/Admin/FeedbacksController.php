@@ -100,7 +100,9 @@ class FeedbacksController extends Controller
     {
         $this->authorize('admin.feedback.show', $feedback);
 
-        // TODO your code goes here
+        return view('admin.feedback.show', [
+            'feedback' => $feedback,
+        ]);
     }
 
     /**

@@ -68,20 +68,18 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
-                                        <td class="bulk-checkbox">
-                                            <input class="form-check-input" :id="'enabled' + item.id" type="checkbox" v-model="bulkItems[item.id]" v-validate="''" :data-vv-name="'enabled' + item.id"  :name="'enabled' + item.id + '_fake_element'" @click="onBulkItemClicked(item.id)" :disabled="bulkCheckingAllLoader">
-                                            <label class="form-check-label" :for="'enabled' + item.id">
-                                            </label>
+                                    <tr  v-for="(item, index) in collection" :key="item.id" :class="bulkItems[item.id] ? 'bg-bulk' : ''">
+                                        <td :style="getWidth(item.reviewed)" class="bulk-checkbox">
+                                         
                                         </td>
 
-                                    <td>@{{ item.id }}</td>
-                                        <td>
+                                    <td :style="getWidth(item.reviewed)">@{{ item.id }}</td>
+                                        <td :style="getWidth(item.reviewed)">
                                             @{{ (item.type=='suggestion'?'Reclamo':'') }}
                                             @{{ (item.type=='like'?'Me gusto': '') }}
                                             @{{ (item.type=='dislike'?'No me gusto': '') }}
                                         </td>
-                                        <td>
+                                        <td :style="getWidth(item.reviewed)">
                                         
                                             <label class="switch switch-3d switch-success">
                                                 <input type="checkbox" class="switch-input" v-model="collection[index].reviewed" @change="toggleSwitch(item.resource_url, 'reviewed', collection[index])">
@@ -89,15 +87,18 @@
                                             </label>
                                         </td>
                                         
-                                        <td>
-                                            <div class="row no-gutters">
-                                                <div class="col-auto">
+                                        <td >
+                                            
+                                              
+                                                    <a class="btn btn btn-warning" :href="item.resource_url + '/show'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-align-justify"></i></a>
+                                             
+{{--                                                 <div class="col-auto">
                                                     <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
-                                                </div>
+                                                </div> --}}
                                  {{--                <form class="col" @submit.prevent="deleteItem(item.resource_url)">
                                                     <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
                                                 </form> --}}
-                                            </div>
+                                      
                                         </td>
                                     </tr>
                                 </tbody>

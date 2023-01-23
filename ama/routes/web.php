@@ -736,6 +736,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/create',                                       'FeedbacksController@create')->name('create');
             Route::post('/',                                            'FeedbacksController@store')->name('store');
             Route::get('/{feedback}/edit',                              'FeedbacksController@edit')->name('edit');
+            Route::get('/{feedback}/show',                              'FeedbacksController@show')->name('show');
             Route::post('/bulk-destroy',                                'FeedbacksController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{feedback}',                                  'FeedbacksController@update')->name('update');
             Route::delete('/{feedback}',                                'FeedbacksController@destroy')->name('destroy');
