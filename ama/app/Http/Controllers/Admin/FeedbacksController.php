@@ -40,7 +40,7 @@ class FeedbacksController extends Controller
             ['id', 'type', 'reviewed'],
 
             // set columns to searchIn
-            ['id', 'type', 'message', 'user_info']
+            ['id', 'reviewed'],
         );
 
         if ($request->ajax()) {
