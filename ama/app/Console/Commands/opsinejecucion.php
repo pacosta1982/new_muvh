@@ -97,7 +97,7 @@ class opsinejecucion extends Command
             //Storage::append("archivo.txt", $dias); 
       
 
-                if ($dias >= 15 ) {
+                if ($dias >= 30 ) {
                     $applicantsSEjecucion[] = [
                         'id' => $value->id,
                         'ci' => $value->government_id,

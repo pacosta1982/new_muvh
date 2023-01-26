@@ -19,7 +19,7 @@ Buenas,
 <p><u>Alerta de seguimiento de obras</u></p>
 <div>
 
-  <h3>OBRAS SIN EJECUTAR CON 15 DIAS SIN FECHA INICIO DE OBRA ({{$data->mayor15dias}})</h3>
+  <h3>OBRAS SIN EJECUTAR CON 30 DIAS SIN FECHA INICIO DE OBRA ({{$data->mayor15dias}})</h3>
 <style type="text/css">
 .tg  {border-collapse:collapse;border-color:#93a1a1;border-spacing:0;width:100%;}
 .tg td{background-color:#fdf6e3;border-color:#93a1a1;border-style:solid;border-width:0px;color:#002b36;
