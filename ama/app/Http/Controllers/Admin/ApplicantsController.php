@@ -1758,6 +1758,10 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
         $id43=43;
         $contador43=0;
         $contadorname43='3.7 Orden de Pago 20% remitido a la CAC';
+
+        $id47=47;
+        $contador47=0;
+        $contadorname47='3.5 Culminada S/ Reporte de Supervisor';
  
         $id44=44;
         $contador44=0;
@@ -1966,6 +1970,11 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
                 $contadorname46=$app->statuses->status->name;
                 $id46=$app->statuses->status->id;
             }
+            if($app->statuses->status->id==47){
+                $contador47=$contador47 + 1;
+                $contadorname47=$app->statuses->status->name;
+                $id47=$app->statuses->status->id;
+            }
         
         }
   
@@ -2065,6 +2074,11 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
             'id'=>$id25
         ];
         $dataStatus[] = [
+            'name'=>$contadorname47,
+            'cont'=>$contador47,
+            'id'=>$id47
+        ];
+        $dataStatus[] = [
             'name'=>$contadorname26,
             'cont'=>$contador26,
             'id'=>$id26
@@ -2130,6 +2144,7 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
             'cont'=>$contador46,
             'id'=>$id46
         ];
+    
         //View::share('site_settings', $dataStatus);
     
    
