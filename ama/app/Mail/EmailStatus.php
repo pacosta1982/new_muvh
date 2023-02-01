@@ -31,7 +31,7 @@ class EmailStatus extends Mailable
     public function build()
     {
         //dd('mail');
-        return $this->from('sender@example.com')
+        return $this->from('postulacionamamuvh@gmail.com')
             ->subject('Postulantes AMA')
             ->view('mails.demostatus');
         //->text('mails.demo_plain')

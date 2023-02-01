@@ -31,7 +31,7 @@ class DemoEmail extends Mailable
     public function build()
     {
         //dd('mail');
-        return $this->from('sender@example.com')
+        return $this->from('postulacionamamuvh@gmail.com')
             ->subject('Postulación AMA')
             ->view('mails.demo');
         //->text('mails.demo_plain')
