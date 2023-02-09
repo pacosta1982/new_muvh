@@ -14,7 +14,8 @@ class IndexReport extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.report.index');
+        //return Gate::allows('admin.report.index');
+        return true;
     }
 
     /**

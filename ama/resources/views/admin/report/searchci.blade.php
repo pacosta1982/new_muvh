@@ -3,6 +3,7 @@
 @section('title', trans('admin.applicant.actions.social'))
 
 @section('body')
+@php($roles = Auth::user()->getRoleNames())
 <div class="container-fluid">
     <tabs>
    
@@ -91,10 +92,16 @@
                                         {{--    <td>@{{ item }}</td> --}}
                                     <td>
                                             <div class="row no-gutters">
-                                                <div class="col-auto">
+                                              
+                                                @if($roles->contains('callcenter'))
+{{--                                                 <div class="col-auto">
+                                                    <a class="btn btn-sm btn-spinner btn-warning" :href="item.resource_url + '/show'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                </div> --}}
+                                                @else
+                                                  <div class="col-auto">
                                                     <a class="btn btn-sm btn-spinner btn-info" :href="'../applicants/'+item.id + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-pencil"></i></a>
                                                 </div>
-
+                                                @endif
                                          
                                             </div>
                                         </td> 

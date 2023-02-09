@@ -121,7 +121,7 @@ class ApplicantsController extends Controller
 
     public function estados(IndexEstados $request, $status)
     {
-
+        //$this->authorize('admin.applicant.estados', $request);
         $financialEntity = Auth::user()->financial_entity;
         $constructionEntity = Auth::user()->construction_entity;
         //$status = $request->input('status');
@@ -171,6 +171,176 @@ class ApplicantsController extends Controller
 
         return view('admin.applicant.estados', ['data' => $data, 'status'=>$status]);
     }
+    public function show(Applicant $applicant, Request $request)
+    {
+        //return $request;
+       // $this->authorize('admin.applicant.edit', $applicant);
+
+        $cities = City::all();
+        $educationlevels = EducationLevel::all();
+        $diseases = Disease::all();
+        $disabilities = Disability::all();
+        $contactmethods = ContactMethod::all();
+        $atcs = ConstructionEntity::orderBy('name', 'asc')->get();;
+        $familiarSettings = FamiliarSetting::all();
+        $coops = FinancialEntity::all();
+        $status_id = ApplicantStatus::where('applicant_id', '=', $applicant->id)->max('status_id');
+        $statuslist = ApplicantStatus::where('applicant_id', '=', $applicant->id)->orderBy('id', 'desc')->get();
+        //dd(json_encode($statuslist));
+        $statu = Status::where('id', '=', $status_id)->pluck('name');
+        $statuName = Status::orderBy('name', 'asc')->get();
+        $supervisors = Supervisor::orderBy('name', 'desc')->get();
+        
+        $typechecks=TypeCheck::select('id','name')
+        ->orderBy('name')
+        ->get();
+        $client = new Client();
+        $vinSoli = [];
+        
+              //$url = "http://192.168.98.192:8000/api/getexpe/" . $id;
+            $url = "http://192.168.98.192:8000/api/getdataexpe/" . $applicant->government_id;
+            $res = $client->request('GET', $url, [
+                'connect_timeout' => 10,
+                'http_errors' => true,
+                'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
+            ]);
+            //return $res;
+
+            if ($res->getStatusCode() == 200) {
+                $json = json_decode($res->getBody(), true);
+            //return $json;
+                    $vinSoli['postulante'] =$json;
+            
+            }  
+       
+        $aux = [];
+        foreach ($applicant->applicantDiseases as $key => $disease) {
+            $aux[$key]['id'] = $disease->disease->toArray();
+        }
+        $saveddiseases = $aux;
+
+        $aux = [];
+        foreach ($applicant->applicantDisabilities as $key => $disability) {
+            $aux[$key]['id'] = $disability->disability->toArray();
+        }
+        $saveddisabilities = $aux;
+
+        $aux = [];
+        foreach ($applicant->applicantContactMethods as $key => $method) {
+            $aux[$key]['id'] = $method->contactMethod->toArray();
+            $aux[$key]['description'] = $method->toArray()['description'];
+        }
+        $savedcontactmethods = $aux;
+
+        $questionnaireID = 1;
+        $questions = QuestionnaireTemplate::where('id', $questionnaireID)->with('questionnaireTemplateQuestions')->get();
+        $answers = collect([]);
+        if ($questions->count() > 0) {
+            $answers = ApplicantAnswer::where('applicant_id', $applicant->id)->where('questionnaire_template_id', $questionnaireID)->get();
+        }
+
+        $questionnaireID = 2;
+        $questions2 = QuestionnaireTemplate::where('id', $questionnaireID)->with('questionnaireTemplateQuestions')->get();
+        $answers2 = collect([]);
+        if ($questions2->count() > 0) {
+            $answers2 = ApplicantAnswer::where('applicant_id', $applicant->id)->where('questionnaire_template_id', $questionnaireID)->get();
+        }
+
+        $applicantID = $applicant->id;
+        $documentType = 'S';
+
+        $socialDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+            $request,
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
+            ['applicant_documents.id', 'document_types.name'],
+            function ($query) use ($applicantID, $documentType) {
+                $query
+                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                    ->where('applicant_documents.applicant_id', '=', $applicantID)
+                    ->where('document_types.type', '=', $documentType);
+            }
+        );
+
+        $documentType = 'F';
+
+        $finDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+            $request,
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
+            ['applicant_documents.id', 'document_types.name'],
+            function ($query) use ($applicantID, $documentType) {
+                $query
+                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                    ->where('applicant_documents.applicant_id', '=', $applicantID)
+                    ->where('document_types.type', '=', $documentType);
+            }
+        );
+
+        $documentType = 'T';
+
+        $techDocuments = AdminListing::create(ApplicantDocument::class)->processRequestAndGet(
+            $request,
+            ['applicant_documents.id', 'document_types.name', 'received_at'],
+            ['applicant_documents.id', 'document_types.name'],
+            function ($query) use ($applicantID, $documentType) {
+                $query
+                    ->leftJoin('document_types', 'document_types.id', '=', 'applicant_documents.document_id')
+                    ->where('applicant_documents.applicant_id', '=', $applicantID)
+                    ->where('document_types.type', '=', $documentType);
+            }
+        );
+
+        // create and AdminListing instance for a specific model and
+        $beneficiaries = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+            // set columns to query
+            ['applicants.id', 'names', 'last_names', 'government_id', 'monthly_income', 'applicant_relationship'],
+            // set columns to searchIn
+            ['applicants.id', 'names', 'last_names', 'government_id', 'applicant_relationships.name'],
+            function ($query) use ($applicantID) {
+                $query
+                    ->leftJoin('applicant_relationships', 'applicant_relationship', '=', 'applicant_relationships.id')
+                    ->where('parent_applicant', '=', $applicantID);
+            }
+        );
+        $confirm = new Collection([
+            ['id' => '1', 'descri' => 'Aprobado'],
+            ['id' => '2', 'descri' => 'Pendiente'],
+            ['id' => '3', 'descri' => 'Inactivar']
+
+        ]);
+        //dd($vinSoli);
+        return view('admin.applicant.show', [
+            'applicant' => $applicant,
+            'educationlevels' => $educationlevels,
+            'diseases' => $diseases,
+            'disabilities' => $disabilities,
+            'contactmethods' => $contactmethods,
+            'cities' => $cities,
+            'atcs' => $atcs,
+            'familiarSettings' => $familiarSettings,
+            'coops' => json_decode($coops),
+            'saveddiseases' => json_encode($saveddiseases),
+            'saveddisabilities' => json_encode($saveddisabilities),
+            'savedcontactmethods' => json_encode($savedcontactmethods),
+            'questions' => $questions,
+            'answers' => $answers,
+            'questions2' => $questions2,
+            'answers2' => $answers2,
+            'socialDocuments' => $socialDocuments,
+            'finDocuments' => $finDocuments,
+            'techDocuments' => $techDocuments,
+            'beneficiaries' => $beneficiaries,
+            'statuse' => $statu,
+            'statusName' => $statuName,
+            'statuslist' => json_decode($statuslist),
+            'confirmations' => json_encode($confirm),
+            'vinSoli' => $vinSoli,
+            'supervisors' => $supervisors,
+            'typechecks' => $typechecks,
+        ]);
+    }
+
     public function processFormSearch(IndexEstados $request)
     {
 
@@ -969,12 +1139,12 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
         return redirect('admin/applicants/' . $applicant->id . '/edit#informaciones');
     }
 
-    public function show(Applicant $applicant)
+   /*  public function show(Applicant $applicant)
     {
         $this->authorize('admin.applicant.show', $applicant);
 
         // TODO your code goes here
-    }
+    } */
 
     public function destroy(DestroyApplicant $request, Applicant $applicant)
     {

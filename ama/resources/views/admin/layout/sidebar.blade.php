@@ -20,7 +20,7 @@
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant.title') }}</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicants/processed') }}"><i class="nav-icon fa fa-plus-circle"></i> {{ trans('admin.applicant-processed.title') }}</a></li>
             @endif
-            @if($roles->contains('ama'))
+            @if($roles->contains('ama') || ($roles->contains('callcenter')))
             <li class="nav-item nav-dropdown">
                 <a class="nav-link nav-dropdown-toggle" href="#">
                     <i class="nav-icon fa fa-cogs"></i> Inscripciones
@@ -107,7 +107,8 @@
 
             @endif
            {{-- <li class="nav-item"><a class="nav-link" href="{{ url('admin/financial-summaries') }}"><i class="nav-icon icon-puzzle"></i> {{ trans('admin.financial-summary.title') }}</a></li> --}}
-           {{-- COORD TECNIC --}}
+           @if($roles->contains('ama')) 
+            {{-- COORD TECNIC --}}
            <li class="nav-item nav-dropdown">
             <a class="nav-link nav-dropdown-toggle" href="#">
                 <i class="nav-icon fa fa-money"></i> Coord. Técnica
@@ -122,6 +123,7 @@
 
             </ul>
         </li>
+      
         {{-- ********FINANCIERO --}}
            <li class="nav-item nav-dropdown">
             <a class="nav-link nav-dropdown-toggle" href="#">
@@ -138,6 +140,7 @@
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/insurance-policies') }}"><i class="nav-icon icon-drop"></i> {{ trans('admin.insurance-policy.title') }}</a></li>
             </ul>
         </li>
+      
 
 
 
@@ -145,7 +148,7 @@
           
            <li class="nav-item"><a class="nav-link" href="{{ url('admin/feedback') }}"><i class="nav-icon icon-diamond"></i> {{ trans('admin.feedback.title') }}</a></li>
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
-
+  @endif
           {{--Report--}}
           @if($roles->contains('coop'))
           <li class="nav-title">{{ trans('admin.sidebar.reports') }}</li>
@@ -174,7 +177,7 @@
           </li>
           @endif
           {{-- end Report  --}}
-            @if($roles->contains('ama'))
+            @if($roles->contains('ama')||$roles->contains('callcenter'))
 
             <li class="nav-title">{{ trans('admin.sidebar.reports') }}</li>
             <li class="nav-item nav-dropdown">
@@ -215,7 +218,8 @@
 
                 </ul>
             </li>
-
+            @endif
+            @if($roles->contains('ama'))
             <li class="nav-title">{{ trans('brackets/admin-ui::admin.sidebar.settings') }}</li>
             <li class="nav-item nav-dropdown">
                 <a class="nav-link nav-dropdown-toggle" href="#">
@@ -242,7 +246,8 @@
                 </ul>
             </li>
             @endif
-
+          
+      
             @if($roles->contains('ama'))
             <li class="nav-title">{{ trans('brackets/admin-ui::admin.sidebar.access') }}</li>
             <li class="nav-item"><a class="nav-link" href="{{ url('admin/admin-users') }}"><i class="nav-icon icon-user"></i> {{ __('Manage access') }}</a></li>

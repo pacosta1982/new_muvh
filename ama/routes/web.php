@@ -221,6 +221,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/gerencial',                                      'ApplicantsController@gerencial')->name('gerencial');
             Route::post('/',                                            'ApplicantsController@store')->name('store');
             Route::get('/{applicant}/edit',                             'ApplicantsController@edit')->name('edit');
+            Route::get('/{applicant}/show',                             'ApplicantsController@show')->name('show');
             Route::get('/import',                                       'ApplicantsController@import')->name('import');
             Route::get('/reminderpn',                                   'ApplicantsController@reminderpn')->name('reminderpn');
             Route::get('/importdata',                                   'ApplicantsController@importdata')->name('importdata');

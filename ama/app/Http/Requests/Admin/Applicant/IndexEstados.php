@@ -14,7 +14,8 @@ class IndexEstados extends FormRequest
      */
     public function authorize(): bool
     {
-        return Gate::allows('admin.applicant.index');
+        //return Gate::allows('admin.applicant.index');
+        return true;
     }
 
     /**

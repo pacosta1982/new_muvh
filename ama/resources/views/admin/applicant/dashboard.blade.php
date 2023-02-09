@@ -8,6 +8,10 @@
 @include('admin.applicant.components.dashboardama')
 @endif
 
+@if($roles->contains('callcenter'))
+    @include('admin.applicant.components.dashboardcallcenter')
+@endif
+
 @if($roles->contains('atc'))
 @include('admin.applicant.components.dashboardatc')
 @endif
