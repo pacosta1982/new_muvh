@@ -79,9 +79,9 @@ return [
             'title' => 'Tengo un reclamo',
             'label' => 'Cuál es el reclamo ?',
         ],
-        // 'bug' => [
-        //     'title' => 'I found a bug',
-        //     'label' => 'Please explain what happened',
-        // ],
+         'bug' => [
+             'title' => 'Reclamo Urgente',
+             'label' => 'Ingrese su reclamo urgente',
+         ],
     ],
 ];

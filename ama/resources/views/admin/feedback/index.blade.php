@@ -78,6 +78,7 @@
                                             @{{ (item.type=='suggestion'?'Reclamo':'') }}
                                             @{{ (item.type=='like'?'Me gusto': '') }}
                                             @{{ (item.type=='dislike'?'No me gusto': '') }}
+                                            @{{ (item.type=='bug'?'URGENTE': '') }}
                                         </td>
                                         <td :style="getWidth(item.reviewed)">
                                         
