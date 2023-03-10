@@ -232,7 +232,7 @@ class Applicant extends Model
     }
     public function enejecucion()
     {
-        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 25)->latest('id');
+        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 25);
         //return $this->hasOne('App\Models\ApplicantContactMethod')->where('contact_method_id', 3);
     }
 
