@@ -7,6 +7,7 @@ use Validator;
 use App\Models\Applicant;
 use Illuminate\View\View;
 use Illuminate\Http\Response;
+use App\Exports\PolizasExport;
 use App\Models\ApplicantStatus;
 use App\Models\InsuranceEntity;
 use App\Models\InsurancePolicy;
@@ -14,6 +15,7 @@ use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use Brackets\AdminListing\Facades\AdminListing;
@@ -85,6 +87,11 @@ class InsurancePoliciesController extends Controller
      * @throws AuthorizationException
      * @return Factory|View
      */
+    public function export()
+    {
+        return Excel::download(new PolizasExport(), 'Polizas_'.date('d.m.Y H:i:s').'.xlsx');
+    }
+
     public function create()
     {
         //$this->authorize('admin.insurance-policy.create');

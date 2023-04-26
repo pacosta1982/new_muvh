@@ -15,6 +15,7 @@
                     <div class="card-header">
                         <i class="fa fa-align-justify"></i> {{ trans('admin.insurance-policy.actions.index') }}
                         <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/insurance-policies/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.insurance-policy.actions.create') }}</a>
+                        <a style="margin: 0px 20px 0px 20px" class="btn btn-primary btn-sm pull-right m-b-0" href="{{ url('admin/insurance-policies/export/') }}" role="button"><i class="fa fa-download"></i>&nbsp; {{ trans('admin.applicant.actions.export') }}</a>
                     </div>
                     <div class="card-body" v-cloak>
                         <div class="card-block">

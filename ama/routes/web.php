@@ -504,7 +504,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::prefix('insurance-policies')->name('insurance-policies/')->group(static function() {
             Route::get('/',                                             'InsurancePoliciesController@index')->name('index');
             Route::get('{applicant_id}/createOrdenTra',                 'InsurancePoliciesController@createOrdenTra')->name('createOrdenTra');
-            Route::get('/create',                                       'InsurancePoliciesController@create')->name('create');
+            Route::get('/create',                                                    'InsurancePoliciesController@create')->name('create');
+            Route::get('/export',                                       'InsurancePoliciesController@export')->name('export');
             Route::post('/',                                            'InsurancePoliciesController@store')->name('store');
             Route::get('/{insurancePolicy}/edit',                       'InsurancePoliciesController@edit')->name('edit');
             Route::get('/{government_id}/find-applicant',               'InsurancePoliciesController@findApplicant')->name('findApplicant');
