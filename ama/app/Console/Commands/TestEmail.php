@@ -2,13 +2,17 @@
 
 namespace App\Console\Commands;
 
-use App\Models\InsurancePolicy;
-use App\Mail\ExpirationNotify;
 use App\Mail\EmailStatus;
+use App\Models\Applicant;
+use App\Mail\ExpirationNotify;
+use App\Models\ApplicantStatus;
+use App\Models\InsurancePolicy;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Storage;
+use PhpParser\Node\Expr\FuncCall;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-
+use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\Admin\InsurancePolicy\UpdateInsurancePolicy;
 
 class TestEmail extends Command
 {
@@ -41,8 +45,35 @@ class TestEmail extends Command
      *
      * @return mixed
      */
-    public function handle()
+    public function handle(UpdateInsurancePolicy $request)
     {
+
+         $control1 = InsurancePolicy::where('culminado','=', true)
+                ->get();
+                foreach ($control1 as $key => $value) {
+                    $ctrApplicant=ApplicantStatus::where('applicant_id',$value->applicant->id)->get();
+                   // Log::info('Info log test applicants-id '. $ctrApplicant->count());
+                   $idApplicant=$value->applicant->id;
+                   foreach ($ctrApplicant as $key => $val) {
+                       
+                        Log::info('Info log test applicants-id '. $val->status_id);
+                        if($val->status_id==25 || $val->status_id==26 || $val->status_id==47 ){
+                            $sanitized = $request->getSanitized();
+                            $sanitized['culminado']='false';
+                            
+                           //$result=InsurancePolicy::find('id',$idPolicy);
+                           //->where('importe', 3500000)
+                           $res=InsurancePolicy::where('applicant_id',$idApplicant)->update($sanitized);
+                           Log::info('Info log test UPDATE '. $val->applicant_id);
+                           Log::info('Info log RESULTADO-> '. $res);
+                       }
+
+                   }
+                    
+                        //Log::info('Info log test applicants-id '. $ctrApplicant);
+
+                    
+                }
 
         $polizas = [];
         $result = InsurancePolicy::where('culminado','!=', true)
@@ -87,4 +118,5 @@ class TestEmail extends Command
         Mail::to('mpaez@muvh.gov.py')->send(new ExpirationNotify($objDemo));
 
     }
+
 }
