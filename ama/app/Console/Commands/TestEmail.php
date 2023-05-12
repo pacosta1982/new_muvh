@@ -45,27 +45,27 @@ class TestEmail extends Command
      *
      * @return mixed
      */
-    public function handle(UpdateInsurancePolicy $request)
+    public function handle()
     {
 
-         $control1 = InsurancePolicy::where('culminado','=', true)
+         $control1 = InsurancePolicy::where('culminado','=', false)
                 ->get();
+                Log::info('Info 1 log Principal '. $control1->count());
                 foreach ($control1 as $key => $value) {
                     $ctrApplicant=ApplicantStatus::where('applicant_id',$value->applicant->id)->get();
                    // Log::info('Info log test applicants-id '. $ctrApplicant->count());
                    $idApplicant=$value->applicant->id;
+                   Log::info('Info 2 log test applicants-id '. $idApplicant);
                    foreach ($ctrApplicant as $key => $val) {
                        
-                        Log::info('Info log test applicants-id '. $val->status_id);
+                        Log::info('Info 3 log test applicants-id '. $val->status_id);
                         if($val->status_id==25 || $val->status_id==26 || $val->status_id==47 ){
-                            $sanitized = $request->getSanitized();
-                            $sanitized['culminado']='false';
-                            
-                           //$result=InsurancePolicy::find('id',$idPolicy);
-                           //->where('importe', 3500000)
-                           $res=InsurancePolicy::where('applicant_id',$idApplicant)->update($sanitized);
-                           Log::info('Info log test UPDATE '. $val->applicant_id);
-                           Log::info('Info log RESULTADO-> '. $res);
+                 
+                           $res=InsurancePolicy::where('applicant_id',$idApplicant)
+                           ->update(['culminado'=>true]);
+               
+                           Log::info('Info 4 log test UPDATE '. $val->applicant_id);
+                           Log::info('Info 5 log RESULTADO-> '. $res);
                        }
 
                    }
@@ -108,7 +108,7 @@ class TestEmail extends Command
         //$objDemo->obs = 'TEST';
         $objDemo->receiver = 'SANDRA';
         Mail::to('fcardozo@muvh.gov.py')->send(new ExpirationNotify($objDemo));
-        sleep(10);
+       sleep(10);
         Mail::to('emaciel@muvh.gov.py')->send(new ExpirationNotify($objDemo));
         sleep(10);
         Mail::to('eledezma@muvh.gov.py')->send(new ExpirationNotify($objDemo));
@@ -116,7 +116,7 @@ class TestEmail extends Command
         Mail::to('saruiz@muvh.gov.py')->send(new ExpirationNotify($objDemo));
         sleep(10);
         Mail::to('mpaez@muvh.gov.py')->send(new ExpirationNotify($objDemo));
-
+ 
     }
 
 }
