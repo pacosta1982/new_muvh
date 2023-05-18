@@ -1944,6 +1944,14 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
         $id46=46;
         $contador46=0;
         $contadorname46='Pendiente Dictamen Jurídico';
+       
+        $id48=48;
+        $contador48=0;
+        $contadorname48='Lista de Espera';
+
+        $id49=49;
+        $contador49=0;
+        $contadorname49='Inhabilitado en Lista de Espera';
 
         $id33=0;
         $contador33=0;
@@ -2145,6 +2153,17 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
                 $contadorname47=$app->statuses->status->name;
                 $id47=$app->statuses->status->id;
             }
+            if($app->statuses->status->id==48){
+                $contador48=$contador48 + 1;
+                $contadorname48=$app->statuses->status->name;
+                $id48=$app->statuses->status->id;
+            }
+
+            if($app->statuses->status->id==49){
+                $contador49=$contador49 + 1;
+                $contadorname49=$app->statuses->status->name;
+                $id49=$app->statuses->status->id;
+            }
         
         }
   
@@ -2313,6 +2332,17 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
             'name'=>$contadorname46,
             'cont'=>$contador46,
             'id'=>$id46
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname48,
+            'cont'=>$contador48,
+            'id'=>$id48
+        ];
+    
+        $dataStatus[] = [
+            'name'=>$contadorname49,
+            'cont'=>$contador49,
+            'id'=>$id49
         ];
     
         //View::share('site_settings', $dataStatus);
