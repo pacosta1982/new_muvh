@@ -61,6 +61,10 @@ class TestEmail extends Command
                         Log::info('Info 3 log test applicants-id '. $val->status_id);
                         if($val->status_id==25 || $val->status_id==26 || $val->status_id==47 ){
                  
+            $fecha1 = date_create();
+            $fecha2 = date_create($value['fecha_vencimiento']);
+            $dias = date_diff($fecha1, $fecha2)->format('%R%a');
+                        if ($dias >= 0 ) {
                            $res=InsurancePolicy::where('applicant_id',$idApplicant)
                            ->update(['culminado'=>true]);
                
@@ -108,7 +112,7 @@ class TestEmail extends Command
         //$objDemo->obs = 'TEST';
         $objDemo->receiver = 'SANDRA';
         Mail::to('fcardozo@muvh.gov.py')->send(new ExpirationNotify($objDemo));
-       sleep(10);
+        sleep(10);
         Mail::to('emaciel@muvh.gov.py')->send(new ExpirationNotify($objDemo));
         sleep(10);
         Mail::to('eledezma@muvh.gov.py')->send(new ExpirationNotify($objDemo));
