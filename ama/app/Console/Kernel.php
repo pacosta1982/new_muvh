@@ -26,7 +26,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        //solo los primeros dias de cada mes del 01 al 05
+        //solo los primeros dias de cada mes del 01 al 05 Polizas
         //$schedule->command('test:email');
         //->monthlyOn(2, '8:00');
         
