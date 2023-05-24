@@ -59,7 +59,7 @@ class TestEmail extends Command
                    foreach ($ctrApplicant as $key => $val) {
                        
                         Log::info('Info 3 log test applicants-id '. $val->status_id);
-                        if($val->status_id==25 || $val->status_id==26 || $val->status_id==47 ){
+                        if($val->status_id==26 || $val->status_id==47 ){
                             
                         $fecha1 = date_create();
                         $fecha2 = date_create($value['fecha_vencimiento']);
