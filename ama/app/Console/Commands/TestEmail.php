@@ -60,17 +60,18 @@ class TestEmail extends Command
                        
                         Log::info('Info 3 log test applicants-id '. $val->status_id);
                         if($val->status_id==25 || $val->status_id==26 || $val->status_id==47 ){
-                 
-            $fecha1 = date_create();
-            $fecha2 = date_create($value['fecha_vencimiento']);
-            $dias = date_diff($fecha1, $fecha2)->format('%R%a');
-                        if ($dias >= 0 ) {
+                            
+                        $fecha1 = date_create();
+                        $fecha2 = date_create($value['fecha_vencimiento']);
+                        $dias = date_diff($fecha1, $fecha2)->format('%R%a');
+                        if ($dias <= 0 ) {
                            $res=InsurancePolicy::where('applicant_id',$idApplicant)
                            ->update(['culminado'=>true]);
                
                            Log::info('Info 4 log test UPDATE '. $val->applicant_id);
                            Log::info('Info 5 log RESULTADO-> '. $res);
                        }
+                    }
 
                    }
                     
