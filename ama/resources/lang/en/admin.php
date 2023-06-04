@@ -544,5 +544,45 @@ return [
         ],
     ],
 
+    'visit' => [
+        'title' => 'Visits',
+
+        'actions' => [
+            'index' => 'Visits',
+            'create' => 'New Visit',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'applicant_id' => 'Applicant',
+            'visit_number' => 'Visit number',
+            'advance' => 'Advance',
+            'latitude' => 'Latitude',
+            'longitude' => 'Longitude',
+            'visit_date' => 'Visit date',
+            
+        ],
+    ],
+
+    'works-datum' => [
+        'title' => 'Works Data',
+
+        'actions' => [
+            'index' => 'Works Data',
+            'create' => 'New Works Datum',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'applicant_id' => 'Applicant',
+            'start_work' => 'Start work',
+            'latitude' => 'Latitude',
+            'longitude' => 'Longitude',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

@@ -10,7 +10,9 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+
 use Illuminate\Support\Facades\Route;
+
 Route::get('/', function () {
     return view('auth.requisitos');
 });
@@ -19,6 +21,7 @@ Auth::routes();
 
 
 Route::get('/home', 'HomeController@index')->name('home');
+Route::get('/obras', 'Admin\WorksDataController@indexapi')->name('home');
 
 //Route::get('/applicants/search', [App\Http\Controllers\Admin\CertificatesController::class,'searchApplicants']);
 
@@ -158,7 +161,6 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'StatusesController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{status}',                                    'StatusesController@update')->name('update');
             Route::delete('/{status}',                                  'StatusesController@destroy')->name('destroy');
-
         });
     });
 });
@@ -234,6 +236,13 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/{applicant}/edit-beneficiary/{beneficiary}',   'ApplicantsController@editBeneficiary')->name('edit-beneficiary');
             Route::post('/{applicant}/edit-beneficiary/{beneficiary}',  'ApplicantsController@updateBeneficiary')->name('update-beneficiary');
 
+            Route::get('/{applicant}/showvisit',                         'VisitsController@show');
+            Route::get('/{applicant}/visits/create',                      'VisitsController@createvisit');
+
+            Route::get('/{applicant}/workcreate',                           'WorksDataController@create');
+            //Route::get('/{applicant}/workedit',                             'WorksDataController@edit');
+            //Route::get('/{applicant}/{visit}/syncimage',                 'VisitsController@syncimage')->name('syncimage');
+
             Route::post('/{applicant}/applicants-questionnaire/{template}',        'ApplicantsController@questionnaire');
 
             Route::post('/bulk-destroy',                                'ApplicantsController@bulkDestroy')->name('bulk-destroy');
@@ -256,7 +265,6 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/importestados',                                'ApplicantsController@importestados')->name('importestados');
             Route::post('/{applicant}/assig-atc-edit',                             'ApplicantsController@assigAtcEdit');
             Route::post('/{applicant}/reassig-atc',                             'ApplicantsController@reassigAtc');
-
         });
     });
 });
@@ -421,8 +429,8 @@ Route::get('mail/send', 'MailController@send');
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('financial-summaries')->name('financial-summaries/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('financial-summaries')->name('financial-summaries/')->group(static function () {
             Route::get('/',                                             'FinancialSummariesController@index')->name('index');
             Route::get('/create',                                       'FinancialSummariesController@create')->name('create');
             Route::post('/',                                            'FinancialSummariesController@store')->name('store');
@@ -436,8 +444,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('familiar-settings')->name('familiar-settings/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('familiar-settings')->name('familiar-settings/')->group(static function () {
             Route::get('/',                                             'FamiliarSettingsController@index')->name('index');
             Route::get('/create',                                       'FamiliarSettingsController@create')->name('create');
             Route::post('/',                                            'FamiliarSettingsController@store')->name('store');
@@ -451,8 +459,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('type-orders')->name('type-orders/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('type-orders')->name('type-orders/')->group(static function () {
             Route::get('/',                                             'TypeOrdersController@index')->name('index');
             Route::get('/create',                                       'TypeOrdersController@create')->name('create');
             Route::post('/',                                            'TypeOrdersController@store')->name('store');
@@ -466,8 +474,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('transfer-orders')->name('transfer-orders/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('transfer-orders')->name('transfer-orders/')->group(static function () {
             Route::get('/',                                             'TransferOrdersController@index')->name('index');
             Route::get('/create',                                       'TransferOrdersController@create')->name('create');
             Route::get('/{applicant_id}/createwithpoliza',              'TransferOrdersController@createwithpoliza')->name('create');
@@ -485,8 +493,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('insurance-entities')->name('insurance-entities/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('insurance-entities')->name('insurance-entities/')->group(static function () {
             Route::get('/',                                             'InsuranceEntitiesController@index')->name('index');
             Route::get('/create',                                       'InsuranceEntitiesController@create')->name('create');
             Route::post('/',                                            'InsuranceEntitiesController@store')->name('store');
@@ -500,8 +508,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('insurance-policies')->name('insurance-policies/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('insurance-policies')->name('insurance-policies/')->group(static function () {
             Route::get('/',                                             'InsurancePoliciesController@index')->name('index');
             Route::get('{applicant_id}/createOrdenTra',                 'InsurancePoliciesController@createOrdenTra')->name('createOrdenTra');
             Route::get('/create',                                                    'InsurancePoliciesController@create')->name('create');
@@ -518,8 +526,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('construction-entities')->name('construction-entities/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('construction-entities')->name('construction-entities/')->group(static function () {
             Route::get('/',                                             'ConstructionEntitiesController@index')->name('index');
             Route::get('/create',                                       'ConstructionEntitiesController@create')->name('create');
             Route::post('/',                                            'ConstructionEntitiesController@store')->name('store');
@@ -533,8 +541,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('financial-entities')->name('financial-entities/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('financial-entities')->name('financial-entities/')->group(static function () {
             Route::get('/',                                             'FinancialEntitiesController@index')->name('index');
             Route::get('/create',                                       'FinancialEntitiesController@create')->name('create');
             Route::post('/',                                            'FinancialEntitiesController@store')->name('store');
@@ -548,8 +556,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('trusts')->name('trusts/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('trusts')->name('trusts/')->group(static function () {
             Route::get('/',                                             'TrustsController@index')->name('index');
             Route::get('/create',                                       'TrustsController@create')->name('create');
             Route::post('/',                                            'TrustsController@store')->name('store');
@@ -567,8 +575,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('applicant-trusts')->name('applicant-trusts/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('applicant-trusts')->name('applicant-trusts/')->group(static function () {
             Route::get('/',                                             'ApplicantTrustsController@index')->name('index');
             Route::get('/create',                                       'ApplicantTrustsController@create')->name('create');
             Route::post('/',                                            'ApplicantTrustsController@store')->name('store');
@@ -582,8 +590,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('applicants-trusts')->name('applicants-trusts/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('applicants-trusts')->name('applicants-trusts/')->group(static function () {
             Route::get('/',                                             'ApplicantsTrustsController@index')->name('index');
             Route::get('/create',                                       'ApplicantsTrustsController@create')->name('create');
             Route::post('/',                                            'ApplicantsTrustsController@store')->name('store');
@@ -597,8 +605,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('resource-transfers')->name('resource-transfers/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('resource-transfers')->name('resource-transfers/')->group(static function () {
             Route::get('/',                                             'ResourceTransfersController@index')->name('index');
             Route::get('/create',                                       'ResourceTransfersController@create')->name('create');
             Route::post('/',                                            'ResourceTransfersController@store')->name('store');
@@ -617,8 +625,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('applicant-resource-transfers')->name('applicant-resource-transfers/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('applicant-resource-transfers')->name('applicant-resource-transfers/')->group(static function () {
             Route::get('/',                                             'ApplicantResourceTransfersController@index')->name('index');
             Route::get('/create',                                       'ApplicantResourceTransfersController@create')->name('create');
             Route::post('/add-applicant/{applicantResourceTransfer}',   'ApplicantResourceTransfersController@addApplicant')->name('addApplicant');
@@ -633,8 +641,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('construction-entities')->name('construction-entities/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('construction-entities')->name('construction-entities/')->group(static function () {
             Route::get('/',                                             'ConstructionEntitiesController@index')->name('index');
             Route::get('/create',                                       'ConstructionEntitiesController@create')->name('create');
             Route::post('/',                                            'ConstructionEntitiesController@store')->name('store');
@@ -648,8 +656,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('certificates')->name('certificates/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('certificates')->name('certificates/')->group(static function () {
             Route::get('/',                                             'CertificatesController@index')->name('index');
             Route::get('/certificate',                                  'CertificatesController@indexCertificate')->name('index');
             Route::get('/create',                                       'CertificatesController@create')->name('create');
@@ -671,8 +679,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('supervisors')->name('supervisors/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('supervisors')->name('supervisors/')->group(static function () {
             Route::get('/',                                             'SupervisorsController@index')->name('index');
             Route::get('/create',                                       'SupervisorsController@create')->name('create');
             Route::post('/',                                            'SupervisorsController@store')->name('store');
@@ -686,8 +694,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('type-checks')->name('type-checks/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('type-checks')->name('type-checks/')->group(static function () {
             Route::get('/',                                             'TypeChecksController@index')->name('index');
             Route::get('/create',                                       'TypeChecksController@create')->name('create');
             Route::post('/',                                            'TypeChecksController@store')->name('store');
@@ -701,8 +709,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('works')->name('works/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('works')->name('works/')->group(static function () {
             Route::get('/',                                             'WorksController@index')->name('index');
             Route::get('/create',                                       'WorksController@create')->name('create');
             Route::post('/add-type/{work}',                             'WorksController@addtype')->name('addtype');
@@ -717,8 +725,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('works-type-checks')->name('works-type-checks/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('works-type-checks')->name('works-type-checks/')->group(static function () {
             Route::get('/',                                             'WorksTypeChecksController@index')->name('index');
             Route::get('/create',                                       'WorksTypeChecksController@create')->name('create');
             Route::post('/',                                            'WorksTypeChecksController@store')->name('store');
@@ -732,8 +740,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
-    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-        Route::prefix('feedback')->name('feedback/')->group(static function() {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('feedback')->name('feedback/')->group(static function () {
             Route::get('/',                                             'FeedbacksController@index')->name('index');
             Route::get('/create',                                       'FeedbacksController@create')->name('create');
             Route::post('/',                                            'FeedbacksController@store')->name('store');
@@ -742,6 +750,38 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'FeedbacksController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{feedback}',                                  'FeedbacksController@update')->name('update');
             Route::delete('/{feedback}',                                'FeedbacksController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('visits')->name('visits/')->group(static function () {
+            Route::get('/',                                             'VisitsController@index')->name('index');
+            Route::get('/{visit}/show',                                 'VisitsController@showvisit');
+            Route::get('/create',                                       'VisitsController@create')->name('create');
+            Route::post('/',                                            'VisitsController@store')->name('store');
+            Route::get('/{visit}/edit',                                 'VisitsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'VisitsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{visit}',                                     'VisitsController@update')->name('update');
+            Route::delete('/{visit}',                                   'VisitsController@destroy')->name('destroy');
+        });
+    });
+});
+
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('works-data')->name('works-data/')->group(static function () {
+            Route::get('/',                                             'WorksDataController@index')->name('index');
+            Route::get('/create',                                       'WorksDataController@create')->name('create');
+            Route::post('/',                                            'WorksDataController@store')->name('store');
+            Route::get('/{worksDatum}/edit',                            'WorksDataController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'WorksDataController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{worksDatum}',                                'WorksDataController@update')->name('update');
+            Route::delete('/{worksDatum}',                              'WorksDataController@destroy')->name('destroy');
         });
     });
 });

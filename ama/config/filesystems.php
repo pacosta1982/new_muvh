@@ -50,21 +50,28 @@ return [
         'media' => [
             'driver' => 'local',
             'root' => public_path('storage/media'),
-            'url' => env('APP_URL').'/media',
+            'url' => env('APP_URL') . '/storage/media',
             'visibility' => 'public',
         ],
 
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => env('APP_URL').'/storage',
+            'url' => env('APP_URL') . '/storage',
             'visibility' => 'public',
         ],
 
         'supporting-documents' => [
             'driver' => 'local',
             'root' => storage_path('app/public/images/supporting-documents'),
-            'url' => env('APP_URL').'storage/images/supporting-documents',
+            'url' => env('APP_URL') . 'storage/images/supporting-documents',
+            'visibility' => 'public',
+        ],
+
+        'visit_gallery' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/images/visit_gallery'),
+            'url' => env('APP_URL') . 'storage/images/visit_gallery',
             'visibility' => 'public',
         ],
 

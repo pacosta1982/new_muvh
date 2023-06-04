@@ -436,3 +436,31 @@ $factory->define(App\Models\Feedback::class, static function (Faker\Generator $f
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\Visit::class, static function (Faker\Generator $faker) {
+    return [
+        'applicant_id' => $faker->sentence,
+        'visit_number' => $faker->sentence,
+        'advance' => $faker->sentence,
+        'latitude' => $faker->sentence,
+        'longitude' => $faker->sentence,
+        'visit_date' => $faker->dateTime,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\WorksDatum::class, static function (Faker\Generator $faker) {
+    return [
+        'applicant_id' => $faker->sentence,
+        'start_work' => $faker->dateTime,
+        'latitude' => $faker->sentence,
+        'longitude' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});

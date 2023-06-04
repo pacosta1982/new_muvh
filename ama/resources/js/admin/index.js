@@ -37,3 +37,5 @@ import './type-check';
 import './work';
 import './works-type-check';
 import './feedback';
+import './visit';
+import './works-datum';

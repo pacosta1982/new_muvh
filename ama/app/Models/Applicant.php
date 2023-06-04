@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use App\Models\City;
+use App\Models\Visit;
 use Illuminate\Database\Eloquent\Model;
 
 
@@ -52,14 +53,16 @@ class Applicant extends Model
     /**
      * @var array
      */
-    protected $fillable = ['state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship', 
-    'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant', 
-    'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality', 
-    'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number', 
-    'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'registration_date', 'atc_fec_asig','padron', 'resolution_date', 'file_date', 'familiar_setting_id'];
+    protected $fillable = [
+        'state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship',
+        'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant',
+        'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality',
+        'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number',
+        'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'registration_date', 'atc_fec_asig', 'padron', 'resolution_date', 'file_date', 'familiar_setting_id'
+    ];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
-    protected $with = ['financial', 'construction', 'city', 'educationlevel', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work', 'finobras', 'enejecucion', 'relationship', 'applicantGetCellphone'];
+    protected $with = ['financial', 'construction', 'workdata', 'visit', 'city', 'educationlevel', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust', 'enviocac', 'envio20cac', 'work', 'finobras', 'enejecucion', 'relationship', 'applicantGetCellphone'];
     //protected $withCount = ['beneficiaries'];
     public function getFullNameAttribute()
     {
@@ -82,6 +85,11 @@ class Applicant extends Model
     public function state()
     {
         return $this->belongsTo('App\Models\State');
+    }
+
+    public function visits()
+    {
+        return $this->hasMany(Visit::class, 'applicant_id')->orderByRaw('CAST(visit_number AS INTEGER)');
     }
 
     public function conyuge()
@@ -120,7 +128,17 @@ class Applicant extends Model
     {
         return $this->hasOne('App\Models\ApplicantStatus')->latest('id');
     }
- 
+
+    public function visit()
+    {
+        return $this->hasOne('App\Models\Visit')->latest('id');
+    }
+
+    public function workdata()
+    {
+        return $this->hasOne('App\Models\WorksDatum');
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
@@ -200,8 +218,8 @@ class Applicant extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-   
- /*    public function applicantrelationship()
+
+    /*    public function applicantrelationship()
     {
         //return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship');
         return $this->belongsTo('App\Models\ApplicantRelationship', 'applicant_relationship')->withDefault([
@@ -238,9 +256,9 @@ class Applicant extends Model
 
     public function work()
     {
-     return $this->hasMany('App\Models\Work');
+        return $this->hasMany('App\Models\Work');
     }
- 
+
     public function construction()
     {
         return $this->belongsTo('App\Models\ConstructionEntity', 'construction_entity')->withDefault([
@@ -256,8 +274,8 @@ class Applicant extends Model
     {
         ///return $this->hasOne('App\Models\WorksTypeCheck', 'work_id')->where('type_check_id', 1);
         return $this->hasOne('App\Models\WorksTypeCheck')->where('type_check_id', 2);
-    //return $this->hasOne('App\Models\WorksTypeCheck')->where('type_check_id', 3)->latest('id');
-    // return $this->hasMany('App\Models\Work');
+        //return $this->hasOne('App\Models\WorksTypeCheck')->where('type_check_id', 3)->latest('id');
+        // return $this->hasMany('App\Models\Work');
     }
     /* ************************ ACCESSOR ************************* */
 
