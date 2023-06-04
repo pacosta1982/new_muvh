@@ -2,13 +2,17 @@
 
 namespace App\Console\Commands;
 
-use App\Models\InsurancePolicy;
-use App\Mail\ExpirationNotify;
 use App\Mail\EmailStatus;
+use App\Models\Applicant;
+use App\Mail\ExpirationNotify;
+use App\Models\ApplicantStatus;
+use App\Models\InsurancePolicy;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Storage;
+use PhpParser\Node\Expr\FuncCall;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-
+use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\Admin\InsurancePolicy\UpdateInsurancePolicy;
 
 class TestEmail extends Command
 {
@@ -43,6 +47,38 @@ class TestEmail extends Command
      */
     public function handle()
     {
+
+         $control1 = InsurancePolicy::where('culminado','=', false)
+                ->get();
+                Log::info('Info 1 log Principal '. $control1->count());
+                foreach ($control1 as $key => $value) {
+                    $ctrApplicant=ApplicantStatus::where('applicant_id',$value->applicant->id)->get();
+                   // Log::info('Info log test applicants-id '. $ctrApplicant->count());
+                   $idApplicant=$value->applicant->id;
+                   Log::info('Info 2 log test applicants-id '. $idApplicant);
+                   foreach ($ctrApplicant as $key => $val) {
+                       
+                        Log::info('Info 3 log test applicants-id '. $val->status_id);
+                        if($val->status_id==26 || $val->status_id==47 ){
+                            
+                        $fecha1 = date_create();
+                        $fecha2 = date_create($value['fecha_vencimiento']);
+                        $dias = date_diff($fecha1, $fecha2)->format('%R%a');
+                        if ($dias <= 0 ) {
+                           $res=InsurancePolicy::where('applicant_id',$idApplicant)
+                           ->update(['culminado'=>true]);
+               
+                           Log::info('Info 4 log test UPDATE '. $val->applicant_id);
+                           Log::info('Info 5 log RESULTADO-> '. $res);
+                       }
+                    }
+
+                   }
+                    
+                        //Log::info('Info log test applicants-id '. $ctrApplicant);
+
+                    
+                }
 
         $polizas = [];
         $result = InsurancePolicy::where('culminado','!=', true)
@@ -85,6 +121,7 @@ class TestEmail extends Command
         Mail::to('saruiz@muvh.gov.py')->send(new ExpirationNotify($objDemo));
         sleep(10);
         Mail::to('mpaez@muvh.gov.py')->send(new ExpirationNotify($objDemo));
-
+ 
     }
+
 }
