@@ -26,7 +26,7 @@
 
                     @else
                     
-                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalLg">
                             <i class="fa fa-plus"></i>&nbsp; Agregar Cooperativa
                         </button>
 
@@ -87,9 +87,8 @@
                 </div>
                 <div class="col-sm-2">
                     <h4>Responsable:</h4>
-                     <a class="btn btn-sm btn-info"  title="Agregar Fechas de obras"  data-toggle="modal" data-target="#exampleModal5" role="button"><i class="fa fa-edit"></i></a>
-                    <b>{{$applicant->responsable->admin_user ? $applicant->responsable->admin_user->full_name: ''}}</b>
-                    </div>
+                    {{-- <a class="btn btn-sm btn-info"  title="Agregar Fechas de obras"  data-toggle="modal" data-target="#exampleModal5" role="button"><i class="fa fa-edit"></i></a> --}}
+                </div>
             
                 @if(session('message'))
                 <div class="alert alert-danger" role="alert">
@@ -1214,29 +1213,29 @@
                         <applicant-owner-form
             :action="'{{ url('admin/applicant-owners') }}'"
             :users="{{$users->toJson()}}"
-            :applicant="{{$applicant}}"
-            
-            v-cloak
-            inline-template>
-
+                        :applicant="{{$applicant}}"
+                        
+                        v-cloak
+                        inline-template>
+                                      
             <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
                 
                 <div class="card-header">
                     
-                </div>
-
+                                    </div>
+                                    
                 <div class="card-body">
                     @include('admin.applicant-owner.components.form-elements')
                 </div>
-                                
+                                    
                 <div class="card-footer">
                     <button type="submit" class="btn btn-primary" :disabled="submiting">
                         <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
                         {{ trans('brackets/admin-ui::admin.btn.save') }}
                     </button>
-                </div>
+                                </div>
                 
-            </form>
+                    </form>
 
         </applicant-owner-form>
             </center>

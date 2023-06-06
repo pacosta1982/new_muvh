@@ -10,7 +10,9 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CertificatesController;
 Route::get('/', function () {
     return view('auth.requisitos');
 });
@@ -733,16 +735,6 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
     Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
-<<<<<<< HEAD
-        Route::prefix('applicant-owners')->name('applicant-owners/')->group(static function() {
-            Route::get('/',                                             'ApplicantOwnersController@index')->name('index');
-            Route::get('/create',                                       'ApplicantOwnersController@create')->name('create');
-            Route::post('/',                                            'ApplicantOwnersController@store')->name('store');
-            Route::get('/{applicantOwner}/edit',                        'ApplicantOwnersController@edit')->name('edit');
-            Route::post('/bulk-destroy',                                'ApplicantOwnersController@bulkDestroy')->name('bulk-destroy');
-            Route::post('/{applicantOwner}',                            'ApplicantOwnersController@update')->name('update');
-            Route::delete('/{applicantOwner}',                          'ApplicantOwnersController@destroy')->name('destroy');
-=======
         Route::prefix('feedback')->name('feedback/')->group(static function() {
             Route::get('/',                                             'FeedbacksController@index')->name('index');
             Route::get('/create',                                       'FeedbacksController@create')->name('create');
@@ -752,7 +744,6 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'FeedbacksController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{feedback}',                                  'FeedbacksController@update')->name('update');
             Route::delete('/{feedback}',                                'FeedbacksController@destroy')->name('destroy');
->>>>>>> master
         });
     });
 });

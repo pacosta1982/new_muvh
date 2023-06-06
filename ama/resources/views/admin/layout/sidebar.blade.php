@@ -146,11 +146,7 @@
 
 
           
-<<<<<<< HEAD
-           <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicant-owners') }}"><i class="nav-icon icon-compass"></i> {{ trans('admin.applicant-owner.title') }}</a></li>
-=======
            <li class="nav-item"><a class="nav-link" href="{{ url('admin/feedback') }}"><i class="nav-icon icon-diamond"></i> {{ trans('admin.feedback.title') }}</a></li>
->>>>>>> master
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
   @endif
           {{--Report--}}

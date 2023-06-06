@@ -130,10 +130,14 @@ class ResourceTransfersController extends Controller
         $this->authorize('admin.resource-transfer.edit', $resourceTransfer);
         $apprestra=ApplicantResourceTransfer::where('resource_transfer_id', $resourceTransfer->id)
         ->get();
+        $typeOrder= TypeOrder::all();
+        $constructionEntity= ConstructionEntity::all();
        //return  $apprestra;
         return view('admin.resource-transfer.edit', [
             'resourceTransfer' => $resourceTransfer,
             'apprestra' => $apprestra,
+            'typeorders'=>$typeOrder,
+            'constructions'=>$constructionEntity
         ]);
     }
 

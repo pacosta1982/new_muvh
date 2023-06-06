@@ -23,15 +23,20 @@
 
                     <div class="card-body">
                         @include('admin.resource-transfer.components.form-elements-applicant')
+                        <button type="button" class=" float-righ btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                            <i class="fa fa-pencil"></i>&nbsp; Editar
+                        </button>
                     </div>
                     
-                    @if($resourceTransfer->culminado==false)
+                    
                     <div class="card-footer">
                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
                             <i class="fa fa-plus"></i>&nbsp; Otorgar Subsidio
                         </button>
+                        
+                           
+                        
                     </div>
-                    @endif
                     
                 </form>
 
@@ -57,14 +62,14 @@
               <td>7.000.000</td>
               @endif
               <td>  
-                @if($resourceTransfer->culminado==false)
+               
                 
                 <form class="col" action="/admin/applicant-resource-transfers/{{$list->id}}" method="post">
                     <input type="hidden" name="_method" value="delete" />
                     <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
                 </form>
-                @endif
+                
             </td>
             </tr>
             @endforeach 
@@ -87,10 +92,7 @@
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Seleccionar cooperativa</h5>     
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
+
         </div>
         <resource-transfer-modal
         :action="'{{ url('admin/resource-transfers/add-applicant') }}'"
@@ -98,7 +100,7 @@
         :resourcetransfer="{{$resourceTransfer}}"
         v-cloak
         inline-template>
-        <form class="form-horizontal form-create" method="post"  action="/../admin/resource-transfers/add-applicant/{{$resourceTransfer->id}}" >
+        {{-- <form class="form-horizontal form-create" method="post"  action="/../admin/resource-transfers/add-applicant/{{$resourceTransfer->id}}" >
             <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
                 <div class="modal-body">                 
                     <div class="row">
@@ -128,11 +130,41 @@
                     <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     <button v-if="listApplicant.id" id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
                 </div>
+        </form> --}}
+        <form class="form-horizontal form-edit" method="post" action="/../admin/resource-transfers/add-applicant/{{$resourceTransfer->id}}">
+
+
+            <div class="card-header">
+                <i class="fa fa-pencil"></i> {{ trans('admin.resource-transfer.actions.edit', ['name' => $resourceTransfer->id]) }}
+            </div>
+
+            <div class="card-body">
+                @include('admin.resource-transfer.components.form-elements')
+                <button type="button" class=" float-righ btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                    <i class="fa fa-pencil"></i>&nbsp; Guardar
+                </button>
+            </div>
+            
+            
+            <div class="card-footer">
+         
+                
+                   
+                
+            </div>
+            
         </form>
+
         </resource-transfer-modal>
         <notifications position="top center" group="auth"/>
       </div>
     </div>
   </div>
   {{-- Fin modal  --}}
+<!-- modal status -->
+
+
+
+
+
 @endsection

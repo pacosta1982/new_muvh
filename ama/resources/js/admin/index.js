@@ -36,8 +36,4 @@ import './supervisor';
 import './type-check';
 import './work';
 import './works-type-check';
-<<<<<<< HEAD
-import './applicant-owner';
-=======
 import './feedback';
->>>>>>> master

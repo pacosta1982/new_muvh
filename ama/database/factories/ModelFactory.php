@@ -424,19 +424,12 @@ $factory->define(App\Models\WorksTypeCheck::class, static function (Faker\Genera
     ];
 });
 /** @var  \Illuminate\Database\Eloquent\Factory $factory */
-<<<<<<< HEAD
-$factory->define(App\Models\ApplicantOwner::class, static function (Faker\Generator $faker) {
-    return [
-        'applicant_id' => $faker->sentence,
-        'admin_user_id' => $faker->sentence,
-=======
 $factory->define(App\Models\Feedback::class, static function (Faker\Generator $faker) {
     return [
         'type' => $faker->sentence,
         'message' => $faker->text(),
         'user_info' => $faker->text(),
         'reviewed' => $faker->boolean(),
->>>>>>> master
         'created_at' => $faker->dateTime,
         'updated_at' => $faker->dateTime,
         
