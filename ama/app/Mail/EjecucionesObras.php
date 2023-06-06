@@ -30,7 +30,7 @@ class EjecucionesObras extends Mailable
     public function build()
     {
         //return $this->view('view.name');
-        return $this->from('sender@example.com')
+        return $this->from('postulacionamamuvh@gmail.com')
         ->subject('Sistema AMA - Seguimiento de Obras')
         ->view('mails.ejecucionesobras');
     }

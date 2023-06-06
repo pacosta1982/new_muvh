@@ -31,7 +31,7 @@ class ExpirationNotify extends Mailable
      */
     public function build()
     {
-        return $this->from('sender@example.com')
+        return $this->from('postulacionamamuvh@gmail.com')
         ->subject('Sistema AMA - Vencimientos de Polizas')
         ->view('mails.expirationnotify');
     }

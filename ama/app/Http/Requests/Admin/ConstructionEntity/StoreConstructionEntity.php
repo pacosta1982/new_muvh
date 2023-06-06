@@ -26,10 +26,10 @@ class StoreConstructionEntity extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['nullable', 'string'],
+            'name' => ['required', 'string'],
             'bank_name' => ['nullable', 'string'],
             'cta_cte' => ['nullable', 'string'],
-            'const_ruc' => ['nullable', 'string'],
+            'const_ruc' => ['required', 'string'],
             'razon_social' => ['nullable', 'string'],
             'repre' => ['nullable', 'string'],
             'nro_ci' => ['nullable', 'string'],

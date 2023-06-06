@@ -38,10 +38,10 @@ class InsurancePolicy extends Model
     /* ************************ ACCESSOR ************************* */
     public function insuranceEntity()
     {
-        /*return $this->belongsTo(City::class, 'city_id', 'id')->withDefault([
-            'name' => '',
-        ]);;*/
-        return $this->belongsTo('App\Models\InsuranceEntity');
+        return $this->belongsTo(InsuranceEntity::class, 'insurance_entity_id', 'id')->withDefault([
+            'title' => '',
+        ]);
+        //return $this->belongsTo('App\Models\InsuranceEntity');
     }
     public function construction()
     {

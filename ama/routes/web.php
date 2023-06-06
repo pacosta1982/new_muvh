@@ -221,6 +221,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/gerencial',                                      'ApplicantsController@gerencial')->name('gerencial');
             Route::post('/',                                            'ApplicantsController@store')->name('store');
             Route::get('/{applicant}/edit',                             'ApplicantsController@edit')->name('edit');
+            Route::get('/{applicant}/show',                             'ApplicantsController@show')->name('show');
             Route::get('/import',                                       'ApplicantsController@import')->name('import');
             Route::get('/reminderpn',                                   'ApplicantsController@reminderpn')->name('reminderpn');
             Route::get('/importdata',                                   'ApplicantsController@importdata')->name('importdata');
@@ -503,7 +504,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::prefix('insurance-policies')->name('insurance-policies/')->group(static function() {
             Route::get('/',                                             'InsurancePoliciesController@index')->name('index');
             Route::get('{applicant_id}/createOrdenTra',                 'InsurancePoliciesController@createOrdenTra')->name('createOrdenTra');
-            Route::get('/create',                                       'InsurancePoliciesController@create')->name('create');
+            Route::get('/create',                                                    'InsurancePoliciesController@create')->name('create');
+            Route::get('/export',                                       'InsurancePoliciesController@export')->name('export');
             Route::post('/',                                            'InsurancePoliciesController@store')->name('store');
             Route::get('/{insurancePolicy}/edit',                       'InsurancePoliciesController@edit')->name('edit');
             Route::get('/{government_id}/find-applicant',               'InsurancePoliciesController@findApplicant')->name('findApplicant');
@@ -731,6 +733,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
 /* Auto-generated admin routes */
 Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
     Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function() {
+<<<<<<< HEAD
         Route::prefix('applicant-owners')->name('applicant-owners/')->group(static function() {
             Route::get('/',                                             'ApplicantOwnersController@index')->name('index');
             Route::get('/create',                                       'ApplicantOwnersController@create')->name('create');
@@ -739,6 +742,17 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'ApplicantOwnersController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{applicantOwner}',                            'ApplicantOwnersController@update')->name('update');
             Route::delete('/{applicantOwner}',                          'ApplicantOwnersController@destroy')->name('destroy');
+=======
+        Route::prefix('feedback')->name('feedback/')->group(static function() {
+            Route::get('/',                                             'FeedbacksController@index')->name('index');
+            Route::get('/create',                                       'FeedbacksController@create')->name('create');
+            Route::post('/',                                            'FeedbacksController@store')->name('store');
+            Route::get('/{feedback}/edit',                              'FeedbacksController@edit')->name('edit');
+            Route::get('/{feedback}/show',                              'FeedbacksController@show')->name('show');
+            Route::post('/bulk-destroy',                                'FeedbacksController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{feedback}',                                  'FeedbacksController@update')->name('update');
+            Route::delete('/{feedback}',                                'FeedbacksController@destroy')->name('destroy');
+>>>>>>> master
         });
     });
 });

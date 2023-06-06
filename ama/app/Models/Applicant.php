@@ -59,7 +59,11 @@ class Applicant extends Model
     'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'registration_date', 'atc_fec_asig','padron', 'resolution_date', 'file_date', 'familiar_setting_id'];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
+<<<<<<< HEAD
     protected $with = ['financial', 'construction', 'city', 'educationlevel', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work', 'finobras', 'enejecucion', 'relationship', 'responsable'];
+=======
+    protected $with = ['financial', 'construction', 'city', 'educationlevel', 'atc', 'statuses', 'beneficiaries', 'conyuge', 'insurancePolicy', 'applicantsTrust','enviocac', 'envio20cac', 'work', 'finobras', 'enejecucion', 'relationship', 'applicantGetCellphone'];
+>>>>>>> master
     //protected $withCount = ['beneficiaries'];
     public function getFullNameAttribute()
     {
@@ -237,7 +241,7 @@ class Applicant extends Model
     }
     public function enejecucion()
     {
-        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 25)->latest('id');
+        return $this->hasOne('App\Models\ApplicantStatus')->where('status_id', 25);
         //return $this->hasOne('App\Models\ApplicantContactMethod')->where('contact_method_id', 3);
     }
 

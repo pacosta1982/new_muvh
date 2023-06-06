@@ -3,6 +3,7 @@
 @section('title', trans('admin.applicant.actions.social'))
 
 @section('body')
+@php($roles = Auth::user()->getRoleNames())
 <div class="container-fluid">
     <tabs>
    
@@ -80,21 +81,28 @@
                                             <td>@{{ item.conyuge ? item.conyuge.names : '' | limitCharecters(20) }}</td>
                                             <td>@{{ item.conyuge ? item.conyuge.government_id : '' | limitCharecters(20) }}</td>
                                             <td>@{{ item.marital_status }}</td>
-                                            <td>@{{ item.address ? item.address : ''  }}</td>
+                                       {{--      <td>@{{ item.address ? item.address : ''  }}</td> --}}
+                                            <td>@{{ item.address }}</td>
                                             <td>@{{ item.neighborhood?item.neighborhood:'' }}</td>
                                             <td style="text-align: center">@{{ item.statuses.status.name }}</td>
                                             <td style="text-align: right">@{{ (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0) | numberFormat }}</td>
                                             <td>@{{ item.construction.name }}</td>
                                             <td>@{{ item.financial.name }}</td>
                                             
-                                            <td>@{{ item.item_get_cellphone?item.applicant_get_cellphone.description:'' }}</td>
+                                            <td>@{{ item.applicant_get_cellphone?item.applicant_get_cellphone.description:'' }}</td>
                                         {{--    <td>@{{ item }}</td> --}}
                                     <td>
                                             <div class="row no-gutters">
-                                                <div class="col-auto">
+                                              
+                                                @if($roles->contains('callcenter'))
+{{--                                                 <div class="col-auto">
+                                                    <a class="btn btn-sm btn-spinner btn-warning" :href="item.resource_url + '/show'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                </div> --}}
+                                                @else
+                                                  <div class="col-auto">
                                                     <a class="btn btn-sm btn-spinner btn-info" :href="'../applicants/'+item.id + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-pencil"></i></a>
                                                 </div>
-
+                                                @endif
                                          
                                             </div>
                                         </td> 

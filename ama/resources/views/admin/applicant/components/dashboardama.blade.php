@@ -6,6 +6,8 @@
     $totalOtros=0;
     $totalCondi=0;
     $totalPEJ=0;
+    $totalLE=0;
+    $totalILE=0;
 @endphp
 @foreach ($dataStatus as $item)
 @if($item['id']>17 && $item['id']<21 || $item['id']==37 || $item['id']==38 )
@@ -20,7 +22,7 @@
         
     @endphp
 @endif
-@if($item['id']>23 && $item['id']<28  || ($item['id']==39) || ($item['id']==41)|| ($item['id']==42)|| ($item['id']==43)|| ($item['id']==44))           
+@if($item['id']>23 && $item['id']<28  || ($item['id']==39) || ($item['id']==41)|| ($item['id']==42)|| ($item['id']==43)|| ($item['id']==44) || ($item['id']==47))           
     @php
         $totalAdj=$totalAdj+$item['cont'];
        
@@ -127,6 +129,44 @@
            @endif
             @endforeach
         </ul>
+        {{-- LE --}}
+        <ul class="list-group btn btn-lg ">
+            @foreach ($dataStatus as $item)
+            @if( $item['id']==48)       
+                
+            @php
+            $id=$item['id'];
+        @endphp
+           
+               <li class="list-group-item d-flex justify-content-between align-items-center ">
+                   <a class="nav-link btn-block btn-square btn-warning rounded"   
+                   href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
+                   {{$item['name']}}
+                   <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
+               </a>
+                 </li>
+           @endif
+            @endforeach
+        </ul>
+        {{-- ILE --}}
+        <ul class="list-group btn btn-lg ">
+            @foreach ($dataStatus as $item)
+            @if( $item['id']==49)       
+                
+            @php
+            $id=$item['id'];
+        @endphp
+           
+               <li class="list-group-item d-flex justify-content-between align-items-center ">
+                   <a class="nav-link btn-block btn-square btn-danger rounded"   
+                   href="{{ route('admin/applicants/estados', ['status'=>$id]) }}">
+                   {{$item['name']}}
+                   <span class="badge badge-primary badge-pill">{{$item['cont']}}</span>
+               </a>
+                 </li>
+           @endif
+            @endforeach
+        </ul>
         
         </div>
 
@@ -168,7 +208,7 @@
 
            <ul class="list-group">
             @foreach ($dataStatus as $item)
-                @if(($item['id']>23 && $item['id']<28) || ($item['id']==39)  || ($item['id']==41)|| ($item['id']==42)|| ($item['id']==43)|| ($item['id']==44)  )     
+                @if(($item['id']>23 && $item['id']<28) || ($item['id']==39)  || ($item['id']==41)|| ($item['id']==42)|| ($item['id']==43)|| ($item['id']==44)  || ($item['id']==47))     
                 
                 @php
                 $id=$item['id'];

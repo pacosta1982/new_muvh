@@ -45,13 +45,26 @@
 <div style="font-family: Calibri; text-align: justify; margin: 20px 50px">
 @php
     $meses = array("Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre");
+    
+    $fecha1 = date_create();
+    $fecha2 = date_create(Carbon::parse($resourceTransfer->fecha_rt)->format('Y-m-d') );
+    $dias = date_diff($fecha2, $fecha1)->format('%R%a');
+
 @endphp
 
         <h4 style="text-align: center; margin: 20px 10px">DIRECCIÓN GENERAL UNIDAD EJECUTORA DEL PROGRAMA BID</h4>
 
         <p style="text-align: right">Asuncion ............ de ...................... del ............. </p>
         {{-- <p style="text-align: right">Asuncion {{ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('d')}} de {{$meses[date('n')-1]}} del {{date('Y')}}</p> --}}
-        <p>NOTA AMA BID {{$resourceTransfer->nro_nota_bid}}</p>
+        <p>
+          
+          @if($dias > 1)
+          NOTA AMA BID 
+          @else
+          NCFAM BID
+          @endif
+          
+          {{$resourceTransfer->nro_nota_bid}}</p>
         <br>
         <br>
         <P><b>Señores</b></P>

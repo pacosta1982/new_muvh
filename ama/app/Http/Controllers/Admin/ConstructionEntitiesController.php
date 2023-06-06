@@ -78,7 +78,14 @@ class ConstructionEntitiesController extends Controller
     {
         // Sanitize input
         $sanitized = $request->getSanitized();
-
+        $existe=ConstructionEntity::where('const_ruc', trim($request->const_ruc))->get();
+        if($existe->count()>0){
+            if ($request->ajax()) {
+                return ['notify' => ['type' => 'success', 'title' => 'Atención', 'message' => 'El RUC ya fue cargada. Favor verificar..!!!']];
+                //return ['redirect' => url('admin/construction-entities/create'), 'message' => 'El RUC ya fue cargada. Favor verificar..!!!'];
+            }
+        }
+        //return $ruc;
         // Store the ConstructionEntity
         $constructionEntity = ConstructionEntity::create($sanitized);
 

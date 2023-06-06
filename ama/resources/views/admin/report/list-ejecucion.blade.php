@@ -17,6 +17,7 @@
                     <button class="btn btn-primary" v-on:click="onRefresh(2020)">2020</button>  
                     <button class="btn btn-primary" v-on:click="onRefresh(2021)">2021</button>  
                     <button class="btn btn-primary" v-on:click="onRefresh(2022)">2022</button>  
+                    <button class="btn btn-primary" v-on:click="onRefresh(2023)">2023</button>  
                    
                     <table class="table table-hover table-listing">
                         <thead>

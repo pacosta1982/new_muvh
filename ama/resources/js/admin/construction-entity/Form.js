@@ -15,6 +15,20 @@ Vue.component('construction-entity-form', {
                 
             }
         }
-    }
+    }, methods: {
+        onSuccess(data) {
+            if(data.notify) {
+                this.$notify({ type: data.notify.type, title: data.notify.title, text: data.notify.message});
+               
+                $('#btn-guardar').css({ 'pointer-events': 'all' });
+                $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+                $('#btn-guardar').removeAttr("disabled");
+
+
+            } else if (data.redirect) {
+                window.location.replace(data.redirect);
+            }
+        },
+    },
 
 });

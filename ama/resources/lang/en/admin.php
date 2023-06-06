@@ -525,19 +525,35 @@ return [
         ],
     ],
 
+<<<<<<< HEAD
     'applicant-owner' => [
         'title' => 'Applicant Owners',
 
         'actions' => [
             'index' => 'Applicant Owners',
             'create' => 'New Applicant Owner',
+=======
+    'feedback' => [
+        'title' => 'Feedbacks',
+
+        'actions' => [
+            'index' => 'Feedbacks',
+            'create' => 'New Feedback',
+>>>>>>> master
             'edit' => 'Edit :name',
         ],
 
         'columns' => [
             'id' => 'ID',
+<<<<<<< HEAD
             'applicant_id' => 'Applicant',
             'admin_user_id' => 'Admin user',
+=======
+            'type' => 'Type',
+            'message' => 'Message',
+            'user_info' => 'User info',
+            'reviewed' => 'Reviewed',
+>>>>>>> master
             
         ],
     ],

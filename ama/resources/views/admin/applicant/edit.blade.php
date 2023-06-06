@@ -1147,8 +1147,8 @@
                                 <form class="form-horizontal form-create" method="post"  @submit="onSubmit" class="add-form">
                                 {{-- <form class="form-horizontal form-create" method="post"  action="/../admin/works/add-type/{{$work->id}}" > --}}
                                     {{-- <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}"> --}}
-                                    @csrf  
-                                    @method('PUT') 
+                    {{--                 @csrf  
+                                    @method('PUT')  --}}
                                         <div class="modal-body">                 
                                             <div class="row">
                                                 <div class="form-group col-md-6">
@@ -1187,6 +1187,7 @@
                                         <div class="modal-footer">
                                             <input type="hidden" v-model="form.type_check_id" id="type_check_id" name="type_check_id" >
                                             <input type="hidden"  v-model="form.applicant_id"  id="applicant_id"  name="applicant_id" >
+                                            
                                             <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                                             <button  id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
                                         </div>

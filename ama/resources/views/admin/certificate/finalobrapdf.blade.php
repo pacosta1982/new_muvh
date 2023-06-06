@@ -75,7 +75,24 @@ $naRed='<span id="nda">N/A</span>';
         <strong>{!! $naRed !!}</strong>,
         @endif
         finalizado con éxito la vivienda perteneciente a <strong> {{ $applicant['names'] }} {{ $applicant['last_names'] }} </strong>
-        con <strong>C.I. N°  {{ number_format($applicant['government_id'] ? $applicant['government_id'] : '123',0,'.','.' )  }}</strong>,
+        con <strong>C.I. N°  
+          @php
+              
+              $mystring = $applicant['government_id'];
+              $findme   = 'B';
+              $pos = strpos($mystring, $findme);
+              
+              if ($pos !== false) {
+                echo $applicant['government_id'];
+              } else {
+                echo number_format($applicant['government_id'] ? $applicant['government_id'] : '123',0,'.','.' );  
+              }
+              @endphp
+              
+              
+              
+              
+            </strong>,
         con SVS aprobado por Resolución N° <strong>{!! $applicant['resolution_number']? $applicant['resolution_number']: $naRed !!} </strong> con fecha <strong>{!! $applicant['resolution_date']?date('d/m/Y', strtotime($applicant['resolution_date'])): $naRed !!} </strong>, cuya propiedad está ubicada en la Ciudad de <strong>{{ $applicant->city->name }}</strong>
         </p>
 

@@ -97,7 +97,7 @@ class opsinejecucion extends Command
             //Storage::append("archivo.txt", $dias); 
       
 
-                if ($dias >= 15 ) {
+                if ($dias >= 30 ) {
                     $applicantsSEjecucion[] = [
                         'id' => $value->id,
                         'ci' => $value->government_id,
@@ -124,7 +124,7 @@ class opsinejecucion extends Command
         //$objDemo->obs = 'TEST';
         $objDemo->receiver = 'SANDRA';
         Mail::to('fcardozo@muvh.gov.py')->send(new EjecucionesObras($objDemo));
-        sleep(10);
+       sleep(10);
         Mail::to('jcorbeta@muvh.gov.py')->send(new EjecucionesObras($objDemo));
         sleep(10);
         Mail::to('saruiz@muvh.gov.py')->send(new EjecucionesObras($objDemo));

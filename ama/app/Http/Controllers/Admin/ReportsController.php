@@ -512,7 +512,7 @@ class ReportsController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at','registration_date'],
+            ['id', 'names',  'last_names', 'address', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at','registration_date'],
 
             // set columns to searchIn
             ['id', 'names', 'last_names', 'government_id', 'city_id'],
@@ -631,6 +631,11 @@ class ReportsController extends Controller
    $var[2023]['05']  = "85";
    $var[2023]['06']  = "85";
    $var[2023]['07']  = "85";
+   $var[2023]['08']  = "0";
+   $var[2023]['09']  = "0";
+   $var[2023]['10']  = "0";
+   $var[2023]['11']  = "0";
+   $var[2023]['12']  = "0";
 
 
 

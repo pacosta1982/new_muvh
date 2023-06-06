@@ -19,8 +19,9 @@
                         @php($roles = Auth::user()->getRoleNames())
                         @if($roles->contains('coop') || $roles->contains('ama'))
                             <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url('admin/applicants/create') }}" role="button"><i class="fa fa-plus"></i>&nbsp; {{ trans('admin.applicant.actions.create') }}</a>
-                            <a style="margin: 0px 20px 0px 20px" class="btn btn-primary btn-sm pull-right m-b-0" href="{{ url('admin/applicants/export/'.$status) }}" role="button"><i class="fa fa-download"></i>&nbsp; {{ trans('admin.applicant.actions.export') }}</a>
-                        @endif
+                           @endif  
+                        <a style="margin: 0px 20px 0px 20px" class="btn btn-primary btn-sm pull-right m-b-0" href="{{ url('admin/applicants/export/'.$status) }}" role="button"><i class="fa fa-download"></i>&nbsp; {{ trans('admin.applicant.actions.export') }}</a>
+                       
                     </div>
 
                     <div class="card-body" v-cloak>
@@ -105,10 +106,18 @@
                                         
                                         <td>
                                             <div class="row no-gutters">
+                                                @if($roles->contains('ama'))
                                                 <div class="col-auto">
                                                     <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
                                                 </div>
-                                         {{--        <form class="col" @submit.prevent="deleteItem(item.resource_url)">
+                                                @endif
+                                            {{--       
+                                                @if($roles->contains('callcenter'))
+                                                <div class="col-auto">
+                                                    <a class="btn btn-sm btn-spinner btn-warning" :href="item.resource_url + '/show'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
+                                                </div>
+                                                @endif
+                                              <form class="col" @submit.prevent="deleteItem(item.resource_url)">
                                                     <button type="submit" class="btn btn-sm btn-danger" title="{{ trans('brackets/admin-ui::admin.btn.delete') }}"><i class="fa fa-trash-o"></i></button>
                                                 </form> --}}
                                             {{--     <div class="col-auto">

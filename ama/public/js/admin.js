@@ -150635,6 +150635,24 @@ Vue.component('construction-entity-form', {
         nro_ci: ''
       }
     };
+  },
+  methods: {
+    onSuccess: function onSuccess(data) {
+      if (data.notify) {
+        this.$notify({
+          type: data.notify.type,
+          title: data.notify.title,
+          text: data.notify.message
+        });
+        $('#btn-guardar').css({
+          'pointer-events': 'all'
+        });
+        $('#btn-guardar').find('i').removeClass().addClass('fa fa-download');
+        $('#btn-guardar').removeAttr("disabled");
+      } else if (data.redirect) {
+        window.location.replace(data.redirect);
+      }
+    }
   }
 });
 
@@ -151088,6 +151106,77 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/admin/feedback/Form.js":
+/*!*********************************************!*\
+  !*** ./resources/js/admin/feedback/Form.js ***!
+  \*********************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Form/AppForm */ "./resources/js/admin/app-components/Form/AppForm.js");
+
+Vue.component('feedback-form', {
+  mixins: [_app_components_Form_AppForm__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      form: {
+        type: '',
+        message: '',
+        user_info: '',
+        reviewed: false
+      }
+    };
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/feedback/Listing.js":
+/*!************************************************!*\
+  !*** ./resources/js/admin/feedback/Listing.js ***!
+  \************************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
+
+Vue.component('feedback-listing', {
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  methods: {
+    getWidth: function getWidth(index) {
+      console.log(index);
+
+      if (index === false) {
+        return "background-color:#F79992;font-weight:bold";
+      } else {
+        return "background-color:#88FFB3;font-weight:bold";
+      }
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/admin/feedback/index.js":
+/*!**********************************************!*\
+  !*** ./resources/js/admin/feedback/index.js ***!
+  \**********************************************/
+/*! no exports provided */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Listing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Listing */ "./resources/js/admin/feedback/Listing.js");
+/* harmony import */ var _Form__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Form */ "./resources/js/admin/feedback/Form.js");
+
+
+
+/***/ }),
+
 /***/ "./resources/js/admin/financial-entity/Form.js":
 /*!*****************************************************!*\
   !*** ./resources/js/admin/financial-entity/Form.js ***!
@@ -151254,7 +151343,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _type_check__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./type-check */ "./resources/js/admin/type-check/index.js");
 /* harmony import */ var _work__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./work */ "./resources/js/admin/work/index.js");
 /* harmony import */ var _works_type_check__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./works-type-check */ "./resources/js/admin/works-type-check/index.js");
+<<<<<<< HEAD
 /* harmony import */ var _applicant_owner__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./applicant-owner */ "./resources/js/admin/applicant-owner/index.js");
+=======
+/* harmony import */ var _feedback__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./feedback */ "./resources/js/admin/feedback/index.js");
+>>>>>>> master
 
 
 

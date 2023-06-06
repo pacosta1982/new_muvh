@@ -5,9 +5,9 @@
 @section('content')
     <div class="app-body">
         <main class="main">
-            <div class="container-fluid" id="app" :class="{'loading': loading}">
+            <div class="container-fluid" id="app" :class="{ 'loading': loading }">
                 <div class="modals">
-                    <v-dialog/>
+                    <v-dialog />
                 </div>
                 <div>
                     <notifications position="bottom right" :duration="2000" />

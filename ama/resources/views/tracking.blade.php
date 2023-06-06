@@ -105,11 +105,7 @@
                                 </tr>
                                 </tbody>
                             </table>
-                            <div class="no-items-found" v-if="!collection.length > 0">
-                                <i class="icon-magnifier"></i>
-                                <h3>{{ trans('brackets/admin-ui::admin.index.no_items') }}</h3>
-                                <p>{{ trans('brackets/admin-ui::admin.index.try_changing_items') }}</p>
-                            </div>
+
                         </div>
                     </div>
                 </div>

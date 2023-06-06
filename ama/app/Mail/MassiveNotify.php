@@ -30,7 +30,7 @@ class MassiveNotify extends Mailable
      */
     public function build()
     {
-        return $this->from('sender@example.com')
+        return $this->from('postulacionamamuvh@gmail.com')
         ->subject('Postulación AMA')
         ->view('mails.massivenotify');
     }
