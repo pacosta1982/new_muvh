@@ -2487,7 +2487,7 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
         $contador44=0;
         $contadorname44='3.8 Proceso Concluido';
 
-        $id44=47;
+        $id47=47;
         $contador47=0;
         $contadorname47='3.8 Proceso Concluido';
 
