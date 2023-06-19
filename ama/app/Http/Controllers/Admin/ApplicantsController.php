@@ -1887,7 +1887,7 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
         
         $id27=27;
         $contador27=0;
-        $contadorname27='3.9 Paralizado';
+        $contadorname27='3.10 Paralizado';
         
         $id28=28;
         $contador28=0;
