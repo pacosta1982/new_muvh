@@ -131,7 +131,7 @@
                     <button v-if="listApplicant.id" id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
                 </div>
         </form> --}}
-        <form class="form-horizontal form-edit" method="post" action="/../admin/resource-transfers/add-applicant/{{$resourceTransfer->id}}">
+        <form class="form-horizontal form-edit" method="post" action="/../admin/resource-transfers/editresource/{{$resourceTransfer->id}}">
 
 
             <div class="card-header">
@@ -140,7 +140,7 @@
 
             <div class="card-body">
                 @include('admin.resource-transfer.components.form-elements')
-                <button type="button" class=" float-righ btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                <button type="submit" class=" float-righ btn btn-primary" data-toggle="modal" data-target="#exampleModal">
                     <i class="fa fa-pencil"></i>&nbsp; Guardar
                 </button>
             </div>

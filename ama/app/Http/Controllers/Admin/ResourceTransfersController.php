@@ -103,6 +103,22 @@ class ResourceTransfersController extends Controller
 
         return redirect('admin/resource-transfers');
     }
+    public function editresource(StoreResourceTransfer $request)
+    {
+        // Sanitize input
+        //dd($request);
+        $sanitized = $request->getSanitized();
+        $sanitized['type_order_id'] = $request->getTypeOrder();
+        $sanitized['construction_entity_id'] = $request->getConstructionEntity();
+        // Store the ResourceTransfer
+        $resourceTransfer = ResourceTransfer::create($sanitized);
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/resource-transfers/'.$resourceTransfer->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/resource-transfers');
+    }
 
     /**
      * Display the specified resource.

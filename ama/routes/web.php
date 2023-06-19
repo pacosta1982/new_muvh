@@ -605,7 +605,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/create',                                       'ResourceTransfersController@create')->name('create');
             Route::post('/',                                            'ResourceTransfersController@store')->name('store');
             Route::post('/add-applicant/{resourceTransfer}',            'ResourceTransfersController@addApplicant')->name('addApplicant');
-            Route::get('/{resourceTransfer}/edit',                      'ResourceTransfersController@edit')->name('edit');
+            Route::get('/{resourceTransfer}/edit',                                   'ResourceTransfersController@edit')->name('edit');
+            Route::get('/{resourceTransfer}/editresource',              'ResourceTransfersController@editresource')->name('editresource');
             Route::get('/{resourceTransfer}/showfideicomiso',           'ResourceTransfersController@showfideicomiso')->name('showfideicomiso');
             Route::get('/{resourceTransfer}/show-autorizando',          'ResourceTransfersController@showAutorizando')->name('showAutorizando');
             Route::get('/{government_id}/find-applicant',               'ResourceTransfersController@findApplicant')->name('findApplicant');
