@@ -58,7 +58,7 @@
         $totalOeje=$totalOeje+$item['cont'];
     @endphp
 @endif
-@if($item['id']==26 || $item['id']==42 || $item['id']==43 || $item['id']==44 || $item['id']==27 )          
+@if( $item['id']==47 || $item['id']==26 || $item['id']==42 || $item['id']==43 || $item['id']==44 || $item['id']==27  )          
     @php
         $totalOcu=$totalOcu+$item['cont'];
     @endphp

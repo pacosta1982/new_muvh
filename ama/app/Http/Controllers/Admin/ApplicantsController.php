@@ -2487,6 +2487,10 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
         $contador44=0;
         $contadorname44='3.8 Proceso Concluido';
 
+        $id44=47;
+        $contador47=0;
+        $contadorname47='3.8 Proceso Concluido';
+
         $id33=0;
         $contador33=0;
         $contadorname33=0;
@@ -2672,6 +2676,11 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
                 $contadorname44=$app->statuses->status->name;
                 $id44=$app->statuses->status->id;
             }
+            if($app->statuses->status->id==47){
+                $contador47=$contador47 + 1;
+                $contadorname47=$app->statuses->status->name;
+                $id47=$app->statuses->status->id;
+            }
         
         }
   
@@ -2824,6 +2833,11 @@ public function addtype(Applicant $applicant, IndexApplicant $request)
             'name'=>$contadorname33,
             'cont'=>$contador33,
             'id'=>$id33
+        ];
+        $dataStatus[] = [
+            'name'=>$contadorname47,
+            'cont'=>$contador47,
+            'id'=>$id47
         ];
         //View::share('site_settings', $dataStatus);
     
