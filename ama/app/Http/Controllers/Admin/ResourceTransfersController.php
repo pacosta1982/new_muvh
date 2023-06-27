@@ -103,6 +103,29 @@ class ResourceTransfersController extends Controller
 
         return redirect('admin/resource-transfers');
     }
+    public function editresource(StoreResourceTransfer $request, $idresource)
+    {
+        // Sanitize input
+        $resource = ResourceTransfer::find($idresource);
+        $data=$request->all();
+        //print_r($data);
+        //$sanitized = $resource->getSanitized();
+        //dd($resource);
+        //exit;
+        $resource->type_order_id = $data['typeorders'];
+        $resource->construction_entity_id = $data['atc'];
+        $resource->nro_solictud_rt = $data['nro_solictud_rt'];
+        $resource->fecha_rt = $data['fecha_rt'];
+        $resource->nro_nota_bid = $data['nro_nota_bid'];
+        // Store the ResourceTransfer
+        $resource->save();
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/resource-transfers/'.$resource->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/resource-transfers/'.$resource->id.'/edit');
+    }
 
     /**
      * Display the specified resource.
@@ -130,10 +153,14 @@ class ResourceTransfersController extends Controller
         $this->authorize('admin.resource-transfer.edit', $resourceTransfer);
         $apprestra=ApplicantResourceTransfer::where('resource_transfer_id', $resourceTransfer->id)
         ->get();
+        $typeOrder= TypeOrder::all();
+        $constructionEntity= ConstructionEntity::all();
        //return  $apprestra;
         return view('admin.resource-transfer.edit', [
             'resourceTransfer' => $resourceTransfer,
             'apprestra' => $apprestra,
+            'typeorders'=>$typeOrder,
+            'constructions'=>$constructionEntity
         ]);
     }
 

@@ -20,35 +20,27 @@
 <div class="form-group row align-items-center" :class="{'has-danger': errors.has('type_order_id'), 'has-success': fields.type_order_id && fields.type_order_id.valid }">
     <label for="type_order_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.resource-transfer.columns.type_order_id') }}</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
+            <select class="form-control form-control-sm" name="typeorders">
+                @foreach($typeorders as $coop)
+                <option {{$resourceTransfer->construction_entity_id==$coop->id?'selected':''}}   value="{{$coop->id}}">{{$coop->title}}</option>
+                @endforeach
+            </select>
             
-            <multiselect
-            v-model="form.type_order"
-            :options="{{$typeorders->toJson()}}"
-            :multiple="false"
-            track-by="id"
-            label="title"
-            :taggable="true"
-            tag-placeholder=""
-            placeholder=""
-           >
         <div v-if="errors.has('type_order_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('type_order_id') }}</div>
     </div>
 </div>
 
+
 <div class="form-group row align-items-center" :class="{'has-danger': errors.has('construction_entity_id'), 'has-success': fields.construction_entity_id && fields.construction_entity_id.valid }">
     <label for="construction_entity_id" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.resource-transfer.columns.construction_entity_id') }}</label>
         <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-            <multiselect
-        v-model="form.construction_entity"
-        :options="{{$constructions->toJson()}}"
-        :multiple="false"
-        track-by="id"
-        label="name"
-        :taggable="true"
-        tag-placeholder=""
-        placeholder=""
-       >
-    </multiselect>
+            <select class="form-control form-control-sm" name="atc">
+                @foreach($constructions as $coop)
+                <option {{$resourceTransfer->construction_entity_id==$coop->id?'selected':''}}   value="{{$coop->id}}">{{$coop->name}}</option>
+                @endforeach
+            </select>
+ 
+   
         <div v-if="errors.has('construction_entity_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('construction_entity_id') }}</div>
     </div>
 </div>

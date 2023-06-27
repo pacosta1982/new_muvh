@@ -26,7 +26,7 @@
 
                     @else
                     
-                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalLg">
                             <i class="fa fa-plus"></i>&nbsp; Agregar Cooperativa
                         </button>
 
@@ -1210,62 +1210,34 @@
                             </button>
                           </div>
                     <center>
-                        <work-form-modal
-                        :action="'{{ url('/admin/applicants/addtype/'.$applicant->id) }}'"
-                        :typechecks="{{$typechecks->toJson() }}"
+                        <applicant-owner-form
+            :action="'{{ url('admin/applicant-owners') }}'"
+            :users="{{$users->toJson()}}"
                         :applicant="{{$applicant}}"
                         
                         v-cloak
                         inline-template>
-                        <form class="form-horizontal form-create" method="post"  @submit="onSubmit" class="add-form">
-                        {{-- <form class="form-horizontal form-create" method="post"  action="/../admin/works/add-type/{{$work->id}}" > --}}
-                            {{-- <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}"> --}}
-                            @csrf  
-                            @method('PUT') 
-                                <div class="modal-body">                 
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                        <label for="">Tipo de seguimiento</label>
-                                                        <multiselect
-                                                        v-model="form.typechecks"
-                                                        :options="typechecks"
-                                                        :multiple="false"
-                                                        track-by="id"
-                                                        :taggable="true"
-                                                        tag-placeholder=""
-                                                        :custom-label="typeLabel"
-                                                        placeholder=""
-                                                        @input="executeLoader">
-                                                    </multiselect>
-                                                <div v-if="errors.has('typechecks')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('government_id') }}</div>
-                                            </div>
                                       
-                                        </div>
-                                        <div class="row ">
-                                            <div class="form-group col-md-6" >
-                                                <label for="">Fecha</label>
-                                            <datetime v-model="form.fecha" 
-                                                :config="datePickerConfig" 
-                                                class="flatpickr" 
-                                                :class="{'form-control-danger': errors.has('fecha_tr'), 'form-control-success': fields.fecha_tr && fields.fecha_tr.valid}" 
-                                                id="fecha" 
-                                                name="fecha" 
-                                                placeholder="{{ trans('brackets/admin-ui::admin.forms.select_a_date') }}">
-                                            </datetime>
-                                            </div>
-                                        </div>
+            <form class="form-horizontal form-create" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
+                
+                <div class="card-header">
+                    
                                     </div>
                                     
+                <div class="card-body">
+                    @include('admin.applicant-owner.components.form-elements')
+                </div>
                                     
-                                <div class="modal-footer">
-                                    <input type="hidden" v-model="form.type_check_id" id="type_check_id" name="type_check_id" >
-                                    <input type="hidden"  v-model="form.applicant_id"  id="applicant_id"  name="applicant_id" >
-                                    <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                    <button  id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary" :disabled="submiting">
+                        <i class="fa" :class="submiting ? 'fa-spinner' : 'fa-download'"></i>
+                        {{ trans('brackets/admin-ui::admin.btn.save') }}
+                    </button>
                                 </div>
                 
                     </form>
-                    </work-form-modal>
+
+        </applicant-owner-form>
             </center>
         </div>
 </div>

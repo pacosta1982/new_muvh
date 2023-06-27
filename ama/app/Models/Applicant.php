@@ -138,7 +138,7 @@ class Applicant extends Model
     {
         return $this->hasOne('App\Models\WorksDatum');
     }
-
+ 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
