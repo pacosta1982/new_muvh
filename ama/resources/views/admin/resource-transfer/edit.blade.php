@@ -23,7 +23,7 @@
 
                     <div class="card-body">
                         @include('admin.resource-transfer.components.form-elements-applicant')
-                        <button type="button" class=" float-righ btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                        <button type="button" class=" float-righ btn btn-primary" data-toggle="modal" data-target="#exampleModal2">
                             <i class="fa fa-pencil"></i>&nbsp; Editar
                         </button>
                     </div>
@@ -100,7 +100,7 @@
         :resourcetransfer="{{$resourceTransfer}}"
         v-cloak
         inline-template>
-        {{-- <form class="form-horizontal form-create" method="post"  action="/../admin/resource-transfers/add-applicant/{{$resourceTransfer->id}}" >
+         <form class="form-horizontal form-create" method="post"  action="/../admin/resource-transfers/add-applicant/{{$resourceTransfer->id}}" >
             <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
                 <div class="modal-body">                 
                     <div class="row">
@@ -127,12 +127,35 @@
                     <input type="hidden" v-model="resource_transfer_id" id="resource_transfer_id" name="resource_transfer_id" >
                     <input type="hidden" v-model="applicant_id" id="applicant_id" name="applicant_id" >
                 <div class="modal-footer">
-                    <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
                     <button v-if="listApplicant.id" id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
                 </div>
-        </form> --}}
-        <form class="form-horizontal form-edit" method="post" action="/../admin/resource-transfers/editresource/{{$resourceTransfer->id}}">
+        </form> 
+       
+            
+      
 
+        </resource-transfer-modal>
+        <notifications position="top center" group="auth"/>
+      </div>
+    </div>
+  </div>
+  {{-- Fin modal 1  --}}
+  <!-- Modal 2 -->
+<div class="modal fade" id="exampleModal2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+        </div>
+        <resource-transfer-modal
+        :action="'{{ url('admin/resource-transfers/add-applicant') }}'"
+        :data="{{ $resourceTransfer->toJson() }}"
+        :resourcetransfer="{{$resourceTransfer}}"
+        v-cloak
+        inline-template>
+        <form class="form-horizontal form-edit" method="post" action="/../admin/resource-transfers/editresource/{{$resourceTransfer->id}}">
+            {{-- <form class="form-horizontal form-create" method="post" action="{{ url('admin/applicants/'.$applicant->id.'/form-status') }}"> --}}
+                <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
 
             <div class="card-header">
                 <i class="fa fa-pencil"></i> {{ trans('admin.resource-transfer.actions.edit', ['name' => $resourceTransfer->id]) }}
@@ -146,21 +169,18 @@
             </div>
             
             
-            <div class="card-footer">
-         
+            <div class="modal-footer">
+                <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
                 
                    
                 
             </div>
-            
         </form>
-
-        </resource-transfer-modal>
-        <notifications position="top center" group="auth"/>
+    </resource-transfer-modal>
       </div>
     </div>
-  </div>
-  {{-- Fin modal  --}}
+</div>
+
 <!-- modal status -->
 
 

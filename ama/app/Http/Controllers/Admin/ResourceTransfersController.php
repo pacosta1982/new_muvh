@@ -103,21 +103,28 @@ class ResourceTransfersController extends Controller
 
         return redirect('admin/resource-transfers');
     }
-    public function editresource(StoreResourceTransfer $request)
+    public function editresource(StoreResourceTransfer $request, $idresource)
     {
         // Sanitize input
-        //dd($request);
-        $sanitized = $request->getSanitized();
-        $sanitized['type_order_id'] = $request->getTypeOrder();
-        $sanitized['construction_entity_id'] = $request->getConstructionEntity();
+        $resource = ResourceTransfer::find($idresource);
+        $data=$request->all();
+        //print_r($data);
+        //$sanitized = $resource->getSanitized();
+        //dd($resource);
+        //exit;
+        $resource->type_order_id = $data['typeorders'];
+        $resource->construction_entity_id = $data['atc'];
+        $resource->nro_solictud_rt = $data['nro_solictud_rt'];
+        $resource->fecha_rt = $data['fecha_rt'];
+        $resource->nro_nota_bid = $data['nro_nota_bid'];
         // Store the ResourceTransfer
-        $resourceTransfer = ResourceTransfer::create($sanitized);
+        $resource->save();
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/resource-transfers/'.$resourceTransfer->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/resource-transfers/'.$resource->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/resource-transfers');
+        return redirect('admin/resource-transfers/'.$resource->id.'/edit');
     }
 
     /**
