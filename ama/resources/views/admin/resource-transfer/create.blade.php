@@ -20,7 +20,7 @@
                 </div>
 
                 <div class="card-body">
-                    @include('admin.resource-transfer.components.form-elements')
+                    @include('admin.resource-transfer.components.form-elements-create')
                 </div>
                                 
                 <div class="card-footer">
