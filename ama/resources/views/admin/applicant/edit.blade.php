@@ -26,10 +26,10 @@
 
                     @else
                     
-                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalLg">
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalLg2" role="button">
                             <i class="fa fa-plus"></i>&nbsp; Agregar Cooperativa
                         </button>
-
+                    {{-- <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h4> --}}
                     @endif
             
                     <h4>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }} </h4>
@@ -936,7 +936,9 @@
 
      
   <!-- Modal 1 -->
-  <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+{{--   <div class="modal fade" id="exampleModal5" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"> --}}
+{{--   <div class="modal fade" id="exampleModalLg" tabindex="-1" aria-labelledby="exampleModalLgLabel" style="display: none;" aria-hidden="true"> --}}
+    <div class="modal fade" id="exampleModalLg2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" style="display: none;" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
