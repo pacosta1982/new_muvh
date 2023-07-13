@@ -51,12 +51,11 @@
     </div>
 </div>
 
-<div class="form-group row align-items-center"
-    :class="{ 'has-danger': errors.has('applicant_id'), 'has-success': fields.applicant_id && fields.applicant_id.valid }">
-    <label for="applicant_id" class="col-form-label text-md-right"
-        :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.applicant-record.columns.applicant_id') }}</label>
-    <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
-        <input type="text" v-model="form.applicant_id" v-validate="'required'" @input="validate($event)"
+<div class="row">
+    <div class="form-group col-sm-3">
+        <label for="applicant_id">{{ trans('admin.applicant-record.columns.applicant_id') }}</label>
+
+        <input readonly type="text" v-model="form.applicant_id" v-validate="'required'" @input="validate($event)"
             class="form-control"
             :class="{
                 'form-control-danger': errors.has('applicant_id'),
@@ -65,16 +64,15 @@
             }"
             id="applicant_id" name="applicant_id"
             placeholder="{{ trans('admin.applicant-record.columns.applicant_id') }}">
-        <div v-if="errors.has('applicant_id')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('applicant_id') }}
+        <div v-if="errors.has('applicant_id')" class="form-control-feedback form-text" v-cloak>
+            @{{ errors.first('applicant_id') }}
         </div>
-    </div>
-</div>
 
-<div class="form-group row align-items-center"
-    :class="{ 'has-danger': errors.has('amount'), 'has-success': fields.amount && fields.amount.valid }">
-    <label for="amount" class="col-form-label text-md-right"
-        :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">{{ trans('admin.applicant-record.columns.amount') }}</label>
-    <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
+    </div>
+
+    <div class="form-group col-sm-4">
+        <label for="amount">{{ trans('admin.applicant-record.columns.amount') }}</label>
+
         <input type="text" v-model="form.amount" v-validate="'required'" @input="validate($event)"
             class="form-control"
             :class="{
@@ -83,6 +81,8 @@
                     .valid
             }"
             id="amount" name="amount" placeholder="{{ trans('admin.applicant-record.columns.amount') }}">
-        <div v-if="errors.has('amount')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('amount') }}</div>
+        <div v-if="errors.has('amount')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('amount') }}
+        </div>
+
     </div>
 </div>
