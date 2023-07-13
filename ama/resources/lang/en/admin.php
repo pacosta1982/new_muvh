@@ -584,5 +584,80 @@ return [
         ],
     ],
 
+    'accounting-record' => [
+        'title' => 'Accounting Records',
+
+        'actions' => [
+            'index' => 'Accounting Records',
+            'create' => 'New Accounting Record',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'summary' => 'Summary',
+            'type_movements_id' => 'Type movements',
+            'amount' => 'Amount',
+            'balance' => 'Balance',
+            'confirmed' => 'Confirmed',
+            'resolution' => 'Resolution',
+            'registration_date' => 'Registration date',
+            '0' => '0',
+            
+        ],
+    ],
+
+    'applicant-record' => [
+        'title' => 'Applicant Records',
+
+        'actions' => [
+            'index' => 'Applicant Records',
+            'create' => 'New Applicant Record',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'accounting_record_id' => 'Accounting record',
+            'applicant_id' => 'Applicant',
+            'amount' => 'Amount',
+            
+        ],
+    ],
+
+    'accounting-summary' => [
+        'title' => 'Accounting Summary',
+
+        'actions' => [
+            'index' => 'Accounting Summary',
+            'create' => 'New Accounting Summary',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'income' => 'Income',
+            'expenses' => 'Expenses',
+            'balance' => 'Balance',
+            
+        ],
+    ],
+
+    'type-movement' => [
+        'title' => 'Type Movements',
+
+        'actions' => [
+            'index' => 'Type Movements',
+            'create' => 'New Type Movement',
+            'edit' => 'Edit :name',
+        ],
+
+        'columns' => [
+            'id' => 'ID',
+            'name' => 'Name',
+            
+        ],
+    ],
+
     // Do not delete me :) I'm used for auto-generation
 ];

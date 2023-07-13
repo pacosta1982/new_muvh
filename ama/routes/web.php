@@ -10,9 +10,11 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CertificatesController;
+
 Route::get('/', function () {
     return view('auth.requisitos');
 });
@@ -251,6 +253,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/{id}/identificaciones',                        'ApplicantsController@getIdentificaciones')->name('identificaciones');
             Route::get('/{id}/hadbenefit',                              'ApplicantsController@hadBenefit')->name('hadbenefit');
             Route::get('/{id}/findapplicant',                              'ApplicantsController@findapplicant')->name('findapplicant');
+            Route::get('/{id}/findapplicantrecord',                        'ApplicantsController@findApplicantRecord')->name('findapplicant');
             Route::get('/{applicant}/print',                                 'ApplicantsController@print')->name('print');
 
             Route::post('/{applicant}/confirm-coop',                           'ApplicantsController@confirmCoop');
@@ -783,6 +786,71 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::post('/bulk-destroy',                                'WorksDataController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{worksDatum}',                                'WorksDataController@update')->name('update');
             Route::delete('/{worksDatum}',                              'WorksDataController@destroy')->name('destroy');
+        });
+    });
+});
+
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('accounting-records')->name('accounting-records/')->group(static function () {
+            Route::get('/',                                             'AccountingRecordsController@index')->name('index');
+            Route::get('/create',                                       'AccountingRecordsController@create')->name('create');
+            Route::get('/{accountingRecord}/applicant-record/create',   'ApplicantRecordsController@create');
+            Route::post('/',                                            'AccountingRecordsController@store')->name('store');
+            Route::get('/{accountingRecord}/show',                      'AccountingRecordsController@show');
+            Route::post('/{accountingRecord}/confirm',                   'AccountingRecordsController@confirm');
+            Route::get('/{accountingRecord}/edit',                      'AccountingRecordsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'AccountingRecordsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{accountingRecord}',                          'AccountingRecordsController@update')->name('update');
+            Route::delete('/{accountingRecord}',                        'AccountingRecordsController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('applicant-records')->name('applicant-records/')->group(static function () {
+            Route::get('/',                                             'ApplicantRecordsController@index')->name('index');
+            Route::get('/create',                                       'ApplicantRecordsController@create')->name('create');
+            Route::post('/',                                            'ApplicantRecordsController@store')->name('store');
+            Route::get('/{applicantRecord}/edit',                       'ApplicantRecordsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'ApplicantRecordsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{applicantRecord}',                           'ApplicantRecordsController@update')->name('update');
+            Route::delete('/{applicantRecord}',                         'ApplicantRecordsController@destroy')->name('destroy');
+        });
+    });
+});
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('accounting-summaries')->name('accounting-summaries/')->group(static function () {
+            Route::get('/',                                             'AccountingSummaryController@index')->name('index');
+            Route::get('/create',                                       'AccountingSummaryController@create')->name('create');
+            Route::post('/',                                            'AccountingSummaryController@store')->name('store');
+            Route::get('/{accountingSummary}/edit',                     'AccountingSummaryController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'AccountingSummaryController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{accountingSummary}',                         'AccountingSummaryController@update')->name('update');
+            Route::delete('/{accountingSummary}',                       'AccountingSummaryController@destroy')->name('destroy');
+        });
+    });
+});
+
+
+/* Auto-generated admin routes */
+Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->group(static function () {
+    Route::prefix('admin')->namespace('Admin')->name('admin/')->group(static function () {
+        Route::prefix('type-movements')->name('type-movements/')->group(static function () {
+            Route::get('/',                                             'TypeMovementsController@index')->name('index');
+            Route::get('/create',                                       'TypeMovementsController@create')->name('create');
+            Route::post('/',                                            'TypeMovementsController@store')->name('store');
+            Route::get('/{typeMovement}/edit',                          'TypeMovementsController@edit')->name('edit');
+            Route::post('/bulk-destroy',                                'TypeMovementsController@bulkDestroy')->name('bulk-destroy');
+            Route::post('/{typeMovement}',                              'TypeMovementsController@update')->name('update');
+            Route::delete('/{typeMovement}',                            'TypeMovementsController@destroy')->name('destroy');
         });
     });
 });

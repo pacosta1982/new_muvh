@@ -464,3 +464,54 @@ $factory->define(App\Models\WorksDatum::class, static function (Faker\Generator 
         
     ];
 });
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\AccountingRecord::class, static function (Faker\Generator $faker) {
+    return [
+        'summary' => $faker->sentence,
+        'type_movements_id' => $faker->sentence,
+        'amount' => $faker->sentence,
+        'balance' => $faker->sentence,
+        'confirmed' => $faker->boolean(),
+        'resolution' => $faker->sentence,
+        'registration_date' => $faker->date(),
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        '0' => $faker->dateTime,
+        
+        
+    ];
+});
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\ApplicantRecord::class, static function (Faker\Generator $faker) {
+    return [
+        'accounting_record_id' => $faker->sentence,
+        'applicant_id' => $faker->sentence,
+        'amount' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\AccountingSummary::class, static function (Faker\Generator $faker) {
+    return [
+        'income' => $faker->sentence,
+        'expenses' => $faker->sentence,
+        'balance' => $faker->sentence,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});
+/** @var  \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(App\Models\TypeMovement::class, static function (Faker\Generator $faker) {
+    return [
+        'name' => $faker->firstName,
+        'created_at' => $faker->dateTime,
+        'updated_at' => $faker->dateTime,
+        
+        
+    ];
+});

@@ -39,3 +39,7 @@ import './works-type-check';
 import './feedback';
 import './visit';
 import './works-datum';
+import './accounting-record';
+import './applicant-record';
+import './accounting-summary';
+import './type-movement';
