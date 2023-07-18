@@ -21,7 +21,7 @@
                     @if($applicant->financial->name)
                     <h4>IF/CAC: {{$applicant->financial->name}}
                      
-                        <a class="btn btn-sm btn-info"  title="Agregar IF/CAC" data-toggle="modal" data-target="#exampleModal" role="button"><i class="fa fa-edit"></i></a>
+                        <a class="btn btn-sm btn-info"  title="Agregar IF/CAC" data-toggle="modal" data-target="#exampleModalLg2" role="button"><i class="fa fa-edit"></i></a>
                     </h4> 
 
                     @else
@@ -29,7 +29,7 @@
                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalLg2" role="button">
                             <i class="fa fa-plus"></i>&nbsp; Agregar Cooperativa
                         </button>
-                    {{-- <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h4> --}}
+                        {{-- <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModalLg" >Cambiar Estado</button> </h4> --}}
                     @endif
             
                     <h4>Solicitante: {{ $applicant->names }} {{ $applicant->last_names }} </h4>
