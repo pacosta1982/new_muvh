@@ -21,7 +21,7 @@
                     @if($applicant->financial->name)
                     <h4>IF/CAC: {{$applicant->financial->name}}
                      
-                        <a class="btn btn-sm btn-info"  title="Agregar IF/CAC" data-toggle="modal" data-target="#exampleModal" role="button"><i class="fa fa-edit"></i></a>
+                        <a class="btn btn-sm btn-info"  title="Agregar IF/CAC" data-toggle="modal" data-target="#exampleModalLg2" role="button"><i class="fa fa-edit"></i></a>
                     </h4> 
 
                     @else
