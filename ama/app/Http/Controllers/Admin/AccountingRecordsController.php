@@ -59,7 +59,14 @@ class AccountingRecordsController extends Controller
 
         $summary = AccountingSummary::find(1);
 
-        return view('admin.accounting-record.index', ['data' => $data, 'summary' => $summary]);
+        $ingresos = AccountingRecord::where('type_movements_id', 1)->orWhere('type_movements_id', 3)->sum('balance');
+        $egresos = AccountingRecord::where('type_movements_id', 2)->sum('balance');
+        $balance = $ingresos - $egresos;
+        $subsidios = floor($balance / 34000000);
+
+        //return $subsidios;
+
+        return view('admin.accounting-record.index', ['data' => $data, 'summary' => $summary, 'ingresos' => $ingresos, 'egresos' => $egresos, 'balance' => $balance, 'subsidios' => $subsidios]);
     }
 
     /**
