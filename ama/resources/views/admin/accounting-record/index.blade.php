@@ -141,9 +141,16 @@
                                         <td>@{{ item.type_movement.name }}</td>
                                         <td v-if="item.type_movements_id == 2">@{{ item.beneficiaries_count }}</td>
                                         <td v-else>-</td>
-                                        <td>@{{ formatPrice(item.balance) }}</td>
-                                        <td v-if="item.type_movements_id == 2">@{{ item.confirmed }}</td>
-                                        <td v-else>true</td>
+                                        <td v-if="item.type_movements_id == 2 && item.confirmed == false"> A confirmar </td>
+                                        <td v-else>@{{ formatPrice(item.balance) }}</td>
+                                        <td v-if="item.type_movements_id == 2">
+                                            <i v-if="item.confirmed" class="fa fa-check text-success"
+                                                aria-hidden="true"></i>
+                                            <i v-else class="fa fa-times text-danger" aria-hidden="true"></i>
+                                        </td>
+                                        <td v-else>
+                                            <i class="fa fa-check text-success" aria-hidden="true"></i>
+                                        </td>
                                         <td>@{{ item.resolution }}</td>
                                         <td>@{{ item.registration_date | date }}</td>
                                         <td>
@@ -186,8 +193,9 @@
                                 <i class="icon-magnifier"></i>
                                 <h3>{{ trans('brackets/admin-ui::admin.index.no_items') }}</h3>
                                 <p>{{ trans('brackets/admin-ui::admin.index.try_changing_items') }}</p>
-                                <a class="btn btn-primary btn-spinner" href="{{ url('admin/accounting-records/create') }}"
-                                    role="button"><i class="fa fa-plus"></i>&nbsp;
+                                <a class="btn btn-primary btn-spinner"
+                                    href="{{ url('admin/accounting-records/create') }}" role="button"><i
+                                        class="fa fa-plus"></i>&nbsp;
                                     {{ trans('admin.accounting-record.actions.create') }}</a>
                             </div>
                         </div>

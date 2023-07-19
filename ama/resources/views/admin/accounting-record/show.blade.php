@@ -13,14 +13,19 @@
         </div>
         <div class="card-body">
             <div class="row">
-                <div class="form-group col-sm-4">
-                    <p class="card-text"><strong>Ingresos: </strong>{{ $summary->income }} </p>
+                <div class="form-group col-sm-3">
+                    <p class="card-text"><strong>Ingresos: </strong> {{ number_format($ingresos, 0, '.', '.') }} </p>
                 </div>
-                <div class="form-group col-sm-4">
-                    <p class="card-text"><strong>Desembolsos: </strong>{{ $summary->expenses }} </p>
+                <div class="form-group col-sm-3">
+                    <p class="card-text"><strong>Desembolsos: </strong>{{ number_format($egresos, 0, '.', '.') }}
+                    </p>
                 </div>
-                <div class="form-group col-sm-4">
-                    <p class="card-text"><strong>Saldo: </strong>{{ $summary->balance }} </p>
+                <div class="form-group col-sm-3">
+                    <p class="card-text"><strong>Saldo: </strong>{{ number_format($balance, 0, '.', '.') }} </p>
+                </div>
+                <div class="form-group col-sm-3">
+                    <p class="card-text"><strong>Subsidios Disponibles:
+                        </strong>{{ $subsidios }} </p>
                 </div>
             </div>
         </div>
@@ -28,8 +33,8 @@
 
 
     <applicant-record-listing :data="{{ $data->toJson() }}"
-        :confirmed="{{ $accountingRecord['confirmed'] ? 'true' : 'false' }}" :url="'{{ url('admin/applicant-records') }}'"
-        inline-template>
+        :confirmed="{{ $accountingRecord['confirmed'] ? 'true' : 'false' }}"
+        :url="'{{ url('admin/accounting-records/' . $accountingRecord['id'] . '/show') }}'" inline-template>
 
 
         <div class="row">
@@ -78,7 +83,7 @@
                             <table class="table table-hover table-listing">
                                 <thead>
                                     <tr>
-                                        <th class="bulk-checkbox">
+                                        {{-- <th class="bulk-checkbox">
                                             <input class="form-check-input" id="enabled" type="checkbox"
                                                 v-model="isClickedAll" v-validate="''" data-vv-name="enabled"
                                                 name="enabled_fake_element" @click="onBulkItemsClickedAllWithPagination()">
@@ -88,7 +93,7 @@
                                         </th>
 
                                         <th is='sortable' :column="'id'">
-                                            {{ trans('admin.applicant-record.columns.id') }}</th>
+                                            {{ trans('admin.applicant-record.columns.id') }}</th> --}}
                                         {{-- <th is='sortable' :column="'accounting_record_id'">
                                             {{ trans('admin.applicant-record.columns.accounting_record_id') }}</th> --}}
                                         <th is='sortable' :column="'applicant_id'">
@@ -128,7 +133,7 @@
                                 <tbody>
                                     <tr v-for="(item, index) in collection" :key="item.id"
                                         :class="bulkItems[item.id] ? 'bg-bulk' : ''">
-                                        <td class="bulk-checkbox">
+                                        {{-- <td class="bulk-checkbox">
                                             <input class="form-check-input" :id="'enabled' + item.id" type="checkbox"
                                                 v-model="bulkItems[item.id]" v-validate="''"
                                                 :data-vv-name="'enabled' + item.id"
@@ -138,13 +143,13 @@
                                             </label>
                                         </td>
 
-                                        <td>@{{ item.id }}</td>
+                                        <td>@{{ item.id }}</td> --}}
                                         {{-- <td>@{{ item.accounting_record_id }}</td> --}}
                                         <td>@{{ item.applicant.names }} @{{ item.applicant.last_names }}</td>
-                                        <td>@{{ item.applicant.government_id }} </td>
+                                        <td>@{{ formatPrice(item.applicant.government_id) }} </td>
                                         <td>@{{ item.applicant.financial.razon_social }} </td>
 
-                                        <td>@{{ item.amount }}</td>
+                                        <td>@{{ formatPrice(item.amount) }}</td>
 
                                         <td>
                                             <div class="row no-gutters">
@@ -163,13 +168,17 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td></td>
-                                        <td></td>
+                                        {{-- <td></td>
+                                        <td></td> --}}
                                         <td></td>
                                         <td></td>
 
                                         <td></td>
-                                        <td><strong>{{ $accountingRecord['balance'] }}</strong> </td>
+                                        <td v-if="borrado == false">
+                                            <strong>{{ $accountingRecord->beneficiaries->sum('amount') }}</strong>
+                                        </td>
+                                        <td v-else><strong> @{{ totalBorrado }}</strong> </td>
+
                                         <td></td>
                                     </tr>
                                 </tbody>

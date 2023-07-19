@@ -60,7 +60,7 @@ class AccountingRecordsController extends Controller
         $summary = AccountingSummary::find(1);
 
         $ingresos = AccountingRecord::where('type_movements_id', 1)->orWhere('type_movements_id', 3)->sum('balance');
-        $egresos = AccountingRecord::where('type_movements_id', 2)->sum('balance');
+        $egresos = AccountingRecord::where('type_movements_id', 2)->where('confirmed', true)->sum('balance');
         $balance = $ingresos - $egresos;
         $subsidios = floor($balance / 34000000);
 
@@ -129,7 +129,7 @@ class AccountingRecordsController extends Controller
     {
         $this->authorize('admin.accounting-record.show', $accountingRecord);
 
-        //return $accountingRecord;
+        //return $accountingRecord->beneficiaries->sum('amount');
         $summary = AccountingSummary::find(1);
         $applicantID = $accountingRecord['id'];
         //$estado = $accountingRecord['confirmed'];
@@ -151,7 +151,21 @@ class AccountingRecordsController extends Controller
             }
         );
 
-        return view('admin.accounting-record.show', ['data' => $data, 'accountingRecord' => $accountingRecord, 'summary' => $summary]);
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data];
+        }
+
+        $ingresos = AccountingRecord::where('type_movements_id', 1)->orWhere('type_movements_id', 3)->sum('balance');
+        $egresos = AccountingRecord::where('type_movements_id', 2)->where('confirmed', true)->sum('balance');
+        $balance = $ingresos - $egresos;
+        $subsidios = floor($balance / 34000000);
+
+        return view('admin.accounting-record.show', ['data' => $data, 'accountingRecord' => $accountingRecord, 'summary' => $summary, 'ingresos' => $ingresos, 'egresos' => $egresos, 'balance' => $balance, 'subsidios' => $subsidios]);
 
         // TODO your code goes here
     }
@@ -184,8 +198,8 @@ class AccountingRecordsController extends Controller
             $expenses = $summary['expenses'] + $accountingRecord['balance'];
             $balance = $summary['balance'] - $accountingRecord['balance'];
             //$accountingRecord = AccountingRecord::create($sanitized);
-            AccountingRecord::where('id', $accountingRecord['id'])->update(['confirmed' => true]);
-            AccountingSummary::where('id', 1)->update(['expenses' => $expenses, 'balance' => $balance]);
+            AccountingRecord::where('id', $accountingRecord['id'])->update(['confirmed' => true, 'balance' =>  $accountingRecord->beneficiaries->sum('amount')]);
+            //AccountingSummary::where('id', 1)->update(['expenses' => $expenses, 'balance' => $balance]);
 
             return response(['message' => 'Reserva Confirmada']);
         } catch (\Throwable $th) {

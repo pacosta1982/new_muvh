@@ -87,7 +87,7 @@ class ApplicantRecordsController extends Controller
         $balance = $summary['balance'] + $sanitized['amount'];
         //return $balance;
         $applicantRecord = ApplicantRecord::create($sanitized);
-        AccountingRecord::where('id', $sanitized['accounting_record_id'])->update(['balance' => $balance]);
+        //AccountingRecord::where('id', $sanitized['accounting_record_id'])->update(['balance' => $balance]);
 
 
         if ($request->ajax()) {
@@ -163,10 +163,16 @@ class ApplicantRecordsController extends Controller
      */
     public function destroy(DestroyApplicantRecord $request, ApplicantRecord $applicantRecord)
     {
+
+
+
+
         $applicantRecord->delete();
+        $total = AccountingRecord::find($applicantRecord['accounting_record_id']);
+        return $total->beneficiaries->sum('amount');
 
         if ($request->ajax()) {
-            return response(['message' => trans('brackets/admin-ui::admin.operation.succeeded')]);
+            return response(['data' => $total]);
         }
 
         return redirect()->back();
