@@ -164,8 +164,8 @@
                             class="nav-icon icon-compass"></i> {{ trans('admin.visit.title') }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('admin/works-data') }}"><i class="nav-icon icon-compass"></i> {{ trans('admin.works-datum.title') }}</a></li>
            <li class="nav-item"><a class="nav-link" href="{{ url('admin/accounting-records') }}"><i class="nav-icon icon-book-open"></i> {{ trans('admin.accounting-record.title') }}</a></li>
-           <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicant-records') }}"><i class="nav-icon icon-book-open"></i> {{ trans('admin.applicant-record.title') }}</a></li>
-          {{--  <li class="nav-item"><a class="nav-link" href="{{ url('admin/accounting-summaries') }}"><i class="nav-icon icon-ghost"></i> {{ trans('admin.accounting-summary.title') }}</a></li>
+          {{-- <li class="nav-item"><a class="nav-link" href="{{ url('admin/applicant-records') }}"><i class="nav-icon icon-book-open"></i> {{ trans('admin.applicant-record.title') }}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url('admin/accounting-summaries') }}"><i class="nav-icon icon-ghost"></i> {{ trans('admin.accounting-summary.title') }}</a></li>
            <li class="nav-item"><a class="nav-link" href="{{ url('admin/type-movements') }}"><i class="nav-icon icon-plane"></i> {{ trans('admin.type-movement.title') }}</a></li> --}}
            {{-- Do not delete me :) I'm used for auto-generation menu items --}}
             @endif
