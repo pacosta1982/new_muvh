@@ -10,9 +10,15 @@ use App\Http\Requests\Admin\AccountingRecord\StoreAccountingRecord;
 use App\Http\Requests\Admin\AccountingRecord\UpdateAccountingRecord;
 use App\Http\Requests\Admin\ApplicantRecord\IndexApplicantRecord;
 use App\Models\AccountingRecord;
+use App\Models\Applicant;
 use App\Models\AccountingSummary;
 use App\Models\ApplicantRecord;
 use App\Models\TypeMovement;
+use App\Models\ResourceTransfer;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\AccountingRecordExport;
+use App\Exports\ResolutionsExport;
+
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -23,6 +29,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use PhpParser\Node\Expr\Empty_;
 use PhpParser\Node\Stmt\TryCatch;
 
 class AccountingRecordsController extends Controller
@@ -83,6 +90,90 @@ class AccountingRecordsController extends Controller
 
         return view('admin.accounting-record.create', compact('type_movements'));
     }
+
+    public function reports()
+    {
+        //$this->authorize('admin.accounting-record.create');
+
+        //$type_movements = TypeMovement::all();
+        $summary = AccountingSummary::find(1);
+
+        $ingresos = AccountingRecord::where('type_movements_id', 1)->orWhere('type_movements_id', 3)->sum('balance');
+        $egresos = AccountingRecord::where('type_movements_id', 2)->where('confirmed', true)->sum('balance');
+        $balance = $ingresos - $egresos;
+        $subsidios = floor($balance / 34000000);
+
+        return view('admin.accounting-record.reports', compact('summary', 'egresos', 'balance', 'subsidios', 'ingresos'));
+    }
+
+
+    public function accounting()
+    {
+        return Excel::download(new AccountingRecordExport(), 'Resumen_Contable_' . date('d.m.Y H:i:s') . '.xlsx');
+    }
+
+    public function resolutions()
+    {
+        /*$value = Applicant::where('resolution_date', '!=', null)
+            ->select(DB::raw('extract(year from resolution_date) as resolution_date'), DB::raw("count(*) as total"))->orderBy("resolution_date")->groupBy(DB::raw('extract(year from resolution_date)  '))->get();
+
+        $pendientes = Applicant::whereNull('resolution_number')
+            ->whereNotNull('file_number')
+            ->select(DB::raw("count(*) as total"))
+            ->get();*/
+
+
+        /*$app = Applicant::query();
+
+        $app = $app->whereNull('parent_applicant');*/
+
+        /*$app = Applicant::query();
+        $fecha = '2023-01-01';
+        $ochenta = 41;
+        $veinte = 44;
+        //$app = $app->select('names');
+        $app = $app->whereNull('parent_applicant');
+        $app = $app->whereHas('statuses', function ($q) use ($fecha) {
+            $q->where('created_at', '>', $fecha)->latest('id');
+        });
+        $app = $app->whereHas('statuses', function ($q) use ($ochenta) {
+            $q->where('status_id', '=', $ochenta)->latest('id');
+        });
+        $app = $app->orWhereHas('statuses', function ($q) use ($veinte) {
+            $q->where('status_id', '=', $veinte)->latest('id');
+        });
+        $scrapper = $app->get();
+
+        return $scrapper;*/
+
+
+
+
+        //return ResourceTransfer::where('fecha_rt', '>=', '2023-07-20')->get();
+
+        return Excel::download(new ResolutionsExport(), 'Resumen_Resoluciones_' . date('d.m.Y H:i:s') . '.xlsx');
+    }
+
+    public function resolutions_old()
+    {
+        $value = Applicant::where('resolution_date', '!=', null)
+            ->select(DB::raw('extract(year from resolution_date) as resolution_date'), DB::raw("count(*) as total"))->orderBy("resolution_date")->groupBy(DB::raw('extract(year from resolution_date)  '))->get();
+
+        $pendientes = Applicant::whereNull('resolution_number')
+            ->whereNotNull('file_number')
+            ->select(DB::raw("count(*) as total"))
+            ->get();
+
+
+
+        return $pendientes;
+
+        return Excel::download(new ResolutionsExport(), 'Resumen_Resoluciones_' . date('d.m.Y H:i:s') . '.xlsx');
+    }
+
+
+
+
 
     /**
      * Store a newly created resource in storage.
