@@ -2,28 +2,29 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Exception;
+use PDF;
+use Illuminate\View\View;
+use App\Models\TypeMovement;
+use Illuminate\Http\Response;
+use App\Models\ApplicantRecord;
+use App\Models\AccountingRecord;
+use App\Models\AccountingSummary;
+use PhpParser\Node\Stmt\TryCatch;
+use Illuminate\Routing\Redirector;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\AccountingRecord\BulkDestroyAccountingRecord;
-use App\Http\Requests\Admin\AccountingRecord\DestroyAccountingRecord;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Contracts\View\Factory;
+use Brackets\AdminListing\Facades\AdminListing;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Auth\Access\AuthorizationException;
+use App\Http\Requests\Admin\ApplicantRecord\IndexApplicantRecord;
 use App\Http\Requests\Admin\AccountingRecord\IndexAccountingRecord;
 use App\Http\Requests\Admin\AccountingRecord\StoreAccountingRecord;
 use App\Http\Requests\Admin\AccountingRecord\UpdateAccountingRecord;
-use App\Http\Requests\Admin\ApplicantRecord\IndexApplicantRecord;
-use App\Models\AccountingRecord;
-use App\Models\AccountingSummary;
-use App\Models\ApplicantRecord;
-use App\Models\TypeMovement;
-use Brackets\AdminListing\Facades\AdminListing;
-use Exception;
-use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Response;
-use Illuminate\Routing\Redirector;
-use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
-use PhpParser\Node\Stmt\TryCatch;
+use App\Http\Requests\Admin\AccountingRecord\DestroyAccountingRecord;
+use App\Http\Requests\Admin\AccountingRecord\BulkDestroyAccountingRecord;
 
 class AccountingRecordsController extends Controller
 {
@@ -67,6 +68,28 @@ class AccountingRecordsController extends Controller
         //return $subsidios;
 
         return view('admin.accounting-record.index', ['data' => $data, 'summary' => $summary, 'ingresos' => $ingresos, 'egresos' => $egresos, 'balance' => $balance, 'subsidios' => $subsidios]);
+    }
+    public function summary()
+    {
+        $summary = AccountingSummary::find(1);
+        //dd($summary);
+        //exit;
+        $ingresos = AccountingRecord::where('type_movements_id', 1)->orWhere('type_movements_id', 3)->sum('balance');
+        $egresos = AccountingRecord::where('type_movements_id', 2)->where('confirmed', true)->sum('balance');
+        $balance = $ingresos - $egresos;
+        $subsidios = floor($balance / 34000000);
+
+        //return $subsidios;
+         $pdf = \PDF::LoadView('admin.accounting-record.summary', [
+            'ingresos' => $ingresos,
+            'egresos'=>$egresos,
+            'balance'=> $balance,
+            'subsidios'=> $subsidios,
+            'summary'=> $summary
+        ]);
+           //$pdf->loadHTML('<h1>Test</h1>');
+           return $pdf->stream(); 
+        //return view('admin.accounting-record.index', ['data' => $data, 'summary' => $summary, 'ingresos' => $ingresos, 'egresos' => $egresos, 'balance' => $balance, 'subsidios' => $subsidios]);
     }
 
     /**

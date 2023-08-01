@@ -889,7 +889,7 @@ class ApplicantsController extends Controller
             ->get();
         $client = new Client();
         $vinSoli = [];
-
+/*
         //$url = "http://192.168.98.192:8000/api/getexpe/" . $id;
         $url = "http://192.168.98.192:8000/api/getdataexpe/" . $applicant->government_id;
         $res = $client->request('GET', $url, [
@@ -904,7 +904,7 @@ class ApplicantsController extends Controller
             //return $json;
             $vinSoli['postulante'] = $json;
         }
-
+*/
         $aux = [];
         foreach ($applicant->applicantDiseases as $key => $disease) {
             $aux[$key]['id'] = $disease->disease->toArray();

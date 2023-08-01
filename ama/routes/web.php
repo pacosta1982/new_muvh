@@ -800,7 +800,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/{accountingRecord}/applicant-record/create',   'ApplicantRecordsController@create');
             Route::post('/',                                            'AccountingRecordsController@store')->name('store');
             Route::get('/{accountingRecord}/show',                      'AccountingRecordsController@show');
-            Route::post('/{accountingRecord}/confirm',                   'AccountingRecordsController@confirm');
+            Route::post('/{accountingRecord}/confirm',                  'AccountingRecordsController@confirm');
+            Route::get('/summary',                                       'AccountingRecordsController@summary')->name('summary');
             Route::get('/{accountingRecord}/edit',                      'AccountingRecordsController@edit')->name('edit');
             Route::post('/bulk-destroy',                                'AccountingRecordsController@bulkDestroy')->name('bulk-destroy');
             Route::post('/{accountingRecord}',                          'AccountingRecordsController@update')->name('update');
