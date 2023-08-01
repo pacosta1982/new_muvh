@@ -152,7 +152,7 @@
                                             <i class="fa fa-check text-success" aria-hidden="true"></i>
                                         </td>
                                         <td>@{{ item.resolution }}</td>
-                                        <td>@{{ item.registration_date | date }}</td>
+                                        <td>@{{ item.registration_date | formatDate }}</td>
                                         <td>
                                             <div class="row no-gutters">
                                                 <div v-if="item.type_movements_id == 2" class="col-auto">
