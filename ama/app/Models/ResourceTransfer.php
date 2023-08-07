@@ -41,10 +41,10 @@ class ResourceTransfer extends Model
         ]);
     }
 
-    /*public function applicantresource()
+    public function applicantresource()
     {
         return $this->belongsTo('App\Models\ApplicantResourceTransfer', 'id', 'resource_transfer_id');
-    }*/
+    }
 
     public function getResourceUrlAttribute()
     {

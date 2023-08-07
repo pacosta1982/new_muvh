@@ -12,7 +12,7 @@ use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\FromView;
 use Carbon\Carbon;
 
-class ResolutionsExport implements FromView, WithMapping, WithHeadings
+class ResolutionsExportCopy implements FromView, WithMapping, WithHeadings
 {
     /**
      * @return \Illuminate\Support\Collection
