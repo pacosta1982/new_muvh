@@ -12,7 +12,8 @@ class ResourceTransfer extends Model
         'type_order_id',
         'construction_entity_id',
         'culminado',
-        'nro_nota_bid'
+        'nro_nota_bid',
+        'obs'
 
     ];
 
@@ -23,7 +24,7 @@ class ResourceTransfer extends Model
         'updated_at',
 
     ];
-    protected $with = ['typeorder', 'construction', 'applicantresource'];
+    protected $with = ['typeorder', 'construction', /*'applicantresource'*/];
     protected $appends = ['resource_url'];
 
     /* ************************ ACCESSOR ************************* */
@@ -40,10 +41,10 @@ class ResourceTransfer extends Model
         ]);
     }
 
-    public function applicantresource()
+    /*public function applicantresource()
     {
         return $this->belongsTo('App\Models\ApplicantResourceTransfer', 'id', 'resource_transfer_id');
-    }
+    }*/
 
     public function getResourceUrlAttribute()
     {

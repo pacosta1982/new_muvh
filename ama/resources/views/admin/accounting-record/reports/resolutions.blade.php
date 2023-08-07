@@ -17,6 +17,7 @@
             <th>CI</th>
             <th>Cooperativa</th>
             <th>Razon Social</th>
+            <th>Observacion</th>
         </tr>
     </thead>
     <tbody>
@@ -40,6 +41,7 @@
                 </td>
                 <td>{{ $invoice->applicantresource->applicant->financial ? $invoice->applicantresource->applicant->financial->razon_social : 'N/A' }}
                 </td>
+                <td>{{ $invoice->obs }}</td>
             </tr>
         @endforeach
         {{-- <tr>
