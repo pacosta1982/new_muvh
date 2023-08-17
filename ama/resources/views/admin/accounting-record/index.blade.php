@@ -8,8 +8,8 @@
         <div class="card-header text-center">
             Resumen Contable
 
-            {{-- <a class="btn btn-primary btn-spinner btn-sm pull-right m-b-0" href="{{ url()->previous() }}" role="button"><i
-                    class="fa fa-undo"></i>&nbsp; {{ trans('admin.guest.actions.back') }}</a> --}}
+            <a class="btn btn-success btn-spinner btn-sm pull-right m-b-0" href="{{ 'accounting-records/reports' }}"
+                role="button"><i class="fa fa-file-excel-o"></i>&nbsp; Reportes </a>
         </div>
         <div class="card-body">
             <div class="row">

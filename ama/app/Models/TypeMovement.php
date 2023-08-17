@@ -17,7 +17,7 @@ class TypeMovement extends Model
         'updated_at',
     
     ];
-    
+    protected $with = [];
     protected $appends = ['resource_url'];
 
     /* ************************ ACCESSOR ************************* */

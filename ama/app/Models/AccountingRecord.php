@@ -32,8 +32,9 @@ class AccountingRecord extends Model
         'updated_at',
 
     ];
+    
     protected $withCount = ['beneficiaries'];
-    protected $with = ['beneficiaries', 'typeMovement'];
+    protected $with = ['typeMovement','beneficiaries'];
     protected $appends = ['resource_url'];
 
     /* ************************ ACCESSOR ************************* */
@@ -57,6 +58,7 @@ class AccountingRecord extends Model
 
     public function typeMovement()
     {
-        return $this->belongsTo('App\Models\TypeMovement', 'type_movements_id');
+        //return $this->belongsTo('App\Models\TypeMovement', 'type_movements_id');
+        return $this->belongsTo('App\Models\TypeMovement', 'type_movements_id',);;
     }
 }

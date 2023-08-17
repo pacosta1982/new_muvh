@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Resumen Contable</title>
 </head>
 <body>
   <header>
@@ -50,7 +50,7 @@
       
 <br>
 <br>
-        <h5 style="text-align: center; margin: 20px 10px">Resumen Contable</h5>
+        <h5 style="text-align: center; margin: 20px 10px">&nbsp;</h5>
 
         <table class="tg">
           <thead>
@@ -67,7 +67,74 @@
             </tr>
           </tbody>
           </table>
+          
+          <br>
+          <br>
+
+  
+            <table class="tg">
+            <thead>
+              <tr>
+                <td class="tg-0lax"><span style="font-weight:bold">Resumen</span></td>
+                <td class="tg-0lax"><span style="font-weight:bold">Tipo de movimientos</span></td>
+                <td class="tg-0lax"><span style="font-weight:bold">Cantidad</span></td>
+                <td class="tg-0lax"><span style="font-weight:bold">Balance</span></td>
+                <td class="tg-0lax"><span style="font-weight:bold">Confirmado</span></td>
+                <td class="tg-0lax"><span style="font-weight:bold">Resolución</span></td>
+                <td class="tg-0lax"><span style="font-weight:bold">Fecha de Registro</span></td>
+              </tr>
+            </thead>
+            <tbody>
+             @foreach ($record as $item)
+                 
+             
+                <tr>
+                  <td class="tg-0lax">{{$item->summary}}</td>
+                  <td class="tg-0lax">
+                    @if($item->type_movements_id==1)
+                    {{'Transferencia de recursos'}}
+                    @endif
+                    @if($item->type_movements_id==2)
+                    {{'Reserva'}}
+                    @endif
+                    @if($item->type_movements_id==3)
+                    {{'Devolución por Recisión'}}
+                    @endif
+                    @if($item->type_movements_id==4)
+                    {{'Devolución Temporal'}}
+                    @endif
+                  </td>
+                 
+                  <td class="tg-0lax">
+                    {{$item->amount}}
+                  </td>
+                  <td class="tg-0lax"> {{$item->balance}}</td>
+                  <td class="tg-0lax">
+                    @if($item->confirmed==false)
+                      {{'NO'}}
+                    @endif
+                    @if($item->confirmed==true)
+                      {{'SI'}}
+                    @endif
+                  </td>
+                  <td class="tg-0lax">
+                    {{$item->resolution}}
+                  </td>
+                  <td class="tg-0lax">
+                    {{ date('d/m/Y', strtotime($item->registration_date) )}}
+                  </td>
+                </tr>
+              @endforeach
+            </tbody>
+            </table>
+
+
       
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
         <br>
         <br>
         <br>
@@ -77,33 +144,7 @@
     
     
    
-        <style type="text/css">
-          .tg2  {border-collapse:collapse;border-spacing:0;width:75%;margin: -10px 120px}
-          .tg2 td{border-color:black;border-style:solid;border-width:1px;font-family:Calibri;font-size:12px;
-            overflow:hidden;padding:10px 5px;word-break:normal;}
-          .tg2 th{border-color:black;border-style:solid;border-width:1px;font-family:Calibri;font-size:12px;
-            font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
-          .tg2 .tg2-nx8p{font-size:12px;text-align:left;vertical-align:top}
-          .tg2 .tg2-13pz{font-size:12px;text-align:center;vertical-align:top}
-          </style>
-          <div style="margin: 0 auto;">
-          <table class="tg2">
-          <thead>
-            <tr>
-              <th class="tg2-nx8p"><br><br><br></th>
-              <th class="tg2-nx8p"><br><br><br></th>
-
-              
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="tg2-13pz">Lic. María Gloria Páez<br>Dirección General de la <br>UEP - BID</td>
-              <td class="tg2-13pz">Lic. Arnaldo Andrés Lezcano<br>Dirección General de <br>Administración y Finanzas</td>
-              
-            </tr>
-          </tbody>
-          </table>
+        
         </main>
 </body>
 </html>

@@ -797,6 +797,10 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
         Route::prefix('accounting-records')->name('accounting-records/')->group(static function () {
             Route::get('/',                                             'AccountingRecordsController@index')->name('index');
             Route::get('/create',                                       'AccountingRecordsController@create')->name('create');
+            Route::get('/reports',                                      'AccountingRecordsController@reports')->name('reports');
+            Route::get('/reports/accounting',                           'AccountingRecordsController@accounting')->name('accounting');
+            Route::get('/reports/resolutions',                           'AccountingRecordsController@resolutions')->name('resolutions');
+
             Route::get('/{accountingRecord}/applicant-record/create',   'ApplicantRecordsController@create');
             Route::post('/',                                            'AccountingRecordsController@store')->name('store');
             Route::get('/{accountingRecord}/show',                      'AccountingRecordsController@show');
