@@ -19,6 +19,8 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\AccountingRecordExport;
 use App\Exports\ResolutionsExport;
 
+use App\Exports\ApplicantsExport;
+
 use Brackets\AdminListing\Facades\AdminListing;
 use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -67,11 +69,13 @@ class AccountingRecordsController extends Controller
         $summary = AccountingSummary::find(1);
 
         $ingresos = AccountingRecord::where('type_movements_id', 1)->orWhere('type_movements_id', 3)->sum('balance');
-        $egresos = AccountingRecord::where('type_movements_id', 2)->where('confirmed', true)->sum('balance');
-        $balance = $ingresos - $egresos;
+        $reserva = AccountingRecord::where('type_movements_id', 2)->where('confirmed', true)->sum('balance');
+        $masivo =  AccountingRecord::where('type_movements_id', 5)->sum('balance');
+        $egresos = $reserva + $masivo;
+        $balance = $ingresos - $egresos - $masivo;
         $subsidios = floor($balance / 34000000);
 
-        //return $subsidios;
+        //return $egresos;
 
         return view('admin.accounting-record.index', ['data' => $data, 'summary' => $summary, 'ingresos' => $ingresos, 'egresos' => $egresos, 'balance' => $balance, 'subsidios' => $subsidios]);
     }
@@ -149,8 +153,13 @@ class AccountingRecordsController extends Controller
 
 
 
-        //return ResourceTransfer::where('fecha_rt', '>=', '2023-07-20')->get();
+        //return Applicant::whereNull('applicants.parent_applicant')->get();
+        /*return $estados = Applicant::whereNull('applicants.parent_applicant')
+            ->where('government_id', '=', '1773509')
 
+            ->get();*/
+
+        //return Excel::download(new ApplicantsExport(), 'Resumen_Resoluciones_' . date('d.m.Y H:i:s') . '.xlsx');
         return Excel::download(new ResolutionsExport(), 'Resumen_Resoluciones_' . date('d.m.Y H:i:s') . '.xlsx');
     }
 
