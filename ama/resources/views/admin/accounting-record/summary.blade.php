@@ -106,7 +106,7 @@
                   </td>
                  
                   <td class="tg-0lax">
-                    {{$item->amount==''?0:$item->amount}}
+                    {{$item->beneficiaries_count}}
                   </td>
                   <td class="tg-0lax"> {{$item->balance}}</td>
                   <td class="tg-0lax">
