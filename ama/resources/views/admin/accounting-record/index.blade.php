@@ -42,6 +42,7 @@
                             href="{{ url('admin/accounting-records/create') }}" role="button"><i
                                 class="fa fa-plus"></i>&nbsp;
                             {{ trans('admin.accounting-record.actions.create') }}</a>
+                            <a style="margin: 0px 20px 0px 20px" class="btn btn-primary btn-sm pull-right m-b-0" href="{{ url('admin/accounting-records/summary/') }}" role="button"><i class="fa fa-download"></i>&nbsp; {{ trans('admin.applicant.actions.export') }}</a>
                     </div>
                     <div class="card-body" v-cloak>
                         <div class="card-block">

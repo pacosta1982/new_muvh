@@ -185,8 +185,8 @@
           </thead>
           <tbody>
             <tr>
-              <td class="tg2-13pz">Lic. María Gloria Páez<br>Dirección General de la <br>UEP - BID</td>
-              <td class="tg2-13pz">Lic. Arnaldo Andrés Lezcano<br>Dirección General de <br>Administración y Finanzas</td>
+              <td class="tg2-13pz">&nbsp;<br>Dirección General de la <br>UEP - BID</td>
+              <td class="tg2-13pz">&nbsp;<br>Dirección General de <br>Administración y Finanzas</td>
               
             </tr>
           </tbody>
