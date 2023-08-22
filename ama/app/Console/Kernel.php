@@ -15,7 +15,8 @@ class Kernel extends ConsoleKernel
     protected $commands = [
         //
         Commands\TestEmail::class,
-        Commands\opsinejecucion::class
+        Commands\opsinejecucion::class,
+        Commands\NotificacionFinanciero::class
     ];
 
     /**
@@ -29,10 +30,10 @@ class Kernel extends ConsoleKernel
         //solo los primeros dias de cada mes del 01 al 05 Polizas
         //$schedule->command('test:email');
         //->monthlyOn(2, '8:00');
-        
+
         //cada lunes seguimiento de obras
         $schedule->command('op:ej');
-                    //->weekly();
+        //->weekly();
         //          ->hourly();
         /*
         con el putty ejecutar en el servidos el siguiente comando
@@ -47,7 +48,7 @@ class Kernel extends ConsoleKernel
      */
     protected function commands()
     {
-        $this->load(__DIR__.'/Commands');
+        $this->load(__DIR__ . '/Commands');
 
         require base_path('routes/console.php');
     }
