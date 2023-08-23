@@ -103,7 +103,9 @@ class AccountingRecordsController extends Controller
         //echo($record);
        // exit;
         $ingresos = AccountingRecord::where('type_movements_id', 1)->orWhere('type_movements_id', 3)->sum('balance');
-        $egresos = AccountingRecord::where('type_movements_id', 2)->where('confirmed', true)->sum('balance');
+        $reserva = AccountingRecord::where('type_movements_id', 2)->where('confirmed', true)->sum('balance');
+        $masivo =  AccountingRecord::where('type_movements_id', 5)->sum('balance');
+        $egresos = $reserva + $masivo;
         $balance = $ingresos - $egresos;
         $subsidios = floor($balance / 34000000);
 
