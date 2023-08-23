@@ -103,6 +103,9 @@
                     @if($item->type_movements_id==4)
                     {{'Devolución Temporal'}}
                     @endif
+                    @if($item->type_movements_id==5)
+                    {{'Reserva Masiva'}}
+                    @endif
                   </td>
                  
                   <td class="tg-0lax">
