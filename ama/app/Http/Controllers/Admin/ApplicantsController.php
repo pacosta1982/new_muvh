@@ -1972,6 +1972,10 @@ class ApplicantsController extends Controller
         $contador49 = 0;
         $contadorname49 = 'Inhabilitado en Lista de Espera';
 
+        $id50 = 50;
+        $contador50 = 0;
+        $contadorname50 = '3.1 Pendientes de Pólizas';
+
         $id33 = 0;
         $contador33 = 0;
         $contadorname33 = 0;
@@ -2182,6 +2186,11 @@ class ApplicantsController extends Controller
                 $contadorname49 = $app->statuses->status->name;
                 $id49 = $app->statuses->status->id;
             }
+            if ($app->statuses->status->id == 50) {
+                $contador50 = $contador50 + 1;
+                $contadorname50 = $app->statuses->status->name;
+                $id50 = $app->statuses->status->id;
+            }
         }
 
         $dataStatus[] = [
@@ -2259,6 +2268,13 @@ class ApplicantsController extends Controller
             'cont' => $contador23,
             'id' => $id23
         ];
+
+        $dataStatus[] = [
+            'name' => $contadorname50,
+            'cont' => $contador50,
+            'id' => $id50
+        ];
+        
         $dataStatus[] = [
             'name' => $contadorname24,
             'cont' => $contador24,
@@ -2299,6 +2315,9 @@ class ApplicantsController extends Controller
             'cont' => $contador43,
             'id' => $id43
         ];
+
+   
+
         $dataStatus[] = [
             'name' => $contadorname44,
             'cont' => $contador44,
@@ -2361,6 +2380,8 @@ class ApplicantsController extends Controller
             'cont' => $contador49,
             'id' => $id49
         ];
+
+      
 
         //View::share('site_settings', $dataStatus);
 
