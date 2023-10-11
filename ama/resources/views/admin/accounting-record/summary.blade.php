@@ -111,7 +111,7 @@
                   <td class="tg-0lax">
                     {{$item->beneficiaries_count}}
                   </td>
-                  <td class="tg-0lax"> {{$item->balance}}</td>
+                  <td class="tg-0lax"> {{number_format($item->balance,0, '.', '.')}}</td>
                   <td class="tg-0lax">
                     @if($item->confirmed==false)
                       {{'NO'}}
