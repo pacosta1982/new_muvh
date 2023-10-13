@@ -37,7 +37,7 @@
          
             footer {
                 position: fixed; 
-                bottom: 40px; 
+                bottom: 30px; 
                 left: 0px; 
                 right: 0px;
                 height: 50px; 
@@ -47,9 +47,11 @@
                 border:none !important;
             }
         </style>
-      
-<br>
-<br>
+      <br>
+      <br>
+     
+
+
         <h5 style="text-align: center; margin: 20px 10px">&nbsp;</h5>
 
         <table class="tg">
@@ -135,15 +137,7 @@
       
         <br>
         <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
+
     
     
    
