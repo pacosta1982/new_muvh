@@ -48,7 +48,7 @@
         $totalPrm=$totalPrm+$item['cont'];
     @endphp
 @endif
-@if($item['id']==24 || $item['id']==39 || $item['id']==41 )           
+@if($item['id']==24 || $item['id']==39 || $item['id']==41 || $item['id']==50 )           
     @php
         $totalOini=$totalOini+$item['cont'];
     @endphp
@@ -85,7 +85,7 @@
             <button v-tooltip="'Suma de sgtes estados: 2.4'" title="Suma de sgtes estados: 2.4"  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Pendiente de Resolucion MUVH <br>
                 <span class="badge badge-primary badge-pill">{{$totalPrm}}</span>    
             </button>
-            <button v-tooltip="'Suma de sgtes estados: 3.2, 3.3, 3.4'" title="Suma de sgtes estados: 3.2, 3.3, 3.4" class="btn btn-lg btn-block btn-square btn-warning" type="button">Obras a Iniciar <br>
+            <button v-tooltip="'Suma de sgtes estados: 3.1, 3.2, 3.3, 3.4'" title="Suma de sgtes estados: 3.1, 3.2, 3.3, 3.4" class="btn btn-lg btn-block btn-square btn-warning" type="button">Obras a Iniciar <br>
                 <span class="badge badge-primary badge-pill">{{$totalOini}}</span>    
             </button>
             <button v-tooltip="'Suma de sgtes estados: 3.5'" title="Suma de sgtes estados: 3.5" class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Obras en Ejecución <br>

@@ -2509,6 +2509,10 @@ class ApplicantsController extends Controller
         $contador38 = 0;
         $contadorname38 = '1.2 A distribuir a ATC Coord. Técnica';
 
+        $id50 = 50;
+        $contador50 = 0;
+        $contadorname50 = '3.1 Pendiente de Polizas';
+        
         $id41 = 41;
         $contador41 = 0;
         $contadorname41 = '3.3 A iniciar OP remitido a CAC';
@@ -2718,6 +2722,11 @@ class ApplicantsController extends Controller
                 $contadorname47 = $app->statuses->status->name;
                 $id47 = $app->statuses->status->id;
             }
+            if ($app->statuses->status->id == 50) {
+                $contador50 = $contador50 + 1;
+                $contadorname50 = $app->statuses->status->name;
+                $id50 = $app->statuses->status->id;
+            }
         }
 
         $dataStatus[] = [
@@ -2874,6 +2883,11 @@ class ApplicantsController extends Controller
             'name' => $contadorname47,
             'cont' => $contador47,
             'id' => $id47
+        ];
+        $dataStatus[] = [
+            'name' => $contadorname50,
+            'cont' => $contador50,
+            'id' => $id50
         ];
         //View::share('site_settings', $dataStatus);
 
