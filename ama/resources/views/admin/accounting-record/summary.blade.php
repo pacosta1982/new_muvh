@@ -37,7 +37,7 @@
          
             footer {
                 position: fixed; 
-                bottom: 30px; 
+                bottom: 20px; 
                 left: 0px; 
                 right: 0px;
                 height: 50px; 
@@ -48,7 +48,7 @@
             }
         </style>
       <br>
-      <br>
+      
      
 
 

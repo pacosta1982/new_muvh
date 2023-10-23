@@ -373,6 +373,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/atc-by-status',                                                            'ReportsController@atcByStatus')->name('atcByStatus');
             Route::get('/report',                                                                   'ReportsController@report');
             Route::post('/filtros',                                                                 'ReportsController@filtros');
+            Route::get('/reportEtapas',                                                             'ReportsController@reportEtapas');
+            Route::post('/filtrosEtapas',                                                           'ReportsController@filtrosEtapas');
             Route::get('/atc-by-status/{status}/{entity}/{radio}/{config}',                         'ReportsController@atcByStatus')->name('atcByStatus');
             Route::get('/atc-by-status/export/{status}/{entity}/{radio}/{config}',                         'ReportsController@atcByStatusExport')->name('atcByStatus');
         });
