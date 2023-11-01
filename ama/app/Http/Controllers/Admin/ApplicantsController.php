@@ -118,7 +118,6 @@ class ApplicantsController extends Controller
 
         return view('admin.applicant.index', ['data' => $data]);
     }
-
     public function estados(IndexEstados $request, $status)
     {
         //$this->authorize('admin.applicant.estados', $request);
@@ -169,6 +168,61 @@ class ApplicantsController extends Controller
         }
 
         return view('admin.applicant.estados', ['data' => $data, 'status' => $status]);
+    }
+
+    public function levels(IndexEstados $request, $steps)
+    {
+        //return $steps;
+        //$this->authorize('admin.applicant.estados', $request);
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+        //$status = $request->input('status');
+        //dd ($status);
+        $rs_steps=Status::where('prefix', $steps)->pluck('id')->toArray();
+        ///return($rs_steps);
+        $roles = Auth::user()->getRoleNames();
+        $estados = Applicant::whereNull('applicants.parent_applicant')
+            ->get();
+        $idApplicant = [];
+        foreach ($estados as $value) {
+            if (in_array($value->statuses->status_id, $rs_steps)) {
+                $idApplicant[] = $value->statuses->applicant_id;
+            }
+         /*    if ($value->statuses->status_id == $status) {
+                $idApplicant[] = $value->statuses->applicant_id;
+            } */
+        }
+
+
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'city_id'],
+            function ($query) use ($idApplicant) {
+
+                $query
+                    ->whereIn('applicants.id', $idApplicant)
+
+                    ->whereNull('applicants.parent_applicant')
+                    ->get();
+            }
+        );
+        //return $data;
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data, 'steps' => $steps];
+        }
+
+        return view('admin.applicant.levels', ['data' => $data, 'steps' => $steps]);
     }
     public function show(Applicant $applicant, Request $request)
     {

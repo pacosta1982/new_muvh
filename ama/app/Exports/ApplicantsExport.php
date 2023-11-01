@@ -2,12 +2,13 @@
 
 namespace App\Exports;
 
+use Carbon\Carbon;
+use App\Models\Status;
 use App\Models\Applicant;
 use App\Models\ApplicantStatus;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
-use Carbon\Carbon;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Concerns\FromCollection;
 
 class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
 {
@@ -26,10 +27,17 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
         ->get();  
         $idApplicant=[];
     foreach ($estados as $value) {
-    
+    if(strlen($this->status)>2){
+        $rs_steps=Status::where('prefix', $this->status)->pluck('id')->toArray();
+        if (in_array($value->statuses->status_id, $rs_steps)) {
+            $idApplicant[] = $value->statuses->applicant_id;
+        }
+    }else{
+
         if($value->statuses->status_id==$this->status){
             $idApplicant[]= $value->statuses->applicant_id;
         }
+    }
     }
         return Applicant::
             whereIn('applicants.id', $idApplicant)

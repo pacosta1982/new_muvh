@@ -24,6 +24,13 @@
           font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
         .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}
         .tg .tg-za14{border-color:inherit;text-align:center;vertical-align:bottom}
+        body {
+                margin-top: 2cm;
+                margin-left: 0cm;
+                margin-right: 0cm;
+                margin-bottom: 2cm;
+            }
+
         header {
                 position: fixed;
                 top: -30px;

@@ -204,6 +204,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/',                                             'ApplicantsController@index')->name('index');
             Route::get('/processed',                                    'ApplicantsController@processed')->name('processed');
             Route::get('/estados/{status}',                            'ApplicantsController@estados')->name('estados');
+            Route::get('/levels/{status}',                            'ApplicantsController@levels')->name('levels');
             Route::get('/busqueda-ci/{government_id}',                      'ApplicantsController@busquedaci')->name('busqueda-ci');
             Route::post('/processFormSearch',                      'ApplicantsController@processFormSearch')->name('busqueda-ci');
 
