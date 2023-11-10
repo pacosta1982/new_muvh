@@ -863,7 +863,7 @@ class ApplicantsController extends Controller
     public function migrations(Applicant $applicant, Request $request)
     {
         return view('admin.applicant.migrations', [
-            'applicant' => $applicant
+            'data' => $applicant
         ]);
     }
 
