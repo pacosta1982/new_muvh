@@ -20,6 +20,7 @@ use App\Models\ConstructionEntity;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\InvoicesExportEtapas;
 use App\Exports\ApplicantsByResolution;
 use App\Exports\ApplicantsByResolutionSocial;
 use App\Http\Requests\Admin\Report\CoopReport;
@@ -172,6 +173,116 @@ class ReportsController extends Controller
     }
 
 
+    public function reportEtapas(){
+
+        $coops=FinancialEntity::orderBy('name', 'asc')->get();
+        $atc = ConstructionEntity::orderBy('name', 'asc')->get();
+        $status = Status::orderBy('name', 'asc')->get();
+        $configfamily = FamiliarSetting::orderBy('name', 'asc')->get();
+        $municipios=City::orderBy('name', 'asc')->get();
+        /*$estados=Applicant::whereNull('applicants.parent_applicant')->get();
+        $coops=FinancialEntity::all();
+        $municipios=City::all();*/
+
+        return view('admin.report.reportEtapas', compact('coops','atc','status','configfamily','municipios'));
+        
+    }
+    public function filtrosEtapas(Request $request)
+    {
+       
+
+        /*$atcic= ConstructionEntity::find($request->input('atc'));
+        $coopic= FinancialEntity::find($request->input('coop'));
+        $muniic=$request->input('muni');
+        $configic=$request->input('config');
+        $estadoic=$request->input('estado');*/
+
+
+
+
+        /*$filtros = [
+            'atc' => $atcic,
+            'coop' => $coopic,
+            /*'muni' => $atcic['name'],
+            'config' => $atcic['name'],
+            'estado' => $atcic['name']
+        ];*/
+
+        /*$coops=FinancialEntity::all();
+        $atc = ConstructionEntity::all();
+        $status = Status::all();
+        $configfamily = FamiliarSetting::all();
+        $municipios=City::all();*/
+
+ //return $request;
+        $atc = "";
+        $coop= "";
+        $muni= "";
+        $config= "";
+        $estado= "";
+
+        $app = Applicant::query();
+
+        $app = $app->whereNull('parent_applicant');
+
+        if ($request->input('atc')) {
+            $app = $app->where('construction_entity', $request->input('atc'));
+            $atcic = ConstructionEntity::find($request->input('atc'));
+            $atc = $atcic ? $atcic['name'] : 'N/A';
+        }
+
+        if ($request->input('coop')) {
+            $app = $app->where('financial_entity', $request->input('coop'));
+            $coopic = FinancialEntity::find($request->input('coop'));
+            $coop = $coopic ? $coopic['name'] : 'N/A';
+        }
+
+        if ($request->input('muni')) {
+            $app = $app->where('city_id', $request->input('muni'));
+            $muniic = City::find($request->input('muni'));
+            $muni = $muniic ? $muniic['name'] : 'N/A';
+        }
+
+        if ($request->input('config')) {
+            $app = $app->where('familiar_setting_id', $request->input('config'));
+            $configic = FamiliarSetting::find($request->input('config'));
+            $config = $configic ? $configic['name'] : 'N/A';
+        }
+        //$etapas=$request->input('nameetapas');
+        //return $etapas;
+        if ($request->input('nameetapas')) {
+            $datain=$request->input('nameetapas');
+            $stringEtapa='';
+            if (in_array("INS", $datain)) {
+                $stringEtapa.="INSCRIPCIONES";
+            }
+            if (in_array("POS", $datain)) {
+                $stringEtapa.=" - POSTULACIONES";
+            }
+            if (in_array("ADJ", $datain)) {
+                $stringEtapa.=" - ADJUDICACIONES";
+            }
+            if (in_array("ING", $datain)) {
+                $stringEtapa.=" - INHABILITACIONES";
+            }
+            //return $datain;
+            $rsdatain=Status::whereIn('prefix', $datain)->pluck('id')->toArray();
+                //return $rsdatain;
+
+            //$app->with('statuses')->where('statuses.status_id', $request->input('estado'));
+            $app = $app->whereHas('statuses', function($q) use ($rsdatain){
+                $q->whereIn('status_id', $rsdatain);
+            });
+            //$estadoic = Status::find($request->input('estado'));
+            $estado = $stringEtapa ? $stringEtapa : 'N/A';
+        }
+
+        $scrapper = $app->get();
+        //return $scrapper;
+        return Excel::download(new InvoicesExportEtapas($scrapper, $atc, $coop, $muni, $config, $estado), 'reporte_ama.xlsx');
+
+        //return view('admin.report.report',compact('coops','atc','status','configfamily','municipios','atcic','coopic','muniic','configic','estadoic'));
+    }
     public function report(){
 
         $coops=FinancialEntity::orderBy('name', 'asc')->get();

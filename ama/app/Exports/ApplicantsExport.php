@@ -2,12 +2,13 @@
 
 namespace App\Exports;
 
+use Carbon\Carbon;
+use App\Models\Status;
 use App\Models\Applicant;
 use App\Models\ApplicantStatus;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
-use Carbon\Carbon;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Concerns\FromCollection;
 
 class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
 {
@@ -26,10 +27,17 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
         ->get();  
         $idApplicant=[];
     foreach ($estados as $value) {
-    
+    if(strlen($this->status)>2){
+        $rs_steps=Status::where('prefix', $this->status)->pluck('id')->toArray();
+        if (in_array($value->statuses->status_id, $rs_steps)) {
+            $idApplicant[] = $value->statuses->applicant_id;
+        }
+    }else{
+
         if($value->statuses->status_id==$this->status){
             $idApplicant[]= $value->statuses->applicant_id;
         }
+    }
     }
         return Applicant::
             whereIn('applicants.id', $idApplicant)
@@ -52,6 +60,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             'Ingreso Familiar',
             'Fecha de Inscripción',
             'ATC',
+            'Fecha Asig ATC',
             'Cooperativa',
             'Estatdo',
             '80% Enviado CAC',
@@ -83,6 +92,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             intval($applicant->monthly_income)),
             $date->format('d/m/Y'),
             $applicant->construction ? $applicant->construction->name:'',
+            $applicant->atc_fec_asig ? Carbon::parse($applicant->atc_fec_asig)->format('d/m/Y'):'',
             $applicant->financial ? $applicant->financial->name:'',
             $applicant->statuses->status->name ? $applicant->statuses->status->name:'',
             $applicant->enviocac?Carbon::parse($applicant->enviocac->created_at)->format('d/m/Y'):'',//$applicant->insurance_policy ? $applicant->insurance_policy:'',

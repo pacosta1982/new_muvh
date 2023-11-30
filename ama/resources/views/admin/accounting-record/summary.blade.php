@@ -24,6 +24,13 @@
           font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
         .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}
         .tg .tg-za14{border-color:inherit;text-align:center;vertical-align:bottom}
+        body {
+                margin-top: 2cm;
+                margin-left: 0cm;
+                margin-right: 0cm;
+                margin-bottom: 2cm;
+            }
+
         header {
                 position: fixed;
                 top: -30px;
@@ -37,7 +44,7 @@
          
             footer {
                 position: fixed; 
-                bottom: 40px; 
+                bottom: 20px; 
                 left: 0px; 
                 right: 0px;
                 height: 50px; 
@@ -47,9 +54,11 @@
                 border:none !important;
             }
         </style>
+      <br>
       
-<br>
-<br>
+     
+
+
         <h5 style="text-align: center; margin: 20px 10px">&nbsp;</h5>
 
         <table class="tg">
@@ -103,12 +112,15 @@
                     @if($item->type_movements_id==4)
                     {{'Devolución Temporal'}}
                     @endif
+                    @if($item->type_movements_id==5)
+                    {{'Reserva Masiva'}}
+                    @endif
                   </td>
                  
                   <td class="tg-0lax">
                     {{$item->beneficiaries_count}}
                   </td>
-                  <td class="tg-0lax"> {{$item->balance}}</td>
+                  <td class="tg-0lax"> {{number_format($item->balance,0, '.', '.')}}</td>
                   <td class="tg-0lax">
                     @if($item->confirmed==false)
                       {{'NO'}}
@@ -132,15 +144,7 @@
       
         <br>
         <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
+
     
     
    

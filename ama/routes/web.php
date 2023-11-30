@@ -204,6 +204,7 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/',                                             'ApplicantsController@index')->name('index');
             Route::get('/processed',                                    'ApplicantsController@processed')->name('processed');
             Route::get('/estados/{status}',                            'ApplicantsController@estados')->name('estados');
+            Route::get('/levels/{status}',                            'ApplicantsController@levels')->name('levels');
             Route::get('/busqueda-ci/{government_id}',                      'ApplicantsController@busquedaci')->name('busqueda-ci');
             Route::post('/processFormSearch',                      'ApplicantsController@processFormSearch')->name('busqueda-ci');
 
@@ -374,6 +375,8 @@ Route::middleware(['auth:' . config('admin-auth.defaults.guard'), 'admin'])->gro
             Route::get('/atc-by-status',                                                            'ReportsController@atcByStatus')->name('atcByStatus');
             Route::get('/report',                                                                   'ReportsController@report');
             Route::post('/filtros',                                                                 'ReportsController@filtros');
+            Route::get('/reportEtapas',                                                             'ReportsController@reportEtapas');
+            Route::post('/filtrosEtapas',                                                           'ReportsController@filtrosEtapas');
             Route::get('/atc-by-status/{status}/{entity}/{radio}/{config}',                         'ReportsController@atcByStatus')->name('atcByStatus');
             Route::get('/atc-by-status/export/{status}/{entity}/{radio}/{config}',                         'ReportsController@atcByStatusExport')->name('atcByStatus');
         });

@@ -67,8 +67,11 @@
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
            
-            <button  class="btn btn-lg btn-block btn-square btn-secondary rounded" type="button">Pre - Inscripciones
-                <span class="badge badge-primary badge-pill">{{$totalInscri}}</span>    
+            <button  class="btn btn-lg btn-block btn-square btn-secondary rounded" type="button">
+                <a target="_blank" href="/admin/applicants/levels/INS">
+                     Pre - Inscripciones
+                <span class="badge badge-primary badge-pill">{{$totalInscri}}</span>   <span> <i class="nav-icon icon-flag"></i></span>
+            </a>
             </button>
             <br>
            <ul class="list-group">
@@ -174,8 +177,12 @@
         <div class="col-lg-3">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
-           <button  class="btn btn-lg btn-block btn-square btn-success rounded" type="button">Postulaciones
-            <span class="badge badge-primary badge-pill">{{$totalPost}}</span>    
+           <button  class="btn btn-lg btn-block btn-square btn-success rounded" type="button">
+            <a target="_blank" href="/admin/applicants/levels/POS">
+                <span style="color:white">Postulaciones</span>
+                <span class="badge badge-primary badge-pill">{{$totalPost}}</span>    
+                <span style="color:white"> <i class="nav-icon icon-flag"></i></span>
+            </a>
         </button>
         <br>
 
@@ -201,8 +208,11 @@
         <div class="col-lg-3">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
-           <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">Adjudicaciones
-            <span class="badge badge-primary badge-pill">{{$totalAdj}}</span>    
+           <button  class="btn btn-lg btn-block btn-square btn-warning rounded" type="button">
+            <a target="_blank" href="/admin/applicants/levels/ADJ">Adjudicaciones
+                <span class="badge badge-primary badge-pill">{{$totalAdj}}</span>    
+                <span> <i class="nav-icon icon-flag"></i></span>
+            </a>
         </button>
         <br>
 
@@ -228,8 +238,12 @@
         <div class="col-lg-3">
            {{-- bloque 1 --}}
            {{-- {{dd($dataStatus)}} --}}
-           <button  class="btn btn-lg btn-block btn-square btn-danger rounded" type="button">Inhabilitaciones
-            <span class="badge badge-primary badge-pill">{{$totalinha}}</span>    
+           <button  class="btn btn-lg btn-block btn-square btn-danger rounded" type="button">
+            <a target="_blank" href="/admin/applicants/levels/INH">
+                <span style="color:white">Inhabilitaciones<span>
+                    <span class="badge badge-primary badge-pill">{{$totalinha}}</span>    
+                    <span> <i class="nav-icon icon-flag"></i></span>
+                </a>
         </button>
         <br>
         <ul class="list-group">

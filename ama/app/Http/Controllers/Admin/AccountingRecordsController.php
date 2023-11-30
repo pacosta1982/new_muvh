@@ -94,7 +94,34 @@ class AccountingRecordsController extends Controller
 
         return view('admin.accounting-record.create', compact('type_movements'));
     }
+    public function summary()
+    { 
+        $summary = AccountingSummary::find(1);
+        $record= AccountingRecord::orderBy('id', 'asc')->get();
+       // ConstructionEntity::orderBy('name', 'asc')->get();;
+       // echo($record->type_movement);
+        //echo($record);
+       // exit;
+        $ingresos = AccountingRecord::where('type_movements_id', 1)->orWhere('type_movements_id', 3)->sum('balance');
+        $reserva = AccountingRecord::where('type_movements_id', 2)->where('confirmed', true)->sum('balance');
+        $masivo =  AccountingRecord::where('type_movements_id', 5)->sum('balance');
+        $egresos = $reserva + $masivo;
+        $balance = $ingresos - $egresos;
+        $subsidios = floor($balance / 34000000);
 
+        //return $subsidios;
+         $pdf = \PDF::LoadView('admin.accounting-record.summary', [
+            'ingresos' => $ingresos,
+            'egresos'=>$egresos,
+            'balance'=> $balance,
+            'subsidios'=> $subsidios,
+            'summary'=> $summary,
+            'record'=> json_decode($record)
+        ]);
+           //$pdf->loadHTML('<h1>Test</h1>');
+           return $pdf->stream(); 
+        //return view('admin.accounting-record.index', ['data' => $data, 'summary' => $summary, 'ingresos' => $ingresos, 'egresos' => $egresos, 'balance' => $balance, 'subsidios' => $subsidios]);
+    }
     public function reports()
     {
         //$this->authorize('admin.accounting-record.create');

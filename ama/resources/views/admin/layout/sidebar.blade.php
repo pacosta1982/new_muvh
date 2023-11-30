@@ -228,6 +228,8 @@
 
                         <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/report') }}">Filtrados
                                 por Selección</a></li>
+                       {{--  <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/reportEtapas') }}">Filtrados
+                                por Etapas</a></li> --}}
                         {{--                   <li class="nav-item"><a class="nav-link" href="{{ url('admin/reports/report') }}">EXPORT EXCEl</a></li> --}}
                         <li class="nav-item"><a class="nav-link"
                                 href="{{ url('admin/reports/search-names') }}">Filtros por Nombres</a></li>

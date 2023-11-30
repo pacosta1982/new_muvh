@@ -118,7 +118,6 @@ class ApplicantsController extends Controller
 
         return view('admin.applicant.index', ['data' => $data]);
     }
-
     public function estados(IndexEstados $request, $status)
     {
         //$this->authorize('admin.applicant.estados', $request);
@@ -169,6 +168,61 @@ class ApplicantsController extends Controller
         }
 
         return view('admin.applicant.estados', ['data' => $data, 'status' => $status]);
+    }
+
+    public function levels(IndexEstados $request, $steps)
+    {
+        //return $steps;
+        //$this->authorize('admin.applicant.estados', $request);
+        $financialEntity = Auth::user()->financial_entity;
+        $constructionEntity = Auth::user()->construction_entity;
+        //$status = $request->input('status');
+        //dd ($status);
+        $rs_steps=Status::where('prefix', $steps)->pluck('id')->toArray();
+        ///return($rs_steps);
+        $roles = Auth::user()->getRoleNames();
+        $estados = Applicant::whereNull('applicants.parent_applicant')
+            ->get();
+        $idApplicant = [];
+        foreach ($estados as $value) {
+            if (in_array($value->statuses->status_id, $rs_steps)) {
+                $idApplicant[] = $value->statuses->applicant_id;
+            }
+         /*    if ($value->statuses->status_id == $status) {
+                $idApplicant[] = $value->statuses->applicant_id;
+            } */
+        }
+
+
+        $data = AdminListing::create(Applicant::class)->processRequestAndGet(
+            // pass the request with params
+            $request,
+
+            // set columns to query
+            ['id', 'names',  'last_names', 'government_id', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig'],
+
+            // set columns to searchIn
+            ['id', 'names', 'last_names', 'government_id', 'city_id'],
+            function ($query) use ($idApplicant) {
+
+                $query
+                    ->whereIn('applicants.id', $idApplicant)
+
+                    ->whereNull('applicants.parent_applicant')
+                    ->get();
+            }
+        );
+        //return $data;
+        if ($request->ajax()) {
+            if ($request->has('bulk')) {
+                return [
+                    'bulkItems' => $data->pluck('id')
+                ];
+            }
+            return ['data' => $data, 'steps' => $steps];
+        }
+
+        return view('admin.applicant.levels', ['data' => $data, 'steps' => $steps]);
     }
     public function show(Applicant $applicant, Request $request)
     {
@@ -2516,6 +2570,10 @@ class ApplicantsController extends Controller
         $contador38 = 0;
         $contadorname38 = '1.2 A distribuir a ATC Coord. Técnica';
 
+        $id50 = 50;
+        $contador50 = 0;
+        $contadorname50 = '3.1 Pendiente de Polizas';
+        
         $id41 = 41;
         $contador41 = 0;
         $contadorname41 = '3.3 A iniciar OP remitido a CAC';
@@ -2725,6 +2783,11 @@ class ApplicantsController extends Controller
                 $contadorname47 = $app->statuses->status->name;
                 $id47 = $app->statuses->status->id;
             }
+            if ($app->statuses->status->id == 50) {
+                $contador50 = $contador50 + 1;
+                $contadorname50 = $app->statuses->status->name;
+                $id50 = $app->statuses->status->id;
+            }
         }
 
         $dataStatus[] = [
@@ -2881,6 +2944,11 @@ class ApplicantsController extends Controller
             'name' => $contadorname47,
             'cont' => $contador47,
             'id' => $id47
+        ];
+        $dataStatus[] = [
+            'name' => $contadorname50,
+            'cont' => $contador50,
+            'id' => $id50
         ];
         //View::share('site_settings', $dataStatus);
 
