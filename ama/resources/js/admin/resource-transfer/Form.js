@@ -48,6 +48,14 @@ Vue.component('resource-transfer-form', {
                 window.location.replace(data.redirect);
             }
         },
+        getWidth(index){
+            //console.log(index.applicant_relationship)
+            if(index === null) {
+                return "";
+              }else{
+                return "background-color:yellow "
+              }
+        },
         findlistado(){
             //console.log('findlistado ->'+this.resourcetransfer.id)
             axios.get('/admin/resource-transfers/find-listado/'+this.resourcetransfer.id).then(

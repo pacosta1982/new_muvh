@@ -171709,6 +171709,14 @@ Vue.component('resource-transfer-form', {
         window.location.replace(data.redirect);
       }
     },
+    getWidth: function getWidth(index) {
+      //console.log(index.applicant_relationship)
+      if (index === null) {
+        return "";
+      } else {
+        return "background-color:yellow ";
+      }
+    },
     findlistado: function findlistado() {
       var _this = this;
       //console.log('findlistado ->'+this.resourcetransfer.id)
@@ -171816,7 +171824,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../app-components/Listing/AppListing */ "./resources/js/admin/app-components/Listing/AppListing.js");
 
 Vue.component('resource-transfer-listing', {
-  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]]
+  mixins: [_app_components_Listing_AppListing__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  methods: {
+    getWidth: function getWidth(index) {
+      //console.log(index.applicant_relationship)
+      if (index === null) {
+        return "";
+      } else {
+        return "background-color:red;color:white ";
+      }
+    }
+  }
 });
 
 /***/ }),

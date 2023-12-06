@@ -78,12 +78,12 @@
                                             </label>
                                         </td>
 
-                                    <td>@{{ item.id }}</td>
-                                        <td>@{{ item.nro_solictud_rt }}</td>
-                                        <td>@{{ item.fecha_rt | formatDate }}</td>
-                                        <td>@{{ item.typeorder.title }}</td>
-                                        <td>@{{ item.construction.name}}</td>
-                                        <td>@{{ item.nro_nota_bid }}</td>
+                                    <td :style="getWidth(item.obs)">@{{ item.id }}</td>
+                                        <td :style="getWidth(item.obs)">@{{ item.nro_solictud_rt }}</td>
+                                        <td :style="getWidth(item.obs)">@{{ item.fecha_rt | formatDate }}</td>
+                                        <td :style="getWidth(item.obs)">@{{ item.typeorder.title }}</td>
+                                        <td :style="getWidth(item.obs)">@{{ item.construction.name}}</td>
+                                        <td :style="getWidth(item.obs)">@{{ item.nro_nota_bid }}</td>
                                         
                                         <td>
                                             <div class="row no-gutters">

@@ -43,7 +43,7 @@ class ResourceTransfersController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'nro_solictud_rt', 'fecha_rt', 'type_order_id', 'construction_entity_id','culminado', 'nro_nota_bid'],
+            ['id', 'nro_solictud_rt', 'fecha_rt', 'type_order_id', 'construction_entity_id','culminado', 'nro_nota_bid', 'obs'],
 
             // set columns to searchIn
             ['id', 'nro_solictud_rt', 'nro_nota_bid']
@@ -117,6 +117,25 @@ class ResourceTransfersController extends Controller
         $resource->nro_solictud_rt = $data['nro_solictud_rt'];
         $resource->fecha_rt = $data['fecha_rt'];
         $resource->nro_nota_bid = $data['nro_nota_bid'];
+        // Store the ResourceTransfer
+        $resource->save();
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/resource-transfers/'.$resource->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/resource-transfers/'.$resource->id.'/edit');
+    }
+    public function addobs(StoreResourceTransfer $request, $idresource)
+    {
+        // Sanitize input
+        $resource = ResourceTransfer::find($idresource);
+        $data=$request->all();
+        //print_r($data);
+        //$sanitized = $resource->getSanitized();
+        //dd($resource);
+        //exit;
+        $resource->obs = $data['obs'];
         // Store the ResourceTransfer
         $resource->save();
 
