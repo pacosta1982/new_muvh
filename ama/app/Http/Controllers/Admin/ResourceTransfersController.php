@@ -129,21 +129,22 @@ class ResourceTransfersController extends Controller
     public function addobs(StoreResourceTransfer $request, $idresource)
     {
         // Sanitize input
+        //dd($resource);
         $resource = ResourceTransfer::find($idresource);
         $data=$request->all();
-        print_r($data);
+       //print_r($data);
         //$sanitized = $resource->getSanitized();
         //dd($resource);
-        exit;
+        //exit;
         $resource->obs = $data['obs'];
         // Store the ResourceTransfer
         $resource->save();
 
-       // if ($request->ajax()) {
-          //  return ['redirect' => url('admin/resource-transfers/'.$resource->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
-       // }
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/resource-transfers/'.$resource->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
 
-        //return redirect('admin/resource-transfers/'.$resource->id.'/edit');
+        return redirect('admin/resource-transfers/'.$resource->id.'/edit');
     }
 
     /**
