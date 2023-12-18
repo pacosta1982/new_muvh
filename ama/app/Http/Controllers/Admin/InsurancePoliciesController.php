@@ -101,7 +101,7 @@ class InsurancePoliciesController extends Controller
            
          })
         ->OrWhereHas('statuses', function($query) {
-            $query->where('status_id', 39);
+            $query->where('status_id', 50);
            
          })
          ->get();
