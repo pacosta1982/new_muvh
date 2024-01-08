@@ -181,7 +181,54 @@
     </div>
 </div>
 
-<!-- modal status -->
+<!-- modal status 3-->
+<div class="modal fade" id="exampleModal3" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel3" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+        </div>
+        <resource-transfer-form
+        :action="'{{ url('admin/resource-transfers/'.$resourceTransfer->id.'/addobs') }}'"
+        :data="{{ $resourceTransfer->toJson() }}"
+        :resourcetransfer="{{$resourceTransfer}}"
+        v-cloak
+        inline-template>
+        {{-- <form class="form-horizontal form-edit" method="post" @submit.prevent="onSubmit" :action="action" novalidate> --}}
+          <form class="form-horizontal form-edit" method="post" action="/admin/resource-transfers/addobs/{{$resourceTransfer->id}}"> 
+            {{-- <form class="form-horizontal form-create" method="post" action="{{ url('admin/applicants/'.$applicant->id.'/form-status') }}"> --}}
+                <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
+
+            <div class="card-header">
+                <i class="fa fa-pencil"></i> Cargar Motivo de anulación
+            </div>
+
+            <div class="card-body">
+                <div class="form-group row align-items-center" :class="{'has-danger': errors.has('obs'), 'has-success': fields.obs && fields.obs.valid }">
+                    <label for="obs" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">Observaciones</label>
+                        <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
+                            <textarea  style="background-color: #e4e7ea;" name="obs" rows="5" cols="50" v-model="form.obs"></textarea>
+                        <div v-if="errors.has('obs')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('obs') }}</div>
+                    </div>
+                </div>
+                <button type="submit" class=" float-righ btn btn-primary" data-toggle="modal" data-target="#exampleModalLabel3">
+                    <i class="fa fa-pencil"></i>&nbsp; Guardar
+                </button>
+            </div>
+            
+            
+            <div class="modal-footer">
+                <button id="btn-guardar" type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                
+                   
+                
+            </div>
+        </form>
+    </resource-transfer-form>
+      </div>
+    </div>
+</div>
+
+<!-- modal status 3-->
 
 
 

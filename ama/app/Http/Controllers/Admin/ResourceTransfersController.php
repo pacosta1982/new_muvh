@@ -43,7 +43,7 @@ class ResourceTransfersController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'nro_solictud_rt', 'fecha_rt', 'type_order_id', 'construction_entity_id','culminado', 'nro_nota_bid'],
+            ['id', 'nro_solictud_rt', 'fecha_rt', 'type_order_id', 'construction_entity_id','culminado', 'nro_nota_bid', 'obs'],
 
             // set columns to searchIn
             ['id', 'nro_solictud_rt', 'nro_nota_bid']
@@ -125,6 +125,29 @@ class ResourceTransfersController extends Controller
         }
 
         return redirect('admin/resource-transfers/'.$resource->id.'/edit');
+    }
+    public function addobs(ResourceTransfer $ResourceTransfer, IndexResourceTransfer $request, $rtid=0)
+    {
+        // Sanitize input
+        $data = $request->all();
+        //return $rtid; 
+        //dd($request);
+       // print_r($request);
+        //$sanitized = $resource->getSanitized();
+        //dd($resource);
+        //exit;
+        $obsvalue=$request['obs'];
+        //return $obsvalue; 
+        $affectedRows = ResourceTransfer::where("id", $rtid)->update(["obs" => "$obsvalue"]);
+        //$ResourceTransfer->obs = $request['obs'];
+        // Store the ResourceTransfer
+        //$ResourceTransfer->save();
+
+        if ($request->ajax()) {
+            return ['redirect' => url('admin/resource-transfers/'.$rtid.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+        }
+
+        return redirect('admin/resource-transfers/'.$rtid.'/edit'); 
     }
 
     /**

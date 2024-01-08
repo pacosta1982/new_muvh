@@ -913,6 +913,13 @@ class ApplicantsController extends Controller
 
         return redirect('admin/applicants');
     }
+    
+    public function migrations(Applicant $applicant, Request $request)
+    {
+        return view('admin.applicant.migrations', [
+            'data' => $applicant
+        ]);
+    }
 
     public function edit(Applicant $applicant, Request $request)
     {

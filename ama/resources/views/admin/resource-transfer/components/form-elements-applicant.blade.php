@@ -41,4 +41,16 @@
         <div v-if="errors.has('nro_nota_bid')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('nro_nota_bid') }}</div>
     </div>
 </div>
-
+<div v-if="form.obs" class="form-group row align-items-center" :class="{'has-danger': errors.has('obs'), 'has-success': fields.obs && fields.obs.valid }">
+    <label for="obs" class="col-form-label text-md-right" :class="isFormLocalized ? 'col-md-4' : 'col-md-2'">Observaciones</label>
+        <div :class="isFormLocalized ? 'col-md-4' : 'col-md-9 col-xl-8'">
+            <textarea readonly style="background-color: #e4e7ea;" name="textarea" rows="5" cols="50" v-model="form.obs"></textarea>
+           {{--  <input readonly type="textarea" v-model="form.obs" v-validate="'required'" @input="validate($event)" class="form-control" :class="{'form-control-danger': errors.has('obs'), 'form-control-success': fields.obs && fields.obs.valid}" id="obs" name="obs" placeholder="{{ trans('admin.resource-transfer.columns.obs') }}"> --}}
+        <div v-if="errors.has('obs')" class="form-control-feedback form-text" v-cloak>@{{ errors.first('obs') }}</div>
+    </div>
+</div>
+<div v-else class="form-group float-righ" :class="{'has-danger': errors.has('obs'), 'has-success': fields.obs && fields.obs.valid }">
+    <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#exampleModal3">
+        <i class="fa fa-arrow-circle-o-right"></i>&nbsp; Anular
+    </button>
+</div>
