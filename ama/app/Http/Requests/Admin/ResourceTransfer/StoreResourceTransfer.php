@@ -32,6 +32,7 @@ class StoreResourceTransfer extends FormRequest
             'type_order_id' => ['nullable', 'string'],
             'construction_entity_id' => ['nullable', 'string'],
             'nro_nota_bid' => ['nullable', 'string'],
+            'obs' => ['nullable', 'string'],
             
         ];
     }

@@ -193,13 +193,13 @@
         :resourcetransfer="{{$resourceTransfer}}"
         v-cloak
         inline-template>
-        <form class="form-horizontal form-edit" method="post" @submit.prevent="onSubmit" :action="action" novalidate>
-         {{-- <form class="form-horizontal form-edit" method="post" action="/admin/resource-transfers/{{$resourceTransfer->id}}/addobs">  --}}
+        {{-- <form class="form-horizontal form-edit" method="post" @submit.prevent="onSubmit" :action="action" novalidate> --}}
+          <form class="form-horizontal form-edit" method="post" action="/admin/resource-transfers/addobs/{{$resourceTransfer->id}}"> 
             {{-- <form class="form-horizontal form-create" method="post" action="{{ url('admin/applicants/'.$applicant->id.'/form-status') }}"> --}}
                 <input type="hidden" name="_token" id="token" value="{{ csrf_token() }}">
 
             <div class="card-header">
-                <i class="fa fa-pencil"></i> {{ trans('admin.resource-transfer.actions.edit', ['name' => $resourceTransfer->id]) }}
+                <i class="fa fa-pencil"></i> Cargar Motivo de anulación
             </div>
 
             <div class="card-body">

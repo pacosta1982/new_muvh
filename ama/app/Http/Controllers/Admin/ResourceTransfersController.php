@@ -126,25 +126,28 @@ class ResourceTransfersController extends Controller
 
         return redirect('admin/resource-transfers/'.$resource->id.'/edit');
     }
-    public function addobs(StoreResourceTransfer $request, $idresource)
+    public function addobs(ResourceTransfer $ResourceTransfer, IndexResourceTransfer $request, $rtid=0)
     {
         // Sanitize input
-        //dd($resource);
-        $resource = ResourceTransfer::find($idresource);
-        $data=$request->all();
-       //print_r($data);
+        $data = $request->all();
+        //return $rtid; 
+        //dd($request);
+       // print_r($request);
         //$sanitized = $resource->getSanitized();
         //dd($resource);
         //exit;
-        $resource->obs = $data['obs'];
+        $obsvalue=$request['obs'];
+        //return $obsvalue; 
+        $affectedRows = ResourceTransfer::where("id", $rtid)->update(["obs" => "$obsvalue"]);
+        //$ResourceTransfer->obs = $request['obs'];
         // Store the ResourceTransfer
-        $resource->save();
+        //$ResourceTransfer->save();
 
         if ($request->ajax()) {
-            return ['redirect' => url('admin/resource-transfers/'.$resource->id.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
+            return ['redirect' => url('admin/resource-transfers/'.$rtid.'/edit'), 'message' => trans('brackets/admin-ui::admin.operation.succeeded')];
         }
 
-        return redirect('admin/resource-transfers/'.$resource->id.'/edit');
+        return redirect('admin/resource-transfers/'.$rtid.'/edit'); 
     }
 
     /**
