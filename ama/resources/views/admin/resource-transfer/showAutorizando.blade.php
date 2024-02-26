@@ -54,7 +54,9 @@
 
         <h4 style="text-align: center; margin: 20px 10px">DIRECCIÓN GENERAL UNIDAD EJECUTORA DEL PROGRAMA BID</h4>
 
-        <p style="text-align: right">Asuncion ............ de ...................... del ............. </p>
+      {{-- {{date('d', $resourceTransfer->fecha_rt)}} --}}
+       {{--  <p>{{ \Carbon\Carbon::parse($resourceTransfer->fecha_rt)->format('j F, Y') }}</p> --}}
+        <p style="text-align: right"> Asuncion {{date('d', strtotime($resourceTransfer->fecha_rt))}} de {{$meses[date('m', strtotime($resourceTransfer->fecha_rt))-1]}} del {{date('Y', strtotime($resourceTransfer->fecha_rt))}} </p>
         {{-- <p style="text-align: right">Asuncion {{ \Carbon\Carbon::parse($resourceTransfer->created_at)->format('d')}} de {{$meses[date('n')-1]}} del {{date('Y')}}</p> --}}
         <p>
           
