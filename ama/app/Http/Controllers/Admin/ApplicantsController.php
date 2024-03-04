@@ -1544,7 +1544,7 @@ class ApplicantsController extends Controller
         $client = new Client();
 
         try {
-            $url = "http://" . env("URL_ENV", "192.168.202.43:8080") . "/mbohape-core/sii/security";
+            $url = "http://" . env("URL_ENV", "10.1.79.7:8080") . "/mbohape-core/sii/security";
             $res = $client->request('POST', $url, [
                 'connect_timeout' => 10,
                 'http_errors' => true,
@@ -1554,13 +1554,13 @@ class ApplicantsController extends Controller
                     'password' => 'S3n4vitat'
                 ],
             ]);
-
+            //192.168.202.43
             //dd($res);
             if ($res->getStatusCode() == 200) {
                 $json = json_decode($res->getBody(), true);
                 $token = $json['token'];
 
-                $url = "http://" . env("URL_ENV", "192.168.202.43:8080") . '/frontend-identificaciones/api/persona/obtenerPersonaPorCedula/' . $id;
+                $url = "http://" . env("URL_ENV", "10.1.79.7:8080") . '/frontend-identificaciones/api/persona/obtenerPersonaPorCedula/' . $id;
                 $res = $client->request('GET', $url, [
                     'connect_timeout' => 10,
                     'http_errors' => true,
