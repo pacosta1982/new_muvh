@@ -67,7 +67,7 @@ $naRed='<span id="nda"> N/A </span>';
         según expediente <strong>N° {!! $applicant->file_number ? $applicant->file_number: $naRed !!}</strong>  de fecha <strong>{!! $applicant->file_date ? date('d/m/Y', strtotime($applicant->file_date)): $naRed !!}</strong> , perteneciente al beneficiario/a <strong> {{ $applicant['names'] }} {{ $applicant['last_names'] }} </strong>
         con <strong>C.I. N°  {{ number_format($applicant['government_id'] ? $applicant['government_id'] : '123',0,'.','.' )  }}</strong>,
         postulante al Aporte Estatal para el Mejoramiento y /o Ampliación de su vivienda, cuya propiedad está ubicada en la Ciudad de <strong>{{ $applicant->city->name }}</strong>,
-        cumple con los requisitos establecidos en el Reglamento Operativo del Programa aprobado por Resolución N° 2858 de fecha 29/12/2021.
+        cumple con los requisitos establecidos en el Reglamento Operativo del Programa aprobado por Resolución N° 2157 de fecha 29/10/2023.
         </p>
 
         <table style="padding-left: 40px; padding-right: 40px;  width: 100%">
