@@ -1559,7 +1559,8 @@ class ApplicantsController extends Controller
             if ($res->getStatusCode() == 200) {
                 $json = json_decode($res->getBody(), true);
                 $token = $json['token'];
-
+                //local:10.1.79.7
+                //192.168.195.1
                 $url = "http://" . env("URL_ENV", "192.168.195.1:8080") . '/frontend-identificaciones/api/persona/obtenerPersonaPorCedula/' . $id;
                 $res = $client->request('GET', $url, [
                     'connect_timeout' => 10,
