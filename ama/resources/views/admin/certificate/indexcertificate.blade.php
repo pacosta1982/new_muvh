@@ -83,9 +83,9 @@
 
                                         <td>
                                             <div class="row no-gutters">
-                                                {{--<div class="col-auto">
+                                                <div class="col-auto">
                                                     <a class="btn btn-sm btn-spinner btn-info" :href="item.resource_url + '/edit'" title="{{ trans('brackets/admin-ui::admin.btn.edit') }}" role="button"><i class="fa fa-edit"></i></a>
-                                                </div>--}}
+                                                </div>
                                                 <div  class="col-auto">
                                                     <a class="btn btn-sm btn-success" target="blank" :href="item.resource_url + '/finalobrapdf'" title="Generar Doc PDF" role="button"><i class="fa fa-download"></i></a>
                                                 </div>
