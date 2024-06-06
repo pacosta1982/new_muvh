@@ -57,6 +57,8 @@
                                         <th is='sortable' :column="'names'">{{ trans('admin.applicant.columns.names') }}</th>
                                         <th is='sortable' :column="'last_names'">{{ trans('admin.applicant.columns.last_names') }}</th>
                                         <th is='sortable' :column="'government_id'" style="text-align: right">{{ trans('admin.applicant.columns.government_id') }}</th>
+                                        <th is='sortable' :column="'gender'" style="text-align: right">{{ trans('admin.applicant.columns.gender') }}</th>
+                                        <th is='sortable' :column="'Edad'" style="text-align: right">{{ trans('admin.applicant.columns.edad') }}</th>
                                         <th is='sortable' :column="'city_name'">{{ trans('admin.applicant.columns.city_id') }}</th>
                                         <th is='sortable' :column="'total_beneficiaries'">{{ trans('admin.applicant.columns.beneficiaries_short') }}</th>
                                         <th is='sortable' :column="'total_monthly_income'" style="text-align: right">{{ trans('admin.applicant.columns.sum') }}</th>
@@ -93,6 +95,8 @@
                                         <td>@{{ item.names }}</td>
                                         <td>@{{ item.last_names }}</td>
                                         <td style="text-align: right">@{{ item.government_id | numberFormat }}</td>
+                                        <td style="text-align: right">@{{ item.gender }}</td>
+                                        <td style="text-align: right">@{{ item.birthdate | formatDateEge }}</td>
                                         <td>@{{ item.city ? item.city.name : '' }}</td>
                                         <td style="text-align: center">@{{ item.beneficiaries.length + 1 }}</td>
                                         <td style="text-align: right">@{{ (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0) | numberFormat }}</td>

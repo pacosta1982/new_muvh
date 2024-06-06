@@ -21,8 +21,6 @@ Vue.component('insurance-policy-listing', {
         console.log(this.data.data)
     },
     methods: {
-        diferenciasReal(fecha1, fecha2){
-            console.log(fecha2.diff(fecha1, 'days'), ' dias de diferencia');
-        }
+
     },
 });

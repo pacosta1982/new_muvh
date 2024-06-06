@@ -53,6 +53,8 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             'Nombres',
             'Apellidos',
             'Documento',
+            'Genero',
+            'Edad',
             'Ciudad',
             'Dirección',
             'Telefono',
@@ -77,11 +79,16 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
     public function map($applicant): array
     {
         $date = Carbon::parse($applicant->created_at);
+        $nacimiento = Carbon::parse($applicant->birthdate);
+        $actual = Carbon::now();
         return [
             $applicant->id,
             $applicant->names,
             $applicant->last_names,
             $applicant->government_id,
+            $applicant->gender,
+            $actual->diffForHumans($nacimiento, $actual),
+            $applicant->birthdate,
             $applicant->city ? $applicant->city->name:'',
             $applicant->address ? $applicant->address:'',
             $applicant->applicantGetCellphone ? $applicant->applicantGetCellphone->description:'',

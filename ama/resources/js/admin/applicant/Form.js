@@ -143,7 +143,7 @@ Vue.component('applicant-form', {
                 ]
             });
         },
-        
+       
         findData: function () {
 
          
