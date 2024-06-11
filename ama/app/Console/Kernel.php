@@ -28,13 +28,13 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         //solo los primeros dias de cada mes del 01 al 05 Polizas
-        if(date("d")<=12){
+        if(date("d")<=7){
             $schedule->command('test:email');
         }
         //->monthlyOn(2, '8:00');
 
         //cada lunes seguimiento de obras
-       // $schedule->command('op:ej');
+       $schedule->command('op:ej');
         //->weekly();
         //          ->hourly();
         /*
