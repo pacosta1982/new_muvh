@@ -129,7 +129,7 @@ class opsinejecucion extends Command
         sleep(10);
         Mail::to('saruiz@muvh.gov.py')->send(new EjecucionesObras($objDemo));
         sleep(10);
-        Mail::to('mpaez@muvh.gov.py')->send(new EjecucionesObras($objDemo));
+        Mail::to('ganazco@muvh.gov.py')->send(new EjecucionesObras($objDemo));
         sleep(10);
         Mail::to('financierobid@gmail.com')->send(new EjecucionesObras($objDemo));
         

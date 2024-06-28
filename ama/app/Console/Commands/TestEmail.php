@@ -120,7 +120,7 @@ class TestEmail extends Command
         sleep(10);
         Mail::to('saruiz@muvh.gov.py')->send(new ExpirationNotify($objDemo));
         sleep(10);
-        Mail::to('mpaez@muvh.gov.py')->send(new ExpirationNotify($objDemo));
+        Mail::to('ganazco@muvh.gov.py')->send(new ExpirationNotify($objDemo));
  
     }
 
