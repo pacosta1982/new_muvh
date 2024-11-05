@@ -178,7 +178,7 @@ class ApplicantsController extends Controller
         $constructionEntity = Auth::user()->construction_entity;
         //$status = $request->input('status');
         //dd ($status);
-        $rs_steps=Status::where('prefix', $steps)->pluck('id')->toArray();
+        $rs_steps = Status::where('prefix', $steps)->pluck('id')->toArray();
         ///return($rs_steps);
         $roles = Auth::user()->getRoleNames();
         $estados = Applicant::whereNull('applicants.parent_applicant')
@@ -188,7 +188,7 @@ class ApplicantsController extends Controller
             if (in_array($value->statuses->status_id, $rs_steps)) {
                 $idApplicant[] = $value->statuses->applicant_id;
             }
-         /*    if ($value->statuses->status_id == $status) {
+            /*    if ($value->statuses->status_id == $status) {
                 $idApplicant[] = $value->statuses->applicant_id;
             } */
         }
@@ -199,7 +199,7 @@ class ApplicantsController extends Controller
             $request,
 
             // set columns to query
-            ['id', 'names',  'last_names', 'government_id', 'gender','birthdate', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig'],
+            ['id', 'names',  'last_names', 'government_id', 'gender', 'birthdate', 'city_id', 'monthly_income', 'construction_entity', 'financial_entity', 'created_at', 'atc_fec_asig'],
 
             // set columns to searchIn
             ['id', 'names', 'last_names', 'government_id', 'city_id'],
@@ -242,7 +242,7 @@ class ApplicantsController extends Controller
         //dd(json_encode($statuslist));
         $statu = Status::where('id', '=', $status_id)->pluck('name');
         $statuName = Status::orderBy('name', 'asc')->get();
-        $supervisors = Supervisor::orderBy('name', 'desc')->get();
+        $supervisors = Supervisor::whereNotIn('id', [2, 3])->orderBy('name', 'desc')->get();
 
         $typechecks = TypeCheck::select('id', 'name')
             ->orderBy('name')
@@ -913,7 +913,7 @@ class ApplicantsController extends Controller
 
         return redirect('admin/applicants');
     }
-    
+
     public function migrations(Applicant $applicant, Request $request)
     {
         return view('admin.applicant.migrations', [
@@ -939,7 +939,8 @@ class ApplicantsController extends Controller
         //dd(json_encode($statuslist));
         $statu = Status::where('id', '=', $status_id)->pluck('name');
         $statuName = Status::orderBy('name', 'asc')->get();
-        $supervisors = Supervisor::orderBy('name', 'desc')->get();
+        //$supervisors = Supervisor::orderBy('name', 'desc')->get();
+        $supervisors = Supervisor::whereNotIn('id', [2, 3])->orderBy('name', 'desc')->get();
 
         $typechecks = TypeCheck::select('id', 'name')
             ->orderBy('name')
@@ -950,7 +951,7 @@ class ApplicantsController extends Controller
             ->get();
         $client = new Client();
         $vinSoli = [];
-/*
+        /*
         //$url = "http://192.168.98.192:8000/api/getexpe/" . $id;
         $url = "http://192.168.98.192:8000/api/getdataexpe/" . $applicant->government_id;
         $res = $client->request('GET', $url, [
@@ -1842,7 +1843,8 @@ class ApplicantsController extends Controller
 
         if ($applicant->save()) {
             return ['notify' => [
-                'type' => 'error', 'title' => 'Atención',
+                'type' => 'error',
+                'title' => 'Atención',
                 'message' => 'El Numero de Solicitud ya esta Registrado. No puede duplicarse ',
                 'redirect' => url('admin/applicants/' . $applicant->id . '/edit#informacion'),
             ]];
@@ -2336,7 +2338,7 @@ class ApplicantsController extends Controller
             'cont' => $contador50,
             'id' => $id50
         ];
-        
+
         $dataStatus[] = [
             'name' => $contadorname24,
             'cont' => $contador24,
@@ -2378,7 +2380,7 @@ class ApplicantsController extends Controller
             'id' => $id43
         ];
 
-   
+
 
         $dataStatus[] = [
             'name' => $contadorname44,
@@ -2443,7 +2445,7 @@ class ApplicantsController extends Controller
             'id' => $id49
         ];
 
-      
+
 
         //View::share('site_settings', $dataStatus);
 
@@ -2574,7 +2576,7 @@ class ApplicantsController extends Controller
         $id50 = 50;
         $contador50 = 0;
         $contadorname50 = '3.1 Pendiente de Polizas';
-        
+
         $id41 = 41;
         $contador41 = 0;
         $contadorname41 = '3.3 A iniciar OP remitido a CAC';
