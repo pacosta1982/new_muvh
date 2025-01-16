@@ -367,8 +367,8 @@ class ReportsController extends Controller
             $estado = $estadoic ? $estadoic['name'] : 'N/A';
         }
 
-        $scrapper = $app->get();
-        //return $scrapper;
+        $scrapper = $app->with('reportDisabilities', 'reportDiseases')->get();
+        return $scrapper;
         return Excel::download(new InvoicesExport($scrapper, $atc, $coop, $muni, $config, $estado), 'reporte_ama.xlsx');
 
         //return view('admin.report.report',compact('coops','atc','status','configfamily','municipios','atcic','coopic','muniic','configic','estadoic'));

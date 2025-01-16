@@ -23,6 +23,7 @@ class ApplicantDisease extends Model
      * @var array
      */
     protected $fillable = ['applicant_id', 'disease_id', 'created_at', 'updated_at'];
+    protected $with = ['disease'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo

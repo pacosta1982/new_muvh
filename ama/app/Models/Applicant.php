@@ -54,11 +54,43 @@ class Applicant extends Model
      * @var array
      */
     protected $fillable = [
-        'state_id', 'city_id', 'education_level', 'parent_applicant', 'applicant_relationship',
-        'names', 'last_names', 'birthdate', 'gender', 'government_id', 'marital_status', 'pregnant',
-        'pregnancy_due_date', 'cadaster', 'property_id', 'occupation', 'monthly_income', 'nationality',
-        'address', 'neighborhood', 'construction_entity', 'financial_entity', 'resolution_number', 'file_number',
-        'financial_entity_eval', 'construction_entity_eval', 'ruc', 'created_by', 'created_at', 'updated_at', 'origin', 'registration_date', 'atc_fec_asig', 'padron', 'resolution_date', 'file_date', 'familiar_setting_id'
+        'state_id',
+        'city_id',
+        'education_level',
+        'parent_applicant',
+        'applicant_relationship',
+        'names',
+        'last_names',
+        'birthdate',
+        'gender',
+        'government_id',
+        'marital_status',
+        'pregnant',
+        'pregnancy_due_date',
+        'cadaster',
+        'property_id',
+        'occupation',
+        'monthly_income',
+        'nationality',
+        'address',
+        'neighborhood',
+        'construction_entity',
+        'financial_entity',
+        'resolution_number',
+        'file_number',
+        'financial_entity_eval',
+        'construction_entity_eval',
+        'ruc',
+        'created_by',
+        'created_at',
+        'updated_at',
+        'origin',
+        'registration_date',
+        'atc_fec_asig',
+        'padron',
+        'resolution_date',
+        'file_date',
+        'familiar_setting_id'
     ];
 
     protected $appends = ['resource_url', 'full_name', 'birthdate'];
@@ -138,7 +170,7 @@ class Applicant extends Model
     {
         return $this->hasOne('App\Models\WorksDatum');
     }
- 
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
@@ -178,12 +210,22 @@ class Applicant extends Model
         return $this->hasMany('App\Models\ApplicantDisability');
     }
 
+    public function reportDisabilities()
+    {
+        return $this->hasOne('App\Models\ApplicantDisability')->latest();
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function applicantDiseases()
     {
         return $this->hasMany('App\Models\ApplicantDisease');
+    }
+
+    public function reportDiseases()
+    {
+        return $this->hasOne('App\Models\ApplicantDisease')->latest();
     }
 
     /**
