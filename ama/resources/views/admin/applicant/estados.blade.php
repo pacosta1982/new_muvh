@@ -22,7 +22,7 @@
                         @endif
                         <a style="margin: 0px 20px 0px 20px" class="btn btn-primary btn-sm pull-right m-b-0"
                             href="{{ url('admin/applicants/export/' . $status) }}" role="button"><i
-                                class="fa fa-download"></i>&nbsp; {{ trans('admin.applicant.actions.export') }} TEST</a>
+                                class="fa fa-download"></i>&nbsp; {{ trans('admin.applicant.actions.export') }}</a>
 
                     </div>
 
