@@ -29,6 +29,7 @@
             <th style="background-color: #001C54; color: white;">20% ENVIADO CAC</th>
             <th style="background-color: #001C54; color: white;">Discapacidad</th>
             <th style="background-color: #001C54; color: white;">Enfermedad</th>
+            <th style="background-color: #001C54; color: white;">Observaciones</th>
         </tr>
     </thead>
     <tbody>
@@ -91,6 +92,15 @@
                     {{ $invoice->reportDisabilities ? $invoice->reportDisabilities->disability->name : '' }}</th>
                 <th style="width: 150pt; border: 1px solid black ;">
                     {{ $invoice->reportDiseases ? $invoice->reportDiseases->disease->name : '' }}</th>
+                <th style="width: 800pt; border: 1px solid black ;">
+
+                    <ul>
+                        @foreach ($invoice->applicantStatuses as $item)
+                            <li>Fecha: {{ $item['created_at'] }} Descripcion: {{ $item['description'] }}</li>
+                        @endforeach
+                    </ul>
+
+                </th>
                 {{-- <td style="width: 25pt; align-content: center; border: 1px solid black ;">{{ $aux }}</td>
             <td style="width: 40pt; border: 1px solid black ;">{{ $invoice->call->Position->acronym }}</td>
             <td style="width: 200pt; border: 1px solid black ;">{{ $invoice->resume->names.' '.$invoice->resume->last_names }}</td>

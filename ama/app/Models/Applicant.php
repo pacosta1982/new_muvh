@@ -243,6 +243,7 @@ class Applicant extends Model
     {
         return $this->hasMany('App\Models\ApplicantStatus');
     }
+
     public function insurancePolicy()
     {
         return $this->belongsTo('App\Models\InsurancePolicy');
