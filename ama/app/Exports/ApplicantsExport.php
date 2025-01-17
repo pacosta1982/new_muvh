@@ -9,8 +9,11 @@ use App\Models\ApplicantStatus;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithStyles;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use Maatwebsite\Excel\Concerns\WithColumnWidths;
 
-class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
+class ApplicantsExport implements FromCollection, WithMapping, WithHeadings, WithStyles, WithColumnWidths
 {
     /**
      * @return \Illuminate\Support\Collection
@@ -21,6 +24,9 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
 
         $this->status = $status;
     }
+
+
+
     public function collection()
     {
         $estados = Applicant::whereNull('applicants.parent_applicant')
@@ -120,6 +126,21 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings
             //$applicant->id,
             $obs,
             // (item.monthly_income ? parseInt(item.monthly_income)  : 0 ) + (item.conyuge ? parseInt(item.conyuge.monthly_income ? item.conyuge.monthly_income : 0) : 0)
+        ];
+    }
+
+    public function styles(Worksheet $sheet)
+    {
+        return [
+            'V' => ['alignment' => ['wrapText' => true]],
+        ];
+    }
+
+    public function columnWidths(): array
+    {
+        return [
+            'V' => 300,
+
         ];
     }
 }
