@@ -94,7 +94,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings, Wit
         $obs = '';
 
         foreach ($applicant->applicantStatuses as $item) {
-            $obs = $obs . 'Fecha: ' . $item['created_at'] . 'Descripcion:' . $item['description']  . PHP_EOL;
+            $obs = $obs . 'Fecha: ' . $item['created_at'] . ' Descripcion: ' . $item['description']  . PHP_EOL;
         }
 
         return [
