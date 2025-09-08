@@ -77,7 +77,8 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings, Wit
             'Nro. Resolución',
             'Discapacidad',
             'Enfermedad',
-            'Profesion',
+            'Profesión',
+            'Educación',
             'Observaciones'
         ];
     }
@@ -124,6 +125,7 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings, Wit
             $applicant->reportDisabilities ? $applicant->reportDisabilities->disability->name : '',
             $applicant->reportDiseases ? $applicant->reportDiseases->disease->name : '',
             $applicant->occupation ? $applicant->occupation : '',
+            $applicant->educationlevel ? $applicant->educationlevel->name : '',
             //$applicant->id,
             //$applicant->id,
             $obs,
@@ -134,14 +136,14 @@ class ApplicantsExport implements FromCollection, WithMapping, WithHeadings, Wit
     public function styles(Worksheet $sheet)
     {
         return [
-            'W' => ['alignment' => ['wrapText' => true]],
+            'X' => ['alignment' => ['wrapText' => true]],
         ];
     }
 
     public function columnWidths(): array
     {
         return [
-            'W' => 300,
+            'X' => 300,
 
         ];
     }
